@@ -1,4 +1,4 @@
-/* soche_core.js — SINH TỰ ĐỘNG từ nt_core.js (build_github.py). KHÔNG SỬA TAY. Phiên bản 29/11 ban-30b */
+/* soche_core.js — SINH TỰ ĐỘNG từ nt_core.js (build_github.py). KHÔNG SỬA TAY. Phiên bản 30/11 ban-31 */
 /* nt_core.js — LÕI DÙNG CHUNG app "Nghiệm thu Vật tư & Sơ chế" (giao diện điện thoại + web)
    PHIEN_BAN '17/11 mau-giao-dien' — BẢN MẪU: dữ liệu mẫu, lưu tạm trên trình duyệt.
    NT.API giả lập ĐÚNG TÊN HÀM sẽ viết ở Apps Script. Khi nối thật: thay phần "KHO" bằng google.script.run,
@@ -11,8 +11,8 @@
   var QUA_GAS = typeof window !== 'undefined' && typeof google !== 'undefined' && google.script && google.script.run;
   var NT_URL = typeof window !== 'undefined' && !QUA_GAS && window.NT_API_URL ? String(window.NT_API_URL) : '';
   var CHE_DO = typeof window === 'undefined' ? 'may_chu' : (QUA_GAS || NT_URL ? 'that' : 'mau');
-  var PHIEN_BAN = '29/11 ban-30b';
-  var BAN_SO = 2026112904; /* số bản giao diện, TĂNG mỗi lần phát hành: trang GitHub so số này với máy chủ để tự lấy giao diện mới */
+  var PHIEN_BAN = '30/11 ban-31';
+  var BAN_SO = 2026113001; /* số bản giao diện, TĂNG mỗi lần phát hành: trang GitHub so số này với máy chủ để tự lấy giao diện mới */
 
   /* ---------- tiện ích ---------- */
   function pad(n, k) { return String(n).padStart(k || 2, '0'); }
@@ -907,6 +907,20 @@
         var ct = (S.tx_ct || []).filter(function (x) { return KC.some(function (p) { if (x[p[0]] === k) { khop[p[1]] = 1; return true; } return false; }); });
         var tam = {}; ct.forEach(function (x) { if (x.k_tam) tam[x.du_an + '|' + x.k_tam] = 1; });
         var vt = (S.tx_vt || []).filter(function (v) { var tr = KV.some(function (p) { if (v[p[0]] === k) { khop[p[1]] = 1; return true; } return false; }); return tr || tam[v.du_an + '|' + v.k_tam]; });
+        /* BẢN 31 — tôn trọng dự án đang chọn: chọn 1 dự án mà kết quả trộn nhiều dự án thì
+           không biết dòng nào đúng. Có daChon: chỉ giữ dòng của dự án đó (kèm đếm dòng ẩn cho UI);
+           mã HOÀN TOÀN thuộc dự án khác thì GIỮ NGUYÊN + cờ khac_da (phát hiện dùng chéo dự án). */
+        var loc = null, khacDa = false;
+        if (daChon && (ct.length || vt.length)) {
+          var dA31 = layDuAn(daChon), tenA31 = dA31 ? String(dA31.ten || '').trim().toLowerCase() : '';
+          var khop31 = function (t) { t = String(t || '').trim(); return t === daChon || duAnTheoTenAH1(t) === daChon || (!!tenA31 && t.toLowerCase() === tenA31); };
+          var ct31 = ct.filter(function (x) { return khop31(x.du_an); }), vt31 = vt.filter(function (x) { return khop31(x.du_an); });
+          if (ct31.length || vt31.length) {
+            var an31 = {}; ct.concat(vt).forEach(function (x) { if (!khop31(x.du_an)) an31[String(x.du_an || '').trim() || '(không ghi dự án)'] = 1; });
+            loc = { da: dA31 ? dA31.ten : daChon, an_ct: ct.length - ct31.length, an_vt: vt.length - vt31.length, du_an: Object.keys(an31) };
+            ct = ct31; vt = vt31;
+          } else khacDa = true;
+        }
         if (!ct.length && !vt.length) return rong;
         function ds(a, f) { var m = {}, o = []; a.forEach(function (x) { var v = String(x[f] || '').trim(); if (v && !m[v]) { m[v] = 1; o.push(v); } }); return o; }
         var canh = [], coVT = {}, daTra = S.tx_tra ? {} : null; vt.forEach(function (v) { (coVT[v.du_an + '|' + v.k_tam] = coVT[v.du_an + '|' + v.k_tam] || []).push(v); });
@@ -920,7 +934,7 @@
           if (x.k_heat && !vs.some(function (v) { return v.k_heat === x.k_heat; }) && !baoT['h' + key + x.k_heat]) { baoT['h' + key + x.k_heat] = 1; canh.push('LỆCH HEAT: part ' + x.part + ' ghi heat ' + x.so_heat + ' cho mã tấm ' + x.ma_tam + ', nhưng MRIR ghi heat ' + ds(vs, 'so_heat').join(', ') + '.'); }
         });
         vt.forEach(function (v) { var kqv = chuanTen(v.ket_qua); if (kqv && kqv.indexOf('acc') !== 0 && kqv !== 'dat') canh.push('Mã tấm ' + v.ma_tam + ' (heat ' + v.so_heat + ') có kết quả nghiệm thu "' + v.ket_qua + '" nhưng xuất hiện trong hồ sơ.'); });
-        return sao({ q: String(q), ct: ct.slice(0, 150), tong_ct: Math.max(S.tx_tong || 0, ct.length), vt: vt, khop: Object.keys(khop), canh: canh, tt: S.tx_tt || null,
+        return sao({ q: String(q), ct: ct.slice(0, 150), tong_ct: loc ? ct.length : Math.max(S.tx_tong || 0, ct.length), vt: vt, khop: Object.keys(khop), canh: canh, tt: S.tx_tt || null, loc: loc, khac_da: khacDa,
           tom: { du_an: ds(ct.concat(vt), 'du_an'), ban_ve: ds(ct, 'ban_ve'), cau_kien: ds(ct, 'cau_kien'), part: ds(ct, 'part'), heat: ds(ct.concat(vt), 'so_heat'), ma_tam: ds(ct.concat(vt), 'ma_tam'), mtc: ds(ct.concat(vt), 'so_mtc'), mrir: ds(ct.concat(vt), 'so_mrir') } });
       });
     },

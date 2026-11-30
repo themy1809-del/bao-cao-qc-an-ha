@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <title>QC Sơ chế An Hạ</title>
-<!-- SINH TỰ ĐỘNG (build_github.py) từ mã app phiên bản 29/11 ban-30b — KHÔNG SỬA TAY. Dữ liệu KHÔNG nằm trong repo: trang gọi Web App Apps Script, đăng nhập email + PIN. -->
+<!-- SINH TỰ ĐỘNG (build_github.py) từ mã app phiên bản 30/11 ban-31 — KHÔNG SỬA TAY. Dữ liệu KHÔNG nằm trong repo: trang gọi Web App Apps Script, đăng nhập email + PIN. -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap">
-<link rel="stylesheet" href="soche_core.css?v=2911ban30b">
+<link rel="stylesheet" href="soche_core.css?v=3011ban31">
 <style>
 /* Bố cục web: thanh bên trái cố định + vùng làm việc; dưới 900px thanh bên thành dải tab cuộn ngang trên đầu. Chi tiết mở ở ngăn kéo bên phải */
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--panel)}
@@ -484,8 +484,8 @@ button:active,[role=button]:active{filter:brightness(.92)}
 <aside class="dk" id="dk" hidden aria-labelledby="dkT" role="dialog" aria-modal="true"><div class="dk-t"><h2 id="dkT"></h2><button type="button" class="nb" id="dkDong" aria-label="Đóng ngăn chi tiết"></button></div><div class="dk-n" id="dkN"></div></aside>
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
-<script src="soche_api.js?v=2911ban30b"></script>
-<script src="soche_core.js?v=2911ban30b"></script>
+<script src="soche_api.js?v=3011ban31"></script>
+<script src="soche_core.js?v=3011ban31"></script>
 <script>
 NT.sanSang.then(function(){
 'use strict';
@@ -846,6 +846,7 @@ document.addEventListener('click',function(e){
   var mp=e.target.closest('[data-mopunch]');if(mp){moPunch(mp.getAttribute('data-mopunch'));return;}
   var t=e.target.closest('[data-tab]');if(t){if(!$('#dk').hidden)dongDK();moTab(t.getAttribute('data-tab'));return;}
   if(e.target.closest('[data-menu]')){moDK('Tất cả chức năng','<p class="nho" style="margin:0 0 6px">Menu gọn theo vai “'+E(NT.VAI[NT.layVai()])+'” — chỉ hiện việc của vai này.</p><div class="menu-ds">'+(function(){var m=VM[NT.layVai()]||VM.QC;return [['Việc hằng ngày',m.ngay],['Chức năng khác',m.khac]];})().map(function(g){return '<p>'+E(g[0])+'</p>'+g[1].map(function(k){return '<button type="button" data-tab="'+k+'">'+ic(TAB[k][1])+E(TAB[k][0])+'</button>';}).join('');}).join('')+'</div>');return;}
+  var xtc=e.target.closest('[data-tx-tatca]');if(xtc){var q31=xtc.getAttribute('data-tx-tatca');$('#selDA').value='';chonDA('');txTim(q31,true);return;}
   var mo=e.target.closest('[data-mo]');if(mo){if(!$('#dk').hidden)dongDK();if(tab!=='tx'){txLS=[];moTab('tx');}txMo(mo.getAttribute('data-mo'),mo.getAttribute('data-ma'));return;}
   var tt2=e.target.closest('[data-tuong-tu]');if(tt2){A.layPhieu(tt2.getAttribute('data-tuong-tu')).then(function(d){dongDK();form=NT.PhieuForm($('#formPhieu'),{mau:d.phieu,onLuu:onLuuPhieu});moTab('lap');});return;}
   var lp=e.target.closest('[data-lap-vt]');if(lp){form=NT.PhieuForm($('#formPhieu'),{onLuu:onLuuPhieu});moTab('lap');form.datHeat(lp.getAttribute('data-lap-vt'));return;}
@@ -1332,7 +1333,7 @@ function txTim(q,tuMo){q=String(q||'').trim();if(!q)return;txHT=null;
   var txDH=setInterval(function(){var o=document.getElementById('txDoi');if(!o){clearInterval(txDH);return;}
     o.textContent='Đã chờ '+Math.round((Date.now()-txD0)/1000)+' giây… Lần đầu với mã mới app quét ~195.000 dòng (10–15 giây); các lần sau trong 6 giờ có ngay.';},1000);
   Promise.all([A.truyXuat(q),A.timAH1(q).catch(function(){return {cat:[],ct:[],lsx:[]};}),A.truyXuatTX(q).catch(function(){return null;})]).then(function(kq){var ds=kq[0];themAH1(ds,kq[1],q);
-    var tx=kq[2];if(tx&&(tx.ct.length||tx.vt.length))ds.unshift({loai:'TX',ma:tx.q.trim(),nhan:'Hồ sơ truy xuất "'+tx.q.trim()+'" (khớp '+tx.khop.join(', ')+')',phu:(tx.tom.du_an||[]).join(', ')+' · '+tx.tong_ct+' dòng part · '+tx.tom.heat.length+' heat · '+tx.vt.length+' tấm vật tư'+(tx.canh.length?' · '+tx.canh.length+' cảnh báo':'')});
+    var tx=kq[2];if(tx&&(tx.ct.length||tx.vt.length))ds.unshift({loai:'TX',ma:tx.q.trim(),nhan:'Hồ sơ truy xuất "'+tx.q.trim()+'" (khớp '+tx.khop.join(', ')+')',phu:(tx.tom.du_an||[]).join(', ')+' · '+tx.tong_ct+' dòng part · '+tx.tom.heat.length+' heat · '+tx.vt.length+' tấm vật tư'+(tx.loc&&(tx.loc.an_ct+tx.loc.an_vt)?' · ẩn '+(tx.loc.an_ct+tx.loc.an_vt)+' dòng dự án khác':'')+(tx.khac_da?' · KHÔNG thuộc dự án đang chọn':'')+(tx.canh.length?' · '+tx.canh.length+' cảnh báo':'')});
     if(tuMo&&ds.length===1){txLS=[];txMo(ds[0].loai,ds[0].ma);return;}
     $('#txMan').removeAttribute('data-rong');if(!ds.length){$('#txMan').innerHTML='<div class="hop"><h2>Không tìm thấy "'+E(q)+'"</h2>'+(txKho&&txKho.da.length?'<p class="nho">Kho đang có hồ sơ của: <b>'+txKho.da.map(function(d){return E(d.ten);}).join('</b> · <b>')+'</b>.</p>':'')+'<ul class="nho"><li>Kiểm tra lại mã, bỏ dấu cách thừa.</li><li>Đang lọc dự án <b>'+E(NT.layDA()?NT.tenDuAn(NT.layDA()):'Tất cả')+'</b>. Thử chọn "Tất cả dự án".</li><li>Nhập ít nhất 3 ký tự để tìm gần đúng.</li></ul></div>';return;}
     $('#txMan').innerHTML='<p class="nho">'+ds.length+' kết quả cho "'+E(q)+'"</p><div class="kq">'+ds.map(function(x){return '<button type="button" class="kq-i" data-mo="'+x.loai+'" data-ma="'+E(x.ma)+'"><span class="kq-l">'+E(NHAN[x.loai])+'</span><span class="kq-m"><b>'+E(x.nhan)+'</b><span>'+E(x.phu)+'</span></span>'+(x.tt?NT.pill('VT',x.tt):'')+ic('chev')+'</button>';}).join('')+'</div>';});}
@@ -1343,6 +1344,8 @@ function hsTX(q){return A.truyXuatTX(q).then(function(r){
   if(!r.ct.length&&!r.vt.length){$('#txMan').innerHTML=nutVe()+'<div class="hop"><h2>Không có "'+E(q)+'" trong hồ sơ truy xuất</h2></div>';return;}
   var t=r.tom,dsLK=function(a,n){a=a||[];return a.length?a.slice(0,n||12).map(function(v){return lk('TX',v);}).join(' · ')+(a.length>(n||12)?' <span class="nho">… và '+(a.length-(n||12))+' mã khác</span>':''):'—';};
   $('#txMan').innerHTML=nutVe()+'<section class="hop"><div class="hs-dau"><div><span class="kq-l">Hồ sơ truy xuất</span><h2>'+E(q)+'</h2><p>'+E((t.du_an||[]).join(', '))+' · khớp theo '+E(r.khop.join(', '))+'</p></div><div class="dieu">'+(r.canh.length?'<span class="pill p-b">'+ic('alert')+r.canh.length+' cảnh báo</span>':'<span class="pill p-ok">'+ic('check')+'Chuỗi khớp</span>')+'</div></div>'+
+   (r.khac_da?'<p class="canh">'+ic('alert')+'<span><b>Mã này KHÔNG thuộc dự án đang chọn'+(NT.layDA()?' ('+E(NT.tenDuAn(NT.layDA()))+')':'')+'.</b> Hồ sơ dưới đây thuộc dự án: <b>'+E((t.du_an||[]).join(', '))+'</b> — kiểm lại trước khi dùng.</span></p>':'')+
+   (r.loc&&(r.loc.an_ct+r.loc.an_vt)?'<p class="nho" style="margin:8px 0">Đang lọc theo dự án <b>'+E(r.loc.da)+'</b> — đã ẩn <b>'+(r.loc.an_ct+r.loc.an_vt)+'</b> dòng thuộc dự án khác ('+E((r.loc.du_an||[]).join(', '))+'). <button type="button" class="nb" data-tx-tatca="'+E(q)+'">Xem tất cả dự án</button></p>':'')+
    r.canh.map(function(c){return '<p class="canh">'+ic('alert')+'<span>'+E(c)+'</span></p>';}).join('')+
    '<h3>Chuỗi truy xuất</h3><dl class="nt-dl"><div><dt>Bản vẽ</dt><dd>'+dsLK(t.ban_ve)+'</dd></div><div><dt>Cấu kiện</dt><dd>'+dsLK(t.cau_kien)+'</dd></div><div><dt>Part</dt><dd>'+dsLK(t.part)+'</dd></div><div><dt>Mã tấm</dt><dd>'+dsLK(t.ma_tam)+'</dd></div><div><dt>Heat no</dt><dd>'+dsLK(t.heat)+'</dd></div><div><dt>Số MTC</dt><dd>'+dsLK(t.mtc)+'</dd></div><div><dt>Số MRIR</dt><dd>'+dsLK(t.mrir,6)+'</dd></div></dl>'+
    '<h3>Vật tư đầu vào đã nghiệm thu (MRIR) · '+r.vt.length+' tấm</h3>'+(r.vt.length?'<div class="cuon"><table class="nt-kq"><thead><tr><th scope="col">Mã tấm</th><th scope="col">Quy cách</th><th scope="col">Tiêu chuẩn · Mác</th><th scope="col">Nhà sản xuất</th><th scope="col">Số MTC</th><th scope="col">Heat no</th><th scope="col" class="num">SL</th><th scope="col" class="num">KL (kg)</th><th scope="col">Kết quả</th><th scope="col">MRIR</th></tr></thead><tbody>'+
@@ -1360,7 +1363,8 @@ function themAH1(ds,a,q){var k=String(q).toUpperCase().replace(/\s+/g,''),kl=k.r
   var lsx={};a.lsx.forEach(function(x){lsx[x.lsx]=x;});a.cat.concat(a.ct).forEach(function(x){if(x.k_lsx===kl&&!lsx[x.lsx])lsx[x.lsx]={lsx:x.lsx,du_an:x.cong_trinh||x.du_an};});
   Object.keys(lsx).forEach(function(m){var x=lsx[m],n=a.cat.filter(function(c){return c.lsx===m;}).length;ds.push({loai:'LSX',ma:m,nhan:'Lệnh SX '+m+' (AH1)',phu:(x.du_an||'')+(x.hang_muc?' · '+x.hang_muc:'')+' · '+n+' lượt cắt'+(x.canh_bao_tre?' · '+x.canh_bao_tre:'')});});
   var pt={};a.cat.concat(a.ct).forEach(function(x){if((x.k_ten===k||x.k_code===k)&&x.ten_chi_tiet)pt[x.ten_chi_tiet]=x;});
-  Object.keys(pt).forEach(function(m){if(co['CT|'+m.toUpperCase()])return;var c=a.cat.filter(function(y){return y.ten_chi_tiet===m;});ds.push({loai:'CT',ma:m,nhan:'Part mark '+m+' (AH1)',phu:'LSX '+pt[m].lsx+(pt[m].code?' · CODE '+pt[m].code:'')+(c.length?' · cắt '+NT.hienNgay(NT.chuanNgay(c[0].ngay_ra_bai))+' · '+c[0].may:'')});});}
+  Object.keys(pt).forEach(function(m){if(co['CT|'+m.toUpperCase()])return;var c=a.cat.filter(function(y){return y.ten_chi_tiet===m;});var ls31={};a.cat.concat(a.ct).forEach(function(y){if(y.ten_chi_tiet===m&&y.lsx)ls31[y.lsx]=1;});var nL31=Object.keys(ls31).length;
+  ds.push({loai:'CT',ma:m,nhan:'Part mark '+m+' (AH1)',phu:(nL31>1?nL31+' LSX khác nhau — trùng tên part, định danh bằng CODE':'LSX '+pt[m].lsx+(pt[m].code?' · CODE '+pt[m].code:''))+(c.length?' · cắt '+NT.hienNgay(NT.chuanNgay(c[0].ngay_ra_bai))+' · '+c[0].may:'')});});}
 function txMo(loai,ma,moi){if(moi!==false)txLS.push([loai,ma]);txHT=[loai,ma];
   ({VT:hsVT,CT:hsCT,PHIEU:hsPhieu,MIR:hsMIR,SDC:hsSDC,LSX:hsLSX,TX:hsTX})[loai](ma).catch(function(er){$('#txMan').innerHTML=nutVe()+'<p class="canh">'+ic('alert')+E(er.message)+'</p>';});window.scrollTo(0,0);}
 function nutVe(){return txLS.length>1?'<button type="button" class="nb ve" data-ve-tx>'+ic('back')+'Quay lại</button>':'';}
@@ -1386,6 +1390,7 @@ function hsVT(ma){return A.hoSoVatTu(ma).then(function(h){var v=h.vt,l=h.lan;
    '<li><span class="buoc" aria-hidden="true">5</span><h3>Punch ('+h.punch.length+')</h3>'+(h.punch.length?h.punch.map(function(u){return NT.htmlPunch(u);}).join(''):'<p class="pf-goi">Không có punch.</p>')+'</li></ol>'+
    (h.nhatKy.length?'<h3>Nhật ký thay đổi</h3>'+NT.htmlLichSu(h.nhatKy.map(function(x){return {t:x.t,ai:x.ai,viec:x.hanh_dong+(x.cu?' · '+x.cu+' → ':' · ')+x.moi};})):'')+'</section>';});}
 function bangAH1(cat,ct){var h='';
+  if(ct.length){var ls32={};ct.forEach(function(x){if(x.lsx)ls32[x.lsx]=1;});if(Object.keys(ls32).length>1)h+='<p class="canh">'+ic('alert')+'<span><b>Part mark này trùng tên ở '+Object.keys(ls32).length+' LSX.</b> Chưa có hồ sơ heat thì định danh từng dòng bằng <b>CODE</b> (duy nhất cho mỗi lượt cắt) — tra theo CODE'+(ct[0]&&ct[0].code?' (vd '+E(ct[0].code)+')':'')+' để ra đúng 1 dòng.</span></p>';}
   if(ct.length)h+='<h3>Danh mục chi tiết AH1 ('+ct.length+')</h3><div class="cuon"><table class="nt-kq"><thead><tr><th scope="col">LSX</th><th scope="col">CODE</th><th scope="col">Tên chi tiết</th><th scope="col">Cấu kiện</th><th scope="col">Dày×Rộng×Dài</th><th scope="col" class="num">SL</th><th scope="col">Mác</th><th scope="col">Máy cắt</th><th scope="col">ĐVGC</th></tr></thead><tbody>'+
    ct.map(function(x){return '<tr><td>'+lk('LSX',x.lsx)+'</td><td class="mono">'+E(x.code)+'</td><td>'+lk('CT',x.ten_chi_tiet)+'</td><td>'+E(x.cau_kien)+'</td><td class="mono">'+E([x.day,x.rong1,x.dai].filter(Boolean).join('×')||x.qui_cach)+'</td><td class="num">'+E(x.sl)+'</td><td>'+E(x.mac_thep)+'</td><td>'+E(x.may_cat)+'</td><td>'+E(x.dvgc)+'</td></tr>';}).join('')+'</tbody></table></div>';
   if(cat.length)h+='<h3>Thực tế cắt AH1 ('+cat.length+' lượt)</h3><div class="cuon"><table class="nt-kq"><thead><tr><th scope="col">Ngày ra bài</th><th scope="col">Ca</th><th scope="col">Máy</th><th scope="col">LSX</th><th scope="col">Tên chi tiết</th><th scope="col" class="num">SL</th><th scope="col">Giao ĐVGC</th><th scope="col">Phiếu BG</th><th scope="col">Người</th><th scope="col">Mời NT</th></tr></thead><tbody>'+
