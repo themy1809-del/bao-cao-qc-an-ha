@@ -472,7 +472,7 @@ Danh sách ID đầy đủ: `SYSTEM_ARCHITECTURE.md` §4. Lược đồ chi ti�
 - PACKING: Bison `1Tq3pCRh…` · Viola `1610zRYT…` · Gregory `1RCTPxc3…`, tab `Status`
 - File kết quả hệ 2: `1PlIysoeBO0GLxx849iEA3Biu8l0I496V7Kauf1-UJCo`
 - **Sheet mà dashboard web đọc trực tiếp (phải công khai link):**
-  NCR live `1DqerGEB_XpzUjcnvf8l3Srb93WXSRPwhdYRN34BUtlg` (gid 0) ·
+  NCR live `1TU8xR_lQ8Nxba_HFn5RV2khytRNSLGblgvRVj1YkaiA` (gid 0) ·
   Quản lý dự án / Section `1hDz5QDbf4hEJAYJhq7JLlut9pMLK9wDXnAXaXt_1LCE` ·
   KHSX `1kqMlDG4zJljpK9l6IpZf6-RAEdZj_CcwmliRcZgUMMs` (gid 0 và 731881045)
 - File dự án tiêu biểu: 10725-011 TED `15zHzlQPxmOwy-Rle1MPJblGedF8Cyh65fpVKkoJMieI` ·
