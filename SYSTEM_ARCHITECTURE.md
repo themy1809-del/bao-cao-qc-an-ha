@@ -206,7 +206,7 @@ và bản user vừa gửi lên **giống hệt nhau, byte-for-byte**).*
 | `1Tq3pCRhwPr2GsZhCxF0C6ZsDS25Bps9r-cGers4Ai-s` | PACKING Bison | Hệ 2 (`BD_PACK`: `CHECKLIST_BISON`, `BISON_U2`) | chỉ đọc |
 | `1610zRYTRHpAgqcYRq3RM8_76H5gxg7sndtzuW04I6js` | PACKING Viola | Hệ 2 (`BD_PACK`: `10725-009`, `VIOLA_KCT`) | chỉ đọc |
 | `1RCTPxc3AGn9NjLxrqDp-UG-gCnaGDThWREKr9cmMh7c` | PACKING Gregory | Hệ 2 (`BD_PACK`: `10725-008`) | chỉ đọc |
-| `1DqerGEB_XpzUjcnvf8l3Srb93WXSRPwhdYRN34BUtlg` | Sổ NCR (live) | Hệ 3 `index.html`/`qc.html` gviz CSV gid 0 | **ai có link cũng xem được** |
+| `1TU8xR_lQ8Nxba_HFn5RV2khytRNSLGblgvRVj1YkaiA` | Sổ NCR (live) | Hệ 3 `index.html`/`qc.html` gviz CSV gid 0 | **ai có link cũng xem được** |
 | `1hDz5QDbf4hEJAYJhq7JLlut9pMLK9wDXnAXaXt_1LCE` | Quản lý dự án / theo dõi Section | Hệ 3 `qc.html` (`QLDA_SHEET_ID`), `section_tracker.html` (`SID`, tab `Dự án Bison - Ducting - Ted`) | **ai có link cũng xem được** |
 | `1kqMlDG4zJljpK9l6IpZf6-RAEdZj_CcwmliRcZgUMMs` | TỔNG HỢP BÁO CÁO DDC AN HẠ (KHSX) | Hệ 3 `qc.html` (`KH_SHEET`, gid `0` và `731881045`) | **ai có link cũng xem được** |
 | `1vSH9wS0aen0UH62_b0vjC2SzKJuEppVQWxNw1HV6L9OJ6qUvejMpj9FQ` | Script id project hệ 1 | Hệ 2 (`SCRIPT_DHS`, chỉ để in link) | — |
