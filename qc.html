@@ -1310,7 +1310,7 @@ var KPI_XK=1.1;     /* he so du an xuat khau */
 var KPI_XK_RE=null; /* vd: /PHU QUOC|EVAPCO/i — du an khop ten se nhan he so XK; null = chua bat */
 var KPI_DET=2; /* moc % PHAT HIEN LOI (loi ma + rot) / KL kiem — QC phat hien cang nhieu diem cang CAO */
 var QC_LUON_HIEN=['quankh','haont','trunglb','phattnd','dongpt']; /* QC LUON HIEN trong danh sach du chua co khoi luong — them/bot ten tai day */
-var _FD_AL={kienv:'kiennv',kien:'kiennv',cuongkt:'cuongtk',vutpt:'vupt',hieunnv:'hieunv',hienv:'hieunv'};
+var _FD_AL={kienv:'kiennv',kien:'kiennv',cuongkt:'cuongtk',vutpt:'vupt',vuppt:'vupt',hieunnv:'hieunv',hienv:'hieunv',longph:'longph1',tronttv:'trontv',trongtv:'trontv'};
 function _fdName(r){if(!(r[8]>0&&r[13]&&/acc/i.test(''+r[13])))return '';var nm=String(r[13]).toLowerCase().replace(/[:：]/g,' ').replace(/\bacc\b/g,' ').replace(/\s+/g,' ').trim();if(!nm)return '';nm=_FD_AL[nm]||nm;return /^[a-z][a-z0-9._]{1,14}$/.test(nm)?nm:'';}
 function _slqdK(pi){var K=1;try{K=pjType(pi).K||1;}catch(e){}var xk=(KPI_XK_RE&&KPI_XK_RE.test(D.P[pi]||''))?KPI_XK:1;return {K:K,xk:xk};}
 function renderQcKpi(){
