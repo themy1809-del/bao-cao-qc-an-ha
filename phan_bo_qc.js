@@ -60,7 +60,7 @@ window.PHAN_BO_QC = {
     {ten:'PHẠM TẤN DƯƠNG', anh:'1pQPh2dOFvv9bdroySfoo7GhjUdDgr8zm',        spm:'duongpt',  khu:'AH4',   cd:'Fitup',           da:'EVAPCO', gc:'từ AH9 · hỗ trợ Hòa Final', moi:1},
     {ten:'TRẦN QUỐC THÁI', anh:'1WWyMTCTVQPevIbp19aHkZnAZ2NbfzSsJ',        spm:'thaitq',   khu:'AH6',   cd:'Final',           da:'Toàn xưởng AH6', gc:'', moi:1},
     {ten:'NGUYỄN HOÀNG GIANG', anh:'1-Myh3ANpXmrJkXO4d2Oq526ER3BaNwT_',    spm:'giangnh',  khu:'AH6',   cd:'Fitup',           da:'Xưởng AH6 · TED AH6', gc:'vắng mặt (27/10)', moi:1, vang:1},
-    {ten:'ĐẬU THẾ MỸ', anh:'1234bPm7_ykiu3h4Y_AagE0GU0kwDmWCO',            spm:'mydt',     khu:'AH9',   cd:'Lắp thử',         da:'Buồng bi AH9 · sắp xếp AH6/AH9', gc:'Trưởng nhóm', tn:1},
+    {ten:'ĐẬU THẾ MỸ', anh:'1234bPm7_ykiu3h4Y_AagE0GU0kwDmWCO',            spm:'mydt',     khu:'AH9',   cd:'Lắp thử',         da:'Buồng bi AH9 · sắp xếp AH6/AH9', gc:'Trưởng nhóm', tn:1, kpb:1}, /* 02/12 user: truong nhom, khong dua vao bao cao phan bo nhan su */
     {ten:'TRỊNH VĂN TRÒN', anh:'1szmUH4lCL6GruZ2HC40e7g7NN7-uMxgx',        spm:'trontv',   khu:'AH9',   cd:'Final',           da:'Final · Line 1, Line 2 (tất cả dự án AH9)', gc:'cập nhật 27/10'},
     {ten:'BÙI ANH TRƯỞNG', anh:'1BY4xeLRaCogn9PSWxFsyVSJ-t15vIynR',        spm:'truongba', khu:'AH9',   cd:'Fitup',           da:'Fitup · Line 2', gc:'cập nhật 27/10 · trước: Tổ RHT2, RHT3 · TED 2 tổ gia công'},
     {ten:'HỒ TRINH DINH', anh:'1qGhuLoJyAZsYoB1QavdogiMscygCS2GL',         spm:'dinhht',   khu:'AH9',   cd:'Fitup',           da:'Fitup · Line 1', gc:'cập nhật 27/10', moi:1},
@@ -73,7 +73,8 @@ window.PHAN_BO_QC = {
     {ten:'BÙI VÂN ĐIỆP', anh:'1XvUxwFrpN1Fm_2iAmuMLVsC_UOpLnw14',          spm:'diepbv',   khu:'AH9',   cd:'—',               da:'—', gc:'ra site / vắng', vang:1},
     {ten:'NGUYỄN PHAN ĐĂNG QUANG', anh:'1JRnhsOMycPkqiAPIKMXewxLZ8ipcUkTA', spm:'quangnpd', khu:'AH6',   cd:'Fitup · Final',   da:'chưa giao line', gc:'đã đi làm lại (27/10)'},
     {ten:'VÕ TUẤN VŨ', anh:'1HBaFQYOK3jcODNPerDa6o797o_pjUPhJ',          spm:'vuvt',     khu:'AH3',   cd:'DIM',             da:'Xưởng AH3', gc:'cập nhật 31/10 · trước: Team Hàn AH4'},
-    {ten:'ĐỖ PHẠM VIẾT THẮNG', anh:'',          spm:'thangdpv', khu:'AH2',   cd:'Fitup',           da:'chưa giao line', gc:'thêm 02/12 theo SPM (ký Fitup tại AH2 từ 11/2026)', moi:1}
+    {ten:'ĐỖ PHẠM VIẾT THẮNG', anh:'',          spm:'thangdpv', khu:'AH2',   cd:'Fitup',           da:'chưa giao line', gc:'thêm 02/12 theo SPM (ký Fitup tại AH2 từ 11/2026)', moi:1},
+    {ten:'NGUYỄN THÁI SƠN', anh:'',          spm:'',         khu:'',      cd:'',                da:'chưa giao line', gc:'thêm 02/12 theo user · chờ bổ sung xưởng, công đoạn, mã SPM', moi:1}
     /* 27/10: TRAN VAN DUONG (duongtv) bo khoi Team Kich thuoc theo user — la QC Han (xem TEAMS 'han') */
   ],
   /* ===== MOI TEAM 1 SO DO RIENG (27/10/2026) =====
