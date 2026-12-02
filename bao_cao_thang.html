@@ -206,7 +206,7 @@ body.tt1 .ct{display:none!important}
 #tSC td{padding:7px 7px;vertical-align:middle}#tSC td.ct1{font-weight:700;font-size:12px}#tSC td.th{font-size:16px;font-weight:700;white-space:nowrap}
 #tSC .dg{display:inline-block;white-space:nowrap;padding:2px 9px;font-size:10.5px;font-weight:700;color:#fff;background:#1E6B3A;-webkit-print-color-adjust:exact;print-color-adjust:exact}#tSC .dg.x{background:#B42318}#tSC .dg.n{background:#8A94A3}
 #tSC .xu{font-size:11px;white-space:nowrap}#tSC .xu.t{color:#1E6B3A}#tSC .xu.x{color:#B42318}
-#tSC .gb{width:120px;max-width:none}
+#tSC{table-layout:fixed}#tSC .gb{width:100%;max-width:none;margin:0 0 2px;display:block}#tSC td.gq{white-space:normal}
 .vd{display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:start;padding:8px 0;border-bottom:1px solid #DDE1E6;break-inside:avoid}
 .vd .so{display:block;width:28px;height:28px;line-height:28px;text-align:center;color:#fff;background:#B42318;font-size:14px;font-weight:700;-webkit-print-color-adjust:exact;print-color-adjust:exact}.vd.v .so{background:#9A5B00}
 .vd .vt{font-size:13px;font-weight:700;line-height:1.3}.vd .cc{font-size:11px;color:var(--ink2);margin-top:2px;line-height:1.4}.vd .dn{font-size:11px;margin-top:3px}.vd .dn b{color:#3D5A80}
@@ -216,6 +216,14 @@ body.tt1 .ct{display:none!important}
 #tQ td,#tQ th{padding-left:3px;padding-right:3px}#tQ .gb,#tPbHan .gb,#tNx .gb,#tNp .gb,#tNn .gb,#tNm .gb,#tNa .gb{float:left;margin-top:4px}
 @media print{#tQ{font-size:9.5px}#tQ th{font-size:8.5px}}
 #tQ td.qn{min-width:104px}
+/* tieu de can giua, bo khoi thong tin ben phai */
+.hd{display:block;text-align:center;border-bottom:1.5px solid var(--ink);padding:0 0 12px;margin-bottom:10px}
+.hd img{height:44px;display:block;margin:0 auto 6px}
+.hd .meta{display:none}
+.hd .t1{letter-spacing:.12em;font-size:10.5px}
+.hd .t2{font-size:23px;line-height:1.2;margin:5px 0 4px;text-wrap:balance}
+.hd .t3{font-size:12.5px;text-wrap:balance}
+.sig #nguoiLap{display:inline-block;min-width:120px;border:none;background:none;padding:0}
 </style>
 </head>
 <body>
@@ -244,7 +252,7 @@ body.tt1 .ct{display:none!important}
       <div class="t2" id="ttl2">BÁO CÁO THÁNG — KẾT QUẢ NGHIỆM THU &amp; CHẤT LƯỢNG</div>
       <div class="t3" id="perTxt"></div>
     </div>
-    <div class="meta"><div>Kỳ báo cáo chốt ngày <b>25</b> hàng tháng</div><div id="srcTxt"></div><div>Người lập: <span contenteditable id="nguoiLap" data-ph="tên người lập"></span></div></div>
+    <div class="meta"><span id="srcTxt"></span></div>
   </div>
 
   <div id="diemChinh"></div>
@@ -334,7 +342,7 @@ body.tt1 .ct{display:none!important}
 
   <div id="banNote">Bản quản trị. Số liệu theo xưởng, dự án, tổ, QC viên, danh sách phiếu NCR và hình ảnh nằm ở bản kèm số liệu chi tiết của cùng kỳ.</div>
   <div class="sig">
-    <div><div class="r">NGƯỜI LẬP</div><div class="n" id="sig1"></div><div class="d">Phòng QC</div></div>
+    <div><div class="r">NGƯỜI LẬP</div><div class="n"><span contenteditable id="nguoiLap" data-ph="họ tên người lập"></span></div><div id="sig1" style="display:none"></div><div class="d">Phòng QC</div></div>
     <div><div class="r">TRƯỞNG PHÒNG QC</div><div class="n" contenteditable data-ph="họ tên"></div><div class="d">Ký, ghi rõ họ tên</div></div>
   </div>
   <div class="src" id="foot"></div>
@@ -467,6 +475,16 @@ var LEG={top:22,itemWidth:10,itemHeight:10,textStyle:{fontSize:10}}, GRID={left:
 var BAN='1';try{var _b=localStorage.getItem('bct_ban2');if(_b!=null)BAN=_b;}catch(e){}
 function setBan(v){BAN=v||'';try{localStorage.setItem('bct_ban2',BAN);}catch(e){}document.body.classList.toggle('tt1',!!BAN);var e=$('ban');if(e)e.value=BAN;if(PER.ym){renderAll();setTimeout(function(){for(var k in CH)try{CH[k].resize();}catch(e){}},60);}}
 var _TQ=null;function tenQ(c){if(!_TQ){_TQ={};var P=window.PHAN_BO_QC||{};(P.TEAMS||[]).concat([{NGUOI:P.NGUOI||[]}]).forEach(function(t){(t.NGUOI||[]).forEach(function(n){if(n.spm&&!_TQ[n.spm])_TQ[n.spm]=String(n.ten||'').toLowerCase().replace(/(^|\s)(\S)/g,function(m,a,b){return a+b.toUpperCase();});});});}return _TQ[String(c||'').toLowerCase()]||c;}
+var VDT={};
+/* phan tich nguyen nhan tu SPM: phan chua nghiem thu cua hang gia cong trong ky + hang cho qua 30 ngay */
+function phanTich(){var a=PER.a,b=PER.b,T=TEAM&&TEAM_DEF[TEAM],ks=T?[T.st]:[0,1,2],R=D.rows,today=new Date();today.setHours(0,0,0,0);var db=new Date(b);db.setDate(db.getDate()-6);var late=db.toISOString().slice(0,10);
+  var A={g:0,gLate:0,gSt:[0,0,0],gX:{},gTo:{},w:[0,0,0],wSt:[0,0,0],wP:{},qx:{}};
+  for(var i=0;i<R.length;i++){var r=R[i],pl=D.PL[r[6]],x=D.X[r[1]]||'?',V=[+r[7]||0,+r[8]||0,+r[9]||0],q=iso(r[3]),wd=iso(r[4]),mm=String(r[13]||'').trim(),v=0;ks.forEach(function(k){v+=V[k];});if(v<=0)continue;
+    if(wd&&wd>=a&&wd<=b&&pl!=='Miễn QC'&&!(q&&isNT(pl)&&!REJRE.test(mm))){A.g+=v;if(wd>=late)A.gLate+=v;ks.forEach(function(k){A.gSt[k]+=V[k];});var gx=A.gX[x]=A.gX[x]||[0,0,0];ks.forEach(function(k){gx[k]+=V[k];});var tk=x+' '+(D.T[r[2]]||'?');A.gTo[tk]=(A.gTo[tk]||0)+v;}
+    if(pl==='Chưa QC'&&wd){var d=daysBetween(wd,today);if(d>30){A.w[d>90?2:(d>60?1:0)]+=v;ks.forEach(function(k){A.wSt[k]+=V[k];});var pj=D.P[r[0]]||'?';A.wP[pj]=(A.wP[pj]||0)+v;}}
+    if(pl==='Đã QC (AH)'&&q&&q>=a&&q<=b){var qn=D.Q[r[5]];if(qn&&qn!=='—'){var o=A.qx[x]=A.qx[x]||{};o[qn]=(o[qn]||0)+v;}}}
+  return A;}
+function vdSua(e){var k=e.getAttribute('data-vd');VDT[k]=e.innerText.trim();saveDraft();}
 function barCol(id,re,cls){var t=$(id);if(!t)return;var idx=-1,cells=[],mx=0;
   function xa(){cells.forEach(function(a){a[0].className+=' gq';a[0].style.textAlign='right';a[0].innerHTML='<span class="gb '+(cls||'k')+'" style="width:34px"><i style="width:'+Math.max(3,a[1]/mx*100)+'%"></i></span>'+a[0].innerHTML;});cells=[];mx=0;}
   [].forEach.call(t.rows,function(r){if(r.querySelector('th')){xa();idx=-1;var c=0;[].forEach.call(r.cells,function(th){if(idx<0&&th.colSpan===1&&re.test(th.textContent.trim()))idx=c;c+=th.colSpan;});return;}
@@ -477,8 +495,8 @@ function barW(v,mx){if(!(v>0.05))return '<span class="zero">0</span>';return '<s
 function renderAll(){
   var S=calc();window.__S=S;var T=TEAM&&TEAM_DEF[TEAM];var g=pick(S);var N=ncrPeriod();var nOpen=N.filter(isOpen),nKg=0;N.forEach(function(o){nKg+=o.kg;});
   var y=+PER.ym.slice(0,4),m=+PER.ym.slice(5,7);
-  $('perTxt').textContent='Kỳ: '+vn(PER.a)+' → '+vn(PER.b)+' · Tháng '+m+'/'+y+(T?' · '+T.name:' · TOÀN PHÒNG');
-  $('ttl2').textContent=T?'BÁO CÁO THÁNG — '+T.name+' ('+T.lbl+(T.fd?' + Final DIM':'')+')':'BÁO CÁO THÁNG — KẾT QUẢ NGHIỆM THU & CHẤT LƯỢNG';
+  $('perTxt').textContent='Kết quả nghiệm thu và chất lượng'+(T?' '+T.lbl+(T.fd?' + Final DIM':''):'')+' · kỳ '+vn(PER.a)+' – '+vn(PER.b);
+  $('ttl2').textContent=T?'BÁO CÁO THÁNG '+m+'/'+y+' — '+String(T.name).toUpperCase():'BÁO CÁO THÁNG '+m+'/'+y+' — PHÒNG QC';
   $('srcTxt').textContent='Nguồn SPM cập nhật '+(D.updated||'—')+' · '+(NCR_SRC||'NCR…');
   var fpy=(g.nt+g.rej)>0?(g.nt-g.err)/(g.nt+g.rej)*100:null,r31=pct(g.cov,g.sx);
   var w30=T?S.wait30[T.st]:sum3(S.wait30);
@@ -555,15 +573,34 @@ function renderAll(){
       ['Hàng chờ nghiệm thu quá 30 ngày','0 t','<td class="th">'+f0(w30)+' t</td><td class="gq">'+(g.wait>0?'<span class="gb w"><i style="width:'+Math.min(100,w30/g.wait*100)+'%"></i></span><span style="font-size:10px">trên '+f0(g.wait)+' t đang chờ</span>':'')+'</td>','<span class="xu">—</span>',dg(w30<=0.5)],
       ['NCR phát sinh trong kỳ','giảm so kỳ trước','<td class="th">'+N.length+' phiếu</td><td></td>',xu(N.length,gp?Np:null,false,'phiếu'),dg(gp?N.length<=Np:null)],
       ['NCR còn mở (mọi kỳ)','0 phiếu quá 90 ngày','<td class="th">'+AO.length+' phiếu</td><td class="gq">'+(AO.length?'<span class="gb x"><i style="width:'+(n90/AO.length*100)+'%"></i></span><span style="font-size:10px">'+n90+' phiếu quá 90 ngày</span>':'')+'</td>','<span class="xu">—</span>',dg(n90===0)]];
-    $('tSC').innerHTML='<tr><th>Chỉ tiêu</th><th>Mục tiêu</th><th>Kỳ này</th><th></th><th>So kỳ trước</th><th>Đánh giá</th></tr>'+R.map(function(r){return '<tr><td class="ct1">'+r[0]+'</td><td>'+r[1]+'</td>'+r[2]+'<td>'+r[3]+'</td><td>'+r[4]+'</td></tr>';}).join('');
-    var V=[];
-    if(r31!=null&&r31<95&&GRP.kb.length){var gs=0;GRP.kb.forEach(function(q){gs+=q.sx-q.cov;});V.push(['x','Nghiệm thu chậm hơn sản xuất ở '+GRP.kb.length+' dự án, còn '+f0(gs)+' t chưa nghiệm thu',GRP.kb.slice(0,4).map(function(q){return esc(shortN0(q.name))+' '+f0(q.sx-q.cov)+' t ('+fp(q.pc,0)+')';}).join(' · '),'Xưởng báo nghiệm thu ngay khi xong công đoạn; QC ưu tiên các dự án trên trong tuần đầu kỳ sau.']);}
+    $('tSC').innerHTML='<colgroup><col style="width:31%"><col style="width:13%"><col style="width:13%"><col style="width:20%"><col style="width:12%"><col style="width:11%"></colgroup><tr><th>Chỉ tiêu</th><th>Mục tiêu</th><th>Kỳ này</th><th></th><th>So kỳ trước</th><th>Đánh giá</th></tr>'+R.map(function(r){return '<tr><td class="ct1">'+r[0]+'</td><td>'+r[1]+'</td>'+r[2]+'<td>'+r[3]+'</td><td>'+r[4]+'</td></tr>';}).join('');
+    var V=[],A=phanTich(),ST=['Fitup','Welding','Painting'],pc0=function(x,y){return y>0?Math.round(x/y*100)+'%':'—';};
+    var stMax=[0,1,2].sort(function(x,y){return A.gSt[y]-A.gSt[x];})[0],toTop=Object.keys(A.gTo).sort(function(x,y){return A.gTo[y]-A.gTo[x];}).slice(0,3);
+    var tb=0,nb=0,QX={};Object.keys(A.qx).forEach(function(x){var o=A.qx[x],s=0,n=0,tot=0;Object.keys(o).forEach(function(q){tot+=o[q];});Object.keys(o).forEach(function(q){if(o[q]>=tot*0.05){s+=o[q];n++;}});QX[x]=[n,n?s/n:0];tb+=s;nb+=n;});var tbq=nb?tb/nb:0;
+    if(r31!=null&&r31<95&&GRP.kb.length){var gs=0;GRP.kb.forEach(function(q){gs+=q.sx-q.cov;});
+      V.push(['nt','x','Nghiệm thu chậm hơn sản xuất ở '+GRP.kb.length+' dự án, còn '+f0(gs)+' t chưa nghiệm thu',GRP.kb.slice(0,4).map(function(q){return esc(shortN0(q.name))+' '+f0(q.sx-q.cov)+' t ('+fp(q.pc,0)+')';}).join(' · '),
+        pc0(A.gLate,A.g)+' phần chưa nghiệm thu ('+f0(A.gLate)+' t) là hàng gia công trong 7 ngày cuối kỳ, chưa tới lượt nghiệm thu. '+pc0(A.g-A.gLate,A.g)+' còn lại ('+f0(A.g-A.gLate)+' t) đã làm xong trên 7 ngày mà chưa có nghiệm thu.'+(T?'':' Thiếu nhiều nhất ở công đoạn '+ST[stMax]+' ('+f0(A.gSt[stMax])+' t).')+(toTop.length?' Tập trung ở tổ: '+toTop.map(function(k){return esc(k)+' '+f0(A.gTo[k])+' t';}).join(', ')+'.':''),
+        'Xưởng báo nghiệm thu ngay khi xong công đoạn; QC ưu tiên các dự án trên trong tuần đầu kỳ sau.']);}
     var xk=xs.map(function(x){var o=pick(S.byX[x]);return [x,pct(o.cov,o.sx),o.sx-o.cov];}).filter(function(a){return a[1]!=null&&a[1]<85;}).sort(function(a,b){return a[1]-b[1];});
-    if(xk.length)V.push(['x','Xưởng '+xk.map(function(a){return a[0];}).join(', ')+' có tỷ lệ NT/SX dưới 85%',xk.map(function(a){return a[0]+' '+fp(a[1],0)+', còn '+f0(a[2])+' t';}).join(' · '),'Rà lại nhân sự QC và quy trình báo nghiệm thu tại các xưởng này (xem báo cáo phân bổ nhân sự).']);
-    if(w30>0.5){var xw2=xs.map(function(x){return [x,pick(S.byX[x]).wait];}).sort(function(a,b){return b[1]-a[1];}).filter(function(a){return a[1]>0.5;});V.push(['v',f0(w30)+' t hàng chờ nghiệm thu đã quá 30 ngày','Tổng đang chờ '+f0(g.wait)+' t. Nhiều nhất: '+xw2.slice(0,3).map(function(a){return a[0]+' '+f0(a[1])+' t';}).join(' · ')+'.','Xưởng xác nhận hàng nào còn thật, hàng nào đã xuất hoặc huỷ để xoá khỏi danh sách chờ.']);}
-    if(n90>0)V.push(['v',n90+' phiếu NCR mở quá 90 ngày, phiếu cũ nhất '+cu+' ngày','Tổng '+AO.length+' phiếu còn mở. Chi tiết theo xưởng ở mục 6.5 của bản kèm số liệu.','Giao từng xưởng hạn đóng phiếu; phiếu không còn hàng thì làm thủ tục đóng.']);
-    if(fpy!=null&&fpy<98)V.push(['x','FPY '+fp(fpy,1)+' chưa đạt mục tiêu 98%','Lỗi mã '+f1(g.err)+' t ('+g.errN+' lượt), reject '+f1(g.rej)+' t.','Xem nhóm lỗi lặp lại ở mục 6.3 và làm việc với tổ gây lỗi nhiều nhất.']);
-    $('vdLD').innerHTML=V.length?V.slice(0,5).map(function(a,i){return '<div class="vd '+a[0]+'"><b class="so">'+(i+1)+'</b><div><div class="vt">'+a[1]+'</div><div class="cc">'+a[2]+'</div><div class="dn"><b>Hướng xử lý:</b> '+a[3]+'</div></div></div>';}).join(''):'<div class="muted" style="padding:8px 0">Không có vấn đề vượt ngưỡng trong kỳ.</div>';
+    if(xk.length)V.push(['xuong','x','Xưởng '+xk.map(function(a){return a[0];}).join(', ')+' có tỷ lệ NT/SX dưới 85%',xk.map(function(a){return a[0]+' '+fp(a[1],0)+', còn '+f0(a[2])+' t';}).join(' · '),
+      xk.map(function(a){var x=a[0],gx=A.gX[x]||[0,0,0],sm=[0,1,2].sort(function(p,q){return gx[q]-gx[p];})[0],qv=QX[x]||[0,0];
+        return x+': '+(T?'':'thiếu chủ yếu ở '+ST[sm]+' ('+f0(gx[sm])+' t); ')+qv[0]+' QC nghiệm thu trong kỳ, bình quân '+f0(qv[1])+' t/người so với '+f0(tbq)+' t/người toàn phòng'+(tbq>0?(qv[1]>tbq*1.15?', tải mỗi QC cao hơn bình quân nên thiên về thiếu người':(qv[1]<tbq*0.85?', tải mỗi QC thấp hơn bình quân nên không phải do thiếu người, cần xem khâu xưởng báo nghiệm thu':', tải mỗi QC ngang bình quân')):'')+'.';}).join(' '),
+      'Xưởng thiên về thiếu người: bổ sung hoặc điều QC (xem báo cáo phân bổ nhân sự). Xưởng không thiếu người: làm việc với quản đốc về việc báo nghiệm thu.']);
+    if(w30>0.5){var xw2=xs.map(function(x){return [x,pick(S.byX[x]).wait];}).sort(function(a,b){return b[1]-a[1];}).filter(function(a){return a[1]>0.5;}),wt=A.w[0]+A.w[1]+A.w[2],pw=Object.keys(A.wP).sort(function(x,y){return A.wP[y]-A.wP[x];}).slice(0,3);
+      V.push(['cho','v',f0(w30)+' t hàng chờ nghiệm thu đã quá 30 ngày','Tổng đang chờ '+f0(g.wait)+' t. Nhiều nhất: '+xw2.slice(0,3).map(function(a){return a[0]+' '+f0(a[1])+' t';}).join(' · ')+'.',
+        'Theo tuổi: trên 90 ngày '+f0(A.w[2])+' t ('+pc0(A.w[2],wt)+'), 61–90 ngày '+f0(A.w[1])+' t, 31–60 ngày '+f0(A.w[0])+' t.'+(T?'':' Theo công đoạn: '+[0,1,2].sort(function(p,q){return A.wSt[q]-A.wSt[p];}).map(function(k){return ST[k]+' '+f0(A.wSt[k])+' t';}).join(', ')+'.')+(pw.length?' Lớn nhất: '+pw.map(function(k){return esc(shortN0(k))+' '+f0(A.wP[k])+' t';}).join(', ')+'.':'')+(A.w[2]>wt*0.3?' Phần trên 90 ngày nhiều khả năng là hàng đã đi tiếp công đoạn sau hoặc đã xuất nhưng SPM chưa được cập nhật; cần xưởng xác nhận.':''),
+        'Xưởng xác nhận hàng nào còn thật, hàng nào đã xuất hoặc huỷ để xoá khỏi danh sách chờ.']);}
+    if(n90>0){var nx={},nn={},n1y=0;AO.forEach(function(o){var d=o.d?daysBetween(o.d,today):0;if(d<=90)return;if(d>365)n1y++;nx[o.x||'?']=(nx[o.x||'?']||0)+1;var c=o.nn||'chưa phân loại';nn[c]=(nn[c]||0)+1;});
+      var top=function(m){return Object.keys(m).sort(function(x,y){return m[y]-m[x];}).slice(0,3).map(function(k){return esc(k)+' '+m[k]+' phiếu';}).join(', ');};
+      V.push(['ncr','v',n90+' phiếu NCR mở quá 90 ngày, phiếu cũ nhất '+cu+' ngày','Tổng '+AO.length+' phiếu còn mở. Chi tiết theo xưởng ở mục 6.5 của bản kèm số liệu.',
+        n1y+' phiếu đã mở trên 1 năm. Theo xưởng: '+top(nx)+'. Theo nhóm nguyên nhân gốc ghi trên phiếu: '+top(nn)+'. Phiếu tồn lâu là do chưa có người chịu trách nhiệm đóng và chưa có hạn đóng theo từng xưởng.',
+        'Giao từng xưởng hạn đóng phiếu; phiếu không còn hàng thì làm thủ tục đóng.']);}
+    if(fpy!=null&&fpy<98){var es=T?[T.st]:[0,1,2];V.push(['fpy','x','FPY '+fp(fpy,1)+' chưa đạt mục tiêu 98%','Lỗi mã '+f1(g.err)+' t ('+g.errN+' lượt), reject '+f1(g.rej)+' t.',
+        'Lỗi theo công đoạn: '+es.map(function(k){return ST[k]+' '+f1(S.err[k])+' t ('+S.errN[k]+' lượt)';}).join(', ')+'. Mã lỗi lặp lại nhiều nhất xem mục 6.3.','Làm việc với tổ gây lỗi nhiều nhất; đưa mã lỗi lặp lại vào họp giao ban xưởng.']);}
+    var ed=function(k,f,v){var kk=k+'_'+f;return '<span contenteditable data-vd="'+kk+'" oninput="vdSua(this)" style="display:inline;border:none;background:none;padding:0">'+esc(VDT[kk]!=null?VDT[kk]:v)+'</span>';};
+    $('vdLD').innerHTML=(V.length?V.slice(0,5).map(function(a,i){return '<div class="vd '+a[1]+'"><b class="so">'+(i+1)+'</b><div><div class="vt">'+a[2]+'</div><div class="cc">'+a[3]+'</div><div class="dn"><b>Nguyên nhân:</b> '+ed(a[0],'nn',a[4])+'</div><div class="dn"><b>Hướng xử lý:</b> '+ed(a[0],'gp',a[5])+'</div></div></div>';}).join(''):'<div class="muted" style="padding:8px 0">Không có vấn đề vượt ngưỡng trong kỳ.</div>')+'<div id="vdNK"></div><div class="noprint muted" style="font-size:10.5px;margin-top:4px">Nguyên nhân và hướng xử lý tự viết từ số liệu SPM, sổ NCR; bấm vào câu để sửa theo thực tế, bản sửa lưu theo nháp của kỳ.</div>';
+    if(window.NKDB)NKDB.all().then(function(L){L=L.filter(function(e){return e.d>=PER.a&&e.d<=PER.b&&e.nn;}).sort(function(x,y){return x.d<y.d?1:-1;}).slice(0,5);var el=$('vdNK');if(!el||!L.length)return;
+      el.innerHTML='<div class="dn" style="margin-top:8px"><b>Nguyên nhân đã ghi trong nhật ký kỳ này:</b></div>'+L.map(function(e){return '<div class="cc" style="font-size:11px;color:var(--ink2);padding:2px 0">'+e.d.slice(8,10)+'/'+e.d.slice(5,7)+(e.x?' · '+esc(e.x):'')+(e.pj?' · '+esc(shortN0(e.pj)):'')+': '+esc(e.vd||'')+' — <b>'+esc(e.nn)+'</b></div>';}).join('');}).catch(function(){});
   })();
 
   var top=ps.slice(0,10).reverse();var shortN=function(n){n=n.replace(/^[0-9A-Z.\-]+\s+/,'').replace(/^(DGRP|DG|D2)\s+/i,'');return n.length>26?n.slice(0,25)+'…':n;};
@@ -780,8 +817,8 @@ document.addEventListener('paste',function(e){var its=(e.clipboardData||{}).item
 
 /* ===================== NHAP / LUU ===================== */
 function draftKey(){return 'bct_'+PER.ym+(TEAM?'_'+TEAM:'');}
-function collect(){return {ver:2,ym:PER.ym,team:TEAM,nguoiLap:txt($('nguoiLap')),nxChung:$('nxChung').innerHTML,nxNcr:$('nxNcr').innerHTML,nxXH:$('nxXH').innerHTML,xh:XH,pbHan:PB_HAN,keHoach:$('keHoach').innerHTML,qdLD:$('qdLD').innerHTML,vm:getVM(),imgs:IMGS,sig:Array.prototype.map.call(document.querySelectorAll('.sig [contenteditable]'),function(e){return txt(e);}),saved:new Date().toISOString()};}
-function apply(d){d=d||{};$('nguoiLap').textContent=d.nguoiLap||LS.get('bct_nguoilap')||'';$('nxChung').innerHTML=d.nxChung||'';$('nxNcr').innerHTML=d.nxNcr||'';$('nxXH').innerHTML=d.nxXH||'';XH=d.xh||[];renderXH();PB_HAN=d.pbHan||{};$('keHoach').innerHTML=d.keHoach||'';$('qdLD').innerHTML=d.qdLD||'';window.__S=calc();renderVMGroups();(d.vm||[]).forEach(function(v){if(!v.g)v.g='kh';addVM(v);});renum();IMGS=d.imgs||[];renderImgs();var sg=document.querySelectorAll('.sig [contenteditable]');(d.sig||[]).forEach(function(v,i){if(sg[i])sg[i].innerText=v;});$('sig1').textContent=txt($('nguoiLap'));}
+function collect(){return {ver:2,ym:PER.ym,team:TEAM,nguoiLap:txt($('nguoiLap')),nxChung:$('nxChung').innerHTML,nxNcr:$('nxNcr').innerHTML,nxXH:$('nxXH').innerHTML,xh:XH,pbHan:PB_HAN,keHoach:$('keHoach').innerHTML,vdT:VDT,qdLD:$('qdLD').innerHTML,vm:getVM(),imgs:IMGS,sig:Array.prototype.map.call(document.querySelectorAll('.sig [contenteditable]:not(#nguoiLap)'),function(e){return txt(e);}),saved:new Date().toISOString()};}
+function apply(d){d=d||{};$('nguoiLap').textContent=d.nguoiLap||LS.get('bct_nguoilap')||'';$('nxChung').innerHTML=d.nxChung||'';$('nxNcr').innerHTML=d.nxNcr||'';$('nxXH').innerHTML=d.nxXH||'';XH=d.xh||[];renderXH();PB_HAN=d.pbHan||{};$('keHoach').innerHTML=d.keHoach||'';$('qdLD').innerHTML=d.qdLD||'';VDT=d.vdT||{};window.__S=calc();renderVMGroups();(d.vm||[]).forEach(function(v){if(!v.g)v.g='kh';addVM(v);});renum();IMGS=d.imgs||[];renderImgs();var sg=document.querySelectorAll('.sig [contenteditable]:not(#nguoiLap)');(d.sig||[]).forEach(function(v,i){if(sg[i])sg[i].innerText=v;});$('sig1').textContent=txt($('nguoiLap'));}
 var _st=null;
 function saveDraft(manual){clearTimeout(_st);var fn=function(){try{var d=collect();if(!LS.set(draftKey(),JSON.stringify(d)))throw new Error('localStorage đầy hoặc bị chặn');LS.set('bct_nguoilap',d.nguoiLap);$('note').textContent='Đã lưu nháp '+new Date().toLocaleTimeString('vi-VN')+(manual?' ✓':'');$('sig1').textContent=d.nguoiLap;}catch(e){$('note').textContent='⚠ Không lưu được nháp (ảnh quá nhiều? '+e.message+') — hãy Xuất nháp .json';}};if(manual)fn();else _st=setTimeout(fn,600);}
 function loadDraft(){var d=null;try{d=JSON.parse(LS.get(draftKey())||'null');}catch(e){}apply(d);}
