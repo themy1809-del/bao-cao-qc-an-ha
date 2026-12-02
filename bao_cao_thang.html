@@ -237,7 +237,7 @@ body.tt1 .ct{display:none!important}
   <button class="btn" onclick="exportDraft()">⬇ Xuất nháp (.json)</button>
   <label class="btn">⬆ Mở nháp<input type="file" accept=".json" style="display:none" onchange="importDraft(this.files[0])"></label>
   <button class="btn" onclick="if(confirm('Xoá toàn bộ nội dung gõ tay + hình của kỳ này?'))clearDraft()">Xoá nháp</button>
-  <label>Bản <select id="ban" onchange="setBan(this.value)"><option value="1">Bản quản trị (gửi lãnh đạo)</option><option value="">Kèm số liệu chi tiết</option></select></label>
+  <label>Bản <select id="ban" onchange="setBan(this.value)"><option value="1">Bản quản trị</option><option value="">Kèm số liệu chi tiết</option></select></label>
   <button class="btn pri" onclick="exportPDF()">Xuất PDF</button>
   <a class="btn" href="nhat_ky.html">Nhật ký ngày</a>
   <a class="btn" href="phan_bo_nhan_su.html">Phân bổ nhân sự (05)</a>
@@ -258,10 +258,10 @@ body.tt1 .ct{display:none!important}
   <div id="diemChinh"></div>
   <h2>Kết quả so với mục tiêu</h2>
   <table id="tSC"></table>
-  <h2>Vấn đề cần lãnh đạo biết</h2>
+  <h2>Các vấn đề cần xử lý</h2>
   <div id="vdLD"></div>
-  <h2>Việc cần lãnh đạo quyết định, hỗ trợ</h2>
-  <div contenteditable id="qdLD" data-ph="Mỗi dòng một việc: cần quyết định gì, ai phụ trách, hạn nào. Ví dụ: bổ sung 2 QC Hàn cho AH3 trước 15/12; yêu cầu xưởng AH6 báo nghiệm thu trong ngày…"></div>
+  <h2>Đề xuất, kiến nghị</h2>
+  <div contenteditable id="qdLD" data-ph="Mỗi dòng một kiến nghị: nội dung, đơn vị thực hiện, thời hạn. Ví dụ: bổ sung 2 QC Hàn cho AH3 trước 15/12; yêu cầu xưởng AH6 báo nghiệm thu trong ngày…"></div>
   <div class="ct"><h2>1. Tổng quan sản lượng nghiệm thu &amp; chất lượng</h2>
   <div class="kpis" id="kpi"></div></div>
   <div class="warn" id="warnNcr" style="display:none"></div>
@@ -331,6 +331,7 @@ body.tt1 .ct{display:none!important}
   <h2 class="pb">7. Vướng mắc — nguyên nhân — giải pháp — hành động</h2>
   <div class="noprint" style="display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 8px"><button class="btn sm pri" onclick="tuNhatKy()">Lấy vướng mắc và ảnh từ nhật ký trong kỳ</button><a class="btn sm" href="nhat_ky.html" target="_blank">Mở nhật ký hằng ngày</a><button class="btn sm" onclick="carryOver()">Kéo vướng mắc chưa xong của kỳ trước</button><span class="muted" style="font-size:11px;align-self:center">Mỗi nhóm thêm nhiều dòng; nhóm trống sẽ không in.</span></div>
   <div class="noprint muted" id="nkTT" style="font-size:11px;margin:0 0 8px"></div>
+  <div id="ptVM"></div>
   <div id="vmGroups"></div>
 
   <div class="ct"><h2>8. Hình ảnh minh hoạ</h2>
@@ -340,7 +341,7 @@ body.tt1 .ct{display:none!important}
   <h2>9. Kế hoạch &amp; mục tiêu tháng sau</h2>
   <div contenteditable id="keHoach" data-ph="Mục tiêu sản lượng NT, chất lượng (FPY ≥ 98%, NT/SX ≥ 95%), hành động trọng tâm…"></div>
 
-  <div id="banNote">Bản quản trị. Số liệu theo xưởng, dự án, tổ, QC viên, danh sách phiếu NCR và hình ảnh nằm ở bản kèm số liệu chi tiết của cùng kỳ.</div>
+  <div id="banNote">Bản quản trị. Số liệu chi tiết theo xưởng, dự án, tổ, QC viên, danh sách phiếu NCR và hình ảnh: xem trên dashboard QC tại themy1809-del.github.io/bao-cao-qc-an-ha.</div>
   <div class="sig">
     <div><div class="r">NGƯỜI LẬP</div><div class="n"><span contenteditable id="nguoiLap" data-ph="họ tên người lập"></span></div><div id="sig1" style="display:none"></div><div class="d">Phòng QC</div></div>
     <div><div class="r">TRƯỞNG PHÒNG QC</div><div class="n" contenteditable data-ph="họ tên"></div><div class="d">Ký, ghi rõ họ tên</div></div>
@@ -485,6 +486,24 @@ function phanTich(){var a=PER.a,b=PER.b,T=TEAM&&TEAM_DEF[TEAM],ks=T?[T.st]:[0,1,
     if(pl==='Đã QC (AH)'&&q&&q>=a&&q<=b){var qn=D.Q[r[5]];if(qn&&qn!=='—'){var o=A.qx[x]=A.qx[x]||{};o[qn]=(o[qn]||0)+v;}}}
   return A;}
 function vdSua(e){var k=e.getAttribute('data-vd');VDT[k]=e.innerText.trim();saveDraft();}
+/* tu phan tich vuong mac: trang thai, nhom nguyen nhan theo tu khoa, lap lai, doi chieu so lieu SPM/NCR */
+var VM_KW=[['Bản vẽ, thiết kế','bản vẽ|shop drawing|thiết kế|drawing|dwg|rev|sai bản'],['Vật tư, phôi','vật tư|phôi|thiếu thép|thiếu tôn|material|thiếu hàng|bu lông|bulông'],['Thiết bị, dụng cụ','thiết bị|máy|dụng cụ|thước|thước cặp|hiệu chuẩn|cẩu|đồ gá'],['Nhân sự, tay nghề','nhân sự|thiếu người|thiếu qc|tay nghề|thợ|công nhân|nghỉ việc|tăng ca'],['Phối hợp, báo nghiệm thu','phối hợp|báo nghiệm thu|chậm báo|không báo|chưa báo|giao ban|tiến độ'],['Hàn, NDT','hàn|mối hàn|weld|welding|ndt|ut|mt|khuyết tật|rỗ khí'],['Sơn, đóng gói','sơn|paint|painting|dft|độ dày|bao bì|đóng gói|bề mặt'],['Kích thước, lắp ráp','kích thước|dung sai|lệch|lắp ráp|sai số|cong vênh'],['Hồ sơ, khách hàng','hồ sơ|khách hàng|rfi|itp|mdr|chứng chỉ']].map(function(k){return [k[0],new RegExp('(^|[^\\p{L}\\p{N}])('+k[1]+')(?![\\p{L}\\p{N}])','iu')];});
+var _ptT=null;function ptVMsau(){clearTimeout(_ptT);_ptT=setTimeout(ptVM,400);}
+function ptVM(){var box=$('ptVM');if(!box)return;var L=getVM().filter(function(o){return o.vd||o.nn;});if(!L.length){box.innerHTML='';return;}
+  var st={x:0,d:0,m:0},kw={},lap={},thN=0,thG=0,thP=0;
+  L.forEach(function(o){if(o.st==='Xong')st.x++;else if(o.st==='Đang xử lý')st.d++;else st.m++;if(!o.nn)thN++;if(!o.gp)thG++;if(!o.pt)thP++;
+    var t=(o.vd+' '+o.nn).replace(/^\d{2}\/\d{2}:\s*/,''),co=false;VM_KW.forEach(function(k){if(k[1].test(t)){kw[k[0]]=(kw[k[0]]||0)+1;co=true;}});if(!co)kw['Chưa xếp nhóm']=(kw['Chưa xếp nhóm']||0)+1;
+    var key=String(o.pj||'').trim();if(key){var e=lap[key]=lap[key]||{n:0,mo:0};e.n++;if(o.st!=='Xong')e.mo++;}});
+  var ks=Object.keys(kw).sort(function(a,b){return kw[b]-kw[a];}),lk=Object.keys(lap).filter(function(k){return lap[k].n>=2;}).sort(function(a,b){return lap[b].n-lap[a].n;});
+  var S=window.__S,N=ncrPeriod(),dc=[];if(S)Object.keys(lap).forEach(function(k){var code=(k.match(/^[0-9A-Z][0-9A-Z.\-]{4,}/i)||[''])[0].toUpperCase();if(!code)return;var pk=Object.keys(S.byP).filter(function(p){return p.toUpperCase().indexOf(code)===0;})[0];if(!pk)return;var q=pick(S.byP[pk]),pc=pct(q.cov,q.sx),nc=N.filter(function(o){return (o.ma||o.proj||'').toUpperCase().indexOf(code)===0;}).length;
+      if((pc!=null&&pc<95)||q.wait>20||nc)dc.push([lap[k].n,esc(shortN0(pk))+': '+lap[k].n+' vướng mắc'+(pc!=null?', NT/SX '+fp(pc,0):'')+(q.wait>0.5?', chờ nghiệm thu '+f0(q.wait)+' t':'')+(nc?', '+nc+' NCR trong kỳ':'')]);});
+  dc.sort(function(a,b){return b[0]-a[0];});var mo=st.d+st.m,thieu=Math.max(thN,thG,thP);
+  box.innerHTML='<div id="diemChinh" style="margin:0 0 6px"><div class="tt"><div class="so '+(mo?'v':'t')+'">'+L.length+' vướng mắc</div><div class="cau">'+st.x+' đã xong · '+st.d+' đang xử lý · '+st.m+' mới</div><div class="ct2">'+(mo?mo+' việc chưa đóng cần theo tiếp sang kỳ sau.':'Tất cả đã xử lý xong trong kỳ.')+'</div></div>'
+   +'<div class="tt"><div class="so" style="font-size:19px;line-height:1.25">'+esc(ks[0])+'</div><div class="cau">là nhóm nguyên nhân nhiều nhất ('+kw[ks[0]]+'/'+L.length+')</div><div class="ct2">'+ks.slice(1,5).map(function(k){return esc(k)+' '+kw[k];}).join(' · ')+'</div></div>'
+   +'<div class="tt"><div class="so '+(thieu?'x':'t')+'">'+(thieu?thieu+' dòng thiếu':'Đủ thông tin')+'</div><div class="cau">'+(thieu?'nguyên nhân, giải pháp hoặc người phụ trách':'mọi vướng mắc đã có nguyên nhân, giải pháp, người phụ trách')+'</div><div class="ct2">'+(thieu?'Chưa ghi nguyên nhân '+thN+' · chưa có giải pháp '+thG+' · chưa có người phụ trách '+thP+'.':'')+'</div></div></div>'
+   +(lk.length?'<div class="chu"><b>Lặp lại:</b> '+lk.slice(0,4).map(function(k){return esc(shortN0(k)||k)+' '+lap[k].n+' lần'+(lap[k].mo?' ('+lap[k].mo+' chưa xong)':'');}).join(' · ')+'. Việc lặp lại nhiều lần cần xử lý gốc, không xử lý từng lần.</div>':'')
+   +(dc.length?'<div class="chu"><b>Trùng với số liệu:</b> '+dc.slice(0,3).map(function(a){return a[1];}).join(' · ')+'.</div>':'')
+   +'<div class="chu noprint">Phần này tự tính lại mỗi khi thêm, sửa vướng mắc. Nhóm nguyên nhân xếp theo từ khoá trong nội dung và nguyên nhân đã gõ.</div>';}
 function barCol(id,re,cls){var t=$(id);if(!t)return;var idx=-1,cells=[],mx=0;
   function xa(){cells.forEach(function(a){a[0].className+=' gq';a[0].style.textAlign='right';a[0].innerHTML='<span class="gb '+(cls||'k')+'" style="width:34px"><i style="width:'+Math.max(3,a[1]/mx*100)+'%"></i></span>'+a[0].innerHTML;});cells=[];mx=0;}
   [].forEach.call(t.rows,function(r){if(r.querySelector('th')){xa();idx=-1;var c=0;[].forEach.call(r.cells,function(th){if(idx<0&&th.colSpan===1&&re.test(th.textContent.trim()))idx=c;c+=th.colSpan;});return;}
@@ -658,6 +677,7 @@ function renderAll(){
   $('foot').textContent='Nguồn: SPM (qcdata.js cập nhật '+(D.updated||'—')+') · '+(NCR_SRC||'')+' · Kỳ '+vn(PER.a)+' – '+vn(PER.b)+(T?' · '+T.name:'')+' · Tạo bởi dashboard QC An Hạ ngày '+new Date().toLocaleDateString('vi-VN');
   $('sig1').textContent=txt($('nguoiLap'));
   try{renderXH();}catch(e){}
+  try{ptVM();}catch(e){}
   try{renderPbHan(S);}catch(e){$('pbHanBox').style.display='none';}
   try{renderKH();}catch(e){$('khBox').style.display='none';}
   try{renderPB();}catch(e){$('pbBox').style.display='none';$('scBox').style.display='none';}
@@ -740,7 +760,7 @@ function addVM(v){v=v||{};var g=VMG.filter(function(x){return x[0]===v.g;})[0]||
   var scope=g[2]?'<select onchange="saveDraft()">'+projOptions(v.pj||'')+'</select>':'<div contenteditable data-ph="xưởng / tổ / QC">'+esc(v.pj||'')+'</div>';
   d.innerHTML='<div class="no"></div>'+scope+'<div contenteditable data-ph="Vấn đề cụ thể">'+esc(v.vd||'')+'</div><div contenteditable data-ph="Nguyên nhân">'+esc(v.nn||'')+'</div><div contenteditable data-ph="Giải pháp">'+esc(v.gp||'')+'</div><div contenteditable data-ph="Người · hạn">'+esc(v.pt||'')+'</div><select class="'+stClass(v.st)+'" onchange="this.className=stClass(this.value);saveDraft()">'+ST_OPT.map(function(o){return '<option'+(o===(v.st||'Mới')?' selected':'')+'>'+o+'</option>';}).join('')+'</select><button class="x noprint" title="Xoá" onclick="this.parentNode.remove();renum();saveDraft()">×</button>';
   box.querySelector('.list').appendChild(d);renum();}
-function renum(){VMG.forEach(function(g){var box=$('vmg_'+g[0]);if(!box)return;var rows=box.querySelectorAll('.vm');var i=0;rows.forEach(function(r){r.querySelector('.no').textContent=++i;});box.querySelector('.cnt').textContent=rows.length?rows.length+' mục':'(chưa có)';box.classList.toggle('empty',!rows.length);});}
+function renum(){VMG.forEach(function(g){var box=$('vmg_'+g[0]);if(!box)return;var rows=box.querySelectorAll('.vm');var i=0;rows.forEach(function(r){r.querySelector('.no').textContent=++i;});box.querySelector('.cnt').textContent=rows.length?rows.length+' mục':'(chưa có)';box.classList.toggle('empty',!rows.length);});ptVMsau();}
 function getVM(){var out=[];VMG.forEach(function(g){var box=$('vmg_'+g[0]);if(!box)return;box.querySelectorAll('.vm').forEach(function(d){var c=d.querySelectorAll('[contenteditable]');var sel=d.querySelector('select:not(.st-moi):not(.st-dang):not(.st-xong)');var pj=g[2]?(sel?sel.value:''):txt(c[0]);var k=g[2]?0:1;var o={g:g[0],pj:pj,vd:txt(c[k]),nn:txt(c[k+1]),gp:txt(c[k+2]),pt:txt(c[k+3]),st:d.querySelector('select.st-moi,select.st-dang,select.st-xong').value};if((o.pj+o.vd+o.nn+o.gp+o.pt).trim())out.push(o);});});return out;}
 function carryOver(){var y=+PER.ym.slice(0,4),m=+PER.ym.slice(5,7)-1;if(m<1){m=12;y--;}var prev=y+'-'+pad(m);var d=null;try{d=JSON.parse(LS.get('bct_'+prev+(TEAM?'_'+TEAM:''))||'null');}catch(e){}
   var items=((d&&d.vm)||[]).filter(function(v){return v.st!=='Xong';});if(!items.length){alert('Kỳ trước ('+prev+') không có vướng mắc chưa xong (hoặc chưa lưu nháp trên máy này).');return;}
@@ -825,7 +845,8 @@ function loadDraft(){var d=null;try{d=JSON.parse(LS.get(draftKey())||'null');}ca
 function clearDraft(){LS.del(draftKey());apply(null);saveDraft();}
 function exportDraft(){var d=collect();var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(d)],{type:'application/json'}));a.download='BaoCaoQC_nhap_'+PER.ym+'.json';a.click();}
 function importDraft(f){if(!f)return;var rd=new FileReader();rd.onload=function(){try{var d=JSON.parse(rd.result);if(d.team!==undefined&&d.team!==TEAM){TEAM=d.team||'';$('team').value=TEAM;}if(d.ym&&d.ym!==PER.ym)setPeriod(d.ym);apply(d);saveDraft(true);}catch(e){alert('File nháp không hợp lệ');}};rd.readAsText(f);}
-document.addEventListener('input',function(e){if(e.target.isContentEditable)saveDraft();});
+document.addEventListener('input',function(e){if(e.target.isContentEditable)saveDraft();if(e.target.closest&&e.target.closest('#vmGroups'))ptVMsau();});
+document.addEventListener('change',function(e){if(e.target.closest&&e.target.closest('#vmGroups'))ptVMsau();});
 
 /* ===================== PDF ===================== */
 document.body.classList.toggle('tt1',!!BAN);(function(){var e=document.getElementById('ban');if(e)e.value=BAN;})();
