@@ -936,6 +936,10 @@ try{if(typeof renderAll==='function')renderAll();else if(typeof renderNCR==='fun
     <div class="card" style="padding:8px 12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><div class="q" style="margin:0">Báo cáo tháng chốt ngày <b>25</b> — số liệu SPM + sổ NCR tự lấy, phần vướng mắc / hình ảnh gõ trực tiếp, bấm <b>Xuất PDF</b> trong trang để in A4.</div><a class="btn sec" href="bao_cao_thang.html" target="_blank" style="margin-left:auto">↗ Mở tab riêng (để in PDF rõ nhất)</a></div>
     <iframe id="bcFrame" data-src="bao_cao_thang.html" style="width:100%;height:calc(100vh - 150px);border:1px solid var(--line);border-radius:12px;background:#fff"></iframe>
   </section>
+  <section id="v_pb" class="view">
+    <div class="card" style="padding:8px 12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap"><div class="seg" id="pbSeg" style="display:flex;gap:6px"><button class="btn" data-pb="ban_do_qc.html" onclick="pbMo(this)">Sơ đồ phân bổ QC</button><button class="btn sec" data-pb="phan_bo_nhan_su.html" onclick="pbMo(this)">Phân bổ nhân sự (báo cáo ngày 05)</button><button class="btn sec" data-pb="nhat_ky.html" onclick="pbMo(this)">Nhật ký hằng ngày</button></div><div class="q" style="margin:0">Giao QC theo tổ, chọn tổ, xếp line ngay tại đây.</div><a class="btn sec" id="pbTab" href="ban_do_qc.html" target="_blank" style="margin-left:auto">↗ Mở tab riêng</a></div>
+    <iframe id="pbFrame" data-src="ban_do_qc.html" style="width:100%;height:calc(100vh - 150px);border:1px solid var(--line);border-radius:12px;background:#fff"></iframe>
+  </section>
 
 
 
@@ -1035,15 +1039,17 @@ document.getElementById('dbSeg').addEventListener('click',e=>{const b=e.target.c
   DB=b.dataset.db;document.querySelectorAll('#dbSeg button').forEach(x=>x.classList.toggle('on',x===b));
   S.m.clear();S.d.clear();DR={from:'',to:''};setupDR();renderAll();});
 
-const VIEWS=[['tq','01','Tổng quan','Sản lượng nghiệm thu QC'],['nd','02','Báo cáo ngày','Nghiệm thu theo ngày — mới nhất'],['xt','03','Xưởng & Tổ','Sản lượng theo xưởng / tổ'],['qc','04','QC viên','Năng suất nghiệm thu'],['du','—','Doc Control','QC DOCUMENT CONTROL — Portfolio · Dự án · Hồ sơ · Cảnh báo · Báo cáo'],['pj','05','Dự án','Tiến độ & tồn so với BOM từng dự án'],['cl','06','Chất lượng','Chất lượng — tỷ lệ rớt'],['kp','07','Mục tiêu KPI','Sản lượng & chất lượng so mục tiêu · dự án phức tạp'],['dl','—','Dữ liệu','Nguồn & đối soát'],['ql','08','Quản lý DA','Kiểm soát tiến độ từng dự án'],['kh','09','KHSX','Kế hoạch sản xuất — phân bổ, định biên & mốc ngày'],['bc','10','Báo cáo tháng','Báo cáo tháng Phòng QC — chốt ngày 25 · vướng mắc · hình ảnh · xuất PDF']];
+const VIEWS=[['tq','01','Tổng quan','Sản lượng nghiệm thu QC'],['pb','02','Phân bổ công việc','Sơ đồ phân bổ QC theo xưởng, tổ, line · phân bổ nhân sự theo kế hoạch gia công (nộp trước ngày 05)'],['nd','03','Báo cáo ngày','Nghiệm thu theo ngày — mới nhất'],['xt','04','Xưởng & Tổ','Sản lượng theo xưởng / tổ'],['qc','05','QC viên','Năng suất nghiệm thu'],['du','—','Doc Control','QC DOCUMENT CONTROL — Portfolio · Dự án · Hồ sơ · Cảnh báo · Báo cáo'],['pj','06','Dự án','Tiến độ & tồn so với BOM từng dự án'],['cl','07','Chất lượng','Chất lượng — tỷ lệ rớt'],['kp','08','Mục tiêu KPI','Sản lượng & chất lượng so mục tiêu · dự án phức tạp'],['dl','—','Dữ liệu','Nguồn & đối soát'],['ql','09','Quản lý DA','Kiểm soát tiến độ từng dự án'],['kh','10','KHSX','Kế hoạch sản xuất — phân bổ, định biên & mốc ngày'],['bc','11','Báo cáo tháng','Báo cáo tháng Phòng QC — chốt ngày 25 · vướng mắc · hình ảnh · xuất PDF']];
 let CUR='tq';
 const navBox=document.getElementById('navBox');
 VIEWS.forEach(([k,no,en])=>{const b=document.createElement('div');b.className='nav-item'+(k==='nd'?' hot':'');b.id='nb_'+k;if(k==='du'||k==='dl')b.style.display='none';/* 02/12 user: bo tab Doc Control khoi menu (trang rieng doc.html van con) */b.innerHTML='<small>'+no+'</small>'+en;b.onclick=()=>setView(k);navBox.appendChild(b);});
 function goDay(d){setView('nd');showDay(d);}
 function togSidebar(){var sb=document.querySelector('.sidebar');if(sb)sb.classList.toggle('hide');for(const k in CH){try{CH[k].resize();}catch(e){}}}
+function pbMo(b){var u=b.getAttribute('data-pb'),f=document.getElementById('pbFrame');if(f)f.src=u;var t=document.getElementById('pbTab');if(t)t.href=u;[].forEach.call(document.querySelectorAll('#pbSeg button'),function(x){x.className=x===b?'btn':'btn sec';});}
 function setView(k){CUR=k;if(window.innerWidth<=820){var _sb=document.querySelector('.sidebar');if(_sb)_sb.classList.add('hide');}document.querySelectorAll('.view').forEach(e=>e.classList.remove('active'));
   document.getElementById('v_'+k).classList.add('active');
   if(k==='bc'){var _bf=document.getElementById('bcFrame');if(_bf&&!_bf.src)_bf.src=_bf.getAttribute('data-src');}
+  if(k==='pb'){var _pf=document.getElementById('pbFrame');if(_pf&&!_pf.src)_pf.src=_pf.getAttribute('data-src');}
   VIEWS.forEach(([x])=>document.getElementById('nb_'+x).classList.toggle('active',x===k));
   const v=VIEWS.find(e=>e[0]===k);
   /* pl removed */
@@ -1071,7 +1077,7 @@ function renderCtrls(){
 function renderAll(){try{saveState();}catch(e){}renderChips();renderCtrls();
   document.getElementById('meta').textContent=(DB==='q'?'Theo ngày nghiệm thu (QCDate)':'Theo ngày gia công (WorkDate)')+' · nguồn SPM '+D.updated;
   render(CUR);}
-function render(k){({tq:rTQ,xt:rXT,qc:rQC,du:rDU,nd:rND,dl:rDL,cl:rCL,kp:rKP})[k]();}
+function render(k){var _f=({tq:rTQ,xt:rXT,qc:rQC,du:rDU,nd:rND,dl:rDL,cl:rCL,kp:rKP})[k];if(_f)_f();}
 
 
 function kpi(cls,v,lbl,sub,click){return'<div class="kpi '+cls+'"'+(click?' style="cursor:pointer" onclick="'+click+'"':'')+'><div class="lbl">'+lbl+'</div><div class="v num">'+v+'</div><div class="sub">'+(sub||'')+'</div></div>';}
