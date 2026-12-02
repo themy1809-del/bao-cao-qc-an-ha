@@ -304,6 +304,7 @@ body.tt1 .ct{display:none!important}
 
   <h2 class="pb">7. Vướng mắc — nguyên nhân — giải pháp — hành động</h2>
   <div class="noprint" style="display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 8px"><button class="btn sm pri" onclick="tuNhatKy()">Lấy vướng mắc và ảnh từ nhật ký trong kỳ</button><a class="btn sm" href="nhat_ky.html" target="_blank">Mở nhật ký hằng ngày</a><button class="btn sm" onclick="carryOver()">Kéo vướng mắc chưa xong của kỳ trước</button><span class="muted" style="font-size:11px;align-self:center">Mỗi nhóm thêm nhiều dòng; nhóm trống sẽ không in.</span></div>
+  <div class="noprint muted" id="nkTT" style="font-size:11px;margin:0 0 8px"></div>
   <div id="vmGroups"></div>
 
   <div class="ct"><h2>8. Hình ảnh minh hoạ</h2>
@@ -364,7 +365,7 @@ function setPeriod(ym){  /* ym = 'yyyy-mm' : ky = 26/(m-1) -> 25/m */
   if(dd>0){el.textContent='Còn '+dd+' ngày tới hạn nộp (25/'+m+')';el.className='';}
   else if(dd===0){el.textContent='HÔM NAY là hạn nộp báo cáo (25/'+m+')';el.className='late';}
   else{el.textContent='Kỳ đã chốt '+vn(PER.b)+' — nộp báo cáo';el.className=dd>-6?'late':'ok';}
-  loadDraft(); renderAll();
+  loadDraft(); renderAll(); setTimeout(function(){try{tuNhatKy(true);}catch(e){}},500);
 }
 function defaultYM(){var t=new Date();var y=t.getFullYear(),m=t.getMonth()+1;if(t.getDate()>CUTOFF){m++;if(m>12){m=1;y++;}}return y+'-'+pad(m);}
 
@@ -405,7 +406,7 @@ function loadNCR(force){
 var TEAM='';   /* '' = toan phong · KT · HAN · SON */
 var TEAM_DEF={KT:{name:'TEAM KÍCH THƯỚC',st:0,lbl:'Fitup',fd:true,color:'#27496D',codes:['DIM','FIT','PRE','MAT','DRW']},HAN:{name:'TEAM HÀN',st:1,lbl:'Welding',fd:false,color:'#B7791F',codes:['WEL']},SON:{name:'TEAM SƠN',st:2,lbl:'Painting',fd:false,color:'#15803D',codes:['GRI','BLA','PAI']}};
 function teamOf(code){code=String(code||'').toUpperCase().slice(0,3);for(var k in TEAM_DEF)if(TEAM_DEF[k].codes.indexOf(code)>=0)return k;return '';}
-function setTeam(t){if(PER.ym)saveDraft(true);TEAM=t||'';var sel=$('team');if(sel&&sel.value!==TEAM)sel.value=TEAM;loadDraft();renderAll();}
+function setTeam(t){if(PER.ym)saveDraft(true);TEAM=t||'';var sel=$('team');if(sel&&sel.value!==TEAM)sel.value=TEAM;loadDraft();renderAll();setTimeout(function(){try{tuNhatKy(true);}catch(e){}},300);}
 
 /* ===================== TINH TOAN SPM ===================== */
 function shortN0(n){n=String(n||'').replace(/^[0-9A-Z.\-]+\s+/,'').replace(/^(DGRP|DG|D2)\s+/i,'').replace(/^(TN|XK)\s+/i,'');return n.length>22?n.slice(0,21)+'…':n;}
@@ -579,8 +580,12 @@ function renderAll(){
 }
 
 /* ===================== LAY TU NHAT KY HANG NGAY (nk_db.js) ===================== */
-function tuNhatKy(){if(!window.NKDB){$('note').textContent='Chưa có kho nhật ký.';return;}
-  NKDB.all().then(function(L){L=L.filter(function(e){return e.d>=PER.a&&e.d<=PER.b;}).sort(function(a,b){return a.d<b.d?-1:1;});
+function tuNhatKy(auto){if(!window.NKDB){$('note').textContent='Chưa có kho nhật ký.';return;}
+  NKDB.all().then(function(L){var tong=L.length;L=L.filter(function(e){return e.d>=PER.a&&e.d<=PER.b;}).sort(function(a,b){return a.d<b.d?-1:1;});
+    var nA=0;L.forEach(function(e){nA+=(e.imgs||[]).length;});var tt=$('nkTT');if(tt)tt.innerHTML=tong?('Nhật ký trên trình duyệt này: <b>'+tong+' mục</b>, trong kỳ '+vn(PER.a)+' – '+vn(PER.b)+' có <b>'+L.length+' mục</b>, '+nA+' ảnh. Mục trong kỳ tự vào báo cáo khi mở trang.'):'<b style="color:#B42318">Trình duyệt này chưa có mục nhật ký nào.</b> Nhật ký lưu riêng theo từng máy và từng trình duyệt. Nếu bạn đã ghi ở máy hoặc trình duyệt khác: mở trang Nhật ký ở đó, bấm Xuất sao lưu, rồi sang đây bấm Nhập sao lưu.';
+    var IDK='bct_nkid_'+draftKey(),da={};try{da=JSON.parse(LS.get(IDK)||'{}')||{};}catch(e){}
+    if(auto){L=L.filter(function(e){return !da[e.id];});if(!L.length)return;}
+    L.forEach(function(e){da[e.id]=1;});LS.set(IDK,JSON.stringify(da));
     if(!L.length){alert('Nhật ký chưa có mục nào trong kỳ '+vn(PER.a)+' – '+vn(PER.b)+'.\nGhi hằng ngày ở trang "Nhật ký hằng ngày".');return;}
     var co={},coI={},nV=0,nI=0;getVM().forEach(function(v){co[v.vd]=1;});IMGS.forEach(function(o){coI[o.src.length+'|'+o.src.slice(-60)]=1;});
     L.forEach(function(e){var dm=e.d.slice(8,10)+'/'+e.d.slice(5,7);
