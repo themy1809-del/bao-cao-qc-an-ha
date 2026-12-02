@@ -10,6 +10,7 @@
 <script src="ncr_data.js"></script>
 <script src="ncr_snapshot.js"></script>
 <script src="khsx_data.js"></script>
+<script src="kh_pb.js"></script>
 <style>
 :root{--brand:#C3170F;--ink:#1f2937;--mut:#6b7280;--line:#e5e7eb;--bg:#f3f4f6;--f:#2563EB;--w:#D97706;--p:#15803D;--fd:#0F766E;--bad:#B91C1C;--ok:#15803D}
 *{box-sizing:border-box}
@@ -136,6 +137,14 @@ table.xh select{font:inherit;font-size:11px;padding:3px;border:1px solid #cbd5e1
   <div class="box"><div class="chart" id="cP" style="height:260px"></div></div>
   <table id="tP" style="margin-top:8px"></table>
   <div class="muted" style="font-size:10.5px;margin-top:3px">Dự án "hoạt động" = có sản xuất hoặc nghiệm thu trong kỳ. NT/SX = phần hàng gia công trong kỳ đã được nghiệm thu. NCR ghép theo mã dự án (vd 10725-007).</div>
+
+  <div id="khBox">
+  <h2 id="khTtl">Kế hoạch gia công phân bổ &amp; tồn tháng trước</h2>
+  <div class="kpis" id="kpiKH" style="grid-template-columns:repeat(4,1fr)"></div>
+  <table id="tKHx" style="margin-top:8px"></table>
+  <table id="tKHp" style="margin-top:10px"></table>
+  <div class="muted" id="khNote" style="font-size:10.5px;margin-top:3px"></div>
+  </div>
 
   <h2>4. Kế hoạch xuất hàng trong tháng</h2>
   <div class="kpis" id="kpiXH" style="grid-template-columns:repeat(4,1fr)"></div>
@@ -394,6 +403,7 @@ function renderAll(){
   $('foot').textContent='Nguồn: SPM (qcdata.js cập nhật '+(D.updated||'—')+') · '+(NCR_SRC||'')+' · Kỳ '+vn(PER.a)+' – '+vn(PER.b)+(T?' · '+T.name:'')+' · Tạo bởi dashboard QC An Hạ ngày '+new Date().toLocaleDateString('vi-VN');
   $('sig1').textContent=txt($('nguoiLap'));
   try{renderXH();}catch(e){}
+  try{renderKH();}catch(e){$('khBox').style.display='none';}
 }
 
 /* ===================== NHAP TAY: VUONG MAC (nhieu nhom, theo du an) ===================== */
@@ -412,6 +422,21 @@ function getVM(){var out=[];VMG.forEach(function(g){var box=$('vmg_'+g[0]);if(!b
 function carryOver(){var y=+PER.ym.slice(0,4),m=+PER.ym.slice(5,7)-1;if(m<1){m=12;y--;}var prev=y+'-'+pad(m);var d=null;try{d=JSON.parse(LS.get('bct_'+prev+(TEAM?'_'+TEAM:''))||'null');}catch(e){}
   var items=((d&&d.vm)||[]).filter(function(v){return v.st!=='Xong';});if(!items.length){alert('Kỳ trước ('+prev+') không có vướng mắc chưa xong (hoặc chưa lưu nháp trên máy này).');return;}
   var cur=getVM();var n=0;items.forEach(function(v){if(cur.some(function(c){return c.g===v.g&&c.vd===v.vd&&c.pj===v.pj;}))return;addVM(Object.assign({},v,{st:v.st||'Đang xử lý'}));n++;});saveDraft(true);alert('Đã kéo '+n+' vướng mắc từ kỳ '+prev+'.');}
+
+/* ===================== KE HOACH GIA CONG PHAN BO ===================== */
+function renderKH(){var K=window.KHPB;if(!K||!K.rows||!K.rows.length){$('khBox').style.display='none';return;}
+  var y=+K.ym.slice(0,4),m=+K.ym.slice(5,7),dim=new Date(y,m,0).getDate(),pm=+K.prev.slice(5,7);
+  var keep=PER;PER={ym:K.ym,a:K.ym+'-01',b:K.ym+'-'+pad(dim)};var S2=calc();PER=keep;
+  var xs=['AH2','AH3','AH4','AH6','AH9'];var codeMap={};Object.keys(S2.byP).forEach(function(k){var c=(k.match(/^[0-9A-Z][0-9A-Z.\-]{4,}/i)||[''])[0].toUpperCase();if(c)codeMap[c]=S2.byP[k];});
+  var rows=K.rows.map(function(o){var c=(o.p.match(/^[0-9A-Z][0-9A-Z.\-]{4,}/i)||[''])[0].toUpperCase();var po=codeMap[c];return {p:o.p,ton:o.ton,moi:o.moi,kh:o.kh,x:o.x,sx:po?po.sx[0]:0,nt:po?po.f:0};}).sort(function(a,b){return b.kh-a.kh;});
+  var T={ton:0,moi:0,kh:0,sx:0,nt:0};rows.forEach(function(r){for(var k in T)T[k]+=r[k];});
+  $('khTtl').innerHTML='3b. Kế hoạch gia công tháng '+m+'/'+y+' — phân bổ &amp; tồn tháng '+pm;
+  $('kpiKH').innerHTML=kc('KHGC tháng '+m,f0(T.kh)+' t',rows.length+' dự án · 5 xưởng','#1f2937')+kc('Tồn tháng '+pm+' chuyển sang',f0(T.ton)+' t',fp(pct(T.ton,T.kh),0)+' kế hoạch là hàng rớt tháng trước','#b4690e')+kc('Phân bổ mới tháng '+m,f0(T.moi)+' t',fp(pct(T.moi,T.kh),0)+' kế hoạch','#2563EB')+kc('Đã gia công (Fitup, SPM)',f0(T.sx)+' t',fp(pct(T.sx,T.kh),0)+' KH · đã NT Fitup '+f0(T.nt)+' t','#15803D');
+  var kx={};xs.forEach(function(x){kx[x]=0;});K.rows.forEach(function(o){xs.forEach(function(x){kx[x]+=o.x[x]||0;});});
+  $('tKHx').innerHTML='<tr><th>Xưởng</th>'+xs.map(function(x){return '<th class="n">'+x+'</th>';}).join('')+'<th class="n">Tổng</th></tr><tr><td>KHGC phân bổ (t)</td>'+xs.map(function(x){return '<td class="n"><b>'+f0(kx[x])+'</b></td>';}).join('')+'<td class="n"><b>'+f0(T.kh)+'</b></td></tr><tr><td>Đã gia công Fitup (t)</td>'+xs.map(function(x){return '<td class="n">'+f0(S2.byX[x]?S2.byX[x].sx[0]:0)+'</td>';}).join('')+'<td class="n">'+f0(T.sx)+'</td></tr><tr><td>Đã NT Fitup (t)</td>'+xs.map(function(x){return '<td class="n">'+f0(S2.byX[x]?S2.byX[x].f:0)+'</td>';}).join('')+'<td class="n">'+f0(T.nt)+'</td></tr><tr><td>% thực hiện KH</td>'+xs.map(function(x){return '<td class="n">'+fp(pct(S2.byX[x]?S2.byX[x].sx[0]:0,kx[x]),0)+'</td>';}).join('')+'<td class="n">'+fp(pct(T.sx,T.kh),0)+'</td></tr>';
+  $('tKHp').innerHTML='<tr><th>#</th><th>Dự án</th><th class="n">Tồn T'+pm+'</th><th class="n">PB mới</th><th class="n">KHGC T'+m+'</th>'+xs.map(function(x){return '<th class="n">'+x+'</th>';}).join('')+'<th class="n">Đã gia công</th><th class="n">% KH</th><th class="n">Đã NT</th></tr>'+rows.map(function(r,i){return '<tr><td>'+(i+1)+'</td><td><b>'+esc(r.p)+'</b></td><td class="n" style="color:'+(r.ton>0?'#b4690e':'inherit')+'">'+f0(r.ton)+'</td><td class="n">'+f0(r.moi)+'</td><td class="n"><b>'+f0(r.kh)+'</b></td>'+xs.map(function(x){return '<td class="n">'+(r.x[x]?f0(r.x[x]):'')+'</td>';}).join('')+'<td class="n">'+f0(r.sx)+'</td><td class="n">'+(r.kh>0?fp(pct(r.sx,r.kh),0):'—')+'</td><td class="n">'+f0(r.nt)+'</td></tr>';}).join('')+'<tr class="tot"><td></td><td>Tổng</td><td class="n">'+f0(T.ton)+'</td><td class="n">'+f0(T.moi)+'</td><td class="n">'+f0(T.kh)+'</td>'+xs.map(function(x){return '<td class="n">'+f0(kx[x])+'</td>';}).join('')+'<td class="n">'+f0(T.sx)+'</td><td class="n">'+fp(pct(T.sx,T.kh),0)+'</td><td class="n">'+f0(T.nt)+'</td></tr>';
+  $('khNote').textContent='Nguồn kế hoạch: '+K.src+' (chụp '+K.built+'). Thực hiện = khối lượng Fitup theo ngày gia công trong tháng '+m+' trên SPM (cập nhật '+(D.updated||'—')+').';
+}
 
 /* ===================== KE HOACH XUAT HANG ===================== */
 var XH=[];   /* {pj,hm,kh,ngay,xuat,tt,gc} */
