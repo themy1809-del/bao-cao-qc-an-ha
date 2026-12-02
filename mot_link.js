@@ -33,7 +33,7 @@
       if(!refNoiBo||ref.pathname===cha)return;}
     /* thanh mong o DAU trang (khong noi de len noi dung) */
     var bar=document.createElement('div');bar.id='nutQuayVe';
-    bar.style.cssText='background:#0F3D7A;padding:6px 12px;font:600 13px/1.2 "Be Vietnam Pro","Segoe UI",Arial,sans-serif';
+    bar.style.cssText='background:#14213D;border-bottom:2px solid #C9A24A;padding:6px 12px;font:600 13px/1.2 "Be Vietnam Pro","Segoe UI",Arial,sans-serif';
     var b=document.createElement('button');b.type='button';
     b.textContent=trongKhung?'\u2190 Quay l\u1EA1i':'\u2190 Quay v\u1EC1 Dashboard';
     b.style.cssText='font:inherit;padding:5px 14px;border:1px solid rgba(255,255,255,.55);border-radius:999px;background:transparent;color:#fff;cursor:pointer';
