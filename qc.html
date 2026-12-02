@@ -936,7 +936,7 @@ try{if(typeof renderAll==='function')renderAll();else if(typeof renderNCR==='fun
     <iframe id="bcFrame" data-src="bao_cao_thang.html" style="width:100%;height:calc(100vh - 150px);border:1px solid var(--line);border-radius:12px;background:#fff"></iframe>
   </section>
   <section id="v_pb" class="view">
-    <div class="card" style="padding:8px 12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap"><div class="seg" id="pbSeg" style="display:flex;gap:6px"><button class="btn" data-pb="ban_do_qc.html" onclick="pbMo(this)">Sơ đồ phân bổ QC</button><button class="btn sec" data-pb="phan_bo_nhan_su.html" onclick="pbMo(this)">Phân bổ nhân sự (báo cáo ngày 05)</button><button class="btn sec" data-pb="nhat_ky.html" onclick="pbMo(this)">Nhật ký hằng ngày</button><button class="btn sec" data-pb="dieu_hanh.html" onclick="pbMo(this)" title="Bản điều hành gọn 5 màn hình: Tổng quan · Nghiệm thu · Chất lượng · QC viên · Báo cáo">★ Bản điều hành</button><button class="btn sec" data-pb="doi_chieu.html" onclick="pbMo(this)" title="Kiểm tra các trang đọc cùng một bản dữ liệu · tất cả link">Đối chiếu dữ liệu · tất cả link</button></div><div class="q" style="margin:0">Giao QC theo tổ, chọn tổ, xếp line ngay tại đây.</div><a class="btn sec" id="pbTab" href="ban_do_qc.html" target="_blank" style="margin-left:auto">↗ Mở tab riêng</a></div>
+    <div class="card" style="padding:8px 12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap"><div class="seg" id="pbSeg" style="display:flex;gap:6px"><button class="btn" data-pb="ban_do_qc.html" onclick="pbMo(this)">Sơ đồ phân bổ QC</button><button class="btn sec" data-pb="phan_bo_nhan_su.html" onclick="pbMo(this)">Phân bổ nhân sự (báo cáo ngày 05)</button><button class="btn sec" data-pb="nhat_ky.html" onclick="pbMo(this)">Nhật ký hằng ngày</button><button class="btn sec" data-pb="dieu_hanh.html" onclick="pbMo(this)" title="Bản điều hành gọn 5 màn hình: Tổng quan · Nghiệm thu · Chất lượng · QC viên · Báo cáo">★ Bản điều hành</button><button class="btn sec" data-pb="doi_chieu.html" onclick="pbMo(this)" title="Kiểm tra các trang đọc cùng một bản dữ liệu · tất cả link">Đối chiếu dữ liệu · tất cả link</button></div><div class="q" style="margin:0">Giao QC theo tổ, chọn tổ, xếp line ngay tại đây.</div><a class="btn sec" id="pbTab" href="ban_do_qc.html" data-roi="1" style="margin-left:auto" title="Mở trang này toàn màn hình, có nút quay về Dashboard">Xem toàn màn hình</a></div>
     <iframe id="pbFrame" data-src="ban_do_qc.html" style="width:100%;height:calc(100vh - 150px);border:1px solid var(--line);border-radius:12px;background:#fff"></iframe>
   </section>
 
@@ -1044,7 +1044,7 @@ const navBox=document.getElementById('navBox');
 VIEWS.forEach(([k,no,en])=>{const b=document.createElement('div');b.className='nav-item'+(k==='nd'?' hot':'');b.id='nb_'+k;if(k==='du'||k==='dl')b.style.display='none';/* 02/12 user: bo tab Doc Control khoi menu (trang rieng doc.html van con) */b.innerHTML='<small>'+no+'</small>'+en;b.onclick=()=>setView(k);navBox.appendChild(b);});
 function goDay(d){setView('nd');showDay(d);}
 function togSidebar(){var sb=document.querySelector('.sidebar');if(sb)sb.classList.toggle('hide');for(const k in CH){try{CH[k].resize();}catch(e){}}}
-function pbMo(b){var u=b.getAttribute('data-pb'),f=document.getElementById('pbFrame');if(f)f.src=u;var t=document.getElementById('pbTab');if(t)t.href=u;[].forEach.call(document.querySelectorAll('#pbSeg button'),function(x){x.className=x===b?'btn':'btn sec';});}
+function pbMoUrl(u){var f=document.getElementById('pbFrame');if(f)f.src=u;var t=document.getElementById('pbTab');if(t)t.href=u;var k=String(u).split('?')[0].split('#')[0];[].forEach.call(document.querySelectorAll('#pbSeg button'),function(x){x.className=x.getAttribute('data-pb')===k?'btn':'btn sec';});}function pbMo(b){pbMoUrl(b.getAttribute('data-pb'));}/* gom 1 link: trang con mo ngay trong tab Phan bo cong viec, khong nhay tab moi (mot_link.js goi) */window.__moTrong=function(href){var u=String(href).split('/').pop();setView('pb');pbMoUrl(u);try{window.scrollTo(0,0);}catch(e){}};
 function setView(k){CUR=k;if(window.innerWidth<=820){var _sb=document.querySelector('.sidebar');if(_sb)_sb.classList.add('hide');}document.querySelectorAll('.view').forEach(e=>e.classList.remove('active'));
   document.getElementById('v_'+k).classList.add('active');
   if(k==='bc'){var _bf=document.getElementById('bcFrame');if(_bf&&!_bf.src)_bf.src=_bf.getAttribute('data-src');}
@@ -7022,7 +7022,7 @@ chay();if(window.MutationObserver){var k=0;new MutationObserver(function(){clear
   var st={};try{st=JSON.parse(localStorage.getItem('qcBanGon')||'{}')||{};}catch(e){}
   var L=[];
   BG.forEach(function(g){var V=document.getElementById('v_'+g[0]);if(!V)return;var box=document.createElement('div');box.className='bgBox';
-    box.innerHTML='<div class="bgBar"><span class="bgT"></span><button type="button"></button><a href="dieu_hanh.html?chi='+g[1]+'" target="_blank" rel="noopener">Mở riêng một trang</a></div><iframe title="'+g[2]+'" data-src="dieu_hanh.html?chi='+g[1]+'"></iframe>';
+    box.innerHTML='<div class="bgBar"><span class="bgT"></span><button type="button"></button><a href="dieu_hanh.html#'+(g[1]==='kh'?'nt':g[1])+'" data-roi="1">Xem toàn màn hình</a></div><iframe title="'+g[2]+'" data-src="dieu_hanh.html?chi='+g[1]+'"></iframe>';
     V.insertBefore(box,V.firstChild);var o={k:g[0],V:V,F:box.querySelector('iframe'),T:box.querySelector('.bgT'),B:box.querySelector('button'),ten:g[2]};L.push(o);
     function dat(gon,veLai){V.classList.toggle('bg',gon);o.B.textContent=gon?'Xem bản chi tiết cũ':'Về bản gọn';o.T.textContent=gon?g[2]:'Bản chi tiết cũ';
       if(!gon&&veLai)setTimeout(function(){try{if(typeof setView==='function')setView(g[0]);}catch(e){}V.querySelectorAll('.ch').forEach(function(el){try{var i=window.echarts&&echarts.getInstanceByDom(el);if(i)i.resize();}catch(e){}});try{window.dispatchEvent(new Event('resize'));}catch(e){}},60);}
@@ -7034,4 +7034,5 @@ chay();if(window.MutationObserver){var k=0;new MutationObserver(function(){clear
     var t=document.querySelector('.tools'),c=document.getElementById('ctrlbar');if(t)t.style.display=gonDangMo?'none':'';if(c)c.style.display=gonDangMo?'none':'';},600);
 })();
 </script>
+<script src="mot_link.js"></script>
 </body></html>

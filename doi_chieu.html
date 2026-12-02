@@ -129,5 +129,6 @@ function veLink(){fetch('kiem_tra/link_chung.csv?_='+_cb,{cache:'no-store'}).the
 function chay(){if(DANG)return;DANG=1;KQ={};REF=dau(window);$('luc').textContent='Đối chiếu lúc '+new Date().toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'});veTrang();veFile();doTrang(0);}
 chay();veLink();
 </script>
+<script src="mot_link.js"></script>
 </body>
 </html>
