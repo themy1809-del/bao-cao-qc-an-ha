@@ -336,6 +336,7 @@ details.pl[open] summary{color:var(--ink);border-bottom:1.5px solid var(--ink);m
   <button class="btn" onclick="saveDraft(true)">Lưu nháp</button>
   <button class="btn" onclick="if(confirm('Bỏ mọi thay đổi đã gõ của tháng này, trở về gợi ý tự động?'))clearDraft()">Về gợi ý tự động</button>
   <button class="btn pri" onclick="exportPDF()">Xuất PDF</button>
+  <button class="btn" onclick="exportXLSX()">Xuất Excel</button>
   <a class="btn" href="bao_cao_thang.html">Báo cáo tháng (25)</a>
   <a class="btn" href="nhat_ky.html">Nhật ký ngày</a>
   <a class="btn" href="ban_do_qc.html">Bản đồ QC (giao QC theo tổ)</a>
@@ -354,9 +355,11 @@ details.pl[open] summary{color:var(--ink);border-bottom:1.5px solid var(--ink);m
   <div class="warn" id="warn" style="display:none"></div>
   <div id="tomTat"></div>
 
-  <h2>1. Đề xuất, kiến nghị</h2>
-  <div id="quyetDinh"></div>
-  <div contenteditable id="nx" data-ph="Kiến nghị khác của Phòng QC: tuyển dụng, tăng ca, đào tạo, nội dung cần nhà máy hỗ trợ…"></div>
+  <div id="quyetDinh" style="display:none"></div>
+  <h2 id="h1">1. Sơ đồ phân công QC theo xưởng và dự án</h2>
+  <div class="mmChu noprint" id="mmHd">Bấm vào ô QC để phân công hoặc đổi người. Bấm dòng "dự án nhỏ" để thu gọn hoặc mở các dự án nhỏ của xưởng.</div>
+  <div id="bang"></div>
+  <div class="mmChu"><span><b style="background:#3D5A80"></b>QC Kích thước</span><span><b style="background:#B7791F"></b>QC Hàn</span><span><b style="background:#1A6B3C"></b>QC Sơn</span><span><b style="background:#fff;border:1px dashed #B42318"></b>Chưa có QC</span><span>Tên <span style="color:#B42318">đỏ</span>: người đang giữ trên 130% định mức (xem mục 3)</span></div>
 
   <h2>2. Cân đối nhân sự QC theo xưởng</h2>
   <div id="tCD"></div>
@@ -373,18 +376,16 @@ details.pl[open] summary{color:var(--ink);border-bottom:1.5px solid var(--ink);m
   <h2>4. Phương án điều chỉnh phân công</h2>
   <div id="goiY"></div>
 
-  <div class="chu" style="margin-top:12px;border-top:1px solid #C9CED6;padding-top:6px">Bảng phân công từng dự án, từng tổ và số liệu chi tiết: xem trên dashboard QC tại themy1809-del.github.io/bao-cao-qc-an-ha (mục Phân bổ nhân sự), hoặc mở các phụ lục bên dưới.</div>
-  <details class="pl" id="h1"><summary>Phụ lục A. Bảng phân công QC theo dự án (bấm ô QC để phân công)</summary>
-  <div class="mmChu noprint" id="mmHd">Bấm vào ô QC để giao hoặc đổi người. Mỗi xưởng hiện các dự án lớn; bấm dòng "dự án nhỏ" để mở phần còn lại.</div>
-  <div id="bang"></div>
-  <div class="mmChu"><span><b style="background:#3D5A80"></b>QC Kích thước</span><span><b style="background:#B7791F"></b>QC Hàn</span><span><b style="background:#1A6B3C"></b>QC Sơn</span><span><b style="background:#fff;border:1px dashed #B42318"></b>Chưa có QC</span><span>Tên <span style="color:#B42318">đỏ</span>: người đang giữ trên 130% định mức (xem mục 3)</span></div>
-  </details>
-  <details class="pl"><summary>Phụ lục B. Bảng nhập phân công QC theo dự án</summary>
+  <h2>5. Đề xuất, kiến nghị</h2>
+  <div contenteditable id="nx" data-ph="Kiến nghị khác của Phòng QC: tuyển dụng, tăng ca, đào tạo, nội dung cần nhà máy hỗ trợ…"></div>
+
+  <div class="chu" style="margin-top:12px;border-top:1px solid #C9CED6;padding-top:6px">Số liệu chi tiết theo tổ, theo ngày: xem trên dashboard QC tại themy1809-del.github.io/bao-cao-qc-an-ha.</div>
+  <details class="pl"><summary>Phụ lục A. Bảng nhập phân công QC theo dự án</summary>
   <table id="tDA" class="grp" style="table-layout:fixed;width:100%"></table>
   <div class="chu">Mỗi dòng là một dự án tại một xưởng theo kế hoạch gia công tháng. Ba cột QC sửa trực tiếp, nhiều người thì cách nhau dấu phẩy.
     Chữ đen: QC đã ký nghiệm thu dự án này tại xưởng trong kỳ trước hoặc đã được giao. <b class="gy">Chữ vàng đất</b>: gợi ý theo QC đang đứng xưởng, dự án chưa có lượt nghiệm thu. <b class="tr">Chữ đỏ</b>: chưa có người.</div>
   </details>
-  <details class="pl"><summary>Phụ lục C. Phân công QC Kích thước theo tổ, line</summary>
+  <details class="pl"><summary>Phụ lục B. Phân công QC Kích thước theo tổ, line</summary>
   <div id="soTo"></div>
   <div class="chu" id="toNote"></div>
   </details>
@@ -551,7 +552,7 @@ function veQD(){var TT=window.__TT,box=$('quyetDinh');if(!box||!TT)return;if(!RO
       (function(){var kh=0,nt=0;XSX.forEach(function(x){kh+=(window.__KX[x]||0)+(R.W[x]||[0,0,0])[k];});Object.keys(R.Q).forEach(function(q){nt+=R.Q[q][k]||0;});return 'Khối lượng phải nghiệm thu tháng này '+f0(kh)+' t (kế hoạch gia công cộng hàng đang chờ), trong khi kỳ trước cả team nghiệm thu được '+f0(nt)+' t'+(nt>0&&kh>nt*1.1?', tức tăng '+Math.round((kh/nt-1)*100)+'% mà số QC không đổi.':'.');})()]);});
   KS().forEach(function(k){var o=TT.tr[k];if(!o)return;L.push(['v','Phân công QC '+TM[k].ten+' cho '+o.n+' dự án chưa có người phụ trách',f0(o.t)+' t kế hoạch tại '+Object.keys(o.x).sort().join(', ')+' chưa được phân công.',(function(){var k0=Object.keys(o.x).sort().filter(function(x){return !((TT.LX||{})[k+'|'+x]||[0])[0];});return k0.length?'Xưởng '+k0.join(', ')+' hiện không có QC '+TM[k].ten+' nào đứng xưởng.':'Dự án mới, kỳ trước chưa có lượt nghiệm thu nên chưa có người để gợi ý.';})()]);});
   if(GYL.length)L.push(['k','Điều chỉnh phân công '+GYL.length+' dự án trong nội bộ xưởng để giảm tải',TT.qua.length+' QC đang phụ trách trên 130% định mức. Chi tiết tại mục 4.','Phân công đang tập trung vào QC ký nghiệm thu nhiều nhất kỳ trước, trong khi cùng xưởng còn QC dưới định mức.']);
-  box.innerHTML=L.length?L.map(function(a,i){return '<div class="qd '+a[0]+'"><b class="so">'+(i+1)+'</b><div><div class="vt">'+a[1]+'</div><div class="cc">'+a[2]+'</div>'+(a[3]?'<div class="cc"><b style="color:#3D5A80">Nguyên nhân:</b> '+a[3]+'</div>':'')+'</div></div>';}).join(''):'<div class="chu">Nhân sự đủ theo định mức, toàn bộ dự án đã có QC phụ trách. Không có đề xuất.</div>';}
+  window.__QD=L;box.innerHTML=L.length?L.map(function(a,i){return '<div class="qd '+a[0]+'"><b class="so">'+(i+1)+'</b><div><div class="vt">'+a[1]+'</div><div class="cc">'+a[2]+'</div>'+(a[3]?'<div class="cc"><b style="color:#3D5A80">Nguyên nhân:</b> '+a[3]+'</div>':'')+'</div></div>';}).join(''):'<div class="chu">Nhân sự đủ theo định mức, toàn bộ dự án đã có QC phụ trách. Không có đề xuất.</div>';}
 /* muc 4: can doi co / can theo xuong, moi team 1 cot thanh */
 function renderCD(){var TMs=TM.map(function(t,i){return [t,i];}).filter(function(a){return !TEAM||a[0].id===TEAM;});var C={};NS.forEach(function(p){if(p.vang)return;var k=p.team+'|'+p.x0;C[k]=(C[k]||0)+(p.kiem?0.5:1);});
   var h='<div class="cdG" style="grid-template-columns:repeat('+TMs.length+',1fr)">';TMs.forEach(function(a){var t=a[0],i=a[1],nm=NORM[t.id].v,R2=[],mx=1,sc=0,sn=0;
@@ -572,7 +573,7 @@ function renderBang(){var TT={qua:[],thieuN:0,thieuT:0,lech:[],tr:{},du:[]};wind
   var h='';XSX.forEach(function(x){var L=ROWS.filter(function(r){return r.x===x;}).sort(function(a,b){return b.t-a.t;});if(!L.length)return;var mx=L[0].t||1,kx=window.__KX[x]||0,ex='';
     if(ks.length===1){var a=LX[ks[0]+'|'+x],nm=NORM[TM[ks[0]].id].v;ex='<span>có '+f1(a[0])+' QC'+(nm>0?' / cần '+f1(a[1]):'')+'</span>'+(nm>0&&Math.abs(a[2])>=0.5?'<em class="'+(a[2]>0?'du':'')+'">'+(a[2]>0?'dư ':'thiếu ')+f1(Math.abs(a[2]))+'</em>':'');}
     h+='<div class="mmx'+(ks.length===1?' mot'+(ks[0]===0?' kt':''):'')+'"><div class="goc"><b>'+x+'</b><span>'+f0(kx)+' t · '+L.length+' dự án</span>'+ex+'</div><div class="nhanh">';
-    var NMAX=6,nho=L.slice(NMAX),tnho=0,ntr=0;nho.forEach(function(r){tnho+=r.t;if(ks.some(function(k){return !tach(qcVal(r,k).v).length;}))ntr++;});var mo=(window.__MO=window.__MO||{})[x];
+    var NMAX=6,nho=L.slice(NMAX),tnho=0,ntr=0;nho.forEach(function(r){tnho+=r.t;if(ks.some(function(k){return !tach(qcVal(r,k).v).length;}))ntr++;});window.__MO=window.__MO||{};if(window.__MO[x]==null)window.__MO[x]=true;var mo=window.__MO[x];
     L.forEach(function(r,ri){var an=ri>=NMAX&&nho.length>1,trong=ks.some(function(k){return !tach(qcVal(r,k).v).length;});if(an&&ri===NMAX)h+='<div class="da gopN" data-x="'+x+'" onclick="moNho(this)"><div class="nut gop"><div class="ten"><b>'+(mo?'▾ Thu gọn ':'▸ ')+nho.length+' dự án nhỏ</b>'+(ntr?'<span class="thieu" style="font-weight:700">'+ntr+' dự án còn ô chưa có QC</span>':'')+'<span>'+f0(tnho)+' t</span></div></div></div>';
       if(an&&!mo)return;
       h+='<div class="da'+(an?' nho':'')+'"><div class="nut" title="'+esc(r.p)+'"><div class="ten"><b>'+esc(shortP(r.p,ks.length===1?(ks[0]===0?46:64):40))+'</b><span>'+f0(r.t)+' t</span></div><i style="width:'+Math.max(2,r.t/mx*100)+'%"></i></div><div class="noi"></div><div class="la">';
@@ -591,7 +592,7 @@ function renderBang(){var TT={qua:[],thieuN:0,thieuT:0,lech:[],tr:{},du:[]};wind
   TT.qua.sort(function(a,b){return b[1]-a[1];});TT.lech.sort(function(a,b){return a[2]-b[2];});var tl=0;TT.lech.forEach(function(l){tl+=-l[2];});
   $('tomTat').innerHTML=!ROWS.length?'':
     '<div class="tt"><div class="so '+(TT.lech.length?'x':'t')+'">'+(TT.lech.length?'Thiếu '+f1(tl)+' QC':'Đủ nhân sự')+'</div><div class="cau">'+(TT.lech.length?'so với nhu cầu theo kế hoạch gia công':'theo định mức hiện hành')+'</div><div class="ct">'+(TT.lech.slice(0,4).map(function(l){return l[0]+' '+esc(l[1])+' '+f1(l[2]);}).join(' · ')||'Không xưởng nào thiếu từ 0,5 QC.')+'</div></div>'
-   +'<div class="tt"><div class="so '+(TT.thieuN?'x':'t')+'">'+TT.thieuN+' dự án</div><div class="cau">chưa phân công QC phụ trách tại xưởng</div><div class="ct">'+(TT.thieuN?'Khối lượng chưa phân công: '+f0(TT.thieuT)+' t. Phân công tại Phụ lục A.':'Toàn bộ dự án đã được phân công.')+'</div></div>'
+   +'<div class="tt"><div class="so '+(TT.thieuN?'x':'t')+'">'+TT.thieuN+' dự án</div><div class="cau">chưa phân công QC phụ trách tại xưởng</div><div class="ct">'+(TT.thieuN?'Khối lượng chưa phân công: '+f0(TT.thieuT)+' t. Phân công tại sơ đồ mục 1.':'Toàn bộ dự án đã được phân công.')+'</div></div>'
    +'<div class="tt"><div class="so '+(TT.qua.length?'x':'t')+'">'+TT.qua.length+' QC vượt định mức</div><div class="cau">khối lượng phụ trách trên 130% định mức</div><div class="ct">'+(TT.qua.slice(0,4).map(function(q){return esc(q[0])+' '+Math.round(q[1])+'% ('+q[2]+')';}).join(' · ')||'Không có QC vượt 130% định mức.')+(TT.qua.length>4?' · và '+(TT.qua.length-4)+' người khác':'')+'</div></div>';}
 /* giao QC: bam o QC tren so do -> danh sach nguoi cua team, tich de giao */
 function giao(el){var key=el.getAttribute('data-k'),a=key.split('|'),rc=el.getBoundingClientRect();GI={key:key,ma:a[0],x:a[1],k:+a[2]};
@@ -621,6 +622,25 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')dongGiao();}
 function onNorm(){TM.forEach(function(t){var v=+$('nm'+t.id).value||0;NORM[t.id].v=v;DR.nm[t.id]=v;});saveDraft();renderBang();renderQC();renderCD();}
 function saveDraft(manual){DR.nx=txt($('nx'));DR.nl=txt($('nguoiLap'));LS.set('pbns2_'+YM,JSON.stringify(DR));if(manual)$('note').textContent='Đã lưu nháp '+new Date().toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'});}
 function clearDraft(){LS.del('pbns2_'+YM);setMonth(YM);}
+/* xuat Excel (.xlsx) bang lib/xlsx.full.min.js: De xuat, Phan cong, Tai QC, Can doi, Dieu chinh */
+function exportXLSX(){if(!window.XLSX){var sc=document.createElement('script');sc.src='lib/xlsx.full.min.js';sc.onload=exportXLSX;sc.onerror=function(){alert('Không tải được thư viện Excel (lib/xlsx.full.min.js).');};document.head.appendChild(sc);return;}
+  var wb=XLSX.utils.book_new(),ks=KS(),m=+YM.slice(5,7),y=+YM.slice(0,4);
+  function them(ten,rows,w){var ws=XLSX.utils.aoa_to_sheet(rows);ws['!cols']=w.map(function(x){return {wch:x};});XLSX.utils.book_append_sheet(wb,ws,ten);}
+  var tt='PHÂN BỔ NHÂN SỰ QC THÁNG '+m+'/'+y+(TEAM?' — TEAM '+TM.filter(function(t){return t.id===TEAM;})[0].ten.toUpperCase():'');
+  if(txt($('nx')))them('Kien nghi',[[tt],[],['Đề xuất, kiến nghị của Phòng QC'],[txt($('nx'))]],[120]);
+  var R1=[[tt],[],['Xưởng','Mã dự án','Dự án','KHGC (t)'].concat(ks.map(function(k){return 'QC '+TM[k].ten;})).concat(['Ghi chú'])];
+  XSX.forEach(function(x){ROWS.filter(function(r){return r.x===x;}).sort(function(a,b){return b.t-a.t;}).forEach(function(r){R1.push([x,r.ma,String(r.p).replace(/^\S+\s+/,''),Math.round(r.t*10)/10].concat(ks.map(function(k){return tach(qcVal(r,k).v).join(', ');})).concat([DR.gc['gc|'+r.ma+'|'+r.x]||'']));});});
+  them('Phan cong',R1,[8,14,44,10].concat(ks.map(function(){return 34;})).concat([30]));
+  var G={};ROWS.forEach(function(r){ks.forEach(function(k){var ns=tach(qcVal(r,k).v);ns.forEach(function(n){var key=k+'|'+chuan(n),g=G[key]=G[key]||{k:k,ten:n,t:0,x:{},pj:[]};g.t+=r.t/ns.length;g.x[r.x]=1;g.pj.push(shortP(r.p,30)+' ('+r.x+') '+f0(r.t/ns.length)+' t');});});});
+  var R2=[[tt],[],['Team','Họ tên','Xưởng','Phụ trách (t)','Định mức (t)','% định mức','Đánh giá','Dự án phụ trách']];
+  Object.keys(G).map(function(q){return G[q];}).sort(function(a,b){return a.k-b.k||b.t-a.t;}).forEach(function(g){var nm=NORM[TM[g.k].id].v,pc=nm>0?g.t/nm*100:null;R2.push([TM[g.k].ten,g.ten,Object.keys(g.x).sort().join(', '),Math.round(g.t),nm||'',pc==null?'':Math.round(pc),pc==null?'':(pc>130?'Vượt định mức':(pc<50?'Dưới 50%':'Trong mức')),g.pj.join('; ')]);});
+  them('Tai QC',R2,[14,26,12,13,12,12,16,90]);
+  var C={};NS.forEach(function(p){if(p.vang)return;var k=p.team+'|'+p.x0;C[k]=(C[k]||0)+(p.kiem?0.5:1);});
+  var R3=[[tt],[],['Team','Xưởng','Khối lượng phải nghiệm thu (t)','QC hiện có','QC cần','Chênh lệch']];
+  ks.forEach(function(k){var t=TM[k],nm=NORM[t.id].v;XSX.forEach(function(x){var tai=(window.__KX[x]||0)+(R.W[x]||[0,0,0])[k],can=nm>0?tai/nm:0,co=C[t.id+'|'+x]||0;R3.push([t.ten,x,Math.round(tai),co,Math.round(can*10)/10,Math.round((co-can)*10)/10]);});});
+  them('Can doi',R3,[14,8,30,12,10,12]);
+  them('Dieu chinh',[[tt],[],['Team','Dự án','Xưởng','Khối lượng (t)','QC hiện phụ trách','Tải trước (%)','Tải sau (%)','QC đề xuất nhận','Tải trước (%)','Tải sau (%)']].concat(GYL.map(function(g){return [TM[g.k].ten,String(g.p).replace(/^\S+\s+/,''),g.x,Math.round(g.t),g.tu,Math.round(g.pa),Math.round(g.pa2),g.den,Math.round(g.pb),Math.round(g.pb2)];})),[14,44,8,14,24,12,12,24,12,12]);
+  XLSX.writeFile(wb,'PhanBoNhanSuQC_'+YM.replace('-','_')+(TEAM?'_'+TEAM:'')+'_AnHa.xlsx');$('note').textContent='Đã xuất file Excel';}
 function exportPDF(){saveDraft(true);var old=document.title;document.title='PhanBoNhanSuQC_'+YM.replace('-','_')+(TEAM?'_'+TEAM:'')+'_AnHa';$('sig1').textContent=txt($('nguoiLap'));setTimeout(function(){window.print();document.title=old;},200);}
 document.addEventListener('input',function(e){var t=e.target;if(!t||!t.isContentEditable)return;var k=t.getAttribute&&t.getAttribute('data-k'),f=t.getAttribute&&t.getAttribute('data-f');if(k&&f){DR[f][k]=txt(t);if(f==='qc'){t.className=t.className.replace(/ (ok|gy|tr)\b/,'')+(txt(t)?' ok':' tr');clearTimeout(window.__rq);window.__rq=setTimeout(function(){renderBang();renderQC();},500);}}clearTimeout(window.__sv);window.__sv=setTimeout(function(){saveDraft();},800);});
 $('per').onchange=function(){saveDraft();setMonth(this.value);};
