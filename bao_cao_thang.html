@@ -205,6 +205,9 @@ tr.nhomr.kb td{color:#B42318}tr.nhomr.ko td{color:#1E6B3A}tr.nhomr.kn td{color:#
 body.tt1 .ct{display:none!important}
 #banNote{display:none;font-size:10.5px;color:var(--ink2);margin-top:10px;border-top:1px solid #C9CED6;padding-top:5px}body.tt1 #banNote{display:block}
 @media (max-width:700px){#diemChinh{grid-template-columns:1fr}}
+#tQ td,#tQ th{padding-left:3px;padding-right:3px}#tQ .gb,#tPbHan .gb,#tNx .gb,#tNp .gb,#tNn .gb,#tNm .gb,#tNa .gb{float:left;margin-top:4px}
+@media print{#tQ{font-size:9.5px}#tQ th{font-size:8.5px}}
+#tQ td.qn{min-width:104px}
 </style>
 </head>
 <body>
@@ -448,8 +451,9 @@ function kc(l,v,s,c){var st=/^#b91c1c$/i.test(c)?' bad':(/^#15803d$/i.test(c)?' 
 var LEG={top:22,itemWidth:10,itemHeight:10,textStyle:{fontSize:10}}, GRID={left:42,right:12,top:52,bottom:26};
 var BAN='1';try{var _b=localStorage.getItem('bct_ban2');if(_b!=null)BAN=_b;}catch(e){}
 function setBan(v){BAN=v||'';try{localStorage.setItem('bct_ban2',BAN);}catch(e){}document.body.classList.toggle('tt1',!!BAN);var e=$('ban');if(e)e.value=BAN;if(PER.ym){renderAll();setTimeout(function(){for(var k in CH)try{CH[k].resize();}catch(e){}},60);}}
+var _TQ=null;function tenQ(c){if(!_TQ){_TQ={};var P=window.PHAN_BO_QC||{};(P.TEAMS||[]).concat([{NGUOI:P.NGUOI||[]}]).forEach(function(t){(t.NGUOI||[]).forEach(function(n){if(n.spm&&!_TQ[n.spm])_TQ[n.spm]=String(n.ten||'').toLowerCase().replace(/(^|\s)(\S)/g,function(m,a,b){return a+b.toUpperCase();});});});}return _TQ[String(c||'').toLowerCase()]||c;}
 function barCol(id,re,cls){var t=$(id);if(!t)return;var idx=-1,cells=[],mx=0;
-  function xa(){cells.forEach(function(a){a[0].className+=' gq';a[0].style.textAlign='left';a[0].innerHTML='<span class="gb '+(cls||'k')+'" style="width:50%"><i style="width:'+Math.max(3,a[1]/mx*100)+'%"></i></span>'+a[0].innerHTML;});cells=[];mx=0;}
+  function xa(){cells.forEach(function(a){a[0].className+=' gq';a[0].style.textAlign='right';a[0].innerHTML='<span class="gb '+(cls||'k')+'" style="width:34px"><i style="width:'+Math.max(3,a[1]/mx*100)+'%"></i></span>'+a[0].innerHTML;});cells=[];mx=0;}
   [].forEach.call(t.rows,function(r){if(r.querySelector('th')){xa();idx=-1;var c=0;[].forEach.call(r.cells,function(th){if(idx<0&&th.colSpan===1&&re.test(th.textContent.trim()))idx=c;c+=th.colSpan;});return;}
     if(idx<0||/tot|sub|nhomr/.test(r.className))return;var c2=0,cell=null;[].some.call(r.cells,function(td){if(c2===idx){cell=td;return true;}c2+=td.colSpan;return c2>idx;});
     if(!cell||cell.querySelector('.gb'))return;var v=parseFloat(cell.textContent.replace(/\./g,'').replace(',','.'));if(!(v>0))return;cells.push([cell,v]);if(v>mx)mx=v;});xa();}
@@ -535,9 +539,9 @@ function renderAll(){
   var tq='',sumAll=0,nQ=0;
   TEAMS.forEach(function(Tm){var arr=qs.filter(function(o){return o.team===Tm[0];}).sort(function(a,b){return Tm[3](b)-Tm[3](a);});if(!arr.length)return;nQ+=arr.length;
     var cols=Tm[4];var sub=0,subN=0,subE=0;arr.forEach(function(o){sub+=Tm[3](o);subN+=o.n;subE+=o.errN;});sumAll+=sub;
-    tq+='<tr><td colspan="'+(cols.length+7)+'" style="padding:8px 7px 4px;border-top:2.5px solid '+Tm[2]+';color:'+Tm[2]+';font-weight:800;font-size:12px;letter-spacing:.03em">'+Tm[1]+' · '+arr.length+' người · '+f1(sub)+' t · '+subN+' lượt · '+subE+' lỗi phát hiện</td></tr>';
-    tq+='<tr><th>#</th><th>QC viên</th>'+cols.map(function(c){return '<th class="n">'+c[0]+'</th>';}).join('')+'<th class="n">Tổng (t)</th><th class="n">% team</th><th class="n">Lượt</th><th class="n">Ngày</th><th class="n">t/ngày</th><th class="n">Lỗi phát hiện</th></tr>';
-    arr.forEach(function(o,i){var mine=Tm[3](o);tq+='<tr><td>'+(i+1)+'</td><td><b>'+esc(o.qc)+'</b></td>'+cols.map(function(c,ci){var own=(Tm[0]==='KT'&&ci<2)||(Tm[0]==='HAN'&&ci===2)||(Tm[0]==='SON'&&ci===3);return '<td class="n"'+(own?' style="font-weight:700;color:'+Tm[2]+'"':' style="color:#9ca3af"')+'>'+f1(o[c[1]])+'</td>';}).join('')+'<td class="n"><b>'+f1(o.t)+'</b></td><td class="n">'+fp(pct(mine,sub),1)+'</td><td class="n">'+o.n+'</td><td class="n">'+o.nd+'</td><td class="n">'+(o.nd?f1(mine/o.nd):'—')+'</td><td class="n">'+(o.errN?o.errN+' ('+f1(o.err)+' t)':'0')+'</td></tr>';});
+    tq+='<tr><td colspan="'+(cols.length+6)+'" style="padding:8px 7px 4px;border-top:2.5px solid '+Tm[2]+';color:'+Tm[2]+';font-weight:800;font-size:12px;letter-spacing:.03em">'+Tm[1]+' · '+arr.length+' người · '+f1(sub)+' t · '+subN+' lượt · '+subE+' lỗi phát hiện</td></tr>';
+    tq+='<tr><th>#</th><th>QC viên</th>'+cols.map(function(c){return '<th class="n">'+c[0]+'</th>';}).join('')+'<th class="n">Tổng (t)</th><th class="n">Lượt</th><th class="n">Ngày</th><th class="n">t/ngày</th><th class="n">Lỗi phát hiện</th></tr>';
+    arr.forEach(function(o,i){var mine=Tm[3](o);tq+='<tr><td>'+(i+1)+'</td><td class="qn"><b>'+esc(tenQ(o.qc))+'</b></td>'+cols.map(function(c,ci){var own=(Tm[0]==='KT'&&ci<2)||(Tm[0]==='HAN'&&ci===2)||(Tm[0]==='SON'&&ci===3);return '<td class="n"'+(own?' style="font-weight:700;color:'+Tm[2]+'"':' style="color:#9ca3af"')+'>'+f1(o[c[1]])+'</td>';}).join('')+'<td class="n"><b>'+f1(o.t)+'</b></td><td class="n">'+o.n+'</td><td class="n">'+o.nd+'</td><td class="n">'+(o.nd?f1(mine/o.nd):'—')+'</td><td class="n">'+(o.errN?o.errN+' ('+f1(o.err)+' t)':'0')+'</td></tr>';});
   });
   tq+='<tr class="tot"><td colspan="2">'+nQ+' QC'+(TEAM?'':' · 3 team')+'</td><td colspan="20" class="n">Tổng sản lượng theo team: '+f1(sumAll)+' t'+(TEAM?'':' (Final DIM là tập con của Welding — không cộng vào tổng nhà máy)')+'</td></tr>';
   $('tQ').innerHTML=tq;
@@ -680,7 +684,7 @@ function renderPbHan(S){var box=$('pbHanBox');if(TEAM&&TEAM!=='HAN'){box.style.d
   qs.forEach(function(o,i){var wx=o.wx||{},wp=o.wp||{};tot+=o.w;var main=xs.filter(function(x){return (wx[x]||0)>=o.w*0.15;});main.forEach(function(x){cnt[x]++;});
     var top=Object.keys(wp).sort(function(a,b){return wp[b]-wp[a];}).slice(0,3).map(function(k){var n=k.replace(/^[0-9A-Z.\-]+\s+/,'').replace(/^(DGRP|DG|D2)\s+/i,'');return (n.length>22?n.slice(0,21)+'…':n)+' ('+f0(wp[k])+')';}).join(' · ');
     var def=PB_HAN[o.qc]!=null?PB_HAN[o.qc]:main.join(', ');
-    h+='<tr><td>'+(i+1)+'</td><td><b>'+esc(o.qc)+'</b></td>'+xs.map(function(x){TX[x]+=wx[x]||0;var v=wx[x]||0;return '<td class="n cx"'+(v>=o.w*0.15&&v>0?' style="font-weight:700"':'')+'>'+z0(v)+'</td>';}).join('')+'<td class="n"><b>'+f1(o.w)+'</b></td><td class="n">'+(o.wn||0)+'</td><td style="font-size:10.5px;color:#4A5568">'+esc(top)+'</td><td class="ce"><div contenteditable data-pbhan="'+esc(o.qc)+'" data-ph="xưởng · dự án" oninput="PB_HAN[this.dataset.pbhan]=txt(this);saveDraft()">'+esc(def)+'</div></td></tr>';});
+    h+='<tr><td>'+(i+1)+'</td><td><b>'+esc(tenQ(o.qc))+'</b></td>'+xs.map(function(x){TX[x]+=wx[x]||0;var v=wx[x]||0;return '<td class="n cx"'+(v>=o.w*0.15&&v>0?' style="font-weight:700"':'')+'>'+z0(v)+'</td>';}).join('')+'<td class="n"><b>'+f1(o.w)+'</b></td><td class="n">'+(o.wn||0)+'</td><td style="font-size:10.5px;color:#4A5568">'+esc(top)+'</td><td class="ce"><div contenteditable data-pbhan="'+esc(o.qc)+'" data-ph="xưởng · dự án" oninput="PB_HAN[this.dataset.pbhan]=txt(this);saveDraft()">'+esc(def)+'</div></td></tr>';});
   if(!qs.length)h+='<tr><td colspan="11" class="muted">Không có QC hàn có sản lượng trong kỳ</td></tr>';
   h+='<tr class="tot"><td></td><td>NT Welding trong kỳ</td>'+xs.map(function(x){return '<td class="n cx">'+z0(TX[x])+'</td>';}).join('')+'<td class="n">'+f1(tot)+'</td><td colspan="3"></td></tr>';
   h+='<tr class="sub"><td></td><td>Số QC hàn phụ trách chính</td>'+xs.map(function(x){return '<td class="n cx">'+(cnt[x]||'<span class="zero">0</span>')+'</td>';}).join('')+'<td class="n">'+qs.length+'</td><td colspan="3" class="muted">QC có ≥15% sản lượng tại xưởng</td></tr>';
