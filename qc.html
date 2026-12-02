@@ -468,7 +468,6 @@ try{if(typeof renderAll==='function')renderAll();else if(typeof renderNCR==='fun
   <div id="sbToday" style="display:none"></div>
   <div class="nav-foot">
     <div id="sbSrc" style="margin-bottom:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:10px">Nguồn SPM · <b id="srcd"></b> · tấn</div><div id="integ" style="display:none"></div>
-    <button class="sb-btn pri" onclick="window.open('dieu_hanh.html','_blank')" title="Bản điều hành gọn 5 màn hình: Tổng quan · Nghiệm thu · Chất lượng · QC viên · Báo cáo">★ Bản điều hành (mới)</button>
     <button class="sb-btn pri" onclick="window.open('bao_cao_thang.html','_blank')" title="Báo cáo tháng chốt ngày 25 — số liệu tự động + vướng mắc + hình ảnh, xuất PDF">📑 Báo cáo tháng (25)</button>
     <button class="sb-btn" onclick="window.open('phan_bo_nhan_su.html','_blank')" title="Phân bổ nhân sự QC theo kế hoạch gia công — nộp trước ngày 05">Phân bổ nhân sự (05)</button>
     <button class="sb-btn" onclick="window.open('nhat_ky.html','_blank')" title="Ghi vướng mắc và ảnh hiện trường mỗi ngày, cuối kỳ lấy vào báo cáo tháng">Nhật ký hằng ngày</button>
@@ -937,7 +936,7 @@ try{if(typeof renderAll==='function')renderAll();else if(typeof renderNCR==='fun
     <iframe id="bcFrame" data-src="bao_cao_thang.html" style="width:100%;height:calc(100vh - 150px);border:1px solid var(--line);border-radius:12px;background:#fff"></iframe>
   </section>
   <section id="v_pb" class="view">
-    <div class="card" style="padding:8px 12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap"><div class="seg" id="pbSeg" style="display:flex;gap:6px"><button class="btn" data-pb="ban_do_qc.html" onclick="pbMo(this)">Sơ đồ phân bổ QC</button><button class="btn sec" data-pb="phan_bo_nhan_su.html" onclick="pbMo(this)">Phân bổ nhân sự (báo cáo ngày 05)</button><button class="btn sec" data-pb="nhat_ky.html" onclick="pbMo(this)">Nhật ký hằng ngày</button></div><div class="q" style="margin:0">Giao QC theo tổ, chọn tổ, xếp line ngay tại đây.</div><a class="btn sec" id="pbTab" href="ban_do_qc.html" target="_blank" style="margin-left:auto">↗ Mở tab riêng</a></div>
+    <div class="card" style="padding:8px 12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap"><div class="seg" id="pbSeg" style="display:flex;gap:6px"><button class="btn" data-pb="ban_do_qc.html" onclick="pbMo(this)">Sơ đồ phân bổ QC</button><button class="btn sec" data-pb="phan_bo_nhan_su.html" onclick="pbMo(this)">Phân bổ nhân sự (báo cáo ngày 05)</button><button class="btn sec" data-pb="nhat_ky.html" onclick="pbMo(this)">Nhật ký hằng ngày</button><button class="btn sec" data-pb="dieu_hanh.html" onclick="pbMo(this)" title="Bản điều hành gọn 5 màn hình: Tổng quan · Nghiệm thu · Chất lượng · QC viên · Báo cáo">★ Bản điều hành</button></div><div class="q" style="margin:0">Giao QC theo tổ, chọn tổ, xếp line ngay tại đây.</div><a class="btn sec" id="pbTab" href="ban_do_qc.html" target="_blank" style="margin-left:auto">↗ Mở tab riêng</a></div>
     <iframe id="pbFrame" data-src="ban_do_qc.html" style="width:100%;height:calc(100vh - 150px);border:1px solid var(--line);border-radius:12px;background:#fff"></iframe>
   </section>
 
