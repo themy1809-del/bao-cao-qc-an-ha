@@ -331,6 +331,7 @@ details.pl[open] summary{color:var(--ink);border-bottom:1.5px solid var(--ink);m
 .da .nut{flex-basis:27%}.mot .da .nut{flex-basis:34%}.mot.kt .da .nut{flex-basis:30%}
 .mot .toN{flex-basis:22%}
 .po{display:none}@media print{.po{display:inline}}
+@media print{#tCD tr.gh{display:none!important}}
 .mmx.sc .goc{background:#8A6D1F}
 #giao{position:absolute;z-index:80;width:290px;background:#fff;border:1px solid #1B2A41;box-shadow:0 8px 28px rgba(0,0,0,.22);font-size:12px}
 #giao .gh{background:#1B2A41;color:#fff;padding:7px 10px;font-weight:700;display:flex;justify-content:space-between;gap:8px}
@@ -591,7 +592,7 @@ function veQD(){var TT=window.__TT,box=$('quyetDinh');if(!box||!TT)return;if(!RO
 function renderCD(){var ks=KS(),C={};NS.forEach(function(p){if(p.vang)return;var k=p.team+'|'+p.x0;C[k]=(C[k]||0)+(p.kiem?0.5:1);});
   var mx=1,T={kh:0,n:0,w:0,co:ks.map(function(){return 0;}),can:ks.map(function(){return 0;})};XSX.forEach(function(x){mx=Math.max(mx,window.__KX[x]||0);});
   var coKH=KH&&KH.ym===YM,ton=0,moi=0;(coKH?KH.rows:[]).forEach(function(r){ton+=r.ton||0;moi+=r.moi||0;});
-  var h='<colgroup><col style="width:7%"><col style="width:'+(ks.length>1?19:24)+'%"><col style="width:6%"><col style="width:'+(ks.length>1?26:38)+'%">'+ks.map(function(){return '<col>';}).join('')+'</colgroup><tr class="gh"><th colspan="4" class="gk">Sản lượng gia công phân bổ cho xưởng trong tháng (file KHGC)</th><th colspan="'+ks.length+'" class="gx">QC hiện có / cần theo định mức</th></tr><tr><th>Xưởng</th><th class="ck">Kế hoạch gia công (t)</th><th class="n ck">Dự án</th><th class="ck">Dự án lớn nhất</th>'+ks.map(function(k){return '<th class="cx">'+TM[k].ten+'<br><span style="font-weight:400">có / cần</span></th>';}).join('')+'</tr>';
+  var h='<colgroup><col style="width:7%"><col style="width:'+(ks.length>1?19:24)+'%"><col style="width:6%"><col style="width:'+(ks.length>1?26:38)+'%">'+ks.map(function(){return '<col>';}).join('')+'</colgroup><tr class="gh"><th colspan="4" class="gk">Sản lượng gia công phân bổ cho xưởng trong tháng</th><th colspan="'+ks.length+'" class="gx">QC hiện có / cần theo định mức</th></tr><tr><th>Xưởng</th><th class="ck">Kế hoạch gia công (t)</th><th class="n ck">Dự án</th><th class="ck">Dự án lớn nhất</th>'+ks.map(function(k){return '<th class="cx">QC '+TM[k].ten+'<br><span style="font-weight:400">có / cần</span></th>';}).join('')+'</tr>';
   XSX.forEach(function(x){var kx=window.__KX[x]||0,L=ROWS.filter(function(r){return r.x===x;}).sort(function(a,b){return b.t-a.t;}),w=0;ks.forEach(function(k){w+=(R.W[x]||[0,0,0])[k];});T.kh+=kx;T.n+=L.length;T.w+=w;
     h+='<tr><td><b>'+x+'</b></td><td class="ck gq"><span class="gb k" style="width:52%"><i style="width:'+(kx/mx*100)+'%"></i></span><b>'+f0(kx)+'</b></td><td class="n ck">'+L.length+'</td><td class="ck" style="font-size:10.5px">'+L.slice(0,2).map(function(r){return esc(shortP(r.p,22))+' '+f0(r.t);}).join(' · ')+'</td>';
     ks.forEach(function(k,i){var nm=NORM[TM[k].id].v,can=nm>0?kx/nm:0,co=C[TM[k].id+'|'+x]||0,l=co-can;T.co[i]+=co;T.can[i]+=can;
