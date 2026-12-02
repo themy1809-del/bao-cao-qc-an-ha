@@ -7027,7 +7027,7 @@ chay();if(window.MutationObserver){var k=0;new MutationObserver(function(){clear
     dat(st[g[0]]!==false,false);
     o.B.addEventListener('click',function(){var gon=!V.classList.contains('bg');st[g[0]]=gon;try{localStorage.setItem('qcBanGon',JSON.stringify(st));}catch(e){}dat(gon,true);});});
   function cao(F){try{var d=F.contentDocument;if(!d||!d.body)return;var pg=d.querySelector('.page')||d.body,h=Math.ceil(pg.getBoundingClientRect().bottom+(d.documentElement.scrollTop||0))+24;if(h>200&&Math.abs(h-F.offsetHeight)>12)F.style.height=h+'px';}catch(e){}}
-  setInterval(function(){var gonDangMo=false;L.forEach(function(o){if(!o.V.offsetParent)return;if(o.V.classList.contains('bg')){gonDangMo=true;if(!o.F.getAttribute('src'))o.F.setAttribute('src',o.F.getAttribute('data-src'));cao(o.F);}});
+  setInterval(function(){var gonDangMo=(typeof CUR!=='undefined'&&CUR==='pb');L.forEach(function(o){if(!o.V.offsetParent)return;if(o.V.classList.contains('bg')){gonDangMo=true;if(!o.F.getAttribute('src'))o.F.setAttribute('src',o.F.getAttribute('data-src'));cao(o.F);}});
     /* ban gon co bo loc rieng -> an thanh loc cua dashboard de khoi nham */
     var t=document.querySelector('.tools'),c=document.getElementById('ctrlbar');if(t)t.style.display=gonDangMo?'none':'';if(c)c.style.display=gonDangMo?'none':'';},600);
 })();
