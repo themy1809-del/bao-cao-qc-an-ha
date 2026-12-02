@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Đối chiếu dữ liệu — QC Nhà máy An Hạ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#16202E;--mut:#5E6B7A;--line:#DDE2E8;--navy:#1F2A40;--ok:#1B7F5A;--bad:#B42318;--warn:#8A6D1B;--bg:#F6F7F9}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 "Be Vietnam Pro","Segoe UI",Arial,sans-serif}
+.page{max-width:1180px;margin:0 auto;padding:22px 20px 60px}
+h1{font-size:22px;margin:0 0 2px;font-weight:700}
+.sub{color:var(--mut);margin:0 0 16px}
+h2{font-size:15px;font-weight:700;background:var(--navy);color:#fff;margin:26px 0 0;padding:9px 14px}
+.note{color:var(--mut);font-size:12.5px;margin:8px 2px}
+table{width:100%;border-collapse:collapse;background:#fff}
+th,td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;color:var(--mut);font-weight:600;background:#FAFBFC}
+td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+.ok{color:var(--ok);font-weight:700}.bad{color:var(--bad);font-weight:700}.wait{color:var(--warn);font-weight:700}.na{color:#9AA3AE}
+.lech{background:#FDECEA;color:var(--bad);font-weight:600}
+a{color:#1D4E89}
+.kq{background:#fff;border-left:5px solid var(--warn);padding:12px 16px;margin:0 0 6px;font-size:15px;font-weight:600}
+.kq.ok{border-color:var(--ok);color:var(--ink)}.kq.bad{border-color:var(--bad);color:var(--ink)}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 14px}
+button{font:inherit;font-weight:600;padding:7px 14px;border:1px solid var(--navy);background:var(--navy);color:#fff;border-radius:6px;cursor:pointer}
+button.sec{background:#fff;color:var(--navy)}
+tr.grp td{background:#EEF1F5;font-weight:700;font-size:12.5px}
+iframe.do{position:absolute;left:-9999px;top:0;width:1200px;height:800px;border:0;visibility:hidden}
+@media print{.bar,iframe{display:none}body{background:#fff}h2{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+@media(max-width:760px){th,td{padding:6px 7px;font-size:12.5px}}
+</style>
+</head>
+<body>
+<div class="page">
+  <h1>Đối chiếu dữ liệu giữa các trang</h1>
+  <p class="sub">Kiểm tra mọi trang báo cáo QC đang đọc cùng một bản dữ liệu, và gom tất cả link về một chỗ.</p>
+  <div class="bar"><button onclick="chay()">Đối chiếu lại</button><button class="sec" onclick="location.reload()">Tải lại trang</button><span class="note" id="luc"></span></div>
+  <div class="kq" id="kq">Đang đối chiếu…</div>
+
+  <h2>1. Các trang có đọc cùng một bản dữ liệu không</h2>
+  <table id="tTrang"></table>
+  <p class="note">Dòng đầu là bản dữ liệu mới nhất đang nằm trên máy chủ. Mỗi trang được mở ngầm và đọc số liệu nó đang dùng. Ô tô đỏ là trang đang dùng bản cũ: mở trang đó và bấm Ctrl+F5. Dấu gạch là trang không dùng nguồn đó.</p>
+
+  <h2>2. Các file dữ liệu và ngày cập nhật</h2>
+  <table id="tFile"></table>
+  <p class="note">File cập nhật quá 35 ngày được đánh dấu để rà lại. File không ghi ngày bên trong thì cột ngày để trống.</p>
+
+  <h2>3. Tất cả link</h2>
+  <table id="tLink"></table>
+  <p class="note">Danh sách lấy từ danh mục LINK CHUNG (bản lưu trong dự án). Thêm hoặc đổi link: sửa tab TAT CA LINK của file LINK CHUNG.</p>
+</div>
+
+<script>
+var _cb=Date.now();
+/* ban tham chieu: tai thang tu may chu, khong qua cache */
+["qcdata.js","ncr_snapshot.js","kh_pb.js","khsx_data.js","phan_bo_qc.js","pb_to.js","ddc_base.js","md_to.js","ddc_data.js"].forEach(function(f){document.write('<script src="'+f+'?_='+_cb+'"><\/script>');});
+</script>
+<script>
+function $(i){return document.getElementById(i);}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function f0(n){return Math.round(+n||0).toLocaleString('vi-VN');}
+
+/* doc "dau van tay" du lieu cua 1 cua so (trang hien tai hoac iframe) */
+function dau(w){var o={};
+  try{var D=w.QCDATA;if(D&&D.rows)o.spm=(D.updated||'?')+' · '+f0(D.rows.length)+' dòng';}catch(e){}
+  try{var K=w.KHPB;if(K&&K.rows)o.kh='tháng '+K.ym+' · chụp '+K.built+' · '+K.rows.length+' dự án';}catch(e){}
+  try{var N=w.NCR_SNAPSHOT;if(N&&N.rows)o.ncr=N.updated+' · '+N.rows.length+' phiếu';}catch(e){}
+  try{var P=w.PHAN_BO_QC;if(P&&P.NGUOI){var n=0;(function d(x){if(Array.isArray(x))x.forEach(d);else if(x&&typeof x==='object'){if(x.ten&&('spm' in x))n++;else Object.keys(x).forEach(function(k){d(x[k]);});}})(P.NGUOI);o.ns=n+' người';}}catch(e){}
+  return o;}
+
+var COT=[['spm','SPM (qcdata.js)'],['kh','Kế hoạch gia công tháng'],['ncr','Sổ NCR (bản chụp)'],['ns','Danh sách QC']];
+var TRANG=[['qc.html','Dashboard QC'],['dieu_hanh.html','Bản điều hành'],['ban_do_qc.html','Sơ đồ phân bổ QC'],['phan_bo_nhan_su.html','Phân bổ nhân sự (ngày 05)'],['bao_cao_thang.html','Báo cáo tháng (ngày 25)'],['nhat_ky.html','Nhật ký hằng ngày']];
+var REF={},KQ={},DANG=0;
+
+function veTrang(){var h='<tr><th>Trang</th>'+COT.map(function(c){return '<th>'+c[1]+'</th>';}).join('')+'<th>Kết luận</th></tr>';
+  h+='<tr><td><b>Bản mới nhất trên máy chủ</b></td>'+COT.map(function(c){return '<td class="n"><b>'+esc(REF[c[0]]||'không có')+'</b></td>';}).join('')+'<td></td></tr>';
+  var lech=0,xong=0;
+  TRANG.forEach(function(t){var r=KQ[t[0]];h+='<tr><td><a href="'+t[0]+'" target="_blank">'+esc(t[1])+'</a></td>';
+    if(!r){h+=COT.map(function(){return '<td class="na">…</td>';}).join('')+'<td class="wait">đang đọc</td></tr>';return;}
+    xong++;
+    if(r.loi){h+=COT.map(function(){return '<td class="na">?</td>';}).join('')+'<td class="bad">'+esc(r.loi)+'</td></tr>';lech++;return;}
+    var l=0;h+=COT.map(function(c){var v=r.d[c[0]];if(v==null)return '<td class="na">—</td>';var k=(v===REF[c[0]]);if(!k)l++;return '<td class="n'+(k?'':' lech')+'">'+esc(v)+'</td>';}).join('');
+    if(l)lech++;h+='<td class="'+(l?'bad':'ok')+'">'+(l?'Lệch '+l+' nguồn':'Khớp')+'</td></tr>';});
+  $('tTrang').innerHTML=h;
+  var k=$('kq');if(xong<TRANG.length){k.className='kq';k.textContent='Đang đối chiếu… '+xong+'/'+TRANG.length+' trang';}
+  else if(lech){k.className='kq bad';k.textContent=lech+' trang đang lệch hoặc không đọc được. Xem ô tô đỏ ở bảng 1.';}
+  else{k.className='kq ok';k.textContent='Cả '+TRANG.length+' trang đang đọc cùng một bản dữ liệu.';}}
+
+function doTrang(i){if(i>=TRANG.length){DANG=0;return;}var u=TRANG[i][0],F=document.createElement('iframe');F.className='do';F.setAttribute('aria-hidden','true');
+  var t0=Date.now(),xong=false;function ket(r){if(xong)return;xong=true;KQ[u]=r;try{F.remove();}catch(e){}veTrang();setTimeout(function(){doTrang(i+1);},80);}
+  var iv=setInterval(function(){var w=null;try{w=F.contentWindow;if(w&&w.location&&!/\/[^\/]*$/.test(w.location.pathname))w=null;}catch(e){clearInterval(iv);ket({loi:'không đọc được trang'});return;}
+    var d={};try{d=dau(w);}catch(e){}
+    var den=false;try{den=w.document.readyState==='complete';}catch(e){}
+    if(d.spm&&den){clearInterval(iv);ket({d:d});}
+    else if(Date.now()-t0>25000){clearInterval(iv);ket(den&&Object.keys(d).length?{d:d}:{loi:'quá 25 giây chưa đọc được'});}},300);
+  F.src=u;document.body.appendChild(F);}
+
+function ngayVN(s){var m=/(\d{2})\/(\d{2})\/(\d{4})/.exec(s||'');if(m)return new Date(+m[3],+m[2]-1,+m[1]);m=/(\d{4})-(\d{2})-(\d{2})/.exec(s||'');return m?new Date(+m[1],+m[2]-1,+m[3]):null;}
+function veFile(){var W=window,R=[];
+  function a(f,nd,ngay,dung){var d=ngayVN(ngay),cu=d?Math.floor((Date.now()-d)/864e5):null;R.push('<tr><td><b>'+f+'</b></td><td>'+nd+'</td><td class="n">'+(ngay?esc(ngay):'<span class="na">—</span>')+'</td><td class="n '+(cu==null?'na':(cu>35?'bad':'ok'))+'">'+(cu==null?'—':(cu>35?'cũ '+cu+' ngày':(cu<=0?'hôm nay':cu+' ngày trước')))+'</td><td>'+dung+'</td></tr>');}
+  var D=W.QCDATA;a('qcdata.js','Sản lượng, nghiệm thu từ SPM'+(D?' · '+f0(D.rows.length)+' dòng · '+D.P.length+' dự án · '+D.Q.length+' QC':''),D&&D.updated,'Mọi trang');
+  var N=W.NCR_SNAPSHOT;a('ncr_snapshot.js','Bản chụp Sổ NCR, dùng khi không đọc trực tiếp được'+(N?' · '+N.rows.length+' phiếu':''),N&&N.updated,'Dashboard, Bản điều hành, Báo cáo tháng');
+  var K=W.KHPB;a('kh_pb.js','Kế hoạch gia công tháng '+(K?esc(K.ym)+' · '+K.rows.length+' dự án':''),K&&K.built,'Bản điều hành, Phân bổ nhân sự, Báo cáo tháng');
+  var B=W.DDC_BASE;a('ddc_base.js','Mốc đầu tháng của sheet KHSX nhà máy'+(B?' · tháng '+esc(B.ym):''),B&&B.ngay,'Bản điều hành');
+  a('phan_bo_qc.js','Danh sách QC, xưởng phụ trách'+(REF.ns?' · '+REF.ns:''),'','Sơ đồ phân bổ QC, Phân bổ nhân sự, Báo cáo tháng');
+  var T=W.PB_TO;a('pb_to.js','Phân bổ dự án theo tổ (bản lưu)',T&&T.built,'Sơ đồ phân bổ QC; các trang khác đọc trực tiếp sheet');
+  var M=W.MD_TO;a('md_to.js','Sản lượng theo tổ từ MASTERDATA',M&&M.built,'Sơ đồ phân bổ QC');
+  var X=W.KHSX;a('khsx_data.js','Kế hoạch gia công và xuất hàng từ file Excel KH GIA CÔNG',X&&X.built,'Dashboard tab KHSX (bảng cũ), Báo cáo tháng (xuất hàng)');
+  var S=W.DDC_SEED;a('ddc_data.js','Bản lưu Document Control',S&&S.built,'Document Control');
+  $('tFile').innerHTML='<tr><th>File</th><th>Nội dung</th><th>Ngày cập nhật</th><th>Độ mới</th><th>Trang dùng</th></tr>'+R.join('');}
+
+function csv(t){var R=[],r=[],c='',q=false;for(var i=0;i<t.length;i++){var ch=t[i];if(q){if(ch==='"'){if(t[i+1]==='"'){c+='"';i++;}else q=false;}else c+=ch;}else if(ch==='"')q=true;else if(ch===','){r.push(c);c='';}else if(ch==='\n'){r.push(c);R.push(r);r=[];c='';}else if(ch!=='\r')c+=ch;}if(c||r.length){r.push(c);R.push(r);}return R;}
+function veLink(){fetch('kiem_tra/link_chung.csv?_='+_cb,{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.text();}).then(function(t){
+    var R=csv(t).slice(1).filter(function(r){return r.length>2&&r[1];}),G={},O=[];
+    R.forEach(function(r){if(/l[ưu][ơo]ng/i.test(r[1]))return;var g=r[0]||'Khác';if(!G[g]){G[g]=[];O.push(g);}G[g].push(r);});
+    /* trang web len dau */
+    O.sort(function(a,b){return (/Trang web/.test(b)?1:0)-(/Trang web/.test(a)?1:0);});
+    var h='<tr><th>Tên</th><th>Link</th><th>Tab / vùng</th><th>Dùng ở</th></tr>';
+    O.forEach(function(g){h+='<tr class="grp"><td colspan="4">'+esc(g)+' · '+G[g].length+'</td></tr>';
+      G[g].forEach(function(r){var u=String(r[2]||'').trim(),la=/^https?:\/\//.test(u);
+        /* trang cua chinh du an: mo ban dang chay (cung thu muc) */
+        var m=/github\.io\/[^\/]+\/([a-z_]+\.html)/.exec(u);
+        h+='<tr><td><b>'+esc(r[1])+'</b></td><td>'+(la?'<a href="'+esc(m?m[1]:u)+'" target="_blank" rel="noopener">'+(m?esc(m[1]):'Mở link')+'</a>':'<span class="na">'+esc(u||'—')+'</span>')+'</td><td>'+esc(r[3]||'')+'</td><td>'+esc(r[4]||'')+'</td></tr>';});});
+    $('tLink').innerHTML=h;}).catch(function(){$('tLink').innerHTML='<tr><td class="bad">Không đọc được danh mục link (kiem_tra/link_chung.csv).</td></tr>';});}
+
+function chay(){if(DANG)return;DANG=1;KQ={};REF=dau(window);$('luc').textContent='Đối chiếu lúc '+new Date().toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'});veTrang();veFile();doTrang(0);}
+chay();veLink();
+</script>
+</body>
+</html>
