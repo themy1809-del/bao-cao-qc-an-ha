@@ -615,10 +615,12 @@ function renderBang(){var TT={qua:[],thieuN:0,thieuT:0,lech:[],tr:{},du:[]};wind
   veQD();
   /* tom tat 3 y: nguoi xem chi can doc dong nay */
   TT.qua.sort(function(a,b){return b[1]-a[1];});TT.lech.sort(function(a,b){return a[2]-b[2];});var tl=0;TT.lech.forEach(function(l){tl+=-l[2];});
+  var coKH2=KH&&KH.ym===YM,ton2=0,moi2=0,kh2=0,nda={},xl=XSX.slice().sort(function(a,b){return (window.__KX[b]||0)-(window.__KX[a]||0);});(coKH2?KH.rows:[]).forEach(function(r){ton2+=r.ton||0;moi2+=r.moi||0;kh2+=r.kh||0;});ROWS.forEach(function(r){nda[r.p]=1;});
+  var nq=ks.map(function(k){var n=0;NS.forEach(function(p){if(p.team===TM[k].id&&!p.vang&&!p.kiem)n++;});return [TM[k].ten,n];}),tq=0;nq.forEach(function(a){tq+=a[1];});
   $('tomTat').innerHTML=!ROWS.length?'':
-    '<div class="tt"><div class="so '+(TT.lech.length?'x':'t')+'">'+(TT.lech.length?'Thiếu '+f1(tl)+' QC':'Đủ nhân sự')+'</div><div class="cau">'+(TT.lech.length?'so với nhu cầu theo kế hoạch gia công':'theo định mức hiện hành')+'</div><div class="ct">'+(TT.lech.slice(0,4).map(function(l){return l[0]+' '+esc(l[1])+' '+f1(l[2]);}).join(' · ')||'Không xưởng nào thiếu từ 0,5 QC.')+'</div></div>'
-   +'<div class="tt"><div class="so '+(TT.thieuN?'x':'t')+'">'+TT.thieuN+' dự án</div><div class="cau">chưa phân công QC phụ trách tại xưởng</div><div class="ct">'+(TT.thieuN?'Khối lượng chưa phân công: '+f0(TT.thieuT)+' t. Phân công tại sơ đồ mục 2.':'Toàn bộ dự án đã được phân công.')+'</div></div>'
-   +'<div class="tt"><div class="so '+(TT.qua.length?'x':'t')+'">'+TT.qua.length+' QC vượt định mức</div><div class="cau">khối lượng phụ trách trên 130% định mức</div><div class="ct">'+(TT.qua.slice(0,4).map(function(q){return esc(q[0])+' '+Math.round(q[1])+'% ('+q[2]+')';}).join(' · ')||'Không có QC vượt 130% định mức.')+(TT.qua.length>4?' · và '+(TT.qua.length-4)+' người khác':'')+'</div></div>';}
+    '<div class="tt"><div class="so">'+f0(kh2)+' t</div><div class="cau">kế hoạch gia công phân bổ trong tháng</div><div class="ct">Tồn tháng trước chuyển sang '+f0(ton2)+' t · phân bổ mới '+f0(moi2)+' t.</div></div>'
+   +'<div class="tt"><div class="so">'+Object.keys(nda).length+' dự án</div><div class="cau">gia công tại '+XSX.filter(function(x){return (window.__KX[x]||0)>0;}).length+' xưởng</div><div class="ct">'+xl.slice(0,3).map(function(x){return x+' '+f0(window.__KX[x]||0)+' t';}).join(' · ')+'</div></div>'
+   +'<div class="tt"><div class="so">'+tq+' QC</div><div class="cau">đang làm việc'+(TEAM?', team '+nq[0][0]:'')+'</div><div class="ct">'+(TEAM?'Định mức '+f0(NORM[TEAM].v)+' t một người một tháng.':nq.map(function(a){return a[0]+' '+a[1];}).join(' · '))+'</div></div>';}
 /* giao QC: bam o QC tren so do -> danh sach nguoi cua team, tich de giao */
 function giao(el){var key=el.getAttribute('data-k'),a=key.split('|'),rc=el.getBoundingClientRect();GI={key:key,ma:a[0],x:a[1],k:+a[2]};
   var b=$('giao');if(!b){b=document.createElement('div');b.id='giao';document.body.appendChild(b);}
