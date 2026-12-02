@@ -6963,4 +6963,34 @@ function chay(){
 document.addEventListener('keydown',function(e){var t=e.target;if((e.key==='Enter'||e.key===' ')&&t&&t.getAttribute&&t.getAttribute('role')==='button'&&!/^(BUTTON|A|INPUT|SELECT|TEXTAREA)$/.test(t.tagName)){e.preventDefault();t.click();}});
 chay();if(window.MutationObserver){var k=0;new MutationObserver(function(){clearTimeout(k);k=setTimeout(chay,80);}).observe(document.body,{childList:true,subtree:true});}})();
 </script>
+<!-- 02/12/2026: tab KHSX gon lai — moi tab con chi mo khoi dau tien, cac khoi con lai bam tieu de de mo (nho trang thai tren may) -->
+<style id="khGonCss">
+#v_kh .card{box-shadow:none;border-left:1px solid var(--line)!important;padding:10px 14px;margin-bottom:10px;transform:none}
+#v_kh .card:hover{box-shadow:none}
+#v_kh .card h3{color:var(--ink);font-size:13px;margin-bottom:4px}
+#v_kh .card.kg>h3{cursor:pointer;display:flex;width:100%;align-items:center;gap:8px;user-select:none}
+#v_kh .card.kg>h3:after{content:'thu gọn';margin-left:auto;font-weight:500;font-size:11px;color:var(--mut);border:1px solid var(--line);border-radius:6px;padding:2px 8px;white-space:nowrap}
+#v_kh .card.kg.dong>h3{margin-bottom:0}
+#v_kh .card.kg.dong>h3:after{content:'mở xem';color:var(--ink)}
+#v_kh .card.kg.dong>*:not(h3){display:none!important}
+#v_kh .card.kg.dong{padding:8px 14px}
+#v_kh .card>.q{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:0 0 6px}
+#v_kh .card>.q:hover{white-space:normal}
+#v_kh .cg-lbl{margin-top:12px!important}
+#khGonBar{display:flex;gap:6px;justify-content:flex-end;margin:0 0 8px}
+#khGonBar button{font:inherit;font-size:11.5px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:6px;padding:3px 10px;cursor:pointer}
+</style>
+<script>
+(function(){var V=document.getElementById('v_kh');if(!V)return;var st={};try{st=JSON.parse(localStorage.getItem('qcKhGon')||'{}')||{};}catch(e){}
+  function luu(){try{localStorage.setItem('qcKhGon',JSON.stringify(st));}catch(e){}}
+  function veLai(c){setTimeout(function(){c.querySelectorAll('.ch').forEach(function(el){try{var i=window.echarts&&echarts.getInstanceByDom(el);if(i)i.resize();}catch(e){}});try{window.dispatchEvent(new Event('resize'));}catch(e){}},40);}
+  var ALL=[];
+  V.querySelectorAll('.khsub').forEach(function(sub){var n=0;[].forEach.call(sub.children,function(c){if(!c.classList||!c.classList.contains('card')||c.id)return;var h=null;[].some.call(c.children,function(x){if(x.tagName==='H3'){h=x;return true;}return false;});if(!h)return;
+      var key=sub.id+'|'+(h.textContent||'').trim().slice(0,40);c.classList.add('kg');var dong=(key in st)?!!st[key]:(n>0);n++;c.classList.toggle('dong',dong);ALL.push([c,key]);
+      h.addEventListener('click',function(e){if(e.target&&e.target.closest&&e.target.closest('button,select,a,input'))return;var d=!c.classList.contains('dong');c.classList.toggle('dong',d);st[key]=d;luu();if(!d)veLai(c);});});});
+  var bar=document.createElement('div');bar.id='khGonBar';bar.innerHTML='<button type="button" data-a="mo">Mở tất cả khối</button><button type="button" data-a="dong">Thu gọn tất cả</button>';
+  bar.addEventListener('click',function(e){var a=e.target&&e.target.getAttribute('data-a');if(!a)return;ALL.forEach(function(x){var d=a==='dong';x[0].classList.toggle('dong',d);st[x[1]]=d;if(!d)veLai(x[0]);});luu();});
+  var first=V.querySelector('.card');if(first&&first.parentNode)first.parentNode.insertBefore(bar,first.nextSibling);
+})();
+</script>
 </body></html>
