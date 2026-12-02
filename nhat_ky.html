@@ -177,6 +177,21 @@ td:first-child,th:first-child{overflow-wrap:normal}
 h2{background:#1B2A41;color:#fff;border-bottom:none;padding:6px 10px;margin:24px 0 10px;font-size:13px;font-weight:700;letter-spacing:.01em;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 h3{color:#1B2A41;border-left:3px solid #1B2A41;padding-left:7px}
 @media print{h2{margin-top:16px}}
+/* diem chinh + thuoc do trong o bang + ban tom tat */
+#diemChinh{display:grid;grid-template-columns:repeat(3,1fr);border-top:1.5px solid var(--ink);border-bottom:1px solid #C9CED6;margin:0 0 4px;break-inside:avoid}
+#diemChinh .tt{padding:8px 12px 10px;border-left:1px solid #DDE1E6}#diemChinh .tt:first-child{border-left:none;padding-left:0}
+#diemChinh .so{font-size:26px;font-weight:700;line-height:1.1}#diemChinh .so.x{color:#B42318}#diemChinh .so.t{color:#1E6B3A}#diemChinh .so.v{color:#9A5B00}
+#diemChinh .cau{font-size:12px;font-weight:700;margin-top:2px}#diemChinh .ct2{font-size:10.5px;color:var(--ink2);margin-top:3px;line-height:1.4}
+.gb{display:inline-block;vertical-align:middle;width:58%;max-width:110px;height:7px;background:#E6E9ED;position:relative;margin-right:6px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.gb i{position:absolute;left:0;top:0;bottom:0;background:#1E6B3A}.gb.x i{background:#B42318}.gb.k i{background:#3D5A80}.gb.w i{background:#B7791F}
+.gb u{position:absolute;top:-2px;bottom:-2px;left:95%;width:1.5px;background:#15171C}
+td.gq{white-space:nowrap}td.gq b.x{color:#B42318}td.gq b.t{color:#1E6B3A}
+tr.nhomr td{font-weight:700;font-size:11px;padding-top:8px;border-bottom:1px solid var(--ink);background:#fff!important}
+tr.nhomr.kb td{color:#B42318}tr.nhomr.ko td{color:#1E6B3A}tr.nhomr.kn td{color:#5B6676}
+#tP td.pj b{font-weight:600}
+body.tt1 .ct{display:none!important}
+#banNote{display:none;font-size:10.5px;color:var(--ink2);margin-top:10px;border-top:1px solid #C9CED6;padding-top:5px}body.tt1 #banNote{display:block}
+@media (max-width:700px){#diemChinh{grid-template-columns:1fr}}
 </style>
 <style>
 #frm{border-top:1.5px solid var(--ink);border-bottom:1px solid #C9CED6;padding:10px 0 12px;margin:8px 0 14px}
