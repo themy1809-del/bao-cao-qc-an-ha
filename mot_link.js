@@ -31,11 +31,15 @@
     var refNoiBo=!!(ref&&ref.origin===location.origin);
     if(trongKhung){var cha='';try{cha=window.parent.location.pathname;}catch(e){}
       if(!refNoiBo||ref.pathname===cha)return;}
-    var b=document.createElement('button');b.type='button';b.id='nutQuayVe';
-    b.textContent=trongKhung?'← Quay lại':'← Quay về Dashboard';
-    b.style.cssText='position:fixed;left:14px;bottom:14px;z-index:2147483000;font:600 13px/1 "Be Vietnam Pro","Segoe UI",Arial,sans-serif;padding:10px 16px;border:0;border-radius:999px;background:#0F3D7A;color:#fff;cursor:pointer;box-shadow:0 4px 14px rgba(15,61,122,.35)';
+    /* thanh mong o DAU trang (khong noi de len noi dung) */
+    var bar=document.createElement('div');bar.id='nutQuayVe';
+    bar.style.cssText='background:#0F3D7A;padding:6px 12px;font:600 13px/1.2 "Be Vietnam Pro","Segoe UI",Arial,sans-serif';
+    var b=document.createElement('button');b.type='button';
+    b.textContent=trongKhung?'\u2190 Quay l\u1EA1i':'\u2190 Quay v\u1EC1 Dashboard';
+    b.style.cssText='font:inherit;padding:5px 14px;border:1px solid rgba(255,255,255,.55);border-radius:999px;background:transparent;color:#fff;cursor:pointer';
     b.onclick=function(){if(refNoiBo&&history.length>1){history.back();}else{location.href='qc.html';}};
+    bar.appendChild(b);bar.click=function(){b.click();};
     var st=document.createElement('style');st.textContent='@media print{#nutQuayVe{display:none!important}}';
-    document.head.appendChild(st);document.body.appendChild(b);}
+    document.head.appendChild(st);document.body.insertBefore(bar,document.body.firstChild);}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',nut);else nut();
 })();
