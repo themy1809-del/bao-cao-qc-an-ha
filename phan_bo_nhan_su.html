@@ -219,6 +219,13 @@ body.cu .qt{display:none!important}
 .vmadd{font-size:10.5px!important;padding:2px 8px!important}
 @media print{.vmi.rong{display:none}.vmt img{height:135px;max-width:230px}}
 @media print{#xhBox.trong{display:none}.vmg.empty{display:none!important}}
+.vr{display:grid;grid-template-columns:84px 1fr;gap:10px;padding:4px 0;border-top:1px dotted #D5D9DF;font-size:11px;line-height:1.5}
+.vr>span{font-weight:700;font-size:10.5px;color:#3D5A80;padding-top:1px}
+.vd .vt{margin-bottom:4px}
+.vdE{white-space:pre-line;border:none!important;background:none!important;padding:0!important;min-height:0!important}
+.vdE:focus{outline:1px dashed #9AA7B8;outline-offset:2px}
+/* khi in: bo ghi chu cach tinh, nguon, canh bao ky thuat — chi giu noi dung bao cao */
+@media print{.chu:not(.giu),.warn,#banNote,.src,#khNote,#pbNote,#scNote,#toNote,#cdNote,div.muted[style*="font-size:10.5px"],#nmNote{display:none!important}}
 </style>
 <style>
 .nm{font:inherit;font-size:11px;width:54px;text-align:right;padding:2px 4px;border:1px solid #B8C2CE}
@@ -563,7 +570,7 @@ function renderGY(){GYL=[];var box=$('goiY');if(!box)return;
           if(!ds.length||sh<5)continue;var b=ds[0];GYL.push({key:o.r.ma+'|'+o.r.x+'|'+k,k:k,p:o.r.p,x:o.r.x,t:sh,tu:TEN2[a],den:TEN2[b],pa:LD[a]/nm*100,pa2:(LD[a]-sh)/nm*100,pb:LD[b]/nm*100,pb2:(LD[b]+sh)/nm*100,ns:o.ns.map(function(n){return chuan(n)===a?TEN2[b]:n;})});
           LD[a]-=sh;LD[b]+=sh;o.ns=o.ns.map(function(n){return chuan(n)===a?TEN2[b]:n;});xong=true;}}
       if(!xong)break;}});
-  if(!GYL.length){box.innerHTML=ROWS.length?'<div class="chu">Không có phương án chuyển nào trong cùng xưởng giúp giảm quá tải mà không làm người nhận vượt 110% định mức. Muốn giảm tiếp phải điều người từ xưởng khác hoặc bổ sung người.</div>':'';return;}
+  if(!GYL.length){box.innerHTML=ROWS.length?'<div class="chu giu">Không có phương án chuyển nào trong cùng xưởng giúp giảm quá tải mà không làm người nhận vượt 110% định mức. Muốn giảm tiếp phải điều người từ xưởng khác hoặc bổ sung người.</div>':'';return;}
   box.innerHTML='<div class="gyH"><b>'+GYL.length+' dự án đề xuất đổi QC phụ trách trong nội bộ xưởng</b><button class="btn sm pri noprint" onclick="apGY(-1)">Áp dụng tất cả</button></div>'+GYL.map(function(g,i){return '<div class="gy1"><span class="gt t'+g.k+'">'+NHAN[g.k]+'</span><span class="gp"><b>'+esc(shortP(g.p,30))+'</b> · '+g.x+' · '+f0(g.t)+' t</span><span class="gm">'+esc(g.tu)+' <em class="thieu">'+Math.round(g.pa)+'% → '+Math.round(g.pa2)+'%</em> &nbsp;➜&nbsp; '+esc(g.den)+' <em>'+Math.round(g.pb)+'% → '+Math.round(g.pb2)+'%</em></span><button class="btn sm noprint" onclick="apGY('+i+')">Áp dụng</button></div>';}).join('')+'<div class="chu">Các phương án tính nối tiếp nhau, áp dụng theo thứ tự từ trên xuống. QC nhận thêm không vượt 110% định mức.</div>';}
 function apGY(i){var L=i<0?GYL.slice():GYL.slice(0,i+1);if(i>=0&&i>0&&!confirm('Bước này tính sau '+i+' bước phía trên. Áp dụng luôn cả các bước trước nó?'))return;L.forEach(function(g){DR.qc[g.key]=g.ns.join(', ');});saveDraft();veLai();$('note').textContent='Đã áp dụng '+L.length+' bước chuyển và lưu nháp';}
 /* muc 1: viec can lanh dao quyet dinh — tu so lieu, toi da 3 viec */
@@ -574,7 +581,7 @@ function veQD(){var TT=window.__TT,box=$('quyetDinh');if(!box||!TT)return;if(!RO
       (function(){var kh=0,nt=0;XSX.forEach(function(x){kh+=(window.__KX[x]||0);});Object.keys(R.Q).forEach(function(q){nt+=R.Q[q][k]||0;});return 'Kế hoạch gia công phân bổ tháng này '+f0(kh)+' t, trong khi kỳ trước cả team nghiệm thu được '+f0(nt)+' t'+(nt>0&&kh>nt*1.1?', tức tăng '+Math.round((kh/nt-1)*100)+'% mà số QC không đổi.':'.');})()]);});
   KS().forEach(function(k){var o=TT.tr[k];if(!o)return;L.push(['v','Phân công QC '+TM[k].ten+' cho '+o.n+' dự án chưa có người phụ trách',f0(o.t)+' t kế hoạch tại '+Object.keys(o.x).sort().join(', ')+' chưa được phân công.',(function(){var k0=Object.keys(o.x).sort().filter(function(x){return !((TT.LX||{})[k+'|'+x]||[0])[0];});return k0.length?'Xưởng '+k0.join(', ')+' hiện không có QC '+TM[k].ten+' nào đứng xưởng.':'Dự án mới, kỳ trước chưa có lượt nghiệm thu nên chưa có người để gợi ý.';})()]);});
   if(GYL.length)L.push(['k','Điều chỉnh phân công '+GYL.length+' dự án trong nội bộ xưởng để giảm tải',TT.qua.length+' QC đang phụ trách trên 130% định mức. Chi tiết tại mục 5.','Phân công đang tập trung vào QC ký nghiệm thu nhiều nhất kỳ trước, trong khi cùng xưởng còn QC dưới định mức.']);
-  window.__QD=L;box.innerHTML=L.length?L.map(function(a,i){return '<div class="qd '+a[0]+'"><b class="so">'+(i+1)+'</b><div><div class="vt">'+a[1]+'</div><div class="cc">'+a[2]+'</div>'+(a[3]?'<div class="cc"><b style="color:#3D5A80">Nguyên nhân:</b> '+a[3]+'</div>':'')+'</div></div>';}).join(''):'<div class="chu">Nhân sự đủ theo định mức, toàn bộ dự án đã có QC phụ trách. Không có đề xuất.</div>';}
+  window.__QD=L;box.innerHTML=L.length?L.map(function(a,i){return '<div class="qd '+a[0]+'"><b class="so">'+(i+1)+'</b><div><div class="vt">'+a[1]+'</div><div class="cc">'+a[2]+'</div>'+(a[3]?'<div class="cc"><b style="color:#3D5A80">Nguyên nhân:</b> '+a[3]+'</div>':'')+'</div></div>';}).join(''):'<div class="chu giu">Nhân sự đủ theo định mức, toàn bộ dự án đã có QC phụ trách. Không có đề xuất.</div>';}
 /* muc 1: co so phan bo — san luong gia cong xuong duoc phan bo, kem so QC co / can theo dinh muc */
 function renderCD(){var ks=KS(),C={};NS.forEach(function(p){if(p.vang)return;var k=p.team+'|'+p.x0;C[k]=(C[k]||0)+(p.kiem?0.5:1);});
   var mx=1,T={kh:0,n:0,w:0,co:ks.map(function(){return 0;}),can:ks.map(function(){return 0;})};XSX.forEach(function(x){mx=Math.max(mx,window.__KX[x]||0);});

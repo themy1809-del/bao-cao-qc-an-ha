@@ -237,6 +237,8 @@ body.cu .qt{display:none!important}
 .vd .vt{margin-bottom:4px}
 .vdE{white-space:pre-line;border:none!important;background:none!important;padding:0!important;min-height:0!important}
 .vdE:focus{outline:1px dashed #9AA7B8;outline-offset:2px}
+/* khi in: bo ghi chu cach tinh, nguon, canh bao ky thuat — chi giu noi dung bao cao */
+@media print{.chu:not(.giu),.warn,#banNote,.src,#khNote,#pbNote,#scNote,#toNote,#cdNote,div.muted[style*="font-size:10.5px"],#nmNote{display:none!important}}
 </style>
 </head>
 <body>
@@ -516,8 +518,8 @@ function ptVM(){var box=$('ptVM');if(!box)return;var L=getVM().filter(function(o
   box.innerHTML='<div id="diemChinh" style="margin:0 0 6px"><div class="tt"><div class="so '+(mo?'v':'t')+'">'+L.length+' vướng mắc</div><div class="cau">'+st.x+' đã xong · '+st.d+' đang xử lý · '+st.m+' mới</div><div class="ct2">'+(mo?mo+' nội dung chưa hoàn thành, tiếp tục theo dõi sang kỳ sau.':'Toàn bộ đã xử lý xong trong kỳ.')+'</div></div>'
    +'<div class="tt"><div class="so" style="font-size:19px;line-height:1.25">'+esc(ks[0])+'</div><div class="cau">là nhóm nguyên nhân nhiều nhất ('+kw[ks[0]]+'/'+L.length+')</div><div class="ct2">'+ks.slice(1,5).map(function(k){return esc(k)+' '+kw[k];}).join(' · ')+'</div></div>'
    +'<div class="tt"><div class="so '+(thieu?'x':'t')+'">'+(thieu?thieu+' dòng thiếu':'Đủ thông tin')+'</div><div class="cau">'+(thieu?'nguyên nhân, giải pháp hoặc người phụ trách':'mọi vướng mắc đã có nguyên nhân, giải pháp, người phụ trách')+'</div><div class="ct2">'+(thieu?'Chưa ghi nguyên nhân '+thN+' · chưa có giải pháp '+thG+' · chưa có người phụ trách '+thP+'.':'')+'</div></div></div>'
-   +(lk.length?'<div class="chu"><b>Lặp lại:</b> '+lk.slice(0,4).map(function(k){return esc(shortN0(k)||k)+' '+lap[k].n+' lần'+(lap[k].mo?' ('+lap[k].mo+' chưa xong)':'');}).join(' · ')+'. Các nội dung lặp lại cần xử lý nguyên nhân gốc.</div>':'')
-   +(dc.length?'<div class="chu"><b>Trùng với số liệu:</b> '+dc.slice(0,3).map(function(a){return a[1];}).join(' · ')+'.</div>':'')
+   +(lk.length?'<div class="chu giu"><b>Lặp lại:</b> '+lk.slice(0,4).map(function(k){return esc(shortN0(k)||k)+' '+lap[k].n+' lần'+(lap[k].mo?' ('+lap[k].mo+' chưa xong)':'');}).join(' · ')+'. Các nội dung lặp lại cần xử lý nguyên nhân gốc.</div>':'')
+   +(dc.length?'<div class="chu giu"><b>Trùng với số liệu:</b> '+dc.slice(0,3).map(function(a){return a[1];}).join(' · ')+'.</div>':'')
    +'<div class="chu noprint">Phần này tự tính lại mỗi khi thêm, sửa vướng mắc. Nhóm nguyên nhân xếp theo từ khoá trong nội dung và nguyên nhân đã gõ.</div>';}
 function barCol(id,re,cls){var t=$(id);if(!t)return;var idx=-1,cells=[],mx=0;
   function xa(){cells.forEach(function(a){a[0].className+=' gq';a[0].style.textAlign='right';a[0].innerHTML='<span class="gb '+(cls||'k')+'" style="width:34px"><i style="width:'+Math.max(3,a[1]/mx*100)+'%"></i></span>'+a[0].innerHTML;});cells=[];mx=0;}
