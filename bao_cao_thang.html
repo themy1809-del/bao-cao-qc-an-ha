@@ -96,7 +96,8 @@ table.xh select{font:inherit;font-size:11px;padding:3px;border:1px solid #cbd5e1
   .im .del,.vm .x{display:none}
   .k,.box,table,.im,tr{page-break-inside:avoid}
   h2{page-break-after:avoid}
-  .chart{height:200px}
+  .chart{height:230px}
+  .box{overflow:hidden}
 }
 
 /* ===== 02/12 thiet ke lai: xanh thep + do thuong hieu chi lam diem nhan ===== */
@@ -182,6 +183,8 @@ table.grp tr.tot td.ck{background:#FBF8F1!important}table.grp tr.tot td.cx{backg
 td:first-child,th:first-child{overflow-wrap:normal}
 #tKHp td:first-child{white-space:nowrap;width:22px}
 .two{align-items:start}
+.box{margin-bottom:6px}
+@media print{h3{break-after:avoid;page-break-after:avoid}.kpis{break-inside:avoid}}
 </style>
 </head>
 <body>
