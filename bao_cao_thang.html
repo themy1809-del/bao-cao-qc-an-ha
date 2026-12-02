@@ -8,6 +8,7 @@
 <script src="lib/echarts.min.js"></script>
 <script src="qcdata.js"></script>
 <script src="ncr_data.js"></script>
+<script src="ncr_snapshot.js"></script>
 <script src="khsx_data.js"></script>
 <style>
 :root{--brand:#C3170F;--ink:#1f2937;--mut:#6b7280;--line:#e5e7eb;--bg:#f3f4f6;--f:#2563EB;--w:#D97706;--p:#15803D;--fd:#0F766E;--bad:#B91C1C;--ok:#15803D}
@@ -225,7 +226,9 @@ function defaultYM(){var t=new Date();var y=t.getFullYear(),m=t.getMonth()+1;if(
 
 /* ===================== NCR LIVE ===================== */
 function parseCSV(t){var rows=[],row=[],cur='',q=false;for(var i=0;i<t.length;i++){var ch=t[i];if(q){if(ch==='"'){if(t[i+1]==='"'){cur+='"';i++;}else q=false;}else cur+=ch;}else{if(ch==='"')q=true;else if(ch===','){row.push(cur);cur='';}else if(ch==='\n'||ch==='\r'){if(ch==='\r'&&t[i+1]==='\n')i++;row.push(cur);cur='';rows.push(row);row=[];}else cur+=ch;}}if(cur!==''||row.length){row.push(cur);rows.push(row);}return rows;}
+var NCR_SNAP='';
 function ncrFallback(){
+  var SN=window.NCR_SNAPSHOT;if(SN&&SN.rows&&SN.rows.length){NCR_SNAP=SN.updated;return SN.rows;}
   var N=window.NCRDATA;if(!N||!N.rows)return [];
   return N.rows.map(function(r){return {no:'',nguoi:'',proj:r[0],x:r[1],d:r[2],kg:+r[3]||0,code:String(r[4]||'').toUpperCase(),nn:String(r[5]||'').toUpperCase(),st:String(r[6]||'').toUpperCase(),close:'',mota:'',dv:'',img:''};});
 }
@@ -247,7 +250,7 @@ function loadNCR(force){
     $('note').textContent='Sổ NCR: '+out.length+' phiếu · '+new Date().toLocaleTimeString('vi-VN');
     renderAll();
   }).catch(function(e){
-    NCR=ncrFallback();NCR_SRC='ncr_data.js (bản tĩnh — KHÔNG có người lập)';
+    NCR=ncrFallback();if(NCR_SNAP){NCR_SRC='Sổ NCR — bản chụp ngày '+NCR_SNAP+' ('+NCR.length+' phiếu)';$('warnNcr').style.display='';$('warnNcr2').style.display='';$('warnNcr2').innerHTML=$('warnNcr').innerHTML='Đang dùng <b>bản chụp sổ NCR ngày '+NCR_SNAP+'</b> (sổ chưa bật chia sẻ công khai nên không đọc live). Phiếu lập sau ngày này chưa có.';$('note').textContent='NCR: bản chụp '+NCR_SNAP;renderAll();return;}NCR_SRC='ncr_data.js (bản tĩnh — KHÔNG có người lập)';
     $('warnNcr').style.display='';$('warnNcr2').style.display='';$('warnNcr2').innerHTML=$('warnNcr').innerHTML='⚠ Không tải được sổ NCR live ('+esc(e.message)+'). Đang dùng bản tĩnh cũ, thiếu "Người lập NCR" và phiếu mới. Kiểm tra: sổ NCR đã bật <b>"Bất kỳ ai có đường liên kết — Người xem"</b> chưa, hoặc máy có internet không.';
     $('note').textContent='NCR: dùng bản tĩnh';
     renderAll();

@@ -6,7 +6,7 @@
 <title>QC An Hạ — Điều hành</title>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script src="lib/echarts.min.js"></script>
-<script>/* chong cache du lieu: doi moi 5 phut */(function(){var v=Math.floor(Date.now()/3e5);["qcdata.js","ncr_data.js","khsx_data.js"].forEach(function(f){document.write('<script src="'+f+'?v='+v+'"><\/script>');});})();</script>
+<script>/* chong cache du lieu: doi moi 5 phut */(function(){var v=Math.floor(Date.now()/3e5);["qcdata.js","ncr_data.js","ncr_snapshot.js","khsx_data.js"].forEach(function(f){document.write('<script src="'+f+'?v='+v+'"><\/script>');});})();</script>
 <style>
 :root{--brand:#C3170F;--ink:#1B2A41;--ink2:#4A5568;--mut:#7B8794;--line:#DDE2E8;--bg:#F3F5F7;--card:#fff;--f:#2563EB;--w:#D97706;--p:#15803D;--fd:#0F766E;--bad:#B91C1C;--warn:#B45309;--ok:#15803D;--ncr:#6D28D9}
 *{box-sizing:border-box}
@@ -254,7 +254,8 @@ function ncrOpen(){return (NCR||[]).filter(function(o){return isOpen(o)&&(!TEAM|
 
 /* ================= NCR LIVE ================= */
 function parseCSV(t){var rows=[],row=[],cur='',q=false;for(var i=0;i<t.length;i++){var ch=t[i];if(q){if(ch==='"'){if(t[i+1]==='"'){cur+='"';i++;}else q=false;}else cur+=ch;}else{if(ch==='"')q=true;else if(ch===','){row.push(cur);cur='';}else if(ch==='\n'||ch==='\r'){if(ch==='\r'&&t[i+1]==='\n')i++;row.push(cur);cur='';rows.push(row);row=[];}else cur+=ch;}}if(cur!==''||row.length){row.push(cur);rows.push(row);}return rows;}
-function ncrFallback(){var N=window.NCRDATA;if(!N||!N.rows)return [];return N.rows.map(function(r){return {no:'',nguoi:'',proj:r[0],x:r[1],d:r[2],kg:+r[3]||0,code:String(r[4]||'').toUpperCase(),nn:String(r[5]||'').toUpperCase(),st:String(r[6]||'').toUpperCase(),ma:'',dv:'',mota:''};});}
+var NCR_SNAP='';
+function ncrFallback(){var SN=window.NCR_SNAPSHOT;if(SN&&SN.rows&&SN.rows.length){NCR_SNAP=SN.updated;return SN.rows;}var N=window.NCRDATA;if(!N||!N.rows)return [];return N.rows.map(function(r){return {no:'',nguoi:'',proj:r[0],x:r[1],d:r[2],kg:+r[3]||0,code:String(r[4]||'').toUpperCase(),nn:String(r[5]||'').toUpperCase(),st:String(r[6]||'').toUpperCase(),ma:'',dv:'',mota:''};});}
 function loadNCR(){
   var U='https://docs.google.com/spreadsheets/d/'+NCR_SHEET_ID+'/gviz/tq?tqx=out:csv&gid='+NCR_GID;
   fetch(U,{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.text();}).then(function(t){
@@ -265,7 +266,7 @@ function loadNCR(){
     var out=[];for(var i2=hi+1;i2<rs.length;i2++){var r=rs[i2];var d=iso(c.d>=0?r[c.d]:'');if(!d)continue;var mm=String(c.m>=0?r[c.m]:'').trim().split(/\s*\|\s*/);
       out.push({ma:String(c.ma>=0?r[c.ma]:'').trim().toUpperCase(),no:String(r[c.no]||'').trim(),nguoi:String(r[c.ng]||'').trim(),proj:String(r[c.pj]||'').trim(),x:String(r[c.x]||'').trim().toUpperCase(),d:d,kg:+String(r[c.kg]||'').replace(/[^\d.\-]/g,'')||0,code:(mm[0]||'').toUpperCase(),nn:(mm[1]||'').toUpperCase(),st:String(r[c.st]||'').trim().toUpperCase(),dv:String(r[c.dv]||'').trim(),mota:String(r[c.mo]||'').trim()});}
     NCR=out;NCR_SRC='Sổ NCR nội bộ live · '+out.length+' phiếu';$('ncrWarn').style.display='none';render();
-  }).catch(function(e){NCR=ncrFallback();NCR_SRC='NCR bản tĩnh (không tải được sổ live: '+e.message+')';$('ncrWarn').style.display='';$('ncrWarn').textContent='Không tải được sổ NCR live ('+e.message+'). Đang dùng bản tĩnh cũ — thiếu phiếu mới và người lập. Kiểm tra sổ NCR đã bật "Bất kỳ ai có đường liên kết — Người xem".';render();});
+  }).catch(function(e){NCR=ncrFallback();if(NCR_SNAP){NCR_SRC='Sổ NCR — bản chụp ngày '+NCR_SNAP+' · '+NCR.length+' phiếu';$('ncrWarn').style.display='';$('ncrWarn').textContent='Đang dùng bản chụp sổ NCR ngày '+NCR_SNAP+' (sổ chưa bật chia sẻ công khai nên không đọc live được). Phiếu lập sau ngày này chưa có.';render();return;}NCR_SRC='NCR bản tĩnh (không tải được sổ live: '+e.message+')';$('ncrWarn').style.display='';$('ncrWarn').textContent='Không tải được sổ NCR live ('+e.message+'). Đang dùng bản tĩnh cũ — thiếu phiếu mới và người lập. Kiểm tra sổ NCR đã bật "Bất kỳ ai có đường liên kết — Người xem".';render();});
 }
 
 /* ================= RENDER ================= */
