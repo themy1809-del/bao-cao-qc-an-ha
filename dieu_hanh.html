@@ -603,7 +603,16 @@ function renderQC(S,g,P,T){
   $('tQ').innerHTML=h||'<tr><td class="empty">Không có dữ liệu</td></tr>';
 }
 /* ---- 5 ---- */
-function renderBC(){var K=window.KHSX;$('srcPanel').innerHTML='<table><tr><td><b>SPM (qcdata.js)</b></td><td>cập nhật '+esc(D.updated||'—')+' · '+f0(D.rows.length)+' dòng · '+D.P.length+' dự án · '+D.Q.length+' QC</td></tr><tr><td><b>Sổ NCR</b></td><td>'+esc(NCR_SRC||'đang tải')+'</td></tr><tr><td><b>KHSX</b></td><td>'+(K?'file '+esc(K.src)+' · dựng '+esc(K.built):'không có')+'</td></tr></table>';}
+function renderBC(){renderSrc();}
+function renderSrc(){var el=$('srcPanel');if(!el)return;var R=[],TT={ok:'<span style="color:#1B7F5A;font-weight:700">đã đọc</span>',loi:'<span style="color:#B42318;font-weight:700">chưa đọc được</span>',dang:'<span style="color:#8A6D1B;font-weight:700">đang đọc</span>',chua:'<span style="color:#8A94A3;font-weight:700">chưa có</span>'};
+  function a(ten,dung,ghi,tt){R.push('<tr><td><b>'+ten+'</b></td><td>'+dung+'</td><td>'+(tt?TT[tt]+' · ':'')+ghi+'</td></tr>');}
+  a('SPM (qcdata.js)','Sản lượng, nghiệm thu, FPY, QC viên','cập nhật '+esc(D.updated||'—')+' · '+f0(D.rows.length)+' dòng · '+D.P.length+' dự án · '+D.Q.length+' QC');
+  a('Sổ NCR nội bộ','NCR mở, quá hạn, theo dự án',esc(NCR_SRC||'đang tải'),/live/.test(NCR_SRC||'')?'ok':(NCR_SRC?'':'dang'));
+  var K=window.KHPB;a('Kế hoạch gia công tháng (kh_pb.js)','KHGC, tồn, phân bổ mới theo dự án và xưởng',K&&K.rows?(esc(K.src||'')+' · tháng '+esc(K.ym||'')+' · '+K.rows.length+' dự án · chụp '+esc(K.built||'—')):'không có',K&&K.rows?'':'chua');
+  a('Sheet KHSX nhà máy (Tổng hợp báo cáo DDC An Hạ)','Đã sản xuất trong tháng khi SPM chưa có số',(DDC.tt==='ok'?('lũy kế đọc lúc '+esc(DDC.luc)):'')+(window.DDC_BASE?((DDC.tt==='ok'?' · ':'')+'mốc đầu tháng chụp '+vnd(DDC_BASE.ngay)):' chưa có mốc đầu tháng'),DDC.tt==='ok'?'ok':(DDC.tt==='loi'?'loi':'dang'));
+  try{if(window.PBCHUAN&&PBCHUAN.nguon)PBCHUAN.nguon().forEach(function(o){a(esc(o.ten),'Phân bổ nhân sự, Báo cáo tháng: dự án theo tổ, sơ chế',esc(o.ghi||''),o.tt);});}catch(e){}
+  el.innerHTML='<table><tr><th style="text-align:left">Nguồn</th><th style="text-align:left">Dùng cho</th><th style="text-align:left">Tình trạng</th></tr>'+R.join('')+'</table>';}
+setInterval(function(){try{renderSrc();}catch(e){}},5000);
 
 /* ================= DIEU KHIEN ================= */
 function go(k){CUR=k;VIEWS.forEach(function(v){$('v_'+v[0]).classList.toggle('on',v[0]===k);});document.querySelectorAll('#nav button').forEach(function(b){b.classList.toggle('on',b.dataset.k===k);});for(var c in CH){try{CH[c].resize();}catch(e){}}window.scrollTo(0,0);try{history.replaceState(null,'','#'+k);}catch(e){}}
