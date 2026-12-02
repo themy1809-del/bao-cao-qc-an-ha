@@ -738,7 +738,14 @@ try{if(typeof renderAll==='function')renderAll();else if(typeof renderNCR==='fun
   </section>
 
   <!-- 10 KHSX -->
-  <section id="v_kh" class="view">
+  <section id="v_kh" class="view khMoi">
+    <!-- 02/12/2026: tab KHSX ban moi = dieu_hanh.html?chi=kh (dai so chinh, the tung xuong, bang du an, bang to). Ban chi tiet cu van con, bam nut de mo. -->
+    <div id="khMoiBox">
+      <div id="khMoiBar"><span id="khMoiTtl">Bản gọn: kế hoạch, đã sản xuất, còn lại theo xưởng, dự án và tổ</span>
+        <button type="button" id="khMoiBtn" onclick="khDoiBan()">Xem bản chi tiết cũ</button>
+        <a href="dieu_hanh.html?chi=kh" target="_blank" rel="noopener">Mở riêng một trang</a></div>
+      <iframe id="khMoiFr" title="Kế hoạch sản xuất" data-src="dieu_hanh.html?chi=kh" style="width:100%;border:0;height:1200px;display:block"></iframe>
+    </div>
 
     <div class="card" style="padding:11px 14px">
       <div id="khSubBar"></div>
@@ -6991,6 +6998,21 @@ chay();if(window.MutationObserver){var k=0;new MutationObserver(function(){clear
   var bar=document.createElement('div');bar.id='khGonBar';bar.innerHTML='<button type="button" data-a="mo">Mở tất cả khối</button><button type="button" data-a="dong">Thu gọn tất cả</button>';
   bar.addEventListener('click',function(e){var a=e.target&&e.target.getAttribute('data-a');if(!a)return;ALL.forEach(function(x){var d=a==='dong';x[0].classList.toggle('dong',d);st[x[1]]=d;if(!d)veLai(x[0]);});luu();});
   var first=V.querySelector('.card');if(first&&first.parentNode)first.parentNode.insertBefore(bar,first.nextSibling);
+})();
+</script>
+<style id="khMoiCss">
+#v_kh.khMoi>*:not(#khMoiBox){display:none!important}
+#v_kh:not(.khMoi) #khMoiFr{display:none!important}
+#khMoiBar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 8px;font-size:12px;color:var(--mut)}
+#khMoiBar #khMoiTtl{margin-right:auto}
+#khMoiBar button,#khMoiBar a{font:inherit;font-size:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:6px;padding:4px 10px;cursor:pointer;text-decoration:none}
+</style>
+<script>
+(function(){var V=document.getElementById('v_kh'),F=document.getElementById('khMoiFr');if(!V||!F)return;
+  function cao(){try{var d=F.contentDocument;if(!d||!d.body)return;var h=Math.max(d.body.scrollHeight,d.documentElement.scrollHeight);if(h>200&&Math.abs(h-F.offsetHeight)>12)F.style.height=(h+16)+'px';}catch(e){}}
+  setInterval(function(){if(!V.offsetParent)return;if(V.classList.contains('khMoi')){if(!F.getAttribute('src'))F.setAttribute('src',F.getAttribute('data-src'));cao();}},700);
+  window.khDoiBan=function(){var moi=!V.classList.contains('khMoi');V.classList.toggle('khMoi',moi);document.getElementById('khMoiBtn').textContent=moi?'Xem bản chi tiết cũ':'Về bản gọn';document.getElementById('khMoiTtl').textContent=moi?'Bản gọn: kế hoạch, đã sản xuất, còn lại theo xưởng, dự án và tổ':'Bản chi tiết cũ (6 tab con)';
+    if(!moi)setTimeout(function(){V.querySelectorAll('.ch').forEach(function(el){try{var i=window.echarts&&echarts.getInstanceByDom(el);if(i)i.resize();}catch(e){}});try{window.dispatchEvent(new Event('resize'));}catch(e){}},60);};
 })();
 </script>
 </body></html>

@@ -95,6 +95,21 @@ tr.click{cursor:pointer}tr.click:hover td{background:#F8FAFB}
 table.gon th,table.gon td{padding:5px 8px;white-space:nowrap}
 table.gon td.pjn{max-width:300px;overflow:hidden;text-overflow:ellipsis}
 table.gon td.sm{font-size:11.5px;white-space:normal;max-width:190px}
+/* KHSX: the xuong bam de loc */
+#khCards{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:14px}
+.khc{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;text-align:left;font:inherit;color:inherit}
+.khc.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.khc .x{font-weight:800;font-size:15px;display:flex;justify-content:space-between;align-items:baseline}
+.khc .x small{font-weight:500;font-size:11px;color:var(--mut)}
+.khc .kv{display:grid;grid-template-columns:1fr auto;gap:2px 8px;font-size:12px;margin-top:6px}
+.khc .kv b{text-align:right}.khc .kv .cl b{font-size:15px}
+.khc .br{height:6px;background:#E9EDF2;border-radius:99px;margin-top:8px;overflow:hidden}.khc .br i{display:block;height:100%;background:#1B2A41}
+.khc .ft{font-size:11px;color:var(--mut);margin-top:6px}
+@media(max-width:980px){#khCards{grid-template-columns:repeat(2,1fr)}}
+#khToBox h4{margin:16px 0 6px;font-size:13px}
+/* che do chi xem KHSX (nhung trong tab KHSX cua dashboard): dieu_hanh.html?chi=kh */
+body.chiKH .top{display:none}body.chiKH .view{display:none!important}body.chiKH #v_nt{display:block!important}
+body.chiKH #v_nt>*:not(#khBox){display:none!important}body.chiKH{background:transparent}body.chiKH main,body.chiKH .wrap{padding-top:6px}
 </style>
 </head>
 <body>
@@ -138,9 +153,10 @@ table.gon td.sm{font-size:11.5px;white-space:normal;max-width:190px}
   <div id="khBox">
   <h2 id="khTtl">Kế hoạch gia công phân bổ</h2>
   <div class="strip" id="stripKH"></div>
-  <div class="grid g23" style="margin-top:14px">
-    <div class="panel"><h3>Theo xưởng — kế hoạch so thực hiện (Fitup, SPM)</h3><div class="chart" id="cKH" style="height:230px"></div><table id="tKHx"></table></div>
-    <div class="panel"><h3 style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">Theo dự án <span class="seg" id="khSeg"></span> <span class="muted" style="font-weight:500" id="khSub"></span></h3><div class="tw"><table id="tKHp"></table></div><div class="muted" id="khFoot" style="font-size:11.5px;margin-top:6px"></div></div>
+  <div id="khCards"></div>
+  <div class="grid" style="margin-top:14px;grid-template-columns:1fr">
+    <div class="panel" id="khLeft" style="display:none"><h3>Theo xưởng — kế hoạch so thực hiện (Fitup, SPM)</h3><div class="chart" id="cKH" style="height:230px"></div><table id="tKHx"></table></div>
+    <div class="panel"><h3 style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">Theo dự án <span class="seg" id="khSeg"></span> <span class="muted" style="font-weight:500" id="khSub"></span></h3><div class="tw"><table id="tKHp"></table></div><div class="muted" id="khFoot" style="font-size:11.5px;margin-top:6px"></div><div id="khToBox"></div></div>
   </div>
   </div>
 </section>
@@ -380,10 +396,6 @@ function renderKH(){var K=window.KHPB;if(!K||!K.rows||!K.rows.length){$('khBox')
   var T={ton:0,moi:0,kh:0,sx:0,nt:0};rows.forEach(function(r){for(var k in T)T[k]+=r[k];});
   var ld=latestDay()||'';var dEl=ld.slice(0,7)===K.ym?+ld.slice(8,10):(ld>b?dim:0);var pace=dEl/dim*100,done=pct(T.sx,T.kh);
   $('khTtl').innerHTML='Kế hoạch gia công tháng '+m+'/'+y+' — phân bổ &amp; tồn tháng '+pm+' <small>'+esc(K.src)+' · chụp '+esc(K.built)+'</small>';
-  $('stripKH').innerHTML=st('KHGC tháng '+m,f0(T.kh),'t',rows.length+' dự án'+(XF?' · '+XF:' · 5 xưởng'),null,'#1B2A41',null,null)
-   +st('Tồn tháng '+pm+' chuyển sang',f0(T.ton),'t',fp(pct(T.ton,T.kh),0)+' kế hoạch tháng là hàng rớt tháng trước',pct(T.ton,T.kh),'#B45309',null,pct(T.ton,T.kh)>35?'no':'wn')
-   +st('Phân bổ mới tháng '+m,f0(T.moi),'t',fp(pct(T.moi,T.kh),0)+' kế hoạch',pct(T.moi,T.kh),'#2563EB',null,null)
-   +st('Đã gia công (Fitup, SPM)',f0(T.sx),'t','đã NT Fitup '+f0(T.nt)+' t · dữ liệu tới '+(ld?vnd(ld):'—'),done,'#15803D',dEl?('tiến độ '+fp(done,0)+' / thời gian '+fp(pace,0)):'chưa có dữ liệu tháng '+m,!dEl?'nt':(done>=pace-5?'ok':done>=pace-15?'wn':'no'));
   var kx={};xs.forEach(function(x){kx[x]=0;});K.rows.forEach(function(o){xs.forEach(function(x){kx[x]+=o.x[x]||0;});});
   chart('cKH',{tooltip:{trigger:'axis'},legend:LEG,grid:GRID,xAxis:{type:'category',data:xs},yAxis:{type:'value'},series:[{name:'KHGC phân bổ',type:'bar',color:'#C9D1DA',data:xs.map(function(x){return kx[x];}),label:{show:true,position:'top',fontSize:10}},{name:'Đã gia công Fitup',type:'bar',color:'#1B2A41',data:xs.map(function(x){return S2.byX[x]?+S2.byX[x].sx[0].toFixed(0):0;})},{name:'Đã NT Fitup',type:'bar',color:'#2563EB',data:xs.map(function(x){return S2.byX[x]?+S2.byX[x].f.toFixed(0):0;})}]});
   var SP=null;if(!dEl){var _pa=K.prev+'-01',_pb=K.prev+'-'+pad(new Date(+K.prev.slice(0,4),+K.prev.slice(5,7),0).getDate());SP=calc(_pa,_pb,{xf:XF});}
@@ -391,6 +403,15 @@ function renderKH(){var K=window.KHPB;if(!K||!K.rows||!K.rows.length){$('khBox')
   var dx={};xs.forEach(function(x){var o=S2.byX[x];dx[x]=dEl?(o?o.sx[0]:0):0;if(!dEl)K.rows.forEach(function(r){if(!(r.x[x]>0))return;var c=(r.p.match(/^[0-9A-Z][0-9A-Z.\-]{4,}/i)||[''])[0].toUpperCase(),k=ddcLay(c,x,K.ym);if(k&&k.moc)dx[x]+=k.sx;});});
   $('tKHx').innerHTML='<tr><th>Xưởng</th><th class="n">KHGC T'+m+'</th><th class="n">Đã SX T'+m+'</th><th class="n">Còn lại</th><th class="n">% KH</th>'+(SP?'<th class="n">SX T'+pm+'</th>':'<th class="n">Đã NT</th>')+'</tr>'+xs.map(function(x){var o=S2.byX[x],nt=o?o.f:0,q=SP&&SP.byX[x],psx=q?q.sx[0]:0;
     return '<tr><td><b>'+x+'</b></td><td class="n">'+f0(kx[x])+'</td><td class="n">'+f0(dx[x])+'</td><td class="n"><b>'+f0(Math.max(0,kx[x]-dx[x]))+'</b></td><td class="n">'+pill(pct(dx[x],kx[x]),Math.max(1,pace-5),Math.max(0,pace-15))+'</td><td class="n muted">'+f0(SP?psx:nt)+'</td></tr>';}).join('')+(SP?'<tr><td colspan="6" class="muted" style="font-size:11.5px;white-space:normal">SPM chưa có số tháng '+m+': Đã SX lấy theo sheet KHSX (chỉ các dự án sheet đang theo dõi). SX T'+pm+' = Fitup tháng trước theo SPM, để so sức làm của xưởng.</td></tr>':'');
+  /* the xuong + dai so chinh (sau khi co dx) */
+  var dAll=0,kAll=0;xs.forEach(function(x){dAll+=dx[x];kAll+=kx[x];});if(!XF)kAll=T.kh;var XSel=XF||KHX||'';
+  $('stripKH').innerHTML=st('Kế hoạch gia công tháng '+m,f0(kAll),'t',rows.length+' dự án'+(XF?' · '+XF:' · 5 xưởng'),null,'#1B2A41',null,null)
+   +st('Đã sản xuất tháng '+m,f0(dAll),'t',dEl?('theo SPM tới '+vnd(ld)):('theo sheet KHSX'+(window.DDC_BASE?' từ '+vnd(DDC_BASE.ngay):'')+(DDC.tt==='ok'?'':' · '+(DDC.tt==='loi'?'chưa đọc được sheet':'đang đọc…'))),pct(dAll,kAll),'#15803D',null,null)
+   +st('Còn lại phải làm',f0(Math.max(0,kAll-dAll)),'t',fp(pct(Math.max(0,kAll-dAll),kAll),0)+' kế hoạch tháng',pct(Math.max(0,kAll-dAll),kAll),'#1B2A41',null,null)
+   +st('Tồn tháng '+pm+' chuyển sang',f0(T.ton),'t',fp(pct(T.ton,T.kh),0)+' kế hoạch là hàng rớt tháng trước',pct(T.ton,T.kh),'#B45309',null,pct(T.ton,T.kh)>35?'no':'wn');
+  var PCc=window.PBCHUAN;
+  $('khCards').innerHTML=xs.map(function(x){var n=0;K.rows.forEach(function(r){if(r.x[x]>0)n++;});var q=SP&&SP.byX[x],psx=q?q.sx[0]:0,con=Math.max(0,kx[x]-dx[x]);var coTo=false;try{var PXx=PCc&&PCc.xuong(x,K.ym,'0000','9999');coTo=!!(PXx&&PXx.rows&&PXx.rows.length);}catch(e){}
+    return '<button type="button" class="khc'+(XSel===x?' on':'')+'" onclick="KHX=(KHX===\''+x+'\'?\'\':\''+x+'\');renderKH()"><div class="x">'+x+'<small>'+n+' dự án</small></div><div class="kv"><span>Kế hoạch</span><b>'+f0(kx[x])+' t</b><span>Đã SX tháng '+m+'</span><b>'+f0(dx[x])+' t</b><span class="cl">Còn lại</span><span class="cl"><b>'+f0(con)+' t</b></span></div><div class="br"><i style="width:'+Math.min(100,kx[x]>0?dx[x]/kx[x]*100:0)+'%"></i></div><div class="ft">'+(SP?'tháng '+pm+' làm '+f0(psx)+' t · ':'')+(coTo?'đã có phân bổ tổ':'chưa có phân bổ tổ')+'</div></button>';}).join('');
   /* bang theo du an: loc rieng theo xuong (KHX) — khong doi bo loc chung cua trang */
   var X2=XF||KHX||'',S3=(X2===XF)?S2:calc(a,b,{xf:X2}),cm3={};Object.keys(S3.byP).forEach(function(k){var c=(k.match(/^[0-9A-Z][0-9A-Z.\-]{4,}/i)||[''])[0].toUpperCase();if(c)cm3[c]=S3.byP[k];});
   var rows2=K.rows.map(function(o){var c=(o.p.match(/^[0-9A-Z][0-9A-Z.\-]{4,}/i)||[''])[0].toUpperCase(),po=cm3[c],kh=X2?(o.x[X2]||0):o.kh;return {p:o.p,c:c,ton:o.ton,moi:o.moi,khAll:o.kh,kh:kh,x:o.x,sx:po?po.sx[0]:0,nt:po?po.f:0};}).filter(function(r){return X2?r.kh>0:(r.kh>0||r.sx>0);}).filter(function(r){return !KHTON||r.ton>0.5;}).sort(function(a,b){return b.kh-a.kh;});
@@ -417,6 +438,11 @@ function renderKH(){var K=window.KHPB;if(!K||!K.rows||!K.rows.length){$('khBox')
       +(coTo?'<td class="sm">'+(to||'<span class="muted">chưa giao</span>')+'</td>':'')+'<td class="muted sm" style="white-space:nowrap">'+(XA.filter(function(x){return r.x[x]&&x!==X2;}).map(function(x){return x+' '+f0(r.x[x]);}).join(', ')||'—')+'</td><td class="n" style="color:'+(r.rw>0.5?'#B45309':'#B6BEC8')+'">'+f0(r.rw)+'</td></tr>';}).join('')
    +'<tr class="tot"><td>Tổng'+(X2?' '+X2:'')+(KHTON?' · có tồn':'')+'</td><td class="n">'+f0(T2.ton)+'</td><td class="n">'+f0(T2.moi)+'</td><td class="n">'+f0(T2.kh)+'</td><td class="n">'+f0(TD.dsx)+'</td><td class="n">'+f0(TD.con)+'</td><td class="n">'+fp(pct(TD.dsx,T2.kh),0)+'</td>'+(coTo?'<td></td>':'')+'<td></td><td class="n">'+f0(TD.w)+'</td></tr>';
   $('khFoot').innerHTML='Còn lại = KHGC − Đã SX tháng '+m+'. '+(coSo?'Đã SX lấy theo SPM (Fitup theo ngày gia công) tới '+vnd(ld)+'.':('SPM mới có số tới '+(ld?vnd(ld):'—')+', nên Đã SX lấy theo sheet KHSX của nhà máy (ráp hoàn thiện xong, tính từ mốc '+(window.DDC_BASE?vnd(DDC_BASE.ngay):'—')+'): '+(DDC.tt==='ok'?nK+'/'+rows2.length+' dự án có trong sheet (đánh dấu <sup>K</sup>), đọc lúc '+DDC.luc+'; dự án ghi "—" sheet KHSX chưa theo dõi.':(DDC.tt==='loi'?'<span style="color:#B42318">chưa đọc được sheet KHSX.</span>':'đang đọc sheet KHSX…'))))+(X2?' Tồn T'+pm+' và PB mới là số của cả dự án.':'')+' Chờ NT = Fitup đã gia công chưa nghiệm thu (SPM).';
+  /* bang to gia cong cua xuong dang chon */
+  var tb='';if(X2){if(toMap){var TOx={};rows2.forEach(function(r){(toMap[r.c]||[]).forEach(function(t){var g=TOx[t[0]]=TOx[t[0]]||{pb:0,pj:[]};g.pb+=t[1];g.pj.push([r.p.replace(/^\S+\s+/,'').replace(/^(DGRP|DG|D2|NS)\s+/i,'').replace(/^(TN|XK)\s+/i,''),t[1]]);});});var tk=Object.keys(TOx).sort(function(a,b){return TOx[b].pb-TOx[a].pb;}),tt=0;tk.forEach(function(k){tt+=TOx[k].pb;});
+      tb='<h4>Tổ gia công tại '+X2+' — xưởng giao tháng '+m+'</h4><div class="tw"><table class="gon"><tr><th>Tổ</th><th class="n">Được giao (t)</th><th class="n">Số dự án</th><th>Dự án và khối lượng</th></tr>'+tk.map(function(k){var g=TOx[k];g.pj.sort(function(a,b){return b[1]-a[1];});return '<tr><td><b>'+esc(k)+'</b></td><td class="n"><b>'+f0(g.pb)+'</b></td><td class="n">'+g.pj.length+'</td><td class="sm" style="max-width:none">'+g.pj.map(function(p){return esc(p[0].length>30?p[0].slice(0,29)+'…':p[0])+' '+f0(p[1]);}).join(' · ')+'</td></tr>';}).join('')+'<tr class="tot"><td>'+tk.length+' tổ</td><td class="n">'+f0(tt)+'</td><td></td><td class="muted" style="font-weight:400">KHGC nhà máy giao '+X2+': '+f0(T2.kh)+' t</td></tr></table></div>';}
+    else tb='<h4>Tổ gia công tại '+X2+'</h4><div class="muted" style="font-size:12px">'+(toTT==='chưa đọc được link'?'Chưa đọc được link phân bổ tổ của xưởng.':'Xưởng chưa có sheet phân bổ tổ tháng '+m+'. Khi có, dán link vào file LINK CHUNG (tab PHAN BO XUONG, dòng '+X2+') là bảng này tự hiện, không cần sửa trang.')+'</div>';}
+  $('khToBox').innerHTML=tb;
 }
 /* ---- 3 ---- */
 function renderCL(S,g,P,T){
@@ -483,6 +509,8 @@ window.addEventListener('resize',function(){for(var c in CH){try{CH[c].resize();
 if(window.PBCHUAN)try{PBCHUAN.load(function(){try{renderKH();}catch(e){}});}catch(e){}
 /* doc sheet KHSX de co san luong khi SPM chua cap nhat */
 try{ddcTai(function(){try{renderKH();}catch(e){}});}catch(e){}
+/* che do nhung trong tab KHSX cua dashboard */
+if(/[?&]chi=kh\b/.test(location.search)){document.body.classList.add('chiKH');try{go('nt');}catch(e){}}
 </script>
 </body>
 </html>
