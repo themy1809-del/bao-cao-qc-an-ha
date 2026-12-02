@@ -218,7 +218,7 @@ body.tt1 .ct{display:none!important}
   <button class="btn" onclick="exportDraft()">⬇ Xuất nháp (.json)</button>
   <label class="btn">⬆ Mở nháp<input type="file" accept=".json" style="display:none" onchange="importDraft(this.files[0])"></label>
   <button class="btn" onclick="if(confirm('Xoá toàn bộ nội dung gõ tay + hình của kỳ này?'))clearDraft()">Xoá nháp</button>
-  <label>Bản <select id="ban" onchange="setBan(this.value)"><option value="">Đầy đủ</option><option value="1">Tóm tắt cho lãnh đạo</option></select></label>
+  <label>Bản <select id="ban" onchange="setBan(this.value)"><option value="1">Tóm tắt (gửi lãnh đạo)</option><option value="">Đầy đủ kèm chi tiết</option></select></label>
   <button class="btn pri" onclick="exportPDF()">Xuất PDF</button>
   <a class="btn" href="nhat_ky.html">Nhật ký ngày</a>
   <a class="btn" href="phan_bo_nhan_su.html">Phân bổ nhân sự (05)</a>
@@ -446,8 +446,13 @@ var CH={};
 function chart(id,opt){var el=$(id);if(!el||!window.echarts)return;var c=CH[id]||(CH[id]=echarts.init(el,null,{renderer:'svg'}));c.setOption(opt,true);}
 function kc(l,v,s,c){var st=/^#b91c1c$/i.test(c)?' bad':(/^#15803d$/i.test(c)?' good':'');return '<div class="k'+st+'"><div class="l">'+l+'</div><div class="v">'+v+'</div><div class="s">'+(s||'&nbsp;')+'</div></div>';}
 var LEG={top:22,itemWidth:10,itemHeight:10,textStyle:{fontSize:10}}, GRID={left:42,right:12,top:52,bottom:26};
-var BAN='';try{BAN=localStorage.getItem('bct_ban')||'';}catch(e){}
-function setBan(v){BAN=v||'';try{localStorage.setItem('bct_ban',BAN);}catch(e){}document.body.classList.toggle('tt1',!!BAN);var e=$('ban');if(e)e.value=BAN;if(PER.ym){renderAll();setTimeout(function(){for(var k in CH)try{CH[k].resize();}catch(e){}},60);}}
+var BAN='1';try{var _b=localStorage.getItem('bct_ban2');if(_b!=null)BAN=_b;}catch(e){}
+function setBan(v){BAN=v||'';try{localStorage.setItem('bct_ban2',BAN);}catch(e){}document.body.classList.toggle('tt1',!!BAN);var e=$('ban');if(e)e.value=BAN;if(PER.ym){renderAll();setTimeout(function(){for(var k in CH)try{CH[k].resize();}catch(e){}},60);}}
+function barCol(id,re,cls){var t=$(id);if(!t)return;var idx=-1,cells=[],mx=0;
+  function xa(){cells.forEach(function(a){a[0].className+=' gq';a[0].style.textAlign='left';a[0].innerHTML='<span class="gb '+(cls||'k')+'" style="width:50%"><i style="width:'+Math.max(3,a[1]/mx*100)+'%"></i></span>'+a[0].innerHTML;});cells=[];mx=0;}
+  [].forEach.call(t.rows,function(r){if(r.querySelector('th')){xa();idx=-1;var c=0;[].forEach.call(r.cells,function(th){if(idx<0&&th.colSpan===1&&re.test(th.textContent.trim()))idx=c;c+=th.colSpan;});return;}
+    if(idx<0||/tot|sub|nhomr/.test(r.className))return;var c2=0,cell=null;[].some.call(r.cells,function(td){if(c2===idx){cell=td;return true;}c2+=td.colSpan;return c2>idx;});
+    if(!cell||cell.querySelector('.gb'))return;var v=parseFloat(cell.textContent.replace(/\./g,'').replace(',','.'));if(!(v>0))return;cells.push([cell,v]);if(v>mx)mx=v;});xa();}
 function gauge(pc,cls){if(pc==null)return '<span class="zero">—</span>';var x=cls||(pc<95?'x':'');return '<span class="gb '+x+'"><i style="width:'+Math.max(0,Math.min(100,pc))+'%"></i>'+(cls?'':'<u></u>')+'</span><b class="'+(cls?'':(pc<95?'x':'t'))+'">'+fp(pc,0)+'</b>';}
 function barW(v,mx){if(!(v>0.05))return '<span class="zero">0</span>';return '<span class="gb w"><i style="width:'+Math.max(2,Math.min(100,v/(mx||1)*100))+'%"></i></span>'+f1(v);}
 function renderAll(){
@@ -577,6 +582,7 @@ function renderAll(){
   try{renderPbHan(S);}catch(e){$('pbHanBox').style.display='none';}
   try{renderKH();}catch(e){$('khBox').style.display='none';}
   try{renderPB();}catch(e){$('pbBox').style.display='none';$('scBox').style.display='none';}
+  try{barCol('tQ',/^Tổng \(t\)$/);barCol('tPbHan',/^Tổng \(t\)$/,'w');['tNx','tNp','tNn','tNm'].forEach(function(i){barCol(i,/^Phiếu$/,'x');});barCol('tNa',/^Phiếu mở$/,'x');}catch(e){}
 }
 
 /* ===================== LAY TU NHAT KY HANG NGAY (nk_db.js) ===================== */
