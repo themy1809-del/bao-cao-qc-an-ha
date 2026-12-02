@@ -738,14 +738,7 @@ try{if(typeof renderAll==='function')renderAll();else if(typeof renderNCR==='fun
   </section>
 
   <!-- 10 KHSX -->
-  <section id="v_kh" class="view khMoi">
-    <!-- 02/12/2026: tab KHSX ban moi = dieu_hanh.html?chi=kh (dai so chinh, the tung xuong, bang du an, bang to). Ban chi tiet cu van con, bam nut de mo. -->
-    <div id="khMoiBox">
-      <div id="khMoiBar"><span id="khMoiTtl">Bản gọn: kế hoạch, đã sản xuất, còn lại theo xưởng, dự án và tổ</span>
-        <button type="button" id="khMoiBtn" onclick="khDoiBan()">Xem bản chi tiết cũ</button>
-        <a href="dieu_hanh.html?chi=kh" target="_blank" rel="noopener">Mở riêng một trang</a></div>
-      <iframe id="khMoiFr" title="Kế hoạch sản xuất" data-src="dieu_hanh.html?chi=kh" style="width:100%;border:0;height:1200px;display:block"></iframe>
-    </div>
+  <section id="v_kh" class="view">
 
     <div class="card" style="padding:11px 14px">
       <div id="khSubBar"></div>
@@ -7000,19 +6993,37 @@ chay();if(window.MutationObserver){var k=0;new MutationObserver(function(){clear
   var first=V.querySelector('.card');if(first&&first.parentNode)first.parentNode.insertBefore(bar,first.nextSibling);
 })();
 </script>
-<style id="khMoiCss">
-#v_kh.khMoi>*:not(#khMoiBox){display:none!important}
-#v_kh:not(.khMoi) #khMoiFr{display:none!important}
-#khMoiBar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 8px;font-size:12px;color:var(--mut)}
-#khMoiBar #khMoiTtl{margin-right:auto}
-#khMoiBar button,#khMoiBar a{font:inherit;font-size:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:6px;padding:4px 10px;cursor:pointer;text-decoration:none}
+<!-- 02/12/2026: BAN GON cho cac tab — moi tab mo ra la 1 man hinh gon (dieu_hanh.html?chi=...), ban chi tiet cu giu sau nut "Xem ban chi tiet cu".
+     Them / bot tab: sua mang BG ben duoi. Lua chon ban gon / ban cu cua tung tab duoc nho tren may (localStorage qcBanGon). -->
+<style id="bgCss">
+.view.bg>*:not(.bgBox){display:none!important}
+.view:not(.bg)>.bgBox>iframe{display:none!important}
+.bgBar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 8px;font-size:12px;color:var(--mut)}
+.bgBar .bgT{margin-right:auto}
+.bgBar button,.bgBar a{font:inherit;font-size:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:6px;padding:4px 10px;cursor:pointer;text-decoration:none}
+.bgBox iframe{width:100%;border:0;height:1100px;display:block;background:transparent}
 </style>
 <script>
-(function(){var V=document.getElementById('v_kh'),F=document.getElementById('khMoiFr');if(!V||!F)return;
-  function cao(){try{var d=F.contentDocument;if(!d||!d.body)return;var h=Math.max(d.body.scrollHeight,d.documentElement.scrollHeight);if(h>200&&Math.abs(h-F.offsetHeight)>12)F.style.height=(h+16)+'px';}catch(e){}}
-  setInterval(function(){if(!V.offsetParent)return;if(V.classList.contains('khMoi')){if(!F.getAttribute('src'))F.setAttribute('src',F.getAttribute('data-src'));cao();}},700);
-  window.khDoiBan=function(){var moi=!V.classList.contains('khMoi');V.classList.toggle('khMoi',moi);document.getElementById('khMoiBtn').textContent=moi?'Xem bản chi tiết cũ':'Về bản gọn';document.getElementById('khMoiTtl').textContent=moi?'Bản gọn: kế hoạch, đã sản xuất, còn lại theo xưởng, dự án và tổ':'Bản chi tiết cũ (6 tab con)';
-    if(!moi)setTimeout(function(){V.querySelectorAll('.ch').forEach(function(el){try{var i=window.echarts&&echarts.getInstanceByDom(el);if(i)i.resize();}catch(e){}});try{window.dispatchEvent(new Event('resize'));}catch(e){}},60);};
+(function(){
+  var BG=[['tq','tq','Tổng quan gọn: 4 chỉ số chính, xu hướng 6 tháng, việc cần xử lý'],
+          ['xt','xt','Xưởng và tổ gọn: thẻ từng xưởng, bảng tổ với sản xuất, nghiệm thu, chờ nghiệm thu'],
+          ['qc','qc','QC viên gọn: năng suất theo team'],
+          ['pj','nt','Dự án gọn: nghiệm thu theo ngày, theo xưởng, bảng dự án đang hoạt động'],
+          ['cl','cl','Chất lượng gọn: FPY, lỗi mã, NCR'],
+          ['kh','kh','KHSX gọn: kế hoạch, đã sản xuất, còn lại theo xưởng, dự án và tổ']];
+  var st={};try{st=JSON.parse(localStorage.getItem('qcBanGon')||'{}')||{};}catch(e){}
+  var L=[];
+  BG.forEach(function(g){var V=document.getElementById('v_'+g[0]);if(!V)return;var box=document.createElement('div');box.className='bgBox';
+    box.innerHTML='<div class="bgBar"><span class="bgT"></span><button type="button"></button><a href="dieu_hanh.html?chi='+g[1]+'" target="_blank" rel="noopener">Mở riêng một trang</a></div><iframe title="'+g[2]+'" data-src="dieu_hanh.html?chi='+g[1]+'"></iframe>';
+    V.insertBefore(box,V.firstChild);var o={k:g[0],V:V,F:box.querySelector('iframe'),T:box.querySelector('.bgT'),B:box.querySelector('button'),ten:g[2]};L.push(o);
+    function dat(gon,veLai){V.classList.toggle('bg',gon);o.B.textContent=gon?'Xem bản chi tiết cũ':'Về bản gọn';o.T.textContent=gon?g[2]:'Bản chi tiết cũ';
+      if(!gon&&veLai)setTimeout(function(){try{if(typeof setView==='function')setView(g[0]);}catch(e){}V.querySelectorAll('.ch').forEach(function(el){try{var i=window.echarts&&echarts.getInstanceByDom(el);if(i)i.resize();}catch(e){}});try{window.dispatchEvent(new Event('resize'));}catch(e){}},60);}
+    dat(st[g[0]]!==false,false);
+    o.B.addEventListener('click',function(){var gon=!V.classList.contains('bg');st[g[0]]=gon;try{localStorage.setItem('qcBanGon',JSON.stringify(st));}catch(e){}dat(gon,true);});});
+  function cao(F){try{var d=F.contentDocument;if(!d||!d.body)return;var pg=d.querySelector('.page')||d.body,h=Math.ceil(pg.getBoundingClientRect().bottom+(d.documentElement.scrollTop||0))+24;if(h>200&&Math.abs(h-F.offsetHeight)>12)F.style.height=h+'px';}catch(e){}}
+  setInterval(function(){var gonDangMo=false;L.forEach(function(o){if(!o.V.offsetParent)return;if(o.V.classList.contains('bg')){gonDangMo=true;if(!o.F.getAttribute('src'))o.F.setAttribute('src',o.F.getAttribute('data-src'));cao(o.F);}});
+    /* ban gon co bo loc rieng -> an thanh loc cua dashboard de khoi nham */
+    var t=document.querySelector('.tools'),c=document.getElementById('ctrlbar');if(t)t.style.display=gonDangMo?'none':'';if(c)c.style.display=gonDangMo?'none':'';},600);
 })();
 </script>
 </body></html>
