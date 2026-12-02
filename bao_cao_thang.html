@@ -256,11 +256,11 @@ body.tt1 .ct{display:none!important}
   </div>
 
   <div id="diemChinh"></div>
-  <h2>Kết quả so với mục tiêu</h2>
+  <h2>I. Kết quả thực hiện so với mục tiêu</h2>
   <table id="tSC"></table>
-  <h2>Các vấn đề cần xử lý</h2>
+  <h2>II. Các vấn đề cần xử lý</h2>
   <div id="vdLD"></div>
-  <h2>Đề xuất, kiến nghị</h2>
+  <h2>III. Đề xuất, kiến nghị</h2>
   <div contenteditable id="qdLD" data-ph="Mỗi dòng một kiến nghị: nội dung, đơn vị thực hiện, thời hạn. Ví dụ: bổ sung 2 QC Hàn cho AH3 trước 15/12; yêu cầu xưởng AH6 báo nghiệm thu trong ngày…"></div>
   <div class="ct"><h2>1. Tổng quan sản lượng nghiệm thu &amp; chất lượng</h2>
   <div class="kpis" id="kpi"></div></div>
@@ -328,7 +328,7 @@ body.tt1 .ct{display:none!important}
   <h3>Nhận xét về chất lượng</h3>
   <div contenteditable id="nxNcr" data-ph="Phân tích nguyên nhân, xu hướng NCR, xưởng/tổ cần lưu ý…"></div>
 
-  <h2 class="pb">7. Vướng mắc — nguyên nhân — giải pháp — hành động</h2>
+  <h2 class="pb">7. Vướng mắc, nguyên nhân và giải pháp</h2>
   <div class="noprint" style="display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 8px"><button class="btn sm pri" onclick="tuNhatKy()">Lấy vướng mắc và ảnh từ nhật ký trong kỳ</button><a class="btn sm" href="nhat_ky.html" target="_blank">Mở nhật ký hằng ngày</a><button class="btn sm" onclick="carryOver()">Kéo vướng mắc chưa xong của kỳ trước</button><span class="muted" style="font-size:11px;align-self:center">Mỗi nhóm thêm nhiều dòng; nhóm trống sẽ không in.</span></div>
   <div class="noprint muted" id="nkTT" style="font-size:11px;margin:0 0 8px"></div>
   <div id="ptVM"></div>
@@ -498,10 +498,10 @@ function ptVM(){var box=$('ptVM');if(!box)return;var L=getVM().filter(function(o
   var S=window.__S,N=ncrPeriod(),dc=[];if(S)Object.keys(lap).forEach(function(k){var code=(k.match(/^[0-9A-Z][0-9A-Z.\-]{4,}/i)||[''])[0].toUpperCase();if(!code)return;var pk=Object.keys(S.byP).filter(function(p){return p.toUpperCase().indexOf(code)===0;})[0];if(!pk)return;var q=pick(S.byP[pk]),pc=pct(q.cov,q.sx),nc=N.filter(function(o){return (o.ma||o.proj||'').toUpperCase().indexOf(code)===0;}).length;
       if((pc!=null&&pc<95)||q.wait>20||nc)dc.push([lap[k].n,esc(shortN0(pk))+': '+lap[k].n+' vướng mắc'+(pc!=null?', NT/SX '+fp(pc,0):'')+(q.wait>0.5?', chờ nghiệm thu '+f0(q.wait)+' t':'')+(nc?', '+nc+' NCR trong kỳ':'')]);});
   dc.sort(function(a,b){return b[0]-a[0];});var mo=st.d+st.m,thieu=Math.max(thN,thG,thP);
-  box.innerHTML='<div id="diemChinh" style="margin:0 0 6px"><div class="tt"><div class="so '+(mo?'v':'t')+'">'+L.length+' vướng mắc</div><div class="cau">'+st.x+' đã xong · '+st.d+' đang xử lý · '+st.m+' mới</div><div class="ct2">'+(mo?mo+' việc chưa đóng cần theo tiếp sang kỳ sau.':'Tất cả đã xử lý xong trong kỳ.')+'</div></div>'
+  box.innerHTML='<div id="diemChinh" style="margin:0 0 6px"><div class="tt"><div class="so '+(mo?'v':'t')+'">'+L.length+' vướng mắc</div><div class="cau">'+st.x+' đã xong · '+st.d+' đang xử lý · '+st.m+' mới</div><div class="ct2">'+(mo?mo+' nội dung chưa hoàn thành, tiếp tục theo dõi sang kỳ sau.':'Toàn bộ đã xử lý xong trong kỳ.')+'</div></div>'
    +'<div class="tt"><div class="so" style="font-size:19px;line-height:1.25">'+esc(ks[0])+'</div><div class="cau">là nhóm nguyên nhân nhiều nhất ('+kw[ks[0]]+'/'+L.length+')</div><div class="ct2">'+ks.slice(1,5).map(function(k){return esc(k)+' '+kw[k];}).join(' · ')+'</div></div>'
    +'<div class="tt"><div class="so '+(thieu?'x':'t')+'">'+(thieu?thieu+' dòng thiếu':'Đủ thông tin')+'</div><div class="cau">'+(thieu?'nguyên nhân, giải pháp hoặc người phụ trách':'mọi vướng mắc đã có nguyên nhân, giải pháp, người phụ trách')+'</div><div class="ct2">'+(thieu?'Chưa ghi nguyên nhân '+thN+' · chưa có giải pháp '+thG+' · chưa có người phụ trách '+thP+'.':'')+'</div></div></div>'
-   +(lk.length?'<div class="chu"><b>Lặp lại:</b> '+lk.slice(0,4).map(function(k){return esc(shortN0(k)||k)+' '+lap[k].n+' lần'+(lap[k].mo?' ('+lap[k].mo+' chưa xong)':'');}).join(' · ')+'. Việc lặp lại nhiều lần cần xử lý gốc, không xử lý từng lần.</div>':'')
+   +(lk.length?'<div class="chu"><b>Lặp lại:</b> '+lk.slice(0,4).map(function(k){return esc(shortN0(k)||k)+' '+lap[k].n+' lần'+(lap[k].mo?' ('+lap[k].mo+' chưa xong)':'');}).join(' · ')+'. Các nội dung lặp lại cần xử lý nguyên nhân gốc.</div>':'')
    +(dc.length?'<div class="chu"><b>Trùng với số liệu:</b> '+dc.slice(0,3).map(function(a){return a[1];}).join(' · ')+'.</div>':'')
    +'<div class="chu noprint">Phần này tự tính lại mỗi khi thêm, sửa vướng mắc. Nhóm nguyên nhân xếp theo từ khoá trong nội dung và nguyên nhân đã gõ.</div>';}
 function barCol(id,re,cls){var t=$(id);if(!t)return;var idx=-1,cells=[],mx=0;
@@ -599,23 +599,23 @@ function renderAll(){
     if(r31!=null&&r31<95&&GRP.kb.length){var gs=0;GRP.kb.forEach(function(q){gs+=q.sx-q.cov;});
       V.push(['nt','x','Nghiệm thu chậm hơn sản xuất ở '+GRP.kb.length+' dự án, còn '+f0(gs)+' t chưa nghiệm thu',GRP.kb.slice(0,4).map(function(q){return esc(shortN0(q.name))+' '+f0(q.sx-q.cov)+' t ('+fp(q.pc,0)+')';}).join(' · '),
         pc0(A.gLate,A.g)+' phần chưa nghiệm thu ('+f0(A.gLate)+' t) là hàng gia công trong 7 ngày cuối kỳ, chưa tới lượt nghiệm thu. '+pc0(A.g-A.gLate,A.g)+' còn lại ('+f0(A.g-A.gLate)+' t) đã làm xong trên 7 ngày mà chưa có nghiệm thu.'+(T?'':' Thiếu nhiều nhất ở công đoạn '+ST[stMax]+' ('+f0(A.gSt[stMax])+' t).')+(toTop.length?' Tập trung ở tổ: '+toTop.map(function(k){return esc(k)+' '+f0(A.gTo[k])+' t';}).join(', ')+'.':''),
-        'Xưởng báo nghiệm thu ngay khi xong công đoạn; QC ưu tiên các dự án trên trong tuần đầu kỳ sau.']);}
+        'Yêu cầu xưởng báo nghiệm thu ngay khi hoàn thành công đoạn; QC ưu tiên nghiệm thu các dự án nêu trên trong tuần đầu kỳ sau.']);}
     var xk=xs.map(function(x){var o=pick(S.byX[x]);return [x,pct(o.cov,o.sx),o.sx-o.cov];}).filter(function(a){return a[1]!=null&&a[1]<85;}).sort(function(a,b){return a[1]-b[1];});
     if(xk.length)V.push(['xuong','x','Xưởng '+xk.map(function(a){return a[0];}).join(', ')+' có tỷ lệ NT/SX dưới 85%',xk.map(function(a){return a[0]+' '+fp(a[1],0)+', còn '+f0(a[2])+' t';}).join(' · '),
       xk.map(function(a){var x=a[0],gx=A.gX[x]||[0,0,0],sm=[0,1,2].sort(function(p,q){return gx[q]-gx[p];})[0],qv=QX[x]||[0,0];
-        return x+': '+(T?'':'thiếu chủ yếu ở '+ST[sm]+' ('+f0(gx[sm])+' t); ')+qv[0]+' QC nghiệm thu trong kỳ, bình quân '+f0(qv[1])+' t/người so với '+f0(tbq)+' t/người toàn phòng'+(tbq>0?(qv[1]>tbq*1.15?', tải mỗi QC cao hơn bình quân nên thiên về thiếu người':(qv[1]<tbq*0.85?', tải mỗi QC thấp hơn bình quân nên không phải do thiếu người, cần xem khâu xưởng báo nghiệm thu':', tải mỗi QC ngang bình quân')):'')+'.';}).join(' '),
-      'Xưởng thiên về thiếu người: bổ sung hoặc điều QC (xem báo cáo phân bổ nhân sự). Xưởng không thiếu người: làm việc với quản đốc về việc báo nghiệm thu.']);
+        return x+': '+(T?'':'thiếu chủ yếu ở '+ST[sm]+' ('+f0(gx[sm])+' t); ')+qv[0]+' QC nghiệm thu trong kỳ, bình quân '+f0(qv[1])+' t/người so với '+f0(tbq)+' t/người toàn phòng'+(tbq>0?(qv[1]>tbq*1.15?', tải bình quân mỗi QC cao hơn toàn phòng, nguyên nhân nghiêng về thiếu nhân sự':(qv[1]<tbq*0.85?', tải bình quân mỗi QC thấp hơn toàn phòng, nguyên nhân không phải thiếu nhân sự mà ở khâu xưởng báo nghiệm thu':', tải bình quân mỗi QC tương đương toàn phòng')):'')+'.';}).join(' '),
+      'Xưởng thiếu nhân sự QC: bổ sung hoặc điều chuyển theo báo cáo phân bổ nhân sự. Xưởng không thiếu nhân sự: làm việc với quản đốc về quy trình báo nghiệm thu.']);
     if(w30>0.5){var xw2=xs.map(function(x){return [x,pick(S.byX[x]).wait];}).sort(function(a,b){return b[1]-a[1];}).filter(function(a){return a[1]>0.5;}),wt=A.w[0]+A.w[1]+A.w[2],pw=Object.keys(A.wP).sort(function(x,y){return A.wP[y]-A.wP[x];}).slice(0,3);
       V.push(['cho','v',f0(w30)+' t hàng chờ nghiệm thu đã quá 30 ngày','Tổng đang chờ '+f0(g.wait)+' t. Nhiều nhất: '+xw2.slice(0,3).map(function(a){return a[0]+' '+f0(a[1])+' t';}).join(' · ')+'.',
-        'Theo tuổi: trên 90 ngày '+f0(A.w[2])+' t ('+pc0(A.w[2],wt)+'), 61–90 ngày '+f0(A.w[1])+' t, 31–60 ngày '+f0(A.w[0])+' t.'+(T?'':' Theo công đoạn: '+[0,1,2].sort(function(p,q){return A.wSt[q]-A.wSt[p];}).map(function(k){return ST[k]+' '+f0(A.wSt[k])+' t';}).join(', ')+'.')+(pw.length?' Lớn nhất: '+pw.map(function(k){return esc(shortN0(k))+' '+f0(A.wP[k])+' t';}).join(', ')+'.':'')+(A.w[2]>wt*0.3?' Phần trên 90 ngày nhiều khả năng là hàng đã đi tiếp công đoạn sau hoặc đã xuất nhưng SPM chưa được cập nhật; cần xưởng xác nhận.':''),
-        'Xưởng xác nhận hàng nào còn thật, hàng nào đã xuất hoặc huỷ để xoá khỏi danh sách chờ.']);}
+        'Theo tuổi: trên 90 ngày '+f0(A.w[2])+' t ('+pc0(A.w[2],wt)+'), 61–90 ngày '+f0(A.w[1])+' t, 31–60 ngày '+f0(A.w[0])+' t.'+(T?'':' Theo công đoạn: '+[0,1,2].sort(function(p,q){return A.wSt[q]-A.wSt[p];}).map(function(k){return ST[k]+' '+f0(A.wSt[k])+' t';}).join(', ')+'.')+(pw.length?' Lớn nhất: '+pw.map(function(k){return esc(shortN0(k))+' '+f0(A.wP[k])+' t';}).join(', ')+'.':'')+(A.w[2]>wt*0.3?' Phần trên 90 ngày nhiều khả năng đã chuyển công đoạn sau hoặc đã xuất nhưng chưa cập nhật SPM; cần xưởng xác nhận.':''),
+        'Đề nghị các xưởng rà soát, xác nhận khối lượng còn tồn thực tế; phần đã chuyển công đoạn hoặc đã xuất thì cập nhật SPM.']);}
     if(n90>0){var nx={},nn={},n1y=0;AO.forEach(function(o){var d=o.d?daysBetween(o.d,today):0;if(d<=90)return;if(d>365)n1y++;nx[o.x||'?']=(nx[o.x||'?']||0)+1;var c=o.nn||'chưa phân loại';nn[c]=(nn[c]||0)+1;});
       var top=function(m){return Object.keys(m).sort(function(x,y){return m[y]-m[x];}).slice(0,3).map(function(k){return esc(k)+' '+m[k]+' phiếu';}).join(', ');};
       V.push(['ncr','v',n90+' phiếu NCR mở quá 90 ngày, phiếu cũ nhất '+cu+' ngày','Tổng '+AO.length+' phiếu còn mở. Chi tiết theo xưởng ở mục 6.5 của bản kèm số liệu.',
-        n1y+' phiếu đã mở trên 1 năm. Theo xưởng: '+top(nx)+'. Theo nhóm nguyên nhân gốc ghi trên phiếu: '+top(nn)+'. Phiếu tồn lâu là do chưa có người chịu trách nhiệm đóng và chưa có hạn đóng theo từng xưởng.',
-        'Giao từng xưởng hạn đóng phiếu; phiếu không còn hàng thì làm thủ tục đóng.']);}
+        n1y+' phiếu đã mở trên 1 năm. Theo xưởng: '+top(nx)+'. Theo nhóm nguyên nhân gốc ghi trên phiếu: '+top(nn)+'. Phiếu tồn lâu do chưa phân định đơn vị chịu trách nhiệm đóng và chưa có thời hạn đóng theo từng xưởng.',
+        'Giao thời hạn đóng phiếu cho từng xưởng; phiếu không còn hàng thì lập hồ sơ đóng phiếu.']);}
     if(fpy!=null&&fpy<98){var es=T?[T.st]:[0,1,2];V.push(['fpy','x','FPY '+fp(fpy,1)+' chưa đạt mục tiêu 98%','Lỗi mã '+f1(g.err)+' t ('+g.errN+' lượt), reject '+f1(g.rej)+' t.',
-        'Lỗi theo công đoạn: '+es.map(function(k){return ST[k]+' '+f1(S.err[k])+' t ('+S.errN[k]+' lượt)';}).join(', ')+'. Mã lỗi lặp lại nhiều nhất xem mục 6.3.','Làm việc với tổ gây lỗi nhiều nhất; đưa mã lỗi lặp lại vào họp giao ban xưởng.']);}
+        'Lỗi theo công đoạn: '+es.map(function(k){return ST[k]+' '+f1(S.err[k])+' t ('+S.errN[k]+' lượt)';}).join(', ')+'. Mã lỗi lặp lại nhiều nhất xem mục 6.3.','Làm việc với tổ có tỷ lệ lỗi cao nhất; đưa các mã lỗi lặp lại vào nội dung giao ban xưởng.']);}
     var ed=function(k,f,v){var kk=k+'_'+f;return '<span contenteditable data-vd="'+kk+'" oninput="vdSua(this)" style="display:inline;border:none;background:none;padding:0">'+esc(VDT[kk]!=null?VDT[kk]:v)+'</span>';};
     $('vdLD').innerHTML=(V.length?V.slice(0,5).map(function(a,i){return '<div class="vd '+a[1]+'"><b class="so">'+(i+1)+'</b><div><div class="vt">'+a[2]+'</div><div class="cc">'+a[3]+'</div><div class="dn"><b>Nguyên nhân:</b> '+ed(a[0],'nn',a[4])+'</div><div class="dn"><b>Hướng xử lý:</b> '+ed(a[0],'gp',a[5])+'</div></div></div>';}).join(''):'<div class="muted" style="padding:8px 0">Không có vấn đề vượt ngưỡng trong kỳ.</div>')+'<div id="vdNK"></div><div class="noprint muted" style="font-size:10.5px;margin-top:4px">Nguyên nhân và hướng xử lý tự viết từ số liệu SPM, sổ NCR; bấm vào câu để sửa theo thực tế, bản sửa lưu theo nháp của kỳ.</div>';
     if(window.NKDB)NKDB.all().then(function(L){L=L.filter(function(e){return e.d>=PER.a&&e.d<=PER.b&&e.nn;}).sort(function(x,y){return x.d<y.d?1:-1;}).slice(0,5);var el=$('vdNK');if(!el||!L.length)return;
