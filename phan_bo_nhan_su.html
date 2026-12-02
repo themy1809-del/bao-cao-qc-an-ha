@@ -250,7 +250,7 @@ tr.grpH td{font-weight:700;border-top:1px solid var(--ink);border-bottom:1px sol
 .da:after{content:"";position:absolute;left:0;top:50%;width:18px;border-top:1.5px solid #1B2A41}
 .da .nut{flex:0 0 31%;min-width:0;border:1px solid #9AA7B8;border-left:4px solid #1B2A41;background:#F3F5F8;padding:3px 7px 4px;position:relative;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .da .nut .ten{display:flex;justify-content:space-between;gap:6px;font-size:11px}
-.da .nut .ten b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
+.da .nut .ten b{font-weight:600;line-height:1.25;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;white-space:normal}.da .nut .ten{align-items:center}.da .nut.gop .ten b,.da .nut.to .ten b{display:block;white-space:nowrap;text-overflow:ellipsis}
 .da .nut .ten span{white-space:nowrap;font-weight:700}
 .da .nut i{position:absolute;left:0;bottom:0;height:2px;background:#3D5A80}
 .da .noi{flex:0 0 14px;border-top:1.5px solid #9AA7B8}
@@ -488,7 +488,7 @@ function goiY(ma,x,k){if(k===0){var TQ=window.__TQ||{},tl=toCua(ma,x)||[],ns=[];
 /* to cua du an tai xuong: uu tien to da chon tay (DR.to), khong thi theo phan bo to cua xuong */
 function toCua(ma,x){var o=DR.to&&DR.to[ma+'|'+x],b=toCua0(ma,x);if(!o)return b;var kl={};(b||[]).forEach(function(t){kl[t[0]]=t[1];});return o.map(function(n){return [n,kl[n]||0];});}
 function toCua0(ma,x){var C=window.PBCHUAN;if(!C)return null;var y=+YM.slice(0,4),m=+YM.slice(5,7),pm=m===1?12:m-1,py=m===1?y-1:y,P=C.xuong(x,YM,py+'-'+pad(pm)+'-26',YM+'-25');if(!P||!P.rows.length)return null;
-  var out=[];P.rows.forEach(function(r){if(maDA(r.ma)!==ma)return;(r.to||[]).forEach(function(t){if(t.kl>0)out.push([t.to,t.kl]);});});return out;}
+  var out=[];var MA2={'13626-002':'TCTN.DNS.26.004','TCTN.DNS.26.004':'13626-002'}[ma]||'';P.rows.forEach(function(r){var m1=maDA(r.ma);if(m1!==ma&&m1!==MA2)return;(r.to||[]).forEach(function(t){if(t.kl>0)out.push([t.to,t.kl]);});});return out;}
 function render(){var y=+YM.slice(0,4),m=+YM.slice(5,7);NS=roster();R=calcRef();var coKH=KH&&KH.ym===YM,rows=coKH?KH.rows:[];
   $('ttl2').textContent='PHÂN BỔ NHÂN SỰ QC THÁNG '+m+'/'+y;$('perTxt').textContent=(TEAM?'Team '+TM.filter(function(t){return t.id===TEAM;})[0].ten:'Toàn Phòng QC')+' · kế hoạch gia công '+f0((KH&&KH.ym===YM?KH.rows:[]).reduce(function(a,r){return a+(r.kh||0);},0))+' t';
   $('srcTxt').textContent='SPM cập nhật '+(D.updated||'—')+' · sơ đồ QC cập nhật '+(PB.capNhat||'—');
