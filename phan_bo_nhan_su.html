@@ -225,8 +225,8 @@ tr.grpH td{font-weight:700;border-top:1px solid var(--ink);border-bottom:1px sol
 .qcn.t1{border-left-color:#B7791F;background:#FBF3E2}.qcn.t2{border-left-color:#1A6B3C;background:#E8F3EC}
 .qcn:hover{border-color:#1B2A41}
 .qcn small{font-size:9px;font-weight:700;color:#5B6676;margin-right:4px}
-.qcn .q{color:#B42318;font-weight:700}
-.qcn.gy>span{font-style:italic}
+.qcn .q{color:#B42318}
+
 .qcn.tr{background:#fff;border:1px dashed #B42318;border-left:3px solid #B42318;color:#B42318;font-weight:700}
 .mmChu{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:10.5px;color:var(--ink2);margin:6px 0 0}
 .mmChu b{display:inline-block;width:10px;height:10px;margin-right:4px;vertical-align:-1px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -239,8 +239,8 @@ tr.grpH td{font-weight:700;border-top:1px solid var(--ink);border-bottom:1px sol
 .mot.kt .da .nut{flex-basis:36%}
 .chip{display:inline-block;padding:3px 8px;border-left:3px solid #3D5A80;background:#EAF0F6;font-style:normal;white-space:nowrap;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .qcn.t1 .chip{border-left-color:#B7791F;background:#FBF3E2}.qcn.t2 .chip{border-left-color:#1A6B3C;background:#E8F3EC}
-.qcn.gy .chip{font-style:italic}
-.chip em{font-style:normal;font-size:9.5px;color:#5B6676;margin-left:3px}.chip.q{color:#B42318;font-weight:700}.chip.q em{color:#B42318}
+
+.chip em{font-style:normal;font-size:9.5px;color:#5B6676;margin-left:3px}.chip.q{color:#B42318}.chip em{display:none}
 .ln{position:relative;padding:4px 0 2px 18px}
 .ln:before{content:"";position:absolute;left:0;top:0;bottom:0;border-left:1.5px solid #1B2A41}
 .ln:last-child:before{bottom:auto;height:15px}
@@ -334,7 +334,7 @@ details.pl[open] summary{color:var(--ink);border-bottom:1.5px solid var(--ink);m
   <h2 id="h1">2. Ai phụ trách dự án nào</h2>
   <div class="mmChu noprint" id="mmHd">Bấm vào ô QC để giao hoặc đổi người. Mỗi xưởng hiện các dự án lớn; bấm dòng "dự án nhỏ" để mở phần còn lại.</div>
   <div id="bang"></div>
-  <div class="mmChu"><span><b style="background:#3D5A80"></b>QC Kích thước</span><span><b style="background:#B7791F"></b>QC Hàn</span><span><b style="background:#1A6B3C"></b>QC Sơn</span><span><b style="background:#fff;border:1px dashed #B42318"></b>Chưa có QC</span><span>Tên <span style="color:#B42318;font-weight:700">đỏ</span>: người đang giữ trên 130% định mức</span><span>Chữ <i>nghiêng</i>: gợi ý theo xưởng, chưa giao chính thức</span></div>
+  <div class="mmChu"><span><b style="background:#3D5A80"></b>QC Kích thước</span><span><b style="background:#B7791F"></b>QC Hàn</span><span><b style="background:#1A6B3C"></b>QC Sơn</span><span><b style="background:#fff;border:1px dashed #B42318"></b>Chưa có QC</span><span>Tên <span style="color:#B42318">đỏ</span>: người đang giữ trên 130% định mức (xem mục 3)</span></div>
 
   <h2>3. Ai đang quá tải, ai còn nhẹ</h2>
   <div class="noprint" style="font-size:11px;margin-bottom:4px">Định mức một QC trong tháng (tấn):
