@@ -203,6 +203,7 @@ tr.nhomr td{font-weight:700;font-size:11px;padding-top:8px;border-bottom:1px sol
 tr.nhomr.kb td{color:#B42318}tr.nhomr.ko td{color:#1E6B3A}tr.nhomr.kn td{color:#5B6676}
 #tP td.pj b{font-weight:600}
 body.tt1 .ct{display:none!important}
+body.cu .qt{display:none!important}
 #tSC td{padding:7px 7px;vertical-align:middle}#tSC td.ct1{font-weight:700;font-size:12px}#tSC td.th{font-size:16px;font-weight:700;white-space:nowrap}
 #tSC .dg{display:inline-block;white-space:nowrap;padding:2px 9px;font-size:10.5px;font-weight:700;color:#fff;background:#1E6B3A;-webkit-print-color-adjust:exact;print-color-adjust:exact}#tSC .dg.x{background:#B42318}#tSC .dg.n{background:#8A94A3}
 #tSC .xu{font-size:11px;white-space:nowrap}#tSC .xu.t{color:#1E6B3A}#tSC .xu.x{color:#B42318}
@@ -224,6 +225,13 @@ body.tt1 .ct{display:none!important}
 .hd .t2{font-size:23px;line-height:1.2;margin:5px 0 4px;text-wrap:balance}
 .hd .t3{font-size:12.5px;text-wrap:balance}
 .sig #nguoiLap{display:inline-block;min-width:120px;border:none;background:none;padding:0}
+.vmi{grid-column:2/-1;display:flex;flex-wrap:wrap;gap:6px;align-items:flex-end;margin:0 0 4px}
+.vmt{position:relative;display:inline-block;border:1px solid #C9CED6;background:#f8fafc}
+.vmt img{display:block;height:120px;max-width:220px;object-fit:contain}
+.vmt button{position:absolute;top:2px;right:2px;border:none;background:rgba(0,0,0,.55);color:#fff;width:18px;height:18px;line-height:16px;cursor:pointer;padding:0}
+.vmadd{font-size:10.5px!important;padding:2px 8px!important}
+@media print{.vmi.rong{display:none}.vmt img{height:135px;max-width:230px}}
+@media print{#xhBox.trong{display:none}.vmg.empty{display:none!important}}
 </style>
 </head>
 <body>
@@ -237,7 +245,7 @@ body.tt1 .ct{display:none!important}
   <button class="btn" onclick="exportDraft()">⬇ Xuất nháp (.json)</button>
   <label class="btn">⬆ Mở nháp<input type="file" accept=".json" style="display:none" onchange="importDraft(this.files[0])"></label>
   <button class="btn" onclick="if(confirm('Xoá toàn bộ nội dung gõ tay + hình của kỳ này?'))clearDraft()">Xoá nháp</button>
-  <label>Bản <select id="ban" onchange="setBan(this.value)"><option value="1">Bản quản trị</option><option value="">Kèm số liệu chi tiết</option></select></label>
+  <label>Bản <select id="ban" onchange="setBan(this.value)"><option value="1">Dạng quản trị</option><option value="">Dạng đầy đủ số liệu (như cũ)</option></select></label>
   <button class="btn pri" onclick="exportPDF()">Xuất PDF</button>
   <a class="btn" href="nhat_ky.html">Nhật ký ngày</a>
   <a class="btn" href="phan_bo_nhan_su.html">Phân bổ nhân sự (05)</a>
@@ -255,6 +263,7 @@ body.tt1 .ct{display:none!important}
     <div class="meta"><span id="srcTxt"></span></div>
   </div>
 
+  <div class="qt">
   <div id="diemChinh"></div>
   <h2>I. Kết quả thực hiện so với mục tiêu</h2>
   <table id="tSC"></table>
@@ -262,6 +271,7 @@ body.tt1 .ct{display:none!important}
   <div id="vdLD"></div>
   <h2>III. Đề xuất, kiến nghị</h2>
   <div contenteditable id="qdLD" data-ph="Mỗi dòng một kiến nghị: nội dung, đơn vị thực hiện, thời hạn. Ví dụ: bổ sung 2 QC Hàn cho AH3 trước 15/12; yêu cầu xưởng AH6 báo nghiệm thu trong ngày…"></div>
+  </div>
   <div class="ct"><h2>1. Tổng quan sản lượng nghiệm thu &amp; chất lượng</h2>
   <div class="kpis" id="kpi"></div></div>
   <div class="warn" id="warnNcr" style="display:none"></div>
@@ -300,12 +310,12 @@ body.tt1 .ct{display:none!important}
   <div class="muted" id="scNote" style="font-size:10.5px;margin-top:3px"></div>
   </div>
 
-  <h2>4. Kế hoạch xuất hàng trong tháng</h2>
+  <div id="xhBox"><h2>4. Kế hoạch xuất hàng trong tháng</h2>
   <div class="kpis" id="kpiXH" style="grid-template-columns:repeat(4,1fr)"></div>
   <div class="noprint" style="display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 6px"><button class="btn sm" onclick="addXH()">+ Thêm dòng</button><button class="btn sm" onclick="xhFromKHSX()">⤓ Lấy kế hoạch từ file KHSX (nếu có tháng này)</button><button class="btn sm" onclick="xhFromActive()">⤓ Lấy từ dự án đang hoạt động</button><span class="muted" style="font-size:11px;align-self:center">"Đã NT Painting" tự lấy từ SPM theo dự án · KL kế hoạch / đã xuất / ngày nhập tay</span></div>
   <table id="tXH"></table>
   <h3>Nhận xét về tiến độ xuất hàng</h3>
-  <div contenteditable id="nxXH" data-ph="Dự án nào kịp / không kịp xuất, nguyên nhân, cần hỗ trợ gì…"></div>
+  <div contenteditable id="nxXH" data-ph="Dự án nào kịp / không kịp xuất, nguyên nhân, cần hỗ trợ gì…"></div></div>
 
   <div class="ct"><h2>5. Năng suất QC viên trong kỳ — theo team</h2>
   <table id="tQ"></table></div>
@@ -474,7 +484,7 @@ function chart(id,opt){var el=$(id);if(!el||!window.echarts)return;var c=CH[id]|
 function kc(l,v,s,c){var st=/^#b91c1c$/i.test(c)?' bad':(/^#15803d$/i.test(c)?' good':'');return '<div class="k'+st+'"><div class="l">'+l+'</div><div class="v">'+v+'</div><div class="s">'+(s||'&nbsp;')+'</div></div>';}
 var LEG={top:22,itemWidth:10,itemHeight:10,textStyle:{fontSize:10}}, GRID={left:42,right:12,top:52,bottom:26};
 var BAN='1';try{var _b=localStorage.getItem('bct_ban2');if(_b!=null)BAN=_b;}catch(e){}
-function setBan(v){BAN=v||'';try{localStorage.setItem('bct_ban2',BAN);}catch(e){}document.body.classList.toggle('tt1',!!BAN);var e=$('ban');if(e)e.value=BAN;if(PER.ym){renderAll();setTimeout(function(){for(var k in CH)try{CH[k].resize();}catch(e){}},60);}}
+function setBan(v){BAN=v||'';try{localStorage.setItem('bct_ban2',BAN);}catch(e){}document.body.classList.toggle('tt1',!!BAN);document.body.classList.toggle('cu',!BAN);var e=$('ban');if(e)e.value=BAN;if(PER.ym){renderAll();setTimeout(function(){for(var k in CH)try{CH[k].resize();}catch(e){}},60);}}
 var _TQ=null;function tenQ(c){if(!_TQ){_TQ={};var P=window.PHAN_BO_QC||{};(P.TEAMS||[]).concat([{NGUOI:P.NGUOI||[]}]).forEach(function(t){(t.NGUOI||[]).forEach(function(n){if(n.spm&&!_TQ[n.spm])_TQ[n.spm]=String(n.ten||'').toLowerCase().replace(/(^|\s)(\S)/g,function(m,a,b){return a+b.toUpperCase();});});});}return _TQ[String(c||'').toLowerCase()]||c;}
 var VDT={};
 /* phan tich nguyen nhan tu SPM: phan chua nghiem thu cua hang gia cong trong ky + hang cho qua 30 ngay */
@@ -688,13 +698,15 @@ function renderAll(){
 function tuNhatKy(auto){if(!window.NKDB){$('note').textContent='Chưa có kho nhật ký.';return;}
   NKDB.all().then(function(L){var tong=L.length;L=L.filter(function(e){return e.d>=PER.a&&e.d<=PER.b;}).sort(function(a,b){return a.d<b.d?-1:1;});
     var nA=0;L.forEach(function(e){nA+=(e.imgs||[]).length;});var tt=$('nkTT');if(tt)tt.innerHTML=tong?('Nhật ký trên trình duyệt này: <b>'+tong+' mục</b>, trong kỳ '+vn(PER.a)+' – '+vn(PER.b)+' có <b>'+L.length+' mục</b>, '+nA+' ảnh. Mục trong kỳ tự vào báo cáo khi mở trang.'):'<b style="color:#B42318">Trình duyệt này chưa có mục nhật ký nào.</b> Nhật ký lưu riêng theo từng máy và từng trình duyệt. Nếu bạn đã ghi ở máy hoặc trình duyệt khác: mở trang Nhật ký ở đó, bấm Xuất sao lưu, rồi sang đây bấm Nhập sao lưu.';
+    /* muc da lay truoc day ma chua co anh kem: gan anh vao dong vuong mac, bo khoi muc Hinh anh */
+    var doi=false;L.forEach(function(e){if(e.g==='ha'||!e.vd||!(e.imgs||[]).length)return;var vd=e.d.slice(8,10)+'/'+e.d.slice(5,7)+': '+e.vd;[].forEach.call(document.querySelectorAll('#vmGroups .vm'),function(d){if((d.__imgs||[]).length)return;var co=[].some.call(d.querySelectorAll('[contenteditable]'),function(c){return txt(c)===vd;});if(!co)return;d.__imgs=e.imgs.map(function(p){return p.src;});vmAnh(d);doi=true;e.imgs.forEach(function(p){for(var i=IMGS.length-1;i>=0;i--)if(IMGS[i].src===p.src)IMGS.splice(i,1);});});});if(doi){renderImgs();saveDraft();}
     var IDK='bct_nkid_'+draftKey(),da={};try{da=JSON.parse(LS.get(IDK)||'{}')||{};}catch(e){}
     if(auto){L=L.filter(function(e){return !da[e.id];});if(!L.length)return;}
     L.forEach(function(e){da[e.id]=1;});LS.set(IDK,JSON.stringify(da));
     if(!L.length){alert('Nhật ký chưa có mục nào trong kỳ '+vn(PER.a)+' – '+vn(PER.b)+'.\nGhi hằng ngày ở trang "Nhật ký hằng ngày".');return;}
     var co={},coI={},nV=0,nI=0;getVM().forEach(function(v){co[v.vd]=1;});IMGS.forEach(function(o){coI[o.src.length+'|'+o.src.slice(-60)]=1;});
     L.forEach(function(e){var dm=e.d.slice(8,10)+'/'+e.d.slice(5,7);
-      if(e.g!=='ha'&&e.vd){var vd=dm+': '+e.vd;if(!co[vd]){co[vd]=1;nV++;var g=e.g==='da'&&!e.pj?'kh':e.g;addVM({g:g,pj:g==='da'?e.pj:[e.x,e.pj].filter(Boolean).join(' · '),vd:vd,nn:e.nn,gp:e.gp,pt:e.pt,st:e.st});}}
+      if(e.g!=='ha'&&e.vd){var vd=dm+': '+e.vd;if(!co[vd]){co[vd]=1;nV++;var g=e.g==='da'&&!e.pj?'kh':e.g;addVM({g:g,pj:g==='da'?e.pj:[e.x,e.pj].filter(Boolean).join(' · '),vd:vd,nn:e.nn,gp:e.gp,pt:e.pt,st:e.st,imgs:(e.imgs||[]).map(function(p){return p.src;})});nI+=(e.imgs||[]).length;}return;}
       (e.imgs||[]).forEach(function(p){var k=p.src.length+'|'+p.src.slice(-60);if(coI[k])return;coI[k]=1;nI++;var pj=String(e.pj||'').replace(/^\S+\s+/,'').replace(/^(DGRP|DG|D2)\s+/i,'');IMGS.push({src:p.src,cap:dm+(e.x?' · '+e.x:'')+(pj?' · '+(pj.length>40?pj.slice(0,39)+'…':pj):'')+(e.vd?' — '+(e.vd.length>90?e.vd.slice(0,89)+'…':e.vd):'')});});});
     renderImgs();saveDraft(true);$('note').textContent='Đã lấy từ nhật ký: '+nV+' vướng mắc, '+nI+' ảnh ('+L.length+' mục trong kỳ; mục đã có thì bỏ qua).';
   }).catch(function(e){alert('Không đọc được nhật ký: '+(e&&e.message||e));});}
@@ -759,9 +771,16 @@ function addVM(v){v=v||{};var g=VMG.filter(function(x){return x[0]===v.g;})[0]||
   var d=document.createElement('div');d.className='vm';
   var scope=g[2]?'<select onchange="saveDraft()">'+projOptions(v.pj||'')+'</select>':'<div contenteditable data-ph="xưởng / tổ / QC">'+esc(v.pj||'')+'</div>';
   d.innerHTML='<div class="no"></div>'+scope+'<div contenteditable data-ph="Vấn đề cụ thể">'+esc(v.vd||'')+'</div><div contenteditable data-ph="Nguyên nhân">'+esc(v.nn||'')+'</div><div contenteditable data-ph="Giải pháp">'+esc(v.gp||'')+'</div><div contenteditable data-ph="Người · hạn">'+esc(v.pt||'')+'</div><select class="'+stClass(v.st)+'" onchange="this.className=stClass(this.value);saveDraft()">'+ST_OPT.map(function(o){return '<option'+(o===(v.st||'Mới')?' selected':'')+'>'+o+'</option>';}).join('')+'</select><button class="x noprint" title="Xoá" onclick="this.parentNode.remove();renum();saveDraft()">×</button>';
+  d.__imgs=(v.imgs||[]).slice();var vi=document.createElement('div');vi.className='vmi';d.appendChild(vi);vmAnh(d);
   box.querySelector('.list').appendChild(d);renum();}
+/* anh dinh kem tung vuong mac */
+function vmAnh(d){var vi=d.querySelector('.vmi');if(!vi)return;vi.innerHTML=(d.__imgs||[]).map(function(src,i){return '<span class="vmt"><img src="'+src+'"><button class="noprint" title="Bỏ ảnh" data-i="'+i+'">×</button></span>';}).join('')+'<label class="btn sm noprint vmadd">+ Ảnh<input type="file" accept="image/*" multiple style="display:none"></label>';
+  vi.classList.toggle('rong',!(d.__imgs||[]).length);
+  [].forEach.call(vi.querySelectorAll('button[data-i]'),function(b){b.onclick=function(){d.__imgs.splice(+b.getAttribute('data-i'),1);vmAnh(d);saveDraft();};});
+  vi.querySelector('input').onchange=function(){[].forEach.call(this.files,function(f){if(!/^image\//.test(f.type))return;var rd=new FileReader();rd.onload=function(){var im=new Image();im.onload=function(){var s=Math.min(1,1000/Math.max(im.width,im.height)),cv=document.createElement('canvas');cv.width=Math.round(im.width*s);cv.height=Math.round(im.height*s);cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);d.__imgs.push(cv.toDataURL('image/jpeg',.74));vmAnh(d);saveDraft();};im.src=rd.result;};rd.readAsDataURL(f);});};}
+
 function renum(){VMG.forEach(function(g){var box=$('vmg_'+g[0]);if(!box)return;var rows=box.querySelectorAll('.vm');var i=0;rows.forEach(function(r){r.querySelector('.no').textContent=++i;});box.querySelector('.cnt').textContent=rows.length?rows.length+' mục':'(chưa có)';box.classList.toggle('empty',!rows.length);});ptVMsau();}
-function getVM(){var out=[];VMG.forEach(function(g){var box=$('vmg_'+g[0]);if(!box)return;box.querySelectorAll('.vm').forEach(function(d){var c=d.querySelectorAll('[contenteditable]');var sel=d.querySelector('select:not(.st-moi):not(.st-dang):not(.st-xong)');var pj=g[2]?(sel?sel.value:''):txt(c[0]);var k=g[2]?0:1;var o={g:g[0],pj:pj,vd:txt(c[k]),nn:txt(c[k+1]),gp:txt(c[k+2]),pt:txt(c[k+3]),st:d.querySelector('select.st-moi,select.st-dang,select.st-xong').value};if((o.pj+o.vd+o.nn+o.gp+o.pt).trim())out.push(o);});});return out;}
+function getVM(){var out=[];VMG.forEach(function(g){var box=$('vmg_'+g[0]);if(!box)return;box.querySelectorAll('.vm').forEach(function(d){var c=d.querySelectorAll('[contenteditable]');var sel=d.querySelector('select:not(.st-moi):not(.st-dang):not(.st-xong)');var pj=g[2]?(sel?sel.value:''):txt(c[0]);var k=g[2]?0:1;var o={g:g[0],pj:pj,vd:txt(c[k]),nn:txt(c[k+1]),gp:txt(c[k+2]),pt:txt(c[k+3]),st:d.querySelector('select.st-moi,select.st-dang,select.st-xong').value,imgs:d.__imgs||[]};if((o.pj+o.vd+o.nn+o.gp+o.pt).trim()||o.imgs.length)out.push(o);});});return out;}
 function carryOver(){var y=+PER.ym.slice(0,4),m=+PER.ym.slice(5,7)-1;if(m<1){m=12;y--;}var prev=y+'-'+pad(m);var d=null;try{d=JSON.parse(LS.get('bct_'+prev+(TEAM?'_'+TEAM:''))||'null');}catch(e){}
   var items=((d&&d.vm)||[]).filter(function(v){return v.st!=='Xong';});if(!items.length){alert('Kỳ trước ('+prev+') không có vướng mắc chưa xong (hoặc chưa lưu nháp trên máy này).');return;}
   var cur=getVM();var n=0;items.forEach(function(v){if(cur.some(function(c){return c.g===v.g&&c.vd===v.vd&&c.pj===v.pj;}))return;addVM(Object.assign({},v,{st:v.st||'Đang xử lý'}));n++;});saveDraft(true);alert('Đã kéo '+n+' vướng mắc từ kỳ '+prev+'.');}
@@ -807,7 +826,7 @@ function renderKH(){var K=window.KHPB;if(!K||!K.rows||!K.rows.length){$('khBox')
 var XH=[];   /* {pj,hm,kh,ngay,xuat,tt,gc} */
 var XH_ST=['Sẵn sàng xuất','Chờ nghiệm thu','Chờ hồ sơ / NDT','Đã xuất','Lùi tháng sau'];
 function xhPaint(pj){var S=window.__S||calc();var o=S.byP[pj];if(!o)return null;return {p:o.p,f:o.f,w:o.w,wait:sum3(o.wait),waitP:o.wait[2]};}
-function renderXH(){
+function renderXH(){try{$('xhBox').classList.toggle('trong',!XH.length);}catch(e){}
   var tb=$('tXH');var h='<thead><tr><th>#</th><th style="width:26%">Dự án</th><th>Hạng mục</th><th class="n">KL kế hoạch (t)</th><th>Ngày xuất DK</th><th class="n">Đã NT Painting kỳ (t)</th><th class="n">Chờ NT (t)</th><th class="n">Đã xuất (t)</th><th class="n">% xuất</th><th>Tình trạng</th><th>Ghi chú</th><th class="noprint"></th></tr></thead><tbody>';
   var T={kh:0,x:0,p:0};
   XH.forEach(function(r,i){var a=xhPaint(r.pj)||{p:0,waitP:0};var kh=+String(r.kh||'').replace(',','.')||0,x=+String(r.xuat||'').replace(',','.')||0;T.kh+=kh;T.x+=x;T.p+=a.p;var pc=pct(x,kh);
@@ -849,7 +868,7 @@ document.addEventListener('input',function(e){if(e.target.isContentEditable)save
 document.addEventListener('change',function(e){if(e.target.closest&&e.target.closest('#vmGroups'))ptVMsau();});
 
 /* ===================== PDF ===================== */
-document.body.classList.toggle('tt1',!!BAN);(function(){var e=document.getElementById('ban');if(e)e.value=BAN;})();
+document.body.classList.toggle('tt1',!!BAN);document.body.classList.toggle('cu',!BAN);(function(){var e=document.getElementById('ban');if(e)e.value=BAN;})();
 function exportPDF(){saveDraft(true);var old=document.title;document.title='BaoCaoQC_'+PER.ym.replace('-','_')+(TEAM?'_'+TEAM:'')+'_AnHa';for(var k in CH){try{CH[k].resize();}catch(e){}}setTimeout(function(){window.print();document.title=old;},300);}
 window.addEventListener('resize',function(){for(var k in CH){try{CH[k].resize();}catch(e){}}});
 
