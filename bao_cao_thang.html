@@ -14,6 +14,7 @@
 <script src="phan_bo_qc.js"></script>
 <script src="pb_to.js"></script>
 <script src="pb_chuan.js"></script>
+<script src="nk_db.js"></script>
 <style>
 :root{--brand:#C3170F;--ink:#1f2937;--mut:#6b7280;--line:#e5e7eb;--bg:#f3f4f6;--f:#2563EB;--w:#D97706;--p:#15803D;--fd:#0F766E;--bad:#B91C1C;--ok:#15803D}
 *{box-sizing:border-box}
@@ -198,7 +199,9 @@ td:first-child,th:first-child{overflow-wrap:normal}
   <button class="btn" onclick="exportDraft()">⬇ Xuất nháp (.json)</button>
   <label class="btn">⬆ Mở nháp<input type="file" accept=".json" style="display:none" onchange="importDraft(this.files[0])"></label>
   <button class="btn" onclick="if(confirm('Xoá toàn bộ nội dung gõ tay + hình của kỳ này?'))clearDraft()">Xoá nháp</button>
-  <button class="btn pri" onclick="exportPDF()">🖨 Xuất PDF</button>
+  <button class="btn pri" onclick="exportPDF()">Xuất PDF</button>
+  <a class="btn" href="nhat_ky.html">Nhật ký ngày</a>
+  <a class="btn" href="phan_bo_nhan_su.html">Phân bổ nhân sự (05)</a>
   <span id="note"></span>
 </div>
 
@@ -279,7 +282,7 @@ td:first-child,th:first-child{overflow-wrap:normal}
   <div contenteditable id="nxNcr" data-ph="Phân tích nguyên nhân, xu hướng NCR, xưởng/tổ cần lưu ý…"></div>
 
   <h2 class="pb">7. Vướng mắc — nguyên nhân — giải pháp — hành động</h2>
-  <div class="noprint" style="display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 8px"><button class="btn sm" onclick="carryOver()">⤵ Kéo vướng mắc chưa xong của kỳ trước</button><span class="muted" style="font-size:11px;align-self:center">Mỗi nhóm thêm nhiều dòng; nhóm trống sẽ không in.</span></div>
+  <div class="noprint" style="display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 8px"><button class="btn sm pri" onclick="tuNhatKy()">Lấy vướng mắc và ảnh từ nhật ký trong kỳ</button><a class="btn sm" href="nhat_ky.html" target="_blank">Mở nhật ký hằng ngày</a><button class="btn sm" onclick="carryOver()">Kéo vướng mắc chưa xong của kỳ trước</button><span class="muted" style="font-size:11px;align-self:center">Mỗi nhóm thêm nhiều dòng; nhóm trống sẽ không in.</span></div>
   <div id="vmGroups"></div>
 
   <h2>8. Hình ảnh minh hoạ</h2>
@@ -536,6 +539,17 @@ function renderAll(){
   try{renderPB();}catch(e){$('pbBox').style.display='none';$('scBox').style.display='none';}
 }
 
+/* ===================== LAY TU NHAT KY HANG NGAY (nk_db.js) ===================== */
+function tuNhatKy(){if(!window.NKDB){$('note').textContent='Chưa có kho nhật ký.';return;}
+  NKDB.all().then(function(L){L=L.filter(function(e){return e.d>=PER.a&&e.d<=PER.b;}).sort(function(a,b){return a.d<b.d?-1:1;});
+    if(!L.length){alert('Nhật ký chưa có mục nào trong kỳ '+vn(PER.a)+' – '+vn(PER.b)+'.\nGhi hằng ngày ở trang "Nhật ký hằng ngày".');return;}
+    var co={},coI={},nV=0,nI=0;getVM().forEach(function(v){co[v.vd]=1;});IMGS.forEach(function(o){coI[o.src.length+'|'+o.src.slice(-60)]=1;});
+    L.forEach(function(e){var dm=e.d.slice(8,10)+'/'+e.d.slice(5,7);
+      if(e.g!=='ha'&&e.vd){var vd=dm+': '+e.vd;if(!co[vd]){co[vd]=1;nV++;var g=e.g==='da'&&!e.pj?'kh':e.g;addVM({g:g,pj:g==='da'?e.pj:[e.x,e.pj].filter(Boolean).join(' · '),vd:vd,nn:e.nn,gp:e.gp,pt:e.pt,st:e.st});}}
+      (e.imgs||[]).forEach(function(p){var k=p.src.length+'|'+p.src.slice(-60);if(coI[k])return;coI[k]=1;nI++;var pj=String(e.pj||'').replace(/^\S+\s+/,'').replace(/^(DGRP|DG|D2)\s+/i,'');IMGS.push({src:p.src,cap:dm+(e.x?' · '+e.x:'')+(pj?' · '+(pj.length>40?pj.slice(0,39)+'…':pj):'')+(e.vd?' — '+(e.vd.length>90?e.vd.slice(0,89)+'…':e.vd):'')});});});
+    renderImgs();saveDraft(true);$('note').textContent='Đã lấy từ nhật ký: '+nV+' vướng mắc, '+nI+' ảnh ('+L.length+' mục trong kỳ; mục đã có thì bỏ qua).';
+  }).catch(function(e){alert('Không đọc được nhật ký: '+(e&&e.message||e));});}
+
 /* ===================== 3c/3d: PHAN BO TO CUA XUONG + SO CHE AH1 (nguon chuan pb_chuan.js = LINK CHUNG) ===================== */
 function zt(v){return Math.abs(v)>=0.05?f1(v):'<span class="zero">0</span>';}
 function renderPB(){var C=window.PBCHUAN;if(!C){$('pbBox').style.display='none';$('scBox').style.display='none';return;}
@@ -694,5 +708,6 @@ $('per').onchange=function(){setPeriod(this.value);};
 /* doc cac link phan bo (LINK CHUNG) — ve lai muc 3c/3d moi khi 1 link tra ve */
 if(window.PBCHUAN)try{PBCHUAN.load(function(){try{renderPB();}catch(e){}});}catch(e){}
 </script>
+<script src="in_an.js"></script>
 </body>
 </html>
