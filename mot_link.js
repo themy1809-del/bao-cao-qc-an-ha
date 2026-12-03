@@ -3,7 +3,7 @@
    - Trang con mo truc tiep: chuyen trang trong cung tab, co nut "Quay ve Dashboard".
    Link ra ngoai (Google Sheet...) van mo tab moi. */
 (function(){
-  var TRANG=/^(qc|dieu_hanh|ban_do_qc|phan_bo_nhan_su|bao_cao_thang|bao_cao_du_an|nhat_ky|doi_chieu|doc|app|kiem_tra_waiting|section_tracker)\.html$/;
+  var TRANG=/^(qc|dieu_hanh|ban_do_qc|phan_bo_nhan_su|bao_cao_thang|bao_cao_du_an|punch_list|nhat_ky|doi_chieu|doc|app|kiem_tra_waiting|section_tracker)\.html$/;
   function ten(u){return (u.pathname.split('/').pop()||'index.html');}
   function noiBo(h){try{var u=new URL(h,location.href);return (u.origin===location.origin&&TRANG.test(ten(u)))?u:null;}catch(e){return null;}}
   var trongKhung=false;try{trongKhung=window.self!==window.top&&!!window.top.location.href;}catch(e){trongKhung=false;}
