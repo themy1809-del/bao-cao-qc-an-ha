@@ -330,6 +330,29 @@ details.pl[open] summary{color:var(--ink);border-bottom:1.5px solid var(--ink);m
 .toN span{white-space:nowrap}button.toN{font-family:inherit;text-align:left;cursor:pointer}button.toN:hover{border-color:#1B2A41}.toN.tay{border-left-color:#C3170F}.toN.rong{font-style:normal!important;color:#3D5A80!important}.mmx:not(.coto) button.toN.rong{flex:0 0 64px!important;padding:2px 4px;justify-content:center;font-size:9.5px}
 .mmx.coto button.toN.rong{justify-content:center;font-size:9.5px}
 @media print{.mmx.coto button.toN.rong,.mmx.coto .toN.rong+.noi{visibility:hidden}}
+/* ===== 02/12 ban do tong quan: moi xuong mot the — san luong, co cau du an, QC tung team co / can ===== */
+#banDo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:10px 0 4px}
+.xm{background:#fff;border:1px solid #E3E7ED;border-top:3px solid #C9A24A;border-radius:8px;padding:10px 12px 11px;cursor:pointer;break-inside:avoid;page-break-inside:avoid;min-width:0}
+.xm:hover{border-color:#C9A24A;box-shadow:0 2px 8px rgba(20,33,61,.08)}
+.xm .xhd{display:flex;align-items:baseline;gap:8px;margin-bottom:7px}
+.xm .xhd b{font-size:19px;color:#14213D;letter-spacing:-.2px}.xm .xhd .t{font-size:15px;font-weight:700;color:#14213D;margin-left:auto}.xm .xhd .s{font-size:10.5px;color:#667382}
+.xm .cc{display:flex;height:12px;border-radius:3px;overflow:hidden;background:#EEF1F5;gap:1px}
+.xm .cc i{display:block;height:100%;background:#14213D;min-width:2px}
+.xm .cl{font-size:10px;color:#566270;margin:4px 0 8px;line-height:1.45;white-space:normal}
+.xm .cl b{color:#14213D;font-weight:600}
+.xm .tr{display:grid;grid-template-columns:62px 1fr;gap:6px;align-items:start;padding:6px 0 0;margin-top:6px;border-top:1px solid #EEF1F5}
+.xm .tr .lb{font-size:10.5px;font-weight:700;color:#14213D;line-height:1.3}
+.xm .tr .lb span{display:block;font-weight:500;font-size:9.5px;color:#667382}
+.xm .tr .lb em{display:inline-block;font-style:normal;font-size:9.5px;font-weight:700;padding:0 5px;border-radius:3px;margin-top:2px}
+.xm .tr .lb em.th{background:#FBE9E7;color:#B3261E}.xm .tr .lb em.du{background:#E6F4EC;color:#14653A}.xm .tr .lb em.ok{background:#EEF1F5;color:#566270}
+.xm .ch{display:flex;flex-wrap:wrap;gap:3px}
+.xm .ch{min-width:0}.xm .ch span{font-size:10px;line-height:1.25;padding:2px 6px;border-radius:3px;white-space:normal;max-width:100%;border-left:3px solid}
+.xm .ch span b{font-weight:700;margin-left:3px}
+.xm .ch .k0{background:#E9EFFA;border-color:#2456B0;color:#17346B}.xm .ch .k1{background:#FBF3DF;border-color:#D0A035;color:#6B4E0E}.xm .ch .k2{background:#E3F4EF;border-color:#16917A;color:#0D5446}
+.xm .ch .tr0{background:#FBE9E7;border-color:#B3261E;color:#B3261E;font-weight:600}
+.xm.sc{border-top-color:#8A6D1B}
+@media print{#banDo{gap:6px}.xm{cursor:default;padding:7px 9px 8px}.xm .xhd b{font-size:15px}.xm .xhd .t{font-size:12.5px}.xm .ch span{font-size:8.5px;padding:1px 4px}.xm .cl{font-size:8.5px}.xm .tr .lb{font-size:9px}.da{break-inside:avoid;page-break-inside:avoid}.xm,.xm .cc i,.xm .ch span,.xm .tr .lb em{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+@media screen and (max-width:900px){#banDo{grid-template-columns:1fr}}
 /* team Kich thuoc: canh hang tren cung cho gon */
 .mot.kt .da{align-items:flex-start}.mot.kt .da .noi{align-self:flex-start;margin-top:11px}.mot.kt .da:after{top:14px}.mot.kt .da:last-child:before{bottom:auto;height:14px}
 @media print{button.toN{cursor:default}}.toN em{font-style:normal;font-size:9px;font-weight:700;color:#fff;background:#3D5A80;padding:0 3px;-webkit-print-color-adjust:exact;print-color-adjust:exact}.toN.rong{color:#8A94A3;border-style:dashed;border-left:3px solid #C9CED6;font-style:italic}
@@ -395,6 +418,8 @@ details.pl[open] summary{color:var(--ink);border-bottom:1.5px solid var(--ink);m
 
   <h2 id="h1">2. Sơ đồ phân bổ: sơ chế, xưởng, dự án, tổ gia công, QC phụ trách</h2>
   <div class="mmChu noprint" id="mmHd">Bấm vào ô QC để phân công hoặc đổi người. Bấm dòng "dự án nhỏ" để thu gọn hoặc mở các dự án nhỏ của xưởng.</div>
+  <div id="banDo"></div>
+  <div class="hint noprint" id="banDoHint" style="margin:6px 0 10px">Bấm một thẻ xưởng để xuống sơ đồ chi tiết của xưởng đó.</div>
   <div id="bang"></div>
   <div class="mmChu"><span><b style="background:#3D5A80"></b>QC Kích thước</span><span><b style="background:#B7791F"></b>QC Hàn</span><span><b style="background:#1A6B3C"></b>QC Sơn</span><span><b style="background:#fff;border:1px dashed #B42318"></b>Chưa có QC</span><span>Tên <span style="color:#B42318">đỏ</span>: người đang giữ trên 130% định mức (xem mục 3)</span><span><b style="background:#fff;border:1px solid #9AA7B8;border-left:3px solid #8A6D1F"></b>Tổ gia công và số tấn xưởng giao</span></div>
 
@@ -667,6 +692,25 @@ function renderBang(){var TT={qua:[],thieuN:0,thieuT:0,lech:[],tr:{},du:[]};wind
    +'<div class="tt"><div class="so">'+Object.keys(nda).length+' dự án</div><div class="cau">gia công tại '+XSX.filter(function(x){return (window.__KX[x]||0)>0;}).length+' xưởng</div><div class="ct">'+xl.slice(0,3).map(function(x){return x+' '+f0(window.__KX[x]||0)+' t';}).join(' · ')+'</div></div>'
    +'<div class="tt"><div class="so">'+tq+' QC</div><div class="cau">đang làm việc'+(TEAM?', team '+nq[0][0]:'')+'</div><div class="ct">'+(TEAM?'Định mức '+f0(NORM[TEAM].v)+' t một người một tháng.':nq.map(function(a){return a[0]+' '+a[1];}).join(' · '))+'</div></div>';}
 /* giao QC: bam o QC tren so do -> danh sach nguoi cua team, tich de giao */
+
+/* ban do tong quan: the xuong (san luong, co cau du an, QC tung team co / can theo dinh muc, du an chua giao) */
+function renderMap(){var box=$('banDo');if(!box)return;var ks=KS(),C={};NS.forEach(function(p){if(p.vang)return;var k=p.team+'|'+p.x0;C[k]=(C[k]||0)+(p.kiem?0.5:1);});
+  if(!ROWS.length){box.innerHTML='';$('banDoHint').style.display='none';return;}$('banDoHint').style.display='';
+  function coCau(L,tong){var top=L.slice(0,5),kh=0;L.slice(5).forEach(function(r){kh+=r.t;});var op=[1,.8,.62,.46,.32];
+    return '<div class="cc">'+top.map(function(r,i){return '<i style="width:'+(tong?r.t/tong*100:0)+'%;opacity:'+op[i]+'" title="'+esc(shortP(r.p,60))+' '+f0(r.t)+' t"></i>';}).join('')+(kh>0?'<i style="width:'+(kh/tong*100)+'%;background:#B9C2CE" title="'+(L.length-5)+' dự án khác '+f0(kh)+' t"></i>':'')+'</div><div class="cl">'+L.slice(0,3).map(function(r){return esc(shortP(r.p,24))+' <b>'+f0(r.t)+'</b>';}).join(' · ')+(L.length>3?' · và '+(L.length-3)+' dự án khác':'')+'</div>';}
+  var h='';
+  if(ks.indexOf(0)>=0){var S1=scRows(),L1=S1.rows.slice().sort(function(a,b){return b.t-a.t;}),t1=0,G1={};L1.forEach(function(r){t1+=r.t;tach(qcVal({ma:r.ma,x:'AH1',p:r.p,t:r.t},0).v).forEach(function(n){G1[n]=(G1[n]||0)+r.t;});});
+    if(L1.length)h+='<div class="xm sc" data-x="AH1" onclick="mapDen(this)"><div class="xhd"><b>AH1</b><span class="s">sơ chế · '+L1.length+' dự án</span><span class="t">'+f0(t1)+' t</span></div>'+coCau(L1,t1)+'<div class="tr"><div class="lb">Sơ chế<span>'+Object.keys(G1).length+' người</span></div><div class="ch">'+Object.keys(G1).sort(function(a,b){return G1[b]-G1[a];}).map(function(n){return '<span class="k0">'+esc(n)+'<b>'+f0(G1[n])+' t</b></span>';}).join('')+'</div></div></div>';}
+  XSX.forEach(function(x){var L=ROWS.filter(function(r){return r.x===x;}).sort(function(a,b){return b.t-a.t;}),kx=window.__KX[x]||0;if(!L.length)return;
+    h+='<div class="xm" data-x="'+x+'" onclick="mapDen(this)"><div class="xhd"><b>'+x+'</b><span class="s">'+L.length+' dự án</span><span class="t">'+f0(kx)+' t</span></div>'+coCau(L,kx);
+    ks.forEach(function(k){var nm=NORM[TM[k].id].v,can=nm>0?kx/nm:0,co=C[TM[k].id+'|'+x]||0,l=co-can,G={},tr=0;
+      L.forEach(function(r){var ns=tach(qcVal(r,k).v);if(!ns.length){tr++;return;}ns.forEach(function(n){G[n]=(G[n]||0)+r.t/ns.length;});});
+      var ten=Object.keys(G).sort(function(a,b){return G[b]-G[a];});
+      h+='<div class="tr"><div class="lb">'+TM[k].ten+'<span>có '+f1(co)+(nm>0?' / cần '+f1(can):'')+'</span>'+(nm>0?'<em class="'+(l<=-0.5?'th':(l>=0.5?'du':'ok'))+'">'+(l<=-0.5?'thiếu '+f1(-l):(l>=0.5?'dư '+f1(l):'đủ'))+'</em>':'')+'</div><div class="ch">'+ten.map(function(n){return '<span class="k'+k+'">'+esc(n)+'<b>'+f0(G[n])+' t</b></span>';}).join('')+(tr?'<span class="tr0">'+tr+' dự án chưa giao</span>':'')+'</div></div>';});
+    h+='</div>';});
+  box.innerHTML=h;}
+function mapDen(el){var x=el.getAttribute('data-x'),L=document.querySelectorAll('#bang .mmx'),d=null;[].forEach.call(L,function(m){if(d)return;var hx=m.querySelector('.xh,.mx,h3,b');if(m.getAttribute('data-x')===x||(hx&&String(hx.textContent).trim().indexOf(x)===0))d=m;});if(d)d.scrollIntoView({behavior:'smooth',block:'start'});}
+var _rb0=renderBang;renderBang=function(){_rb0();try{renderMap();}catch(e){if(window.console)console.error(e);}};
 function giao(el){var key=el.getAttribute('data-k'),a=key.split('|'),rc=el.getBoundingClientRect();GI={key:key,ma:a[0],x:a[1],k:+a[2]};
   var b=$('giao');if(!b){b=document.createElement('div');b.id='giao';document.body.appendChild(b);}
   veGiao();b.style.display='block';var w=290,l=Math.min(rc.left+window.scrollX,window.scrollX+document.documentElement.clientWidth-w-10);b.style.left=Math.max(6,l)+'px';b.style.top=(rc.bottom+window.scrollY+4)+'px';}
