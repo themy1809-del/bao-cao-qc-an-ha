@@ -232,6 +232,7 @@ body.cu .qt{display:none!important}
 /* khi in: bo ghi chu cach tinh, nguon, canh bao ky thuat — chi giu noi dung bao cao */
 @media print{.chu:not(.giu),.warn,#banNote,.src,#khNote,#pbNote,#scNote,#toNote,#cdNote,div.muted[style*="font-size:10.5px"],#nmNote{display:none!important}}
 </style>
+<style>/* 03/12: ban in an tieu de muc 7 khi chua co vuong mac nao */@media print{h2#h7:not(:has(~ #vmGroups .vmg:not(.empty))){display:none}}</style>
 </head>
 <body>
 <div id="bar">
@@ -312,7 +313,7 @@ body.cu .qt{display:none!important}
   <div id="xhBox"><h2>4. Kế hoạch xuất hàng trong tháng</h2>
   <div class="kpis" id="kpiXH" style="grid-template-columns:repeat(4,1fr)"></div>
   <div class="noprint" style="display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 6px"><button class="btn sm" onclick="addXH()">+ Thêm dòng</button><button class="btn sm" onclick="xhFromKHSX()">⤓ Lấy kế hoạch từ file KHSX (nếu có tháng này)</button><button class="btn sm" onclick="xhFromActive()">⤓ Lấy từ dự án đang hoạt động</button><span class="muted" style="font-size:11px;align-self:center">"Đã NT Painting" tự lấy từ SPM theo dự án · KL kế hoạch / đã xuất / ngày nhập tay</span></div>
-  <table id="tXH"></table>
+  <div style="overflow-x:auto"><table id="tXH"></table></div>
   <h3>Nhận xét về tiến độ xuất hàng</h3>
   <div contenteditable id="nxXH" data-ph="Dự án nào kịp / không kịp xuất, nguyên nhân, cần hỗ trợ gì…"></div></div>
 
@@ -337,7 +338,7 @@ body.cu .qt{display:none!important}
   <h3>Nhận xét về chất lượng</h3>
   <div contenteditable id="nxNcr" data-ph="Phân tích nguyên nhân, xu hướng NCR, xưởng/tổ cần lưu ý…"></div>
 
-  <h2 class="pb">7. Vướng mắc, nguyên nhân và giải pháp</h2>
+  <h2 class="pb" id="h7">7. Vướng mắc, nguyên nhân và giải pháp</h2>
   <div class="noprint" style="display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 8px"><button class="btn sm pri" onclick="tuNhatKy()">Lấy vướng mắc và ảnh từ nhật ký trong kỳ</button><a class="btn sm" href="nhat_ky.html" target="_blank">Mở nhật ký hằng ngày</a><button class="btn sm" onclick="carryOver()">Kéo vướng mắc chưa xong của kỳ trước</button><span class="muted" style="font-size:11px;align-self:center">Mỗi nhóm thêm nhiều dòng; nhóm trống sẽ không in.</span></div>
   <div class="noprint muted" id="nkTT" style="font-size:11px;margin:0 0 8px"></div>
   <div id="ptVM"></div>
