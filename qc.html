@@ -490,8 +490,8 @@ try{if(typeof renderAll==='function')renderAll();else if(typeof renderNCR==='fun
         <button data-db="q" class="on">Ngày nghiệm thu</button>
         <button data-db="w">Ngày gia công</button>
       </div>
-      <span class="cg-lbl">Kỳ</span><button class="qf" id="qr3" onclick="setQR('3m')">3 tháng</button><button class="qf" id="qrm" onclick="setQR('m')">Tháng mới nhất</button><button class="qf" id="qra" onclick="setQR('all')">Tất cả</button><span class="cg-lbl" style="margin-left:6px">Cỡ</span><button class="qf" onclick="uiScale(-1)" title="Thu nhỏ toàn bộ">A−</button><button class="qf" onclick="uiScale(1)" title="Phóng to toàn bộ">A+</button>
-      <span class="drbox"><span class="cg-lbl">Từ</span><input type="date" id="drFrom" class="drin" aria-label="Từ ngày"><span class="cg-lbl">đến</span><input type="date" id="drTo" class="drin" aria-label="Đến ngày"></span> <button class="qf" onclick="copyLink()" title="Sao chép link kèm bộ lọc hiện tại">Sao chép link</button>
+      <span class="cg-lbl">Kỳ</span><button class="qf" id="qr3" onclick="setQR('3m')">3 tháng</button><button class="qf" id="qrm" onclick="setQR('m')">Tháng mới nhất</button><button class="qf" id="qra" onclick="setQR('all')">Tất cả</button>
+      <span class="drbox"><span class="cg-lbl">Từ</span><input type="date" id="drFrom" class="drin" aria-label="Từ ngày"><span class="cg-lbl">đến</span><input type="date" id="drTo" class="drin" aria-label="Đến ngày"></span>
     </div>
   </div>
   <div id="ctrlbar"><span class="gsWrap"><input id="gSearch" aria-label="Tìm QC, dự án, tổ" placeholder="Tìm QC · dự án · tổ…" autocomplete="off" oninput="gsInput()" onfocus="gsInput()"><div id="gsMenu"></div></span><span class="cg-sep"></span><span id="xFilter"></span><span class="cg-sep"></span><span class="cg-lbl">Công đoạn</span><span id="stFilter"></span><span class="cg-sep"></span><span class="cg-lbl">Trạng thái NT</span><span id="plFilter"></span><span class="cg-sep"></span><span id="chips"></span><button id="clearF" onclick="clearAll()">✕ Xóa lọc</button><span class="hint" id="fhint">bấm để lọc · <b>bấm đúp</b> để xoá lọc</span></div>
@@ -1020,7 +1020,7 @@ function renderChips(){
     const c=document.createElement('span');c.className='chip';
     let t=v;if(dim==='pj')t=shortP(v);if(dim==='st')t=STN[v]||v;if(dim==='m')t=moVN(v);if(dim==='d')t=dayVN(v);
     c.innerHTML='<b>'+LBL[dim]+':</b> '+t+' ✕';c.onclick=()=>tog(dim,v);box.appendChild(c);}
-  if(DR.from||DR.to){n++;const c=document.createElement('span');c.className='chip';c.innerHTML='<b>Kỳ:</b> '+(DR.from?dayVN(DR.from):'…')+' → '+(DR.to?dayVN(DR.to):'…')+' ✕';c.onclick=()=>{DR={from:'',to:''};setupDR();renderAll();};box.appendChild(c);}
+  if(DR.from||DR.to){n++;const c=document.createElement('span');c.className='chip chipKy';c.innerHTML='<b>Kỳ:</b> '+(DR.from?dayVN(DR.from):'…')+' → '+(DR.to?dayVN(DR.to):'…')+' ✕';c.onclick=()=>{DR={from:'',to:''};setupDR();renderAll();};box.appendChild(c);}
   document.getElementById('clearF').style.display=n?'inline':'none';
   document.getElementById('fhint').style.display=n?'none':'inline';
 }
@@ -6540,7 +6540,7 @@ function mount(){
   if(meta&&!document.getElementById('glBtn')){
     var bar=document.createElement('span');bar.className='uxbar';bar.style.cssText='display:inline-flex;margin:0;gap:6px'; /* 01/10: nằm chung hàng công cụ, không thêm hàng dưới tiêu đề */
     /* 30/09: bo nut "Dang xem: <vai tro>" — user: che do xem theo vai tro khong can thiet */
-    bar.innerHTML='<button class="uxchip" id="glBtn" onclick="_glTog()">ⓘ Chú giải thuật ngữ</button>';
+    bar.innerHTML='<button class="uxchip" id="glBtn" onclick="_glTog()">ⓘ Chú giải</button>';
     /* Đang ở chế độ dữ liệu ĐÃ KHOÁ -> hiện người đăng nhập + nút đăng xuất */
     if(window.QC_KHOA&&QC_KHOA.bat){var us=QC_KHOA.user||{};var ch=document.createElement('button');ch.className='uxchip';ch.title='Đăng xuất và xoá dữ liệu đã giải mã trên máy này';
       ch.innerHTML='👤 '+esc(us.ten||us.u||'Đã đăng nhập')+' · <b>Đăng xuất</b>';ch.onclick=function(){if(typeof qcDangXuat==='function')qcDangXuat();};bar.appendChild(ch);}
@@ -7025,6 +7025,22 @@ chay();if(window.MutationObserver){var k=0;new MutationObserver(function(){clear
 .nav-item{display:flex!important;align-items:baseline;gap:7px;padding:6px 10px!important;margin-bottom:2px!important;line-height:1.25}.nav-item small{display:inline!important;flex:0 0 17px;margin:0!important}
 .nav-grp.vach{height:1px;background:rgba(127,127,127,.28);margin:5px 10px 5px 10px;padding:0}
 .nav-item{padding:5px 10px!important}
+
+/* 03/12 (2): gọn thanh công cụ bản chi tiết · menu nền trung tính · bỏ thanh mục tiêu + nhận định ở Tổng quan */
+.chipKy{display:none!important}
+#fhint{display:none!important}
+.main .top .tools{gap:6px!important;align-items:center}
+.main .top .tools .uxbar{margin-left:auto!important}
+#tqTarget,#tqBrief{display:none!important}
+[data-theme=light] .sidebar{background:#F1F3F5!important;border-right:1px solid #DFE3E8!important}
+.sidebar{width:176px!important;padding-left:12px!important;padding-right:12px!important}
+.nav-item{display:flex!important;align-items:baseline;gap:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px!important;margin-bottom:1px!important}
+.nav-item small{display:inline!important;margin:0!important;min-width:16px;flex:none}
+[data-theme=light] .nav-item:hover{background:#E6E9ED!important}
+[data-theme=light] .nav-item.hot{background:transparent!important;color:#4b5563!important}
+[data-theme=light] .nav-item.active{background:var(--acc)!important;color:#fff!important}
+[data-theme=light] .nav-item.active small{color:#fff!important}
+.nav-grp.vach{background:#D5DAE0!important;margin:6px 4px!important}
 </style>
 <script>
 (function(){
