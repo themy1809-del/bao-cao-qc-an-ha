@@ -91,7 +91,7 @@ function chonDA(p){$('fDA').value=($('fDA').value===p?'':p);MO=80;ve();}
 function ve(){
   if(TT==='dang'){$('kpi').innerHTML='';$('bangDA').innerHTML='<p class="note">Đang đọc dữ liệu punch list…</p>';$('ds').innerHTML='';return;}
   if(TT==='loi'){$('kpi').innerHTML='';$('ds').innerHTML='';$('luc').textContent='';$('bangDA').innerHTML='<p class="note err">Chưa đọc được dữ liệu punch list ('+esc(window._loi||'')+'). Bấm Đọc lại, hoặc mở app Punch List để xem trực tiếp.</p>';return;}
-  $('luc').textContent=(LUC?'Số liệu lúc '+gio(LUC):'')+(TT==='cu'?' · đang đọc mới…':TT==='cu-loi'?' · chưa đọc được bản mới, đang hiện bản lưu':'');
+  $('luc').textContent=(LUC?'Số liệu lúc '+gio(LUC)+' · tự cập nhật 5 phút/lần':'')+(TT==='cu'?' · đang đọc mới…':TT==='cu-loi'?' · chưa đọc được bản mới, đang hiện bản lưu':'');
   var all=[];DS.forEach(function(p){all=all.concat(D[p]||[]);});var T=dem(all);
   $('kpi').innerHTML='<div class="'+(T.m?'bad':'')+'"><b>'+T.m+'</b><span>mục đang mở (tồn đọng)</span></div><div class="'+(T.q7?'bad':'')+'"><b>'+T.q7+'</b><span>mở quá 7 ngày'+(T.old>7?' · lâu nhất '+T.old+' ngày':'')+'</span></div><div class="'+(T.tre?'bad':'')+'"><b>'+T.tre+'</b><span>trễ hạn xử lý</span></div><div><b>'+T.sua+'</b><span>đã sửa, chờ QC đóng</span></div><div><b>'+T.c+' / '+T.t+'</b><span>đã đóng'+(T.t?' ('+Math.round(T.c/T.t*100)+'%)':'')+'</span></div>';
   var sel=$('fDA'),cur=sel.value;sel.innerHTML='<option value="">Tất cả dự án</option>'+DS.map(function(p){return '<option'+(p===cur?' selected':'')+'>'+esc(p)+'</option>';}).join('');
@@ -120,6 +120,9 @@ function xuatExcel(){if(!LOC.length){alert('Chưa có mục nào để xuất.')
   var d=new Date(),z=function(n){return ('0'+n).slice(-2);},ten='PunchList_ton_dong_'+d.getFullYear()+z(d.getMonth()+1)+z(d.getDate())+'.csv';
   var b=new Blob(['\ufeff'+R.map(function(r){return r.map(o).join(',');}).join('\r\n')],{type:'text/csv;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=ten;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},500);}
 tai(false);
+/* tu cap nhat: 5 phut/lan khi dang mo trang, va ngay khi quay lai tab sau hon 2 phut */
+setInterval(function(){if(!document.hidden&&TT!=='dang')tai(false);},300000);
+document.addEventListener('visibilitychange',function(){if(!document.hidden&&LUC&&Date.now()-LUC>120000&&TT!=='dang')tai(false);});
 </script>
 <script src="mot_link.js"></script>
 </body></html>

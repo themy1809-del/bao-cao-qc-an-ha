@@ -27,5 +27,13 @@
       return Promise.all([tho(),tho(),tho()]).then(function(){P.ds=ps.filter(function(p){return N[p];});P.d=N;P.at=Date.now();P.loi=loi.length?'Không đọc được: '+loi.join(', '):'';try{localStorage.setItem('qc_punch',JSON.stringify({at:P.at,ds:P.ds,d:P.d}));}catch(e){}if(cb)cb('moi');});
     }).catch(function(e){P.loi=String(e&&e.message||e);if(cb)cb('loi');});
   };
+  /* ghep du an / section (dung chung cho tab Quan ly DA) */
+  function chuanTen(t){return String(t||'').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/gi,'d').toUpperCase().replace(/[^A-Z0-9]+/g,' ').trim();}
+  function khoaDA(t){t=String(t||'').toUpperCase();return /BISON/.test(t)?'BISON':/VIOLA/.test(t)?'VIOLA':/GREGORY/.test(t)?'GREGORY':/WOLF/.test(t)?'WOLF':'';}
+  P.secKeys=function(t){var u=String(t||'').toUpperCase().replace(/SECTION|SEC\.?(?![A-Z])/g,' ').trim();if(!u)return [];var tk=u.split(/[,;\/&+]+/).map(function(x){return x.replace(/\s+/g,'');}).filter(Boolean),ok=tk.length>0&&tk.every(function(x){return /^S?\d+[A-Z]?(AH\d+)?$/.test(x);});
+    if(!ok)return [u.replace(/[^A-Z0-9,]+/g,'')];var K=[];tk.forEach(function(x){var k=x.replace(/AH\d+$/,'').replace(/^S(?=\d)/,'');if(K.indexOf(k)<0)K.push(k);});return K;};
+  P.cuaDuAn=function(ten,tab){if(!P.ds.length)return null;var k=khoaDA(ten+' '+(tab||'')),a=chuanTen(ten),b=chuanTen(tab),L=[],T=[];
+    P.ds.forEach(function(q){var c=chuanTen(q),ok=(k&&khoaDA(q)===k)||(c.length>=4&&(a.indexOf(c)>=0||c.indexOf(a)>=0||(b&&(b.indexOf(c)>=0||c.indexOf(b)>=0))));if(ok){T.push(q);L=L.concat(P.d[q]||[]);}});return T.length?{ten:T,L:L,d:P.dem(L)}:null;};
+  P.cuaSec=function(L,tenSec){var K=P.secKeys(tenSec);if(!K.length)return [];return L.filter(function(x){var k=P.secKeys(x.sec);return k.some(function(y){return K.indexOf(y)>=0;});});};
   window.PUNCH=P;
 })();
