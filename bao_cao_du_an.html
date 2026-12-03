@@ -62,7 +62,7 @@ tr.tot td{font-weight:700;border-top:1px solid var(--navy);border-bottom:none}
 <div class="bar">
   <b style="font-size:13.5px">Báo cáo quản lý dự án</b>
   <span class="note" style="margin:0">Chọn dự án và nội dung đưa vào báo cáo:</span>
-  <label><input type="checkbox" id="ckXong" onchange="ve()"> Hiện cả section đã xong</label>
+  <label>Tình trạng section <select id="locTT" onchange="ve()" style="font:inherit;font-size:12.5px;padding:5px 8px;border:1px solid #B9C2CE;border-radius:4px"><option value="chua">Chưa xong Final</option><option value="all">Tất cả</option><option value="xong">Đã xong Final</option><option value="dang">Đang làm dở</option><option value="chuabd">Chưa bắt đầu</option><option value="uu">Ưu tiên chưa xong</option></select></label>
   <label><input type="checkbox" id="ckAnh" checked onchange="ve()"> Kèm ảnh section</label>
   <span class="sp"></span>
   <span class="note" id="luc" style="margin:0"></span>
@@ -111,7 +111,7 @@ function tai(){QL.tt='dang';ve();try{anhTai();}catch(e){}
 var DA0=(function(){try{return new URLSearchParams(location.search).get('da')||'';}catch(e){return '';}})();
 /* chon du an dua vao bao cao: bo tick la khong dua vao; chi con 1 du an thi thanh "Bao cao ket qua du an" */
 var BO={};try{(JSON.parse(localStorage.getItem('bcda_bo')||'[]')||[]).forEach(function(n){BO[n]=1;});}catch(e){}
-function napDA(){if(DA0&&QL.ds.some(function(p){return p.ten===DA0;})){BO={};QL.ds.forEach(function(p){if(p.ten!==DA0)BO[p.ten]=1;});$('ckXong').checked=true;DA0='';}veChon();}
+function napDA(){if(DA0&&QL.ds.some(function(p){return p.ten===DA0;})){BO={};QL.ds.forEach(function(p){if(p.ten!==DA0)BO[p.ten]=1;});$('locTT').value='all';DA0='';}veChon();}
 function veChon(){$('chonBox').innerHTML='<b>Dự án đưa vào báo cáo</b>'+QL.ds.map(function(p,i){return '<label><input type="checkbox" data-i="'+i+'"'+(BO[p.ten]?'':' checked')+' onchange="doiDA(this)">'+esc(p.ten)+'</label>';}).join('')+'<div class="tt2"><button type="button" onclick="tatCa(1)">Chọn tất cả</button> <button type="button" onclick="tatCa(0)">Bỏ hết</button></div><b style="margin-top:10px">Nội dung đưa vào báo cáo</b>'+[['th','Bảng tổng hợp'],['ct','Chi tiết từng dự án'],['vm','Vướng mắc và đề xuất'],['ky','Chỗ ký']].map(function(e){return '<label><input type="checkbox" data-nd="'+e[0]+'"'+(ND[e[0]]===false?'':' checked')+' onchange="doiND(this)">'+e[1]+'</label>';}).join('');}
 var ND={};try{ND=JSON.parse(localStorage.getItem('bcda_nd')||'{}')||{};}catch(e){}
 function doiND(el){ND[el.getAttribute('data-nd')]=el.checked;try{localStorage.setItem('bcda_nd',JSON.stringify(ND));}catch(e){}ve();}
@@ -129,7 +129,7 @@ function o(v){return v==='d'?'<span class="x">xong</span>':v==='g'?'<span class=
 function ve(){$('vmWrap').style.display=ND.vm===false?'none':'';document.querySelector('.sig').style.display=ND.ky===false?'none':'';var n=new Date();$('ky').textContent='Ngày '+('0'+n.getDate()).slice(-2)+'/'+('0'+(n.getMonth()+1)).slice(-2)+'/'+n.getFullYear()+(D.updated?' · số liệu SPM cập nhật '+D.updated:'');
   if(QL.tt==='dang'){$('than').innerHTML='<p class="note">Đang đọc sheet Quản Lý Dự án…</p>';return;}
   if(QL.tt==='loi'){$('than').innerHTML='<div class="loi">Không đọc được sheet Quản Lý Dự án ('+esc(QL.loi)+'). Kiểm tra mạng và quyền chia sẻ "Bất kỳ ai có link: Người xem", rồi bấm "Đọc lại sheet".</div>';return;}
-  var ds=QL.ds.filter(function(p){return !BO[p.ten];}),chon=(ds.length===1&&QL.ds.length>1)?ds[0].ten:'',ca=$('ckXong').checked,T={n:0,f:0,l:0,d:0,uu:0},h='';document.querySelector('.hd h1').textContent=chon?'BÁO CÁO KẾT QUẢ DỰ ÁN':'BÁO CÁO QUẢN LÝ DỰ ÁN';if(chon)$('ky').textContent=chon+' · '+$('ky').textContent;
+  var ds=QL.ds.filter(function(p){return !BO[p.ten];}),chon=(ds.length===1&&QL.ds.length>1)?ds[0].ten:'',loc=$('locTT').value,ca=(loc==='all'),T={n:0,f:0,l:0,d:0,uu:0},h='';document.querySelector('.hd h1').textContent=chon?'BÁO CÁO KẾT QUẢ DỰ ÁN':'BÁO CÁO QUẢN LÝ DỰ ÁN';if(chon)$('ky').textContent=chon+' · '+$('ky').textContent;
   var R=ds.map(function(p){var n=p.sec?p.sec.length:0,c=[0,0,0],uu=0;(p.sec||[]).forEach(function(s){for(var k=0;k<3;k++)if(s.s[k]==='d')c[k]++;if(s.uu&&s.s[2]!=='d')uu++;});T.n+=n;T.f+=c[0];T.l+=c[1];T.d+=c[2];T.uu+=uu;return {p:p,n:n,c:c,uu:uu,sp:spm(p.ten)};});
   var _hA=h;h+='<h2>'+(chon?'Kết quả nghiệm thu của dự án':'Tổng hợp các dự án đang theo dõi')+'</h2>';
   h+='<div class="tk">'+(chon?'<div><b>'+f0(T.n)+'</b><span>section</span></div><div><b>'+f0(T.f)+'</b><span>đã nghiệm thu Fitup'+(T.n?' ('+Math.round(T.f/T.n*100)+'%)':'')+'</span></div>':'<div><b>'+ds.length+'</b><span>dự án đang theo dõi</span></div><div><b>'+f0(T.n)+'</b><span>section</span></div>')+'<div><b>'+f0(T.d)+'</b><span>đã nghiệm thu Final'+(T.n?' ('+Math.round(T.d/T.n*100)+'%)':'')+'</span></div><div class="'+(T.uu?'do':'')+'"><b>'+T.uu+'</b><span>section ưu tiên chưa xong</span></div></div>';
@@ -143,11 +143,11 @@ function ve(){$('vmWrap').style.display=ND.vm===false?'none':'';document.querySe
     if(!p.sec){h+='<p class="note">'+esc(p.loi||'Chưa có dữ liệu section.')+'</p></div>';return;}
     h+='<div class="tt">'+['Fitup','Lắp thử','Final'].map(function(t,k){var pc=r.n?r.c[k]/r.n*100:0;return '<div class="o">'+t+': <b>'+r.c[k]+' / '+r.n+'</b> ('+Math.round(pc)+'%)<i><u style="width:'+pc+'%"></u></i></div>';}).join('')+'</div>';
     if(p.ghi)h+='<p class="note">Ghi chú dự án: '+esc(p.ghi)+'</p>';
-    var L=p.sec.filter(function(s){return ca||s.s[2]!=='d';}).sort(function(a,b){return (b.uu?1:0)-(a.uu?1:0);});
-    if(!L.length){h+='<p class="note">Toàn bộ section đã nghiệm thu Final.</p></div>';return;}
+    var L=p.sec.filter(function(s){var xg=s.s[2]==='d',bd=s.s[0]||s.s[1]||s.s[2];return loc==='all'?true:loc==='xong'?xg:loc==='dang'?(!xg&&!!bd):loc==='chuabd'?!bd:loc==='uu'?(s.uu&&!xg):!xg;}).sort(function(a,b){return (b.uu?1:0)-(a.uu?1:0);});
+    if(!L.length){h+='<p class="note">'+(loc==='chua'?'Toàn bộ section đã nghiệm thu Final.':'Không có section nào theo bộ lọc tình trạng này.')+'</p></div>';return;}
     var coAnh=$('ckAnh').checked&&L.some(function(s){return anh(p.tab,s.ten);});
-    h+='<table><tr>'+(coAnh?'<th style="width:96px">Ảnh</th>':'')+'<th>'+(ca?'Section':'Section chưa xong Final')+'</th><th>Tổ gia công</th><th>Fitup</th><th>Lắp thử</th><th>Final</th><th>Ghi chú</th></tr>'+L.map(function(s){var im=coAnh?anh(p.tab,s.ten):'';return '<tr>'+(coAnh?'<td style="padding:3px 6px">'+(im?'<img class="sa" loading="eager" alt="" src="'+esc(im)+'">':'')+'</td>':'')+'<td><b>'+esc(s.ten)+'</b>'+(s.uu?' <span class="uu">· ưu tiên</span>':'')+'</td><td>'+esc(s.to)+'</td><td>'+o(s.s[0])+'</td><td>'+o(s.s[1])+'</td><td>'+o(s.s[2])+'</td><td>'+esc(s.note)+'</td></tr>';}).join('')+'</table>';
-    if(!ca&&r.c[2])h+='<p class="note">Còn '+r.c[2]+' section đã xong Final không liệt kê.</p>';
+    h+='<table><tr>'+(coAnh?'<th style="width:96px">Ảnh</th>':'')+'<th>'+({all:'Section',chua:'Section chưa xong Final',xong:'Section đã xong Final',dang:'Section đang làm dở',chuabd:'Section chưa bắt đầu',uu:'Section ưu tiên chưa xong'})[loc]+'</th><th>Tổ gia công</th><th>Fitup</th><th>Lắp thử</th><th>Final</th><th>Ghi chú</th></tr>'+L.map(function(s){var im=coAnh?anh(p.tab,s.ten):'';return '<tr>'+(coAnh?'<td style="padding:3px 6px">'+(im?'<img class="sa" loading="eager" alt="" src="'+esc(im)+'">':'')+'</td>':'')+'<td><b>'+esc(s.ten)+'</b>'+(s.uu?' <span class="uu">· ưu tiên</span>':'')+'</td><td>'+esc(s.to)+'</td><td>'+o(s.s[0])+'</td><td>'+o(s.s[1])+'</td><td>'+o(s.s[2])+'</td><td>'+esc(s.note)+'</td></tr>';}).join('')+'</table>';
+    if(!ca&&L.length<p.sec.length)h+='<p class="note">Đang liệt kê '+L.length+' / '+p.sec.length+' section theo bộ lọc tình trạng.</p>';
     h+='</div>';});
   if(ND.ct===false)h=_hB;
   if(!ds.length)h+='<p class="note">'+(QL.ds.length?'Chưa chọn dự án nào để đưa vào báo cáo.':'Chưa dự án nào bật Theo dõi = 1 trong tab QLDA.')+'</p>';
