@@ -353,6 +353,16 @@ details.pl[open] summary{color:var(--ink);border-bottom:1.5px solid var(--ink);m
 
 @media print{#banDo{gap:6px}.xm{cursor:default;padding:7px 9px 8px}.xm .xhd b{font-size:15px}.xm .xhd .t{font-size:12.5px}.xm .ch span{font-size:8.5px;padding:1px 0}.xm .cl{font-size:8.5px}.xm .tr .lb{font-size:9px}.da{break-inside:avoid;page-break-inside:avoid}.xm,.xm .cc i,.xm .ch span,.xm .tr .lb em{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 @media screen and (max-width:900px){#banDo{grid-template-columns:1fr}}
+/* 03/12 BAN IN gui sep: bo nen mau theo team, chi con chu den tren nen trang + vach xam; do chi danh cho "chua giao" / "thieu". Tren man hinh van giu mau de de thao tac. */
+@media print{
+  .qcn,.chip,.qcn.t1 .chip,.qcn.t2 .chip,.cdg.cf .chip,.cdg.cn .chip,.qcn.np{background:#fff!important;border-left:1px solid #8A94A3!important;color:#15171C!important}
+  .chip.q,.qcn .q{color:#15171C!important}
+  .chip.tr0,.qcn.tr{color:#B42318!important;border-left:1px dashed #B42318!important}
+  .cdg.cf small,.cdg.cn small{background:#fff!important;color:#15171C!important;border:1px solid #15171C!important}
+  .nut,.nut.to{background:#fff!important;border-left-width:2px}
+  .nut i{background:#15171C!important}
+  .toN em{background:#fff!important;color:#15171C!important;border:1px solid #15171C}
+}
 /* team Kich thuoc: canh hang tren cung cho gon */
 .mot.kt .da{align-items:flex-start}.mot.kt .da .noi{align-self:flex-start;margin-top:11px}.mot.kt .da:after{top:14px}.mot.kt .da:last-child:before{bottom:auto;height:14px}
 @media print{button.toN{cursor:default}}.toN em{font-style:normal;font-size:9px;font-weight:700;color:#fff;background:#3D5A80;padding:0 3px;-webkit-print-color-adjust:exact;print-color-adjust:exact}.toN.rong{color:#8A94A3;border-style:dashed;border-left:3px solid #C9CED6;font-style:italic}
