@@ -1045,7 +1045,7 @@ document.getElementById('dbSeg').addEventListener('click',e=>{const b=e.target.c
   DB=b.dataset.db;document.querySelectorAll('#dbSeg button').forEach(x=>x.classList.toggle('on',x===b));
   S.m.clear();S.d.clear();DR={from:'',to:''};setupDR();renderAll();});
 
-const VIEWS=[['tq','01','Tổng quan','Sản lượng nghiệm thu QC'],['pb','02','Phân bổ công việc','Sơ đồ phân bổ QC theo xưởng, tổ, line · phân bổ nhân sự theo kế hoạch gia công (nộp trước ngày 05)'],['dh','03','Bản điều hành','Bản điều hành gọn: tổng quan, nghiệm thu, chất lượng, QC viên, KPI, báo cáo'],['nd','04','Báo cáo ngày','Nghiệm thu theo ngày — mới nhất'],['xt','05','Xưởng & Tổ','Sản lượng theo xưởng / tổ'],['qc','06','QC viên','Năng suất nghiệm thu'],['du','—','Doc Control','QC DOCUMENT CONTROL — Portfolio · Dự án · Hồ sơ · Cảnh báo · Báo cáo'],['pj','07','Dự án','Tiến độ & tồn so với BOM từng dự án'],['cl','08','Chất lượng','Chất lượng — tỷ lệ rớt'],['kp','09','Mục tiêu KPI','Sản lượng & chất lượng so mục tiêu · dự án phức tạp'],['dl','—','Dữ liệu','Nguồn & đối soát'],['ql','10','Quản lý DA','Kiểm soát tiến độ từng dự án'],['kh','11','KHSX','Kế hoạch sản xuất — phân bổ, định biên & mốc ngày'],['bc','12','Báo cáo tháng','Báo cáo tháng Phòng QC — chốt ngày 25 · vướng mắc · hình ảnh · xuất PDF'],['pu','13','Punch list','Tồn đọng punch list theo dự án — mục đang mở, trễ hạn, ảnh trước / sau']];
+const VIEWS=[['tq','01','Tổng quan','Sản lượng nghiệm thu QC'],['pb','02','Phân bổ công việc','Sơ đồ phân bổ QC theo xưởng, tổ, line · phân bổ nhân sự theo kế hoạch gia công (nộp trước ngày 05)'],['dh','03','Bản điều hành','Bản điều hành gọn: tổng quan, nghiệm thu, chất lượng, QC viên, KPI, báo cáo'],['nd','04','Báo cáo ngày','Nghiệm thu theo ngày — mới nhất'],['xt','05','Xưởng & Tổ','Sản lượng theo xưởng / tổ'],['qc','06','QC viên','Năng suất nghiệm thu'],['pj','07','Dự án','Tiến độ & tồn so với BOM từng dự án'],['ql','08','Quản lý DA','Kiểm soát tiến độ từng dự án'],['pu','09','Punch list','Tồn đọng punch list theo dự án — mục đang mở, trễ hạn, ảnh trước / sau'],['cl','10','Chất lượng','Chất lượng — tỷ lệ rớt'],['kh','11','KHSX','Kế hoạch sản xuất — phân bổ, định biên & mốc ngày'],['kp','12','Mục tiêu KPI','Sản lượng & chất lượng so mục tiêu · dự án phức tạp'],['bc','13','Báo cáo tháng','Báo cáo tháng Phòng QC — chốt ngày 25 · vướng mắc · hình ảnh · xuất PDF'],['du','—','Doc Control','QC DOCUMENT CONTROL — Portfolio · Dự án · Hồ sơ · Cảnh báo · Báo cáo'],['dl','—','Dữ liệu','Nguồn & đối soát']];
 let CUR='tq';
 const navBox=document.getElementById('navBox');
 VIEWS.forEach(([k,no,en])=>{const b=document.createElement('div');b.className='nav-item'+(k==='nd'?' hot':'');b.id='nb_'+k;if(k==='du'||k==='dl')b.style.display='none';/* 02/12 user: bo tab Doc Control khoi menu (trang rieng doc.html van con) */b.innerHTML='<small>'+no+'</small>'+en;b.onclick=()=>setView(k);navBox.appendChild(b);});
@@ -3931,7 +3931,7 @@ var KH_SUBS=[['tq','Tổng quan'],['xuong','KH. Xưởng'],['duan','KH. Dự án
 /* PHẠM VI SỐ LIỆU QC trong tab KHSX
    all    = toàn bộ lịch sử SPM (để so với khối lượng phân bổ lũy kế của dự án)
    filter = đúng bộ lọc toàn cục đang bật ở đầu trang (kỳ · xưởng · dự án · công đoạn)
-            -> chọn cái này thì số khớp với tab 01–09                                   */
+            -> chọn cái này thì số khớp với các tab sản lượng                                   */
 var _khScope='all';
 function khScope(v){ _khScope=v; _khSubRender(); }
 function _khScopeLbl(){ return _khScope==='filter'?'trong kỳ lọc':'lũy kế'; }
@@ -3954,7 +3954,7 @@ function _khScopeBar(){
     '<button class="qf'+(_khScope==='filter'?' on':'')+'" style="margin-right:10px" onclick="khScope(\'filter\')">Theo bộ lọc đang bật</button>'+
     '<span class="muted" style="font-size:11.5px">bộ lọc hiện tại: <b>'+esc2(kyTxt)+'</b> · '+esc2(xTxt)+' · '+esc2(pTxt)+
       ' → '+nF.toLocaleString('vi-VN')+'/'+nAll.toLocaleString('vi-VN')+' dòng</span>'+
-    (lech?'<div class="q" style="margin-top:7px;color:var(--bad)"><b>Lưu ý đối chiếu:</b> tab 01–09 đang hiển thị theo bộ lọc trên ('+nF.toLocaleString('vi-VN')+' dòng), còn tab này đang cộng toàn bộ lịch sử ('+nAll.toLocaleString('vi-VN')+' dòng) nên hai bên sẽ khác nhau. Bấm <b>"Theo bộ lọc đang bật"</b> để hai bên khớp.</div>'
+    (lech?'<div class="q" style="margin-top:7px;color:var(--bad)"><b>Lưu ý đối chiếu:</b> các tab sản lượng đang hiển thị theo bộ lọc trên ('+nF.toLocaleString('vi-VN')+' dòng), còn tab này đang cộng toàn bộ lịch sử ('+nAll.toLocaleString('vi-VN')+' dòng) nên hai bên sẽ khác nhau. Bấm <b>"Theo bộ lọc đang bật"</b> để hai bên khớp.</div>'
          :'<div class="q" style="margin-top:7px">Khối lượng <b>phân bổ &amp; công đoạn</b> luôn là số lũy kế của cả dự án (sheet DDC An Hạ không có chiều ngày), không đổi theo bộ lọc kỳ.</div>');
 }
 var _khSub='tq';
@@ -4025,7 +4025,7 @@ function _khTq(){
     kpi('p',qty?qty.toLocaleString('vi-VN'):'–','Số lượng cấu kiện (cái)','')+
     kpi('fd',fm1(ntAll),'QC nghiệm thu '+_khScopeLbl()+' (t)',
         (ms.length?(_khMonVN(ms[0])+' → '+_khMonVN(ms[ms.length-1])):'')+
-        (_khScope==='filter'?' · khớp tab 01–09':''));
+        (_khScope==='filter'?' · khớp các tab sản lượng':''));
 
   var ev=document.getElementById('khEvm');
   if(ev) ev.innerHTML='<div style="position:relative;height:26px;border-radius:99px;background:var(--rowH);border:1px solid var(--line);overflow:hidden">'+
@@ -4141,7 +4141,7 @@ function _khXuong(SH,PJ,QCM,ms,shops,byShop){
     kpi('f',fm1(T(tSx)),'SX — đã ráp hoàn thiện (t)',tPb>0?('đạt '+Math.round(tSx/tPb*1000)/10+'% PB'):'')+
     kpi('g',fm1(T(tDl)),'Đã giao (t)',tPb>0?('đạt '+Math.round(tDl/tPb*1000)/10+'% PB'):'')+
     kpi('fd',fm1(ntAll),'NT — QC nghiệm thu '+_khScopeLbl()+' (t)',ms.length+' tháng có SPM'+
-        (_khScope==='filter'?' · khớp tab 01–09':''))+
+        (_khScope==='filter'?' · khớp các tab sản lượng':''))+
     kpi('w',fm1(T(Math.max(tPb-tSx,0))),'Chưa vào chuyền (t)','');
 
   var PAL2=['#0F766E','#2563EB','#38BDF8','#155E56','#7DD3FC','#94A3B8'];
@@ -6472,6 +6472,8 @@ function getVai(){var m=location.search.match(/[?&]vai=([a-z]+)/);if(m&&(VAI[m[1
   try{return localStorage.getItem(VK)||'';}catch(e){return '';}}
 function vname(k){return k&&VAI[k]?VAI[k].n:'Xem tất cả';}
 function tabName(k){var r=(typeof VIEWS!=='undefined')?VIEWS.filter(function(x){return x[0]===k;})[0]:null;return r?r[2]:k;}
+/* 03/12/2026: xep tab theo nhom — Tong quan | Nghiem thu | Du an | Chat luong, ke hoach | Bao cao; vach mong ngan nhom */
+var NHOM_DAU=['nd','pj','cl','bc'];
 function applyNav(k){
   var box=document.getElementById('navBox');if(!box||typeof VIEWS==='undefined')return;
   box.querySelectorAll('.nav-grp').forEach(function(x){x.remove();});
@@ -6480,6 +6482,7 @@ function applyNav(k){
   var first=mine?mine.concat(ord.filter(function(x){return mine.indexOf(x)<0;})):ord;
   if(mine){var g=document.createElement('div');g.className='nav-grp';g.textContent='Trang của bạn';box.appendChild(g);}
   first.forEach(function(id,i){var n=document.getElementById('nb_'+id);if(!n)return;
+    if(!mine&&NHOM_DAU.indexOf(id)>=0){var v=document.createElement('div');v.className='nav-grp vach';box.appendChild(v);}
     if(mine&&i===mine.length){var g2=document.createElement('div');g2.className='nav-grp k';g2.textContent='Trang khác';box.appendChild(g2);}
     n.classList.toggle('oth',!!mine&&mine.indexOf(id)<0);box.appendChild(n);});
 }
@@ -6900,7 +6903,7 @@ function scope(){
   el.innerHTML='<span>Số liệu QC (SPM) trong tab này:</span>'
     +'<span class="seg2"><button type="button" class="'+(_khScope==='all'?'on':'')+'" onclick="khScope(\'all\')">Lũy kế toàn bộ</button><button type="button" class="'+(_khScope==='filter'?'on':'')+'" onclick="khScope(\'filter\')">Theo bộ lọc đầu trang</button></span>'
     +'<span>· bộ lọc: '+ES(ky)+' · '+nF.toLocaleString('vi-VN')+'/'+nAll.toLocaleString('vi-VN')+' dòng</span>'
-    +(lech?'<span class="pill" title="Tab 01–09 đang theo bộ lọc đầu trang, tab này đang cộng lũy kế nên số QC sẽ khác. Chọn &quot;Theo bộ lọc đầu trang&quot; để hai bên khớp.">≠ tab 01–09</span>':'')
+    +(lech?'<span class="pill" title="Các tab sản lượng đang theo bộ lọc đầu trang, tab này đang cộng lũy kế nên số QC sẽ khác. Chọn &quot;Theo bộ lọc đầu trang&quot; để hai bên khớp.">≠ tab 01–09</span>':'')
     +'<span style="flex-basis:100%;height:0"></span><span>Khối lượng phân bổ &amp; công đoạn luôn là lũy kế của dự án (sheet không có chiều ngày).</span>';
 }
 var _sr=_khSubRender;
@@ -7020,6 +7023,8 @@ chay();if(window.MutationObserver){var k=0;new MutationObserver(function(){clear
 .bgBox iframe{width:100%;border:0;height:1100px;display:block;background:transparent}
 /* menu trai gon 1 dong/muc de du 13 tab khong phai cuon (03/12/2026) */
 .nav-item{display:flex!important;align-items:baseline;gap:7px;padding:6px 10px!important;margin-bottom:2px!important;line-height:1.25}.nav-item small{display:inline!important;flex:0 0 17px;margin:0!important}
+.nav-grp.vach{height:1px;background:rgba(127,127,127,.28);margin:5px 10px 5px 10px;padding:0}
+.nav-item{padding:5px 10px!important}
 </style>
 <script>
 (function(){
