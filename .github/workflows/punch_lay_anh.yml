@@ -1,0 +1,23 @@
+# Tự lấy ảnh dán tay trên Sheet Punch List lên Drive — chạy mỗi giờ, không cần máy tính nào bật.
+# Xem kết quả: tab Actions của repo -> "Punch list - lay anh dan tay". Chạy ngay: nút "Run workflow".
+name: Punch list - lay anh dan tay
+on:
+  schedule:
+    - cron: '23 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: punch-lay-anh
+  cancel-in-progress: false
+jobs:
+  lay-anh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install --no-save --no-audit --no-fund sharp@0.33
+      - run: node cong_cu_pc/punch_lay_anh.js
