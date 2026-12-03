@@ -409,7 +409,7 @@ body.toi .pill.ok{background:#12301F;color:#7BD3A0}body.toi .pill.wn{background:
   <h2>Quản lý dự án theo section <small id="qlSub"></small></h2>
   <div class="strip" id="stripQL"></div>
   <div class="panel" style="margin-top:14px"><h3>Dự án đang theo dõi <span class="muted" style="font-weight:500">· bấm một dòng để xem từng section</span></h3><div class="tw" style="max-height:none"><table id="tQL" class="gon"></table></div><div class="muted" id="qlFoot" style="font-size:11.5px;margin-top:6px"></div></div>
-  <div class="panel" style="margin-top:14px" id="qlSecBox"><h3 style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span id="qlSecTtl">Section</span> <span class="seg" id="qlSeg"><button data-f="" class="on">Tất cả</button><button data-f="chua">Chưa xong Final</button><button data-f="uu">Ưu tiên</button></span></h3><div class="tw" style="max-height:520px"><table id="tQLs" class="gon"></table></div></div>
+  <div class="panel" style="margin-top:14px" id="qlSecBox"><h3 style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span id="qlSecTtl">Section</span> <span class="seg" id="qlSeg"><button data-f="" class="on">Tất cả</button><button data-f="chua">Chưa xong Final</button><button data-f="uu">Ưu tiên</button></span> <button type="button" onclick="qlXuat()" style="margin-left:auto;font:inherit;font-size:12.5px;font-weight:600;padding:6px 12px;border:1px solid #14213D;background:#14213D;color:#fff;border-radius:6px;cursor:pointer">Xuất kết quả dự án này</button></h3><div class="tw" style="max-height:520px"><table id="tQLs" class="gon"></table></div></div>
 </section>
 
 <!-- ===== 5 BAO CAO ===== -->
@@ -860,6 +860,7 @@ function qlTai(){if(QL.tt==='dang')return;QL.tt='dang';renderQL();try{qlAnhTai()
     return Promise.all(ds.map(function(p){if(!p.tab){p.loi='chưa gán tab section';return null;}return qlLay(p.tab).then(function(S){var c=qlCot(S[0]||[]);p.sec=S.slice(1).filter(function(r){return String(r[c.ten]||'').trim();}).map(function(r){return {ten:String(r[c.ten]).trim(),s:c.st.map(function(i){return qlTT(r[i]);}),to:String(r[c.to]||'').trim(),uu:!!String(r[c.uu]||'').trim(),note:String(r[c.note]||'').trim(),tt:String(r[c.tt]||'').trim()};});}).catch(function(e){p.loi='không đọc được tab "'+p.tab+'"';});})).then(function(){QL.ds=ds;QL.tt='ok';QL.luc=new Date().toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'});renderQL();});
   }).catch(function(e){QL.tt='loi';QL.loi=e.message;renderQL();});}
 function qlChon(i){QL.sel=i;renderQL();}
+function qlXuat(){var p=QL.ds[QL.sel];if(!p)return;location.href='bao_cao_du_an.html?da='+encodeURIComponent(p.ten);}
 /* anh section: doc JSON tu Web App phan cong (?gallery=1) — cung nguon voi ban chi tiet */
 var QLA={tt:'',d:null};
 function qlAnhTai(){if(QLA.tt||!window.QC_ASSIGN_API)return;QLA.tt='dang';var fn='_qlAnh_'+Math.floor(Math.random()*1e9);
