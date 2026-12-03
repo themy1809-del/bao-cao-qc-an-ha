@@ -14,7 +14,7 @@
     var k=it.afterFirst?ids.indexOf(String(it.afterFirst)):-1;return k>=0?{b:ids.slice(0,k),a:ids.slice(k)}:{b:ids,a:[]};}
   function chuan(items,p){var now=Date.now();return (items||[]).map(function(it){var ph=tach(it),cl=dong(it.status),dt=ngayGhi(it),h=han(it);
       return {p:p,no:it.no,sec:ci(it.section).trim(),part:ci(it.part).trim(),mo:ci(it.description).trim(),gc:ci(it.remarks).trim(),ng:String(it.inspector||'').trim(),pt:String(it.assignee||it.vendor||'').trim(),xg:String(it.workshop||'').trim(),md:String(it.severity||'').trim(),
-        cl:cl,tuoi:dt?Math.max(0,Math.floor((now-dt)/864e5)):-1,han:h?h.txt:'',tre:(!cl&&h)?h.tre:0,b:ph.b.slice(0,6),a:ph.a.slice(0,6),nb:ph.b.length||+it.nb||0,na:ph.a.length||+it.na||0};
+        cl:cl,tuoi:dt?Math.max(0,Math.floor((now-dt)/864e5)):-1,han:h?h.txt:'',tre:(!cl&&h)?h.tre:0,b:ph.b.slice(0,6),a:ph.a.slice(0,6),sb:(+it.pasteB||0)+(+it.floatB||0),sa:(+it.pasteA||0)+(+it.floatA||0),nb:(ph.b.length||+it.nb||0)+(+it.pasteB||0)+(+it.floatB||0),na:(ph.a.length||+it.na||0)+(+it.pasteA||0)+(+it.floatA||0)};
     }).filter(function(x){return x.mo||x.part||x.nb||x.na;});}
   P.tt=function(x){if(x.cl)return {k:'dong',t:'Đã đóng',c:'ok'};if(x.tre)return {k:'tre',t:'Trễ hạn '+x.tre+' ngày',c:'b'};if(x.na)return {k:'sua',t:'Đã sửa, chờ đóng',c:'w'};return {k:'mo',t:'Đang mở',c:x.tuoi>7?'b':''};};
   P.dem=function(L){var o={t:L.length,m:0,q7:0,tre:0,sua:0,c:0,old:0};L.forEach(function(x){if(x.cl){o.c++;return;}o.m++;if(x.tuoi>7)o.q7++;if(x.tre)o.tre++;if(x.na)o.sua++;if(x.tuoi>o.old)o.old=x.tuoi;});return o;};
