@@ -1,9 +1,9 @@
-# Tự lấy ảnh dán tay trên Sheet Punch List lên Drive — chạy mỗi giờ, không cần máy tính nào bật.
+# Tự lấy ảnh dán tay trên Sheet Punch List lên Drive — chạy 5 phút/lần (mức nhanh nhất GitHub cho phép), không cần máy tính nào bật.
 # Xem kết quả: tab Actions của repo -> "Punch list - lay anh dan tay". Chạy ngay: nút "Run workflow".
 name: Punch list - lay anh dan tay
 on:
   schedule:
-    - cron: '23 * * * *'
+    - cron: '*/5 * * * *'
   workflow_dispatch:
 permissions:
   contents: read
@@ -13,7 +13,7 @@ concurrency:
 jobs:
   lay-anh:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
