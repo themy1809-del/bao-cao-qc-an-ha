@@ -70,8 +70,8 @@ async function keHoach(proj, gid) {
     const ids = (x.photoIds || []).map(String); let nb, na;
     if (Array.isArray(x.afterIds) && x.afterIds.length) { const A = new Set(x.afterIds.map(String)); na = x.afterIds.length; nb = ids.filter(i => !A.has(i)).length; }
     else { const k = x.afterFirst ? ids.indexOf(String(x.afterFirst)) : -1; nb = k >= 0 ? k : ids.length; na = k >= 0 ? ids.length - k : 0; }
-    const sB = (+x.pasteB || 0) + (+x.floatB || 0), sA = (+x.pasteA || 0) + (+x.floatA || 0);
-    const canB = nb === 0 && sB > 0, canA = na === 0 && sA > 0; if (!canB && !canA) return;
+    const sT = (+x.pasteB || 0) + (+x.floatB || 0) + (+x.pasteA || 0) + (+x.floatA || 0);
+    if ((nb > 0 && na > 0) || sT === 0) return;                 // đã đủ cả 2 cột ảnh, hoặc Sheet không có ảnh nào ở dòng này
     const k = khoa(x); let row = null;
     if (rk[k] && rk[k].length === 1 && ik[k].length === 1) row = rk[k][0];
     else { const m = String(x.sid).match(/^SP\d{13}_(\d+)$/);        // SID do máy chủ cấp có sẵn số dòng
@@ -81,10 +81,12 @@ async function keHoach(proj, gid) {
     if (sidN[x.sid] > 1) { boQua.push(ten + ' (dòng ' + row.r + '): SID trùng dòng khác'); return; }
     const oB = li('photo') >= 0 && row.cells[li('photo')] ? row.cells[li('photo')].imgs : [];
     const oA = li('after') >= 0 && row.cells[li('after')] ? row.cells[li('after')].imgs : [];
-    const fl = S.fl.filter(f => f.r === row.r).sort((a, b) => a.c - b.c || a.ox - b.ox); const nFB = +x.floatB || 0; let flB = [], flA = [];
-    if (fl.length === nFB + (+x.floatA || 0)) { flB = fl.slice(0, nFB); flA = fl.slice(nFB); }
-    else fl.forEach(f => { (Math.abs(f.c - pc) <= Math.abs(f.c - ac) ? flB : flA).push(f); });
+    /* 04/12: ảnh nổi thuộc cột TRƯỚC hay SAU là theo VỊ TRÍ ảnh trên Sheet (gần cột nào hơn), KHÔNG theo số đếm floatB/floatA của máy chủ
+       (máy chủ đếm ảnh nổi cạnh cột "sau" thành "trước" -> ảnh sau sửa bị đưa nhầm sang ảnh lỗi). */
+    const fl = S.fl.filter(f => f.r === row.r).sort((a, b) => a.c - b.c || a.ox - b.ox); let flB = [], flA = [];
+    fl.forEach(f => { (Math.abs(f.c - pc) <= Math.abs(f.c - ac) ? flB : flA).push(f); });
     const sb = oB.concat(flB.map(f => f.src)).filter(Boolean).slice(0, 8), sa = oA.concat(flA.map(f => f.src)).filter(Boolean).slice(0, 8);
+    const canB = nb === 0 && sb.length > 0, canA = na === 0 && sa.length > 0;   // thiếu cột nào và Sheet CÓ ảnh ở đúng cột đó thì mới lấy
     if (canB) { if (sb.length) viec.push({ proj, sid: x.sid, no: x.no, row: row.r, kind: 'before', src: sb }); else boQua.push(ten + ' (dòng ' + row.r + '): không thấy ảnh lỗi trên trang Sheet'); }
     if (canA) { if (sa.length) viec.push({ proj, sid: x.sid, no: x.no, row: row.r, kind: 'after', src: sa }); else boQua.push(ten + ' (dòng ' + row.r + '): không thấy ảnh sau trên trang Sheet'); }
   });
