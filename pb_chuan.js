@@ -22,9 +22,14 @@ function pbTuBang(rows){var out=[],cur=null,ym='';rows.forEach(function(r){var a
     if(pj&&/^\d{5}-\d{3}/.test(pj)){cur={ma:pj.split(' ')[0],ten:pj,kl:kl||0,conLai:cl||0,rt:rt?rt.split(/\s*[-,\/]\s*/).filter(Boolean).map(pbMaTo):[],to:[],lapThu:klt||0,khuLT:khu};out.push(cur);}
     if(!cur)return;if(rht){cur.to.push({to:pbMaTo(rht),kl:klr||0,ghi:klr==null?String(r[7]||'').trim():''});}else if(khu&&!cur.khuLT)cur.khuLT=khu;});
   return {ym:ym,rows:out};}
-function pbToDuAnDoc(R){if(!R||!R.length)return null;var H=R[0].map(function(c){return String(c||'').trim().toLowerCase();});var iT=H.indexOf('thang'),iO=H.indexOf('to'),iD=H.indexOf('du_an'),iK=H.indexOf('tan');if(iT<0||iO<0||iD<0||iK<0)return null;
-  var M={};R.slice(1).forEach(function(r){var m=/(\d{1,2})\s*\/\s*(\d{4})/.exec(String(r[iT]||''));if(!m)return;var ym=m[2]+'-'+_pad2(+m[1]),to=String(r[iO]||'').trim().toUpperCase().replace(/AH\d$/,''),ten=String(r[iD]||'').trim(),kl=soEn(r[iK])||0;
-    if(!/^TO\d+R[HT]$/.test(to)||!ten||!(kl>0))return;var ma=ten.split(/\s+/)[0],G=M[ym]=M[ym]||{},g=G[ma]=G[ma]||{ma:ma,ten:ten,kl:0,conLai:0,rt:[],to:{},lapThu:0,khuLT:''};g.kl+=kl;g.to[to]=(g.to[to]||0)+kl;});
+/* 05/12 user gui file "THEO DOI DU AN XUONG AH3 NAM 2026" (tab PHAN BO AH3-Tmm/yyyy) -> LINK CHUNG tab "WEB AH3 PB THANG" (thang | to | du_an | tan | dong | hang_muc | cong_doan | da_gc_tan | con_lai_tan).
+   Ten to cua xuong: "RHT1-AH3" -> TO1RH ; "Rap tho 1-AH3" -> TO1RT ; to ngoai (GCN-TOAN PHAT) giu ten. Dong cong doan Built up: giu rieng, them chu "(Built up)" de khong cong lan vao rap hoan thien (Fit up). */
+function pbToChuan(t,cd){var s=String(t||'').trim(),bu=/built/i.test(String(cd||''));if(!s)return '';var u=s.toUpperCase().replace(/\(.*?\)/g,'').replace(/\s*-\s*AH\d\s*$/,'').replace(/AH\d$/,'').trim(),m,k;
+  if(/^TO\d+R[HT]$/.test(u))k=u;else if((m=/^RHT\s*(\d+)$/.exec(u)))k='TO'+m[1]+'RH';else if((m=/^(?:R[AÁ]P\s*TH[OÔ]|RT)\s*(\d+)$/.exec(u)))k='TO'+m[1]+'RT';else k=u;
+  return bu?k+' (Built up)':k;}
+function pbToDuAnDoc(R){if(!R||!R.length)return null;var H=R[0].map(function(c){return String(c||'').trim().toLowerCase();});var iT=H.indexOf('thang'),iO=H.indexOf('to'),iD=H.indexOf('du_an'),iK=H.indexOf('tan'),iC=H.indexOf('cong_doan'),iMo=iC>=0;if(iT<0||iO<0||iD<0||iK<0)return null;
+  var M={};R.slice(1).forEach(function(r){var m=/(\d{1,2})\s*\/\s*(\d{4})/.exec(String(r[iT]||''));if(!m)return;var ym=m[2]+'-'+_pad2(+m[1]),to=pbToChuan(r[iO],iC>=0?r[iC]:''),ten=String(r[iD]||'').trim(),kl=soEn(r[iK])||0;
+    if(!to||(!iMo&&!/^TO\d+R[HT]$/.test(to))||!ten||!(kl>0))return;var ma=ten.split(/\s+/)[0],G=M[ym]=M[ym]||{},g=G[ma]=G[ma]||{ma:ma,ten:ten,kl:0,conLai:0,rt:[],to:{},lapThu:0,khuLT:''};g.kl+=kl;g.to[to]=(g.to[to]||0)+kl;});
   var out={};Object.keys(M).forEach(function(ym){out[ym]=Object.keys(M[ym]).map(function(k){var g=M[ym][k];g.to=Object.keys(g.to).map(function(t){return {to:t,kl:Math.round(g.to[t]*10)/10,ghi:''};});g.kl=Math.round(g.kl*10)/10;return g;}).sort(function(a,b){return b.kl-a.kl;});});
   return Object.keys(out).length?out:null;}
 function pbBHDoc(rows){var hi=-1;for(var i=0;i<Math.min(6,rows.length);i++){if(rows[i].some(function(c){return /^\s*Member No\s*$/i.test(c);})&&rows[i].some(function(c){return /Plan Workshop/i.test(c);})){hi=i;break;}}if(hi<0)return null;
