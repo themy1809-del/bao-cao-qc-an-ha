@@ -226,6 +226,10 @@ body.cu .qt{display:none!important}
 .vdE:focus{outline:1px dashed #9AA7B8;outline-offset:2px}
 /* khi in: bo ghi chu cach tinh, nguon, canh bao ky thuat — chi giu noi dung bao cao */
 @media print{.chu:not(.giu),.warn,#banNote,.src,#khNote,#pbNote,#scNote,#toNote,#cdNote,div.muted[style*="font-size:10.5px"],#nmNote{display:none!important}}
+/* 05/12: tat / mo tung muc khi xuat bao cao */
+#mucBar label{display:inline-flex;gap:5px;align-items:center;cursor:pointer;white-space:nowrap}#mucBar input{margin:0;accent-color:#14213D}
+section.muc.tat{opacity:.38}section.muc.tat>h2::after{content:" — đã tắt, không đưa vào bản xuất";font-weight:400;font-size:11px}
+@media print{section.muc.tat{display:none!important}}
 </style>
 <style>
 .nm{font:inherit;font-size:11px;width:54px;text-align:right;padding:2px 4px;border:1px solid #B8C2CE}
@@ -410,6 +414,7 @@ details.pl[open] summary{color:var(--ink);border-bottom:1.5px solid var(--ink);m
   <a class="btn" href="ban_do_qc.html">Bản đồ QC (giao QC theo tổ)</a>
   <a class="btn" href="dieu_hanh.html">Bản điều hành</a>
   <span id="note"></span>
+  <span id="mucBar" style="flex-basis:100%;display:flex;gap:4px 14px;flex-wrap:wrap;align-items:center;font-size:12px"><b style="font-weight:600">Mục đưa vào bản xuất:</b></span>
 </div>
 <div id="paper">
   <div class="hd">
@@ -820,4 +825,17 @@ if(window.PBCHUAN)try{PBCHUAN.load(function(){try{if(!document.activeElement||!d
 </script>
 <script src="in_an.js"></script>
 <script src="mot_link.js"></script>
+<script>
+/* 05/12 user: khi xuat bao cao can tat / mo duoc tung muc. Gom moi <h2> danh so + noi dung ben duoi thanh <section class="muc">; muc tat thi mo tren man hinh va khong in (PDF). Luu lua chon tren may. */
+var MUC={tat:{}};try{MUC.tat=JSON.parse(localStorage.getItem('pbns_muc')||'{}')||{};}catch(e){MUC.tat={};}
+function mucDung(){var pp=document.getElementById('paper');if(!pp||pp.querySelector('section.muc'))return;var H=[].slice.call(pp.children).filter(function(e){return e.tagName==='H2'&&/^\s*\d+\./.test(e.textContent);});
+  H.forEach(function(h){var so=/^\s*(\d+)\./.exec(h.textContent)[1],sec=document.createElement('section');sec.className='muc';sec.setAttribute('data-m',so);pp.insertBefore(sec,h);var e=h;
+    while(e){var ke=e.nextElementSibling;sec.appendChild(e);e=ke;if(!e||e.tagName==='H2'||e.tagName==='DETAILS'||(e.classList&&(e.classList.contains('sig')||e.classList.contains('src')))||(e.classList&&e.classList.contains('noprint')&&e.querySelector&&e.querySelector('h2'))||(e.classList&&e.classList.contains('chu')&&/border-top/.test(e.getAttribute('style')||'')))break;}});
+  var bar=document.getElementById('mucBar');if(bar)[].slice.call(pp.querySelectorAll('section.muc')).forEach(function(sec){var so=sec.getAttribute('data-m'),t=sec.querySelector('h2').textContent.replace(/^\s*\d+\.\s*/,'').split(':')[0];if(t.length>34)t=t.slice(0,33)+'…';
+    var lb=document.createElement('label');lb.title=sec.querySelector('h2').textContent;lb.innerHTML='<input type="checkbox" data-m="'+so+'"'+(MUC.tat[so]?'':' checked')+' onchange="mucDoi(this)">'+so+'. '+t.replace(/[&<>]/g,'');bar.appendChild(lb);});
+  mucVe();}
+function mucVe(){[].slice.call(document.querySelectorAll('section.muc')).forEach(function(sec){sec.classList.toggle('tat',!!MUC.tat[sec.getAttribute('data-m')]);});}
+function mucDoi(i){var so=i.getAttribute('data-m');if(i.checked)delete MUC.tat[so];else MUC.tat[so]=1;try{localStorage.setItem('pbns_muc',JSON.stringify(MUC.tat));}catch(e){}mucVe();}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mucDung);else mucDung();
+</script>
 </body></html>
