@@ -226,6 +226,24 @@ body.cu .qt{display:none!important}
 .vdE:focus{outline:1px dashed #9AA7B8;outline-offset:2px}
 /* khi in: bo ghi chu cach tinh, nguon, canh bao ky thuat — chi giu noi dung bao cao */
 @media print{.chu:not(.giu),.warn,#banNote,.src,#khNote,#pbNote,#scNote,#toNote,#cdNote,div.muted[style*="font-size:10.5px"],#nmNote{display:none!important}}
+/* 05/12 user: ban in de trong nhieu — ban Team Kich thuoc xep ten QC doc (moi nguoi 1 dong) nen dong cao, nua phai trang giay trong, de sot khoang trang cuoi trang.
+   Khi IN: ten QC xep ngang noi tiep nhau, dong thap lai, dung het be ngang giay. Man hinh giu nguyen. */
+@media print{
+  #paper{padding:0!important} /* le giay da co san 11mm (in_an.js); truoc day cong them 13mm moi ben nen chu bi bo hep */
+  .mot.kt .da .nut{flex-basis:21%!important}
+  .mot.kt .la{flex:1 1 0!important;min-width:0}
+  .mot.kt .la .qcn{flex:1 1 auto!important;max-width:none!important;width:100%}
+  .mot.kt .chips{display:grid!important;grid-template-columns:1fr 1fr!important;gap:2px 8px!important;width:100%}
+  .mot.kt .cdg{display:flex!important;flex-wrap:wrap!important;gap:2px 4px!important;align-items:baseline!important}
+  .mot.kt .cdg small{grid-row:auto!important;margin:0 2px 0 0!important}
+  .mot.kt .cdg .chip{margin-bottom:0!important;white-space:nowrap!important;padding:1px 3px!important}
+  .mot.kt .da{padding-top:1px!important;padding-bottom:1px!important;align-items:center!important}
+  .mot.kt .da .nut{padding-top:2px!important;padding-bottom:2px!important}
+  .sig{margin-top:14px!important}
+  .mot.kt .da .noi{align-self:center!important;margin-top:0!important}
+  .mot.kt .da:after{top:50%!important}
+  .mot.kt .da:last-child:before{bottom:50%!important;height:auto!important}
+}
 /* 05/12: tat / mo tung muc khi xuat bao cao */
 #mucBar label{display:inline-flex;gap:5px;align-items:center;cursor:pointer;white-space:nowrap}#mucBar input{margin:0;accent-color:#14213D}
 section.muc.tat{opacity:.38}section.muc.tat>h2::after{content:" — đã tắt, không đưa vào bản xuất";font-weight:400;font-size:11px}
@@ -399,6 +417,7 @@ details.pl[open] summary{color:var(--ink);border-bottom:1.5px solid var(--ink);m
 #tomTat .tt .cau{font-size:12px;font-weight:700;margin-top:2px}#tomTat .tt .ct{font-size:10.5px;color:var(--ink2);margin-top:3px;line-height:1.4}
 </style>
 <script>/* chong cache du lieu: doi moi 5 phut, de moi trang doc cung mot ban du lieu */(function(){var v=Math.floor(Date.now()/3e5);["qcdata.js","kh_pb.js","phan_bo_qc.js","pb_to.js","pb_chuan.js","apiurl.js"].forEach(function(f){document.write('<script src="'+f+'?v='+v+'"><\/script>');});})();</script>
+<link rel="stylesheet" href="thiet_ke.css"><!-- he thiet ke chung, xem DESIGN.md -->
 </head><body>
 <div id="bar">
   <b>PHÂN BỔ NHÂN SỰ QC</b>
@@ -838,4 +857,5 @@ function mucVe(){[].slice.call(document.querySelectorAll('section.muc')).forEach
 function mucDoi(i){var so=i.getAttribute('data-m');if(i.checked)delete MUC.tat[so];else MUC.tat[so]=1;try{localStorage.setItem('pbns_muc',JSON.stringify(MUC.tat));}catch(e){}mucVe();}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mucDung);else mucDung();
 </script>
+<script src="ai_qc.js" defer></script>
 </body></html>

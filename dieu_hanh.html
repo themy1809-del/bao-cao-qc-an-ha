@@ -292,6 +292,7 @@ body.toi .pill.ok{background:#12301F;color:#7BD3A0}body.toi .pill.wn{background:
 tr.plr{cursor:pointer}tr.plr:hover>td{background:#F7F9FC}tr.plr.on>td{background:#EEF2F8;border-bottom-color:transparent}tr.plct>td{padding:0 10px 12px 10px;background:#EEF2F8}.plbox{background:#fff;border:1px solid var(--line);border-left:3px solid #C9A24A;border-radius:6px;padding:10px 12px}.plh{font-weight:700;color:#14213D;margin-bottom:6px}table.pltb{width:100%;border-collapse:collapse}table.pltb th{font-size:11px;text-align:left;padding:4px 8px;color:#667085;border-bottom:1px solid var(--line)}table.pltb td{padding:5px 8px;border-bottom:1px solid var(--line);vertical-align:top;font-size:12.5px}
 #tQLs th{position:sticky;top:0;background:#fff;z-index:2;box-shadow:0 1px 0 #E3E7ED}
 </style>
+<link rel="stylesheet" href="thiet_ke.css"><!-- he thiet ke chung, xem DESIGN.md -->
 </head>
 <body>
 <div id="splash">Đang tải dữ liệu QC…</div>
@@ -983,5 +984,6 @@ else{var _cm=/[?&]chi=(tq|nd|nt|xt|cl|qc|kp|ql)\b/.exec(location.search);if(_cm)
 (function(){if(!/[?&]chi=/.test(location.search))return;function dong(){try{var t=window.parent&&window.parent!==window&&window.parent.document.documentElement.getAttribute('data-theme');document.body.classList.toggle('toi',t==='dark');}catch(e){}}dong();setInterval(dong,1500);})();
 </script>
 <script src="mot_link.js"></script>
+<script src="ai_qc.js" defer></script>
 </body>
 </html>

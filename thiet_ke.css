@@ -1,0 +1,47 @@
+/* thiet_ke.css — he thiet ke chung cua dashboard QC Nha may An Ha (06/12/2026).
+   Nguon goc: DESIGN.md o thu muc goc repo (viet theo mau awesome-design-md).
+   Muc dich: cac trang dung CHUNG mot bo mau / chu / net; file nay chi dat lai GIA TRI bien mau ma cac trang da dung san
+   (--ink, --line, --bad...) va vai quy tac nen (font, so canh cot, vien focus). Khong doi bo cuc trang.
+   Gan vao trang: <link rel="stylesheet" href="thiet_ke.css"> ngay TRUOC </head> (de de len :root cua tung trang). */
+@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap');
+
+:root{
+  /* Thuong hieu */
+  --dd-navy:#14213D;      /* xanh than: tieu de, nut chinh, tab dang mo, thanh tieu de muc */
+  --dd-navy-2:#22345C;    /* hover cua navy */
+  --dd-red:#C3170F;       /* do Dai Dung: CHI logo va canh bao nghiem trong */
+  --dd-gold:#C9A24A;      /* vang dong: vach nhan mong, gach chan tieu de — khong to nen lon */
+  /* Chu */
+  --dd-ink:#1B2430;--dd-ink-2:#4A5568;--dd-mut:#667085;
+  /* Nen, vien */
+  --dd-canvas:#FFFFFF;--dd-surface:#F4F6F9;--dd-surface-2:#EEF1F5;--dd-line:#E3E7ED;--dd-line-2:#C9D0DA;
+  /* Trang thai */
+  --dd-ok:#1E6B45;--dd-warn:#8A6100;--dd-bad:#B3261E;
+  --dd-ok-bg:#E9F4EE;--dd-warn-bg:#FBF3E0;--dd-bad-bg:#FBEAE8;
+  /* Cong doan (mau du lieu, giu nguyen tu truoc) */
+  --dd-fit:#2563EB;--dd-wel:#D97706;--dd-pai:#15803D;--dd-fdim:#0F766E;
+
+}
+/* Anh xa sang ten bien cu cua tung trang (de trang cu tu dong theo he chung).
+   Chi ap cho giao dien SANG: :not([data-theme=dark]) de che do Toi cua qc.html giu nguyen; do uu tien cao hon [data-theme=light] cua trang. */
+:root:not([data-theme=dark]){
+  --acc:var(--dd-navy);--acc2:var(--dd-navy-2);--chipBg:#E8ECF3;--chipBd:#C9D0DA;--chipInk:var(--dd-navy);--good:var(--dd-ok);
+  --navy:var(--dd-navy);--gold:var(--dd-gold);
+  --ink:var(--dd-ink);--ink2:var(--dd-ink-2);--mut:var(--dd-mut);
+  --line:var(--dd-line);--steel:var(--dd-surface-2);
+  --bad:var(--dd-bad);--warn:var(--dd-warn);--ok:var(--dd-ok);
+  --tb-bg:var(--dd-surface);--tb-line:var(--dd-line);--tb-mut:var(--dd-mut);
+  --f:var(--dd-fit);--w:var(--dd-wel);--p:var(--dd-pai);--fd:var(--dd-fdim);
+}
+/* Nut chinh: xanh than (do chi danh cho logo + canh bao) — ap cho cac trang dung lop .btn.pri */
+.btn.pri{background:var(--dd-navy)!important;border-color:var(--dd-navy)!important;color:#fff!important}
+.btn.pri:hover{background:var(--dd-navy-2)!important;border-color:var(--dd-navy-2)!important}
+html{-webkit-text-size-adjust:100%}
+body{font-family:'Be Vietnam Pro',Inter,'Segoe UI',Roboto,Arial,sans-serif}
+/* so canh cot: bang, KPI, o so */
+table,td.n,th.n,.n,.num,.kpi,.kv{font-variant-numeric:tabular-nums}
+/* vien khi dung ban phim — xanh than, ro, khong dung mau do */
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,[tabindex]:focus-visible,summary:focus-visible{outline:2px solid var(--dd-navy);outline-offset:2px}
+::selection{background:#DCE3F0;color:var(--dd-ink)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+@media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}

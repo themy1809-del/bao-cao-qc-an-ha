@@ -30,7 +30,8 @@ select,input[type=search]{font:inherit;font-size:12.5px;padding:6px 8px;border:1
 @media print{.inhd,.inky{display:block!important}.top{display:none}.kpi b{font-size:17px;color:#000!important}.kpi .bad b{color:var(--bad)!important}.kpi{border:1px solid #999!important;border-radius:0}.kpi div{border-color:#999;padding:6px 8px}
   body{font-size:10.5px;color:#000}th{color:#000;border-bottom:1px solid #000}td,th{padding:4px 6px}.bar u{background:#000;-webkit-print-color-adjust:exact;print-color-adjust:exact}.grp td{background:#fff!important;border-top:1.5px solid #000;color:#000}.st.ok,.st.w{color:#000}.mo{max-width:none}.cuon{overflow:visible}tr.da.on td{background:#fff}
   body{background:#fff}.noprint,#lb{display:none!important}.card{border:0}.wrap{max-width:none;padding:0}tr{break-inside:avoid}.ph img{width:60px;height:45px}@page{size:A4 landscape;margin:12mm}}
-</style></head><body>
+</style><link rel="stylesheet" href="thiet_ke.css"><!-- he thiet ke chung, xem DESIGN.md -->
+</head><body>
 <div class="wrap">
   <div class="inhd"><div class="co">ĐẠI DŨNG · NHÀ MÁY AN HẠ · PHÒNG QC</div><h2>BÁO CÁO TỒN ĐỌNG PUNCH LIST</h2><div id="inSub"></div></div>
   <div class="top"><h1>Tồn đọng Punch List</h1><span class="sub" id="luc"></span>
@@ -133,4 +134,5 @@ setInterval(lang,60000);
 document.addEventListener('visibilitychange',function(){if(!document.hidden&&LUC&&Date.now()-LUC>60000)lang();});
 </script>
 <script src="mot_link.js"></script>
+<script src="ai_qc.js" defer></script>
 </body></html>
