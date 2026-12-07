@@ -65,7 +65,7 @@ window.PHAN_BO_QC = {
     {ten:'BÙI ANH TRƯỞNG', anh:'1BY4xeLRaCogn9PSWxFsyVSJ-t15vIynR',        spm:'truongba', khu:'AH9',   cd:'Fitup',           da:'Fitup · Line 2', gc:'cập nhật 27/10 · trước: Tổ RHT2, RHT3 · TED 2 tổ gia công'},
     {ten:'HỒ TRINH DINH', anh:'1qGhuLoJyAZsYoB1QavdogiMscygCS2GL',         spm:'dinhht',   khu:'AH9',   cd:'Fitup',           da:'Fitup · Line 1', gc:'cập nhật 27/10', moi:1},
     {ten:'HUỲNH HUÂN HUY', anh:'1TtA0WFW_yTV-WW4mzhgYLHQovJ316oXd',        spm:'huyhh',    khu:'AH9',   cd:'—',               da:'TED GCN AH3', gc:'', moi:1},
-    {ten:'HUỲNH NGỌC TƯỜNG', anh:'10nNowg5F3x0jAsZpmqTN1pe2oslvPfKK',      spm:'tuonghn',  khu:'AH9',   cd:'Lắp thử',         da:'Kết cấu WOLF SUMMIT', gc:'kiêm từ AH3', kiem:1},
+    /* 07/12 user: QC kich thuoc AH9 chi gom Diep, Tron, Huy, Truong, Dinh -> bo dong Huynh Ngoc Tuong kiem AH9 (Tuong o AH3, dong tren) */
     {ten:'NGUYỄN VĂN HIẾU', anh:'1VNzna2z4qcDzTl5TOB9d_0YEiFV1ysoG',       spm:'hieunv2',  khu:'AH2MR', cd:'—',               da:'DANIELI', gc:'kiêm từ AH2', kiem:1},
     {ten:'NGUYỄN VĂN KIÊN', anh:'1dV4bPgHPJ0DbBCTZuAddp90guyFRWNBc',       spm:'kiennv',   khu:'AH2MR', cd:'—',               da:'DANIELI', gc:'kiêm từ AH2', kiem:1},
     {ten:'NGUYỄN NGỌC TÍNH', anh:'1bqTv5ymz58-dKAdOGXHdOlEKKSDyKvs-',      spm:'tinhnn',   khu:'AH8',   cd:'Lắp thử',         da:'EVAPCO — AH8', gc:'chuyển từ AH4'},
