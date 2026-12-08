@@ -38,6 +38,8 @@ Current deployment / environment:
 
 ## 2. CURRENT TASK
 
+**08/12/2026 — `chup_qc.html` V2 (app chụp QC hiện trường, dựng mới thay FieldSnap)** — trên nhánh `claude/modest-faraday-i70fcf`. Chi tiết: PROJECT_STATUS.md mục DONE đầu tiên. Mở: `https://themy1809-del.github.io/bao-cao-qc-an-ha/chup_qc.html` (sau khi gộp main).
+
 **15/10 — CÁCH 2: XỬ LÝ SPM TRÊN GOOGLE (IT không cho cài Python/Git trên máy công ty).**
 - Mới: `cong_cu_pc/SPM_TU_DONG.gs` (Apps Script độc lập, `v2026-10-15-goc`) + `cong_cu_pc/HUONG_DAN_SPM_GOOGLE.md`.
   Luồng: Export SPM → kéo vào Drive `SPM_UPLOAD` → trigger 30' → `spmXuLy_` (chuyển nguyên văn `spm_flatten.py`, nhánh

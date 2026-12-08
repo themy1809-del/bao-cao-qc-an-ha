@@ -4,6 +4,16 @@
 ## STATUS
 
 ### DONE
+**Hệ 3 — 08/12/2026: `chup_qc.html` V2 — APP CHỤP QC HIỆN TRƯỜNG (dựng mới thay FieldSnap) — TRÊN NHÁNH `claude/modest-faraday-i70fcf`, chưa gộp main.**
+- Luồng: chọn DỰ ÁN (lấy sẵn từ `qcdata.js`: dự án có sản lượng/nghiệm thu trong tháng, xếp theo tấn; có "30 ngày"/"Tất cả")
+  → chạm 1 CẤU KIỆN (lấy sẵn từ file dự án trong DANH MUC Doc Control qua `ddc_core.js`; lọc Chưa mời / Fit-up / Đã mời final / Đã NT final / Đã chụp)
+  → camera mở ngay → mỗi lần bấm chụp: đóng dấu NHÃN CẤU KIỆN chữ lớn + dự án + hạng mục + bản vẽ + giờ + người chụp → lưu IndexedDB → TỰ GỬI NỀN.
+- Gửi về máy chủ FieldSnap cũ (cùng API/payload; 1 ảnh = 1 báo cáo; `unit` = mã cấu kiện, `model` = bản vẽ). Dự án chưa có bên FieldSnap → tự `addProject` tên SPM đầy đủ.
+- Ảnh: xin camera 3840×2160, lấy nét liên tục nếu máy hỗ trợ, cạnh dài 2560 px, JPEG 86%, mã hoá `toBlob` (bấm chụp phản hồi ~0,1 s).
+- DS cấu kiện lưu IndexedDB (BISON 90.968 mã, GREGORY 53.963 — khớp DOI CHIEU 53.968 dòng trừ mã trùng/dòng rác), tải lại sau 20 phút.
+- Không đụng `app.html`/`qc.html`/`doc.html`. Kiểm: cú pháp DAT, ui_audit `chup_qc.html` DAT HET, E2E Playwright 5 dự án (máy chủ giả) 0 lỗi console.
+- Telegram: do máy chủ FieldSnap tự gửi — trang không gọi Telegram; muốn tắt phải sửa mã Apps Script FieldSnap (ngoài repo) — UNKNOWN — NEED USER CONFIRMATION.
+
 **Hệ 3 — 19/11/2026: thêm app QC Sơ chế & Truy xuất bản GitHub (`soche.html`) — TRÊN NHÁNH LÀM VIỆC, chưa gộp main.**
 - File mới: `soche.html`, `soche_core.js`, `soche_core.css` (sinh tự động từ mã app ngoài repo, không sửa tay), `soche_api.js` (URL Web App).
 - Không có dữ liệu trong repo. Trang gọi Web App Apps Script riêng của app (fetch POST), đăng nhập email + PIN; quyền kiểm ở máy chủ.
@@ -138,6 +148,8 @@ cổng vai trò `?vai=gd|qlqc|qcv|sx|hs`. Số liệu không đổi (KPI 6/6 kh�
 - Hàng TEST trong danh mục: ĐÃ XOÁ ✓. Hàng VIOLA_TED cũ (`1xsZ0su…`): **VẪN CÒN** — user cần xoá.
 
 ### KNOWN BUGS
+- **08/12 — `app.html` đếm sai cấu kiện ở 4/9 file registry** (BISON_U2, CHECKLIST_BISON, 10725-008 GREGORY → "1 cấu kiện"; 10725-011, VIOLA-STRUCTURAL → 0): `DDC_CORE.buildMap` trả `code:null`, `null>=0` là true → cột A lặp trong câu `select` → Google báo `COLUMN_ONLY_ONCE`, dòng báo lỗi bị đọc như dữ liệu. `chup_qc.html` đã né (chỉ lấy chỉ số kiểu số). Sửa `app.html` cần duyệt.
+- **08/12 — `ban_do_qc.html` đỏ ui_audit** (tương phản 3.43 + 1 nút <44px ở màn 375) — có từ trước, chưa sửa. `kiem_tra/harness.sh` đang lưu kiểu xuống dòng CRLF → `bash` báo lỗi cú pháp; chạy qua bản đã bỏ `\r`.
 **Mới phát hiện 28/09 (đều đang MỞ, chưa sửa):**
 - Drill-down KHSX theo Hạng mục **tắt âm thầm** — `qcdata.js` không có mảng `Z`,
   `KH_HASZONE` (`qc.html:4110`) = false. Nguyên nhân gốc: `spm_flatten.py` lệch bản thật.
