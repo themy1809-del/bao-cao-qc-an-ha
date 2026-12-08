@@ -10,7 +10,7 @@
 <link rel="manifest" href="app/chup.webmanifest">
 <link rel="apple-touch-icon" href="app/apple-touch-icon.png">
 <!--
-  CHUP_QC V4 — 08/12/2026 (V4: cai ra man hinh chinh + mo khi mat mang (sw_chup.js); quet tem QR/ma vach chon cau kien. V3: bao ngay cap nhat DS + canh bao DS cu > 7 ngay; danh muc doc lai moi ngay; nho ma nhap tay). Dung moi thay FieldSnap cho QC DDC An Ha.
+  CHUP_QC V5 — 08/12/2026 (V5: tai ten cau kien nhanh — nho tab+cot tung file, tai 2 nhip ma truoc/trang thai sau, khong tai lai khi file chua doi, tai san nen; chon du an gon: mo thang du an vua dung, hang doi nhanh, luoi 2 cot chia nhom co DS / nhap tay. V4: cai ra man hinh chinh + mo khi mat mang (sw_chup.js); quet tem QR/ma vach chon cau kien. V3: bao ngay cap nhat DS + canh bao DS cu > 7 ngay; danh muc doc lai moi ngay; nho ma nhap tay). Dung moi thay FieldSnap cho QC DDC An Ha.
   Luong: chon DU AN (lay san tu qcdata.js) -> cham 1 CAU KIEN (lay san tu file du an trong
   DANH MUC Doc Control, doc bang ddc_core.js) -> camera mo ngay -> moi lan bam chup:
   anh dong dau nhan cau kien, luu vao may (IndexedDB) va TU GUI NEN (1 anh = 1 bao cao).
@@ -59,15 +59,23 @@ input[type=search],input[type=text]{width:100%;font:inherit;font-size:16px;color
 .seg button{border:1px solid var(--line2);background:var(--card);color:var(--ink2);border-radius:999px;padding:6px 12px;font:inherit;font-size:13.5px;min-height:44px}
 .seg button.on{background:var(--navy);border-color:var(--navy);color:var(--onnavy)}
 .seg .n{font-variant-numeric:tabular-nums;margin-left:4px;opacity:.85}
-.pl{display:flex;flex-direction:column;gap:8px;margin-top:8px}
-.pj{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);
-  border-left:4px solid var(--line2);border-radius:10px;padding:10px 12px;font:inherit;color:var(--ink);min-height:62px}
-.pj.has{border-left-color:var(--gold)}
-.pj .c{flex:1;min-width:0}
-.pj .c b{display:block;font-size:15.5px}
-.pj .c span{display:block;font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.pj .t{flex:none;text-align:right;font-variant-numeric:tabular-nums;font-size:12.5px;color:var(--ink2)}
-.pj .t b{display:block;font-size:16px;color:var(--ink)}
+.grp{font-size:13px;font-weight:700;color:var(--ink2);margin:14px 0 6px;text-transform:uppercase;letter-spacing:.02em}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.pj{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;min-width:0;text-align:left;background:var(--card);border:1px solid var(--line);
+  border-top:3px solid var(--line2);border-radius:10px;padding:9px 10px;font:inherit;color:var(--ink);min-height:72px}
+.pj.has{border-top-color:var(--gold)}
+.pj b{font-size:16px;font-variant-numeric:tabular-nums}
+.pj .n{display:block;width:100%;font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pj .t{font-size:12.5px;color:var(--ink2);font-variant-numeric:tabular-nums}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 4px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;max-width:180px;min-height:48px;border:1px solid var(--line2);
+  background:var(--card);color:var(--ink);border-radius:10px;padding:5px 12px;font:inherit;text-align:left}
+.chip b{font-size:14.5px}.chip span{font-size:12px;color:var(--muted);max-width:156px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chip.all{background:var(--navy);border-color:var(--navy);color:var(--onnavy);font-weight:700;font-size:14px}
+.sw{margin:4px 0 2px}
+.lnk{border:0;background:none;color:var(--fin);text-decoration:underline;font:inherit;font-weight:600;padding:10px 6px;margin:-10px 0;min-height:44px}
+.ld{font-style:italic}
 .tag{display:inline-block;font-size:12px;font-weight:600;border-radius:4px;padding:1px 6px;line-height:1.5;white-space:nowrap}
 .tag.ds{background:var(--warnbg);color:var(--warn)}
 .tag.no{background:var(--bg);color:var(--muted);border:1px solid var(--line)}
@@ -177,13 +185,15 @@ button:active,[role=button]:active{filter:brightness(.92)}
       </div>
     </div>
     <div id="daNote"></div>
-    <div class="pl" id="pl"><div class="sk"></div><div class="sk"></div><div class="sk"></div></div>
+    <div id="recent"></div>
+    <div id="pl"><div class="sk"></div><div class="sk"></div><div class="sk"></div></div>
     <button type="button" class="btn sec install" id="btnInstall">Cài «Chụp QC» ra màn hình chính (mở được khi mất mạng)</button>
-    <p class="hint">Xếp theo: dự án vừa chụp → khối lượng (tấn) làm trong kỳ. Viền vàng = có sẵn danh sách cấu kiện.</p>
+    <p class="hint">Lần sau mở app sẽ vào thẳng dự án vừa dùng. Trong mỗi nhóm xếp theo khối lượng (tấn) làm trong kỳ.</p>
   </section>
 
   <!-- MAN 2: CAU KIEN -->
   <section class="view" id="vCK" aria-label="Chọn cấu kiện" hidden>
+    <div class="sw" id="sw" role="group" aria-label="Đổi nhanh dự án"></div>
     <div class="sticky">
       <label class="lbl" for="qc">Tìm mã cấu kiện / bản vẽ — chạm để mở camera</label>
       <input type="search" id="qc" placeholder="Gõ vài ký tự, VD: B12" autocomplete="off" autocapitalize="characters" spellcheck="false">
@@ -198,7 +208,7 @@ button:active,[role=button]:active{filter:brightness(.92)}
       <button type="button" class="btn sec" id="goNone" style="width:100%;margin-top:8px">Chụp chung dự án (không gắn cấu kiện)</button>
     </div>
   </section>
-  <p class="ver">V4 · 08/12/2026 · <span id="dsrc"></span></p>
+  <p class="ver">V5 · 08/12/2026 · <span id="dsrc"></span></p>
 </main>
 
 <!-- CAMERA -->
@@ -305,25 +315,41 @@ function loadActive(){
   veDA();
 }
 function segOn(id,v){[].forEach.call($(id).querySelectorAll('button'),function(b){b.classList.toggle('on',b.dataset.v===v);});}
+function findP(f){return ACT.filter(function(x){return x.full===f;})[0]||{full:f,code:codeOf(f),t:0};}
+function tenGon(f){return shortName(f).replace(/^(DGRP|DG)\s+/i,'');}   /* bo tien to chung -> doc duoc phan ten that */
+function chipH(p){return '<button type="button" class="chip" data-pj="'+esc(p.full)+'"><b>'+esc(p.code||shortName(p.full))+'</b><span>'+esc(tenGon(p.full))+'</span></button>';}
+function tileH(p,has,u){return '<button type="button" class="pj'+(has?' has':'')+'" data-pj="'+esc(p.full)+'"><b>'+esc(p.code||shortName(p.full))+'</b>'+
+  '<span class="n">'+esc(tenGon(p.full))+'</span><span class="t">'+N2(p.t)+' '+u+'</span></button>';}
 function veDA(){
   var q=noDau($('qp').value.trim()),rec=LS.getJ('cqRecent',[]);
+  /* hang "Gan day": cham 1 lan la vao (khong can tim trong danh sach) */
+  $('recent').innerHTML=(!q&&rec.length)?'<div class="grp">Gần đây</div><div class="chips">'+rec.slice(0,6).map(function(f){return chipH(findP(f));}).join('')+'</div>':'';
   var L=ACT.filter(function(p){return !q||noDau(p.full).indexOf(q)>=0;});
-  L.sort(function(a,b){var x=rec.indexOf(a.full),y=rec.indexOf(b.full);x=x<0?99:x;y=y<0?99:y;return x-y||b.t-a.t;});
+  L.sort(function(a,b){return b.t-a.t;});
   if(!L.length){$('pl').innerHTML='<div class="empty">Không có dự án khớp. Thử bấm <b>Tất cả</b> hoặc gõ mã số (VD: 10725).</div>';return;}
   var u=S.range==='m'?'tấn tháng này':S.range==='30'?'tấn 30 ngày':'tấn';
-  $('pl').innerHTML=L.slice(0,80).map(function(p){var has=regFor(p).length>0;
-    return '<button type="button" class="pj'+(has?' has':'')+'" data-pj="'+esc(p.full)+'"><span class="c"><b>'+esc(p.code||shortName(p.full))+
-      (rec.indexOf(p.full)>=0?' <span class="tag ch">Vừa chụp</span>':'')+'</b><span>'+esc(shortName(p.full))+'</span></span>'+
-      '<span class="t"><b>'+N2(p.t)+'</b>'+u+'<br>'+(has?'<span class="tag ds">Có DS cấu kiện</span>':'<span class="tag no">Nhập tay</span>')+'</span></button>';}).join('')+
-    (L.length>80?'<p class="hint">Còn '+(L.length-80)+' dự án — gõ để tìm.</p>':'');
+  var A=[],B=[];L.forEach(function(p){(regFor(p).length?A:B).push(p);});
+  var h='';
+  if(A.length)h+='<div class="grp">Có danh sách cấu kiện ('+A.length+')</div><div class="grid">'+A.slice(0,60).map(function(p){return tileH(p,true,u);}).join('')+'</div>';
+  if(B.length)h+='<div class="grp">Dự án khác — nhập mã tay ('+B.length+')</div><div class="grid">'+B.slice(0,60).map(function(p){return tileH(p,false,u);}).join('')+'</div>';
+  if(A.length>60||B.length>60)h+='<p class="hint">Còn dự án khác — gõ mã hoặc tên để tìm.</p>';
+  $('pl').innerHTML=h;
 }
 $('qp').addEventListener('input',veDA);
 $('rng').addEventListener('click',function(e){var b=e.target.closest('[data-v]');if(!b)return;S.range=b.dataset.v;segOn('rng',S.range);loadActive();});
-$('pl').addEventListener('click',function(e){var b=e.target.closest('[data-pj]');if(!b)return;var f=b.getAttribute('data-pj');
-  openProj(ACT.filter(function(x){return x.full===f;})[0]||{full:f,code:codeOf(f)});});
-function openProj(p){
+function pickPJ(e){var b=e.target.closest('[data-pj]');if(!b)return;var f=b.getAttribute('data-pj');
+  if(!$('vCK').hidden){if(S.proj&&S.proj.full===f)return;S.proj=findP(f);openProj(S.proj,true);return;}
+  openProj(findP(f));}
+$('pl').addEventListener('click',pickPJ);$('recent').addEventListener('click',pickPJ);
+$('sw').addEventListener('click',function(e){if(e.target.closest('#swAll')){$('back').click();return;}pickPJ(e);});
+/* hang doi nhanh tren man cau kien: cac du an gan day khac + nut "Tat ca du an" */
+function veSW(){var rec=LS.getJ('cqRecent',[]).filter(function(f){return f!==S.proj.full;}).slice(0,5);
+  $('sw').innerHTML='<div class="chips"><button type="button" class="chip all" id="swAll">Tất cả dự án</button>'+rec.map(function(f){return chipH(findP(f));}).join('')+'</div>';}
+function openProj(p,swap){
   S.proj=p;S.flt='all';S.shown=PAGE;$('qc').value='';
-  matchFS();show('CK');history.pushState({v:'CK'},'');taiCK();
+  LS.set('cqLast',p.full);
+  var rec=LS.getJ('cqRecent',[]);if(rec[0]!==p.full){rec=rec.filter(function(x){return x!==p.full;});rec.unshift(p.full);LS.setJ('cqRecent',rec.slice(0,8));}
+  matchFS();show('CK');if(!swap)history.pushState({v:'CK'},'');veSW();taiCK();
 }
 
 /* ================= 2. CAU KIEN (registry Doc Control + ddc_core.js) ================= */
@@ -365,32 +391,66 @@ function taiReg(){
     return Promise.all(L.map(function(rg){if(rg.code)return null;
       return tabGoc(rg.sid).then(function(t){return gload(rg.sid,'sheet='+encodeURIComponent(t)+'&tq='+encodeURIComponent('limit 8'));})
        .then(function(pr){for(var i=0;i<pr.length&&!rg.code;i++)for(var j=0;j<(pr[i]||[]).length;j++){var m=codeOf(pr[i][j]);if(m){rg.code=m;break;}}},function(){});}))
-    .then(function(){REGS=L;LS.setJ('cqReg',{ts:Date.now(),list:L});if(!$('vDA').hidden)veDA();if(S.proj&&S.compSt!=='ok')taiCK();});
+    .then(function(){REGS=L;LS.setJ('cqReg',{ts:Date.now(),list:L});if(!$('vDA').hidden)veDA();if(S.proj&&S.compSt!=='ok')taiCK();setTimeout(napNen,1500);});
   }).catch(function(e){if(!REGS.length)$('daNote').innerHTML='<div class="ban w">Chưa đọc được danh mục cấu kiện ('+esc(e.message)+'). Vẫn chụp được — nhập mã bằng tay.</div>';});
 }
 /* Doc DS cau kien 1 file: DDC_CORE.detectLayout/buildMap/normRow (nhu taiPJ cua app.html).
    Khac app.html: chi lay cot co chi so la SO. buildMap tra code:null; null>=0 la true -> cot A bi lap
    -> Google bao loi COLUMN_ONLY_ONCE (app.html dang dinh loi nay: BISON/GREGORY ra "1 cau kien"). */
-function docFile(rg){var tab;
+/* ---- V5: tai nhanh ----
+   1) Nho TAB GOC + BAN DO COT cua tung file (cqMeta) -> lan sau bo qua buoc do cot (3-5 giay).
+   2) Tai 2 nhip: nhip 1 chi cot MA + BAN VE (~1 MB) -> hien DS ngay; nhip 2 cot trang thai chay nen roi ghep vao.
+   3) File chua doi ngay cap nhat (danh muc) -> dung ban luu may, KHONG tai lai; muon tai lai bam "Tai lai". */
+var ST_KEYS=['w','fitRfi','fitD','fitRep','fitQA','finRfi','finD','dir','vir'];
+function metaGet(sid){var m=LS.getJ('cqMeta',{});return m[sid]||null;}
+function metaPut(sid,v){var m=LS.getJ('cqMeta',{});if(v)m[sid]=v;else delete m[sid];LS.setJ('cqMeta',m);}
+function docMeta(rg,force){
+  var c=!force&&metaGet(rg.sid);if(c&&c.tab&&c.M&&c.layout){c._c=1;return Promise.resolve(c);}
+  var tab;
   return tabGoc(rg.sid).then(function(t){tab=t;return gload(rg.sid,'sheet='+encodeURIComponent(tab)+'&tq='+encodeURIComponent('limit 8'));})
   .then(function(probe){
     var layout=DDC_CORE.detectLayout(probe);if(!layout)throw new Error('Layout chưa hỗ trợ');
-    var M=DDC_CORE.buildMap(probe,layout),k,idx=[];
-    for(k in M){if(k.charAt(0)!=='_'&&typeof M[k]==='number'&&M[k]>=0&&idx.indexOf(M[k])<0)idx.push(M[k]);}
-    idx.sort(function(a,b){return a-b;});
-    var q='select '+idx.map(colL).join(',')+' where '+colL(M.pn)+' is not null';
-    return gload(rg.sid,'sheet='+encodeURIComponent(tab)+'&tq='+encodeURIComponent(q)).then(function(rows){return {rows:rows,layout:layout,M:M,idx:idx};});})
-  .then(function(o){
-    var pos={},M2={},k;o.idx.forEach(function(v,j){pos[v]=j;});
-    for(k in o.M){if(k.charAt(0)==='_')continue;M2[k]=(typeof o.M[k]==='number'&&o.M[k]>=0&&pos[o.M[k]]!=null)?pos[o.M[k]]:-1;}
-    M2._dmy=true;var start=0;
-    outer:for(var r=0;r<Math.min(12,o.rows.length);r++){var row=o.rows[r]||[];for(var c=0;c<row.length;c++)if(/member punch no|tên cấu kiện|member no/i.test(String(row[c]||''))){start=r+1;break outer;}}
-    var out=[],seen={};
-    for(var r2=start;r2<o.rows.length;r2++){var m=DDC_CORE.normRow(o.rows[r2],M2,o.layout);if(!m)continue;
-      var U=m.pn.toUpperCase();if(seen[U]||U.length<3||/^(PART NO|MEMBER)/.test(U))continue;seen[U]=1;   /* bo dong tieu de lap / o rac cuoi bang */
-      /* [ma, ban ve, kg, buoc 0..4, file] — buoc: 0 chua moi, 1 moi fitup, 2 fitup xong, 3 moi final, 4 da NT final */
-      out.push([m.pn,m.dwg,+(m.w||0).toFixed(1),m.finDone?4:m.finInv?3:(m.fitRep||m.fitQA)?2:m.fitInv?1:0,rg.ma]);}
+    var M0=DDC_CORE.buildMap(probe,layout),M={},k;
+    for(k in M0){if(k.charAt(0)!=='_'&&typeof M0[k]==='number')M[k]=M0[k];}   /* code:null -> bo (tranh COLUMN_ONLY_ONCE) */
+    if(!(M.pn>=0))throw new Error('Không thấy cột mã cấu kiện');
+    var o={tab:tab,layout:layout,M:M};metaPut(rg.sid,o);return o;});
+}
+/* truy van cac cot keys; tra ve {rows, M2 (chi so trong ket qua)} */
+function docCot(rg,meta,keys){
+  var M=meta.M,idx=[];keys.forEach(function(k){if(M[k]>=0&&idx.indexOf(M[k])<0)idx.push(M[k]);});idx.sort(function(a,b){return a-b;});
+  var pos={},M2={},k;idx.forEach(function(v,j){pos[v]=j;});
+  for(k in M)M2[k]=(keys.indexOf(k)>=0&&M[k]>=0&&pos[M[k]]!=null)?pos[M[k]]:-1;
+  M2._dmy=true;
+  var q='select '+idx.map(colL).join(',')+' where '+colL(M.pn)+' is not null';
+  return gload(rg.sid,'sheet='+encodeURIComponent(meta.tab)+'&tq='+encodeURIComponent(q)).then(function(rows){
+    var start=0;
+    outer:for(var r=0;r<Math.min(12,rows.length);r++){var row=rows[r]||[];for(var c=0;c<row.length;c++)if(/member punch no|tên cấu kiện|member no/i.test(String(row[c]||''))){start=r+1;break outer;}}
+    return {rows:rows,M2:M2,start:start};});
+}
+function laMa(m){if(!m)return '';var U=m.pn.toUpperCase();return (U.length<3||/^(PART NO|MEMBER)/.test(U))?'':U;}   /* bo dong tieu de lap / o rac cuoi bang */
+/* NHIP 1: [ma, ban ve, kg, buoc, file] — buoc 9 = dang tai trang thai */
+function docMa(rg,meta){
+  return docCot(rg,meta,['pn','dwg']).then(function(o){var out=[],seen={};
+    for(var r=o.start;r<o.rows.length;r++){var m=DDC_CORE.normRow(o.rows[r],o.M2,meta.layout),U=laMa(m);if(!U||seen[U])continue;seen[U]=1;
+      out.push([m.pn,m.dwg,0,9,rg.ma]);}
     return out;});
+}
+/* NHIP 2: MA -> [kg, buoc 0..4] — 0 chua moi, 1 moi fitup, 2 fitup xong, 3 moi final, 4 da NT final */
+function docTT(rg,meta){
+  return docCot(rg,meta,['pn'].concat(ST_KEYS)).then(function(o){var mp={};
+    for(var r=o.start;r<o.rows.length;r++){var m=DDC_CORE.normRow(o.rows[r],o.M2,meta.layout),U=laMa(m);if(!U||mp[U])continue;
+      mp[U]=[+(m.w||0).toFixed(1),m.finDone?4:m.finInv?3:(m.fitRep||m.fitQA)?2:m.fitInv?1:0];}
+    return mp;});
+}
+/* doc 1 file (2 nhip). Loi khi dung ban do cot da nho -> xoa nho, do lai 1 lan (file bi doi cau truc). */
+function docFile(rg,onMa){
+  function chay(force){return docMeta(rg,force).then(function(meta){
+    var tt=docTT(rg,meta);tt.catch(function(){});   /* 2 nhip chay SONG SONG: ma ve truoc, trang thai ghep khi toi */
+    return docMa(rg,meta).then(function(L){if(!L.length&&meta._c)throw new Error('rong');if(onMa)onMa(L);
+      return tt.then(function(mp){L.forEach(function(c){var x=mp[c[0].toUpperCase()];if(x){c[2]=x[0];c[3]=x[1];}else c[3]=0;});return L;},
+        function(){return L;});});});}   /* nhip 2 loi -> giu DS ma, trang thai = dang tai (khong khang dinh) */
+  var hadMeta=!!metaGet(rg.sid);
+  return chay(false).catch(function(e){if(!hadMeta)throw e;metaPut(rg.sid,null);return chay(true);});
 }
 /* ---- ngay cap nhat cua file DS (cot "Cap nhat cuoi" trong danh muc) ---- */
 var STALE_DAYS=7;
@@ -402,22 +462,49 @@ function manList(){return LS.getJ(manKey(),[]);}
 function manAdd(pn){var L=manList().filter(function(x){return x.toUpperCase()!==pn.toUpperCase();});L.unshift(pn);LS.setJ(manKey(),L.slice(0,200));}
 function manRows(){return manList().map(function(pn){return [pn,'',0,-1,'Nhập tay',pn.toUpperCase().replace(/\s+/g,'')];});}
 function setComps(fileList){S.fileComps=fileList;S.comps=manRows().concat(fileList);}
-function taiCK(){
-  var p=S.proj,rs=regFor(p);S.files=rs;
+function taiCK(force){
+  var p=S.proj,rs=regFor(p);S.files=rs;S.ttLoad=false;
   if(!rs.length){setComps([]);S.compSt='none';veCK();return;}
   var key=p.code||p.full,sig=rs.map(function(r){return r.upd;}).join('|');setComps([]);S.compSt='loading';veCK();
   /* DS cau kien co the toi ~90.000 ma (BISON) -> luu IndexedDB (localStorage chi ~5 MB) */
   ckGet(key).catch(function(){return null;}).then(function(c){
     if(S.proj!==p)return;
     if(c&&c.list&&c.list.length){setComps(prep(c.list));S.compSt='ok';veCK();}
-    if(c&&c.ts&&c.sig===sig&&Date.now()-c.ts<20*60e3)return;   /* cung ban file + vua tai < 20 phut: dung ban luu may */
-    return Promise.all(rs.map(function(r){return docFile(r).catch(function(e){return {err:r.ma+': '+e.message};});})).then(function(parts){
-      var all=[],er=[];parts.forEach(function(x){if(x&&x.err)er.push(x.err);else all=all.concat(x);});
-      if(all.length){ckPut(key,all,sig);if(S.proj!==p)return;setComps(prep(all));S.compSt='ok';}
-      else if(S.proj===p&&S.compSt!=='ok'){S.compSt='err';S.compErr=er.join(' · ')||'File không có cấu kiện';}
-      if(S.proj===p&&!isCamOpen())veCK();
-    });
+    if(!force&&c&&c.list&&c.list.length&&c.sig===sig)return;   /* file DS chua doi ngay cap nhat -> KHONG tai lai */
+    return taiDS(p,rs,key,sig,true);
   });
+}
+/* tai DS cua 1 du an. ui=true: ve len man hinh (nhip 1 hien ma ngay, nhip 2 ghep trang thai). ui=false: tai nen, chi luu may. */
+var _dsBusy={};
+function taiDS(p,rs,key,sig,ui){
+  if(_dsBusy[key])return ui?_dsBusy[key].then(function(){if(S.proj===p)taiCK();}):_dsBusy[key];
+  var parts=new Array(rs.length);
+  function veTam(){if(!ui||S.proj!==p||(S.compSt==='ok'&&!S.ttLoad))return;var all=[];parts.forEach(function(x){if(x)all=all.concat(x);});
+    if(!all.length)return;setComps(prep(all));S.compSt='ok';S.ttLoad=true;if(!isCamOpen())veCK();}
+  if(ui)S.ttLoad=S.compSt!=='ok';
+  var pr=Promise.all(rs.map(function(r,i){return docFile(r,function(L){parts[i]=L;veTam();}).catch(function(e){return {err:r.ma+': '+e.message};});})).then(function(res){
+    var all=[],er=[],du=true;res.forEach(function(x){if(x&&x.err)er.push(x.err);else all=all.concat(x);});
+    for(var i=0;i<all.length;i++)if(all[i][3]===9){du=false;break;}
+    if(all.length)ckPut(key,all,du&&!er.length?sig:'part');
+    if(!ui||S.proj!==p)return;
+    S.ttLoad=false;
+    if(all.length){setComps(prep(all));S.compSt='ok';}
+    else if(S.compSt!=='ok'){S.compSt='err';S.compErr=er.join(' · ')||'File không có cấu kiện';}
+    if(!isCamOpen())veCK();
+  });
+  _dsBusy[key]=pr;pr.then(function(){delete _dsBusy[key];},function(){delete _dsBusy[key];});
+  return pr;
+}
+/* tai SAN nen (tung du an mot): du an mo gan day + du an co DS dang lam nhieu nhat -> bam vao la co ngay */
+function napNen(){
+  var cn=navigator.connection;if(cn&&(cn.saveData||/2g/.test(cn.effectiveType||'')))return;   /* tiet kiem du lieu / mang yeu -> khong tai truoc */
+  var rec=LS.getJ('cqRecent',[]),ds=[],seen={};
+  rec.forEach(function(f){var p=ACT.filter(function(x){return x.full===f;})[0]||{full:f,code:codeOf(f)};ds.push(p);});
+  ACT.slice().sort(function(a,b){return b.t-a.t;}).forEach(function(p){if(regFor(p).length)ds.push(p);});
+  var hang=[];ds.forEach(function(p){var rs=regFor(p),k=p.code||p.full;if(!rs.length||seen[k]||hang.length>=4)return;seen[k]=1;hang.push(p);});
+  (function next(){var p=hang.shift();if(!p)return;var rs=regFor(p),key=p.code||p.full,sig=rs.map(function(r){return r.upd;}).join('|');
+    if(S.proj&&(S.proj.code||S.proj.full)===key){next();return;}
+    ckGet(key).catch(function(){return null;}).then(function(c){if(c&&c.sig===sig)return;return taiDS(p,rs,key,sig,false);}).then(next,next);})();
 }
 /* sap xep 1 LAN (ban ve -> ma) + khoa tim kiem viet hoa san: go phim khong phai sap lai 90.000 dong */
 var COLL=new Intl.Collator('vi',{numeric:true});
@@ -426,7 +513,7 @@ function prep(L){L.sort(function(a,b){return COLL.compare(String(a[1]),String(b[
 var ST=[['Chưa mời','no'],['Đã mời fit-up','fit'],['Fit-up xong','fit'],['Đã mời final','fin'],['Đã NT final','ok']];
 var FL=[['all','Tất cả'],['0','Chưa mời'],['fit','Fit-up'],['fin','Đã mời final'],['done','Đã NT final'],['shot','Đã chụp']];
 function shotOf(pn){return S.shot[(S.proj.code||S.proj.full)+'|'+String(pn).toUpperCase()];}
-function hitF(c,f){if(f==='all')return true;if(c[3]<0)return f==='shot'&&!!shotOf(c[0]);if(f==='0')return c[3]===0;if(f==='fit')return c[3]===1||c[3]===2;if(f==='fin')return c[3]===3;if(f==='done')return c[3]===4;if(f==='shot')return !!shotOf(c[0]);return true;}
+function hitF(c,f){if(f==='all')return true;if(c[3]<0||c[3]===9)return f==='shot'&&!!shotOf(c[0]);if(f==='0')return c[3]===0;if(f==='fit')return c[3]===1||c[3]===2;if(f==='fin')return c[3]===3;if(f==='done')return c[3]===4;if(f==='shot')return !!shotOf(c[0]);return true;}
 var GO='<span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 7h3l2-3h8l2 3h3v13H3z"/><circle cx="12" cy="13" r="4"/></svg></span>';
 function veCK(){
   var box=$('cl');
@@ -436,10 +523,11 @@ function veCK(){
     if(!S.comps.length){$('flt').innerHTML='';box.innerHTML=info;return;}
   }else if(S.files&&S.files.length){
     var old=0;info='<p class="hint" id="updInfo">DS cấu kiện cập nhật: '+S.files.map(function(r){var d=parseUpd(r.upd),t=tuoi(d);if(t!=null&&t>old)old=t;
-      return '<b>'+esc(d?DDC_CORE.dstr(d):'không rõ')+'</b>'+(S.files.length>1?' ('+esc(r.ma)+')':'');}).join(' · ')+'</p>';
+      return '<b>'+esc(d?DDC_CORE.dstr(d):'không rõ')+'</b>'+(S.files.length>1?' ('+esc(r.ma)+')':'');}).join(' · ')+
+      (S.ttLoad?' · <span class="ld">đang tải trạng thái…</span>':' <button type="button" class="lnk" id="reload">Tải lại</button>')+'</p>';
     if(old>STALE_DAYS){stale=true;info='<div class="ban w" id="staleBan"><b>Danh sách cũ '+old+' ngày</b> — trạng thái (chưa mời / fit-up / final) có thể đã thay đổi; cấu kiện mới phát sinh hãy nhập tay ở dưới.</div>'+info;}
   }
-  if(S.compSt==='loading'){$('flt').innerHTML='';box.innerHTML='<div class="sk"></div><div class="sk"></div><div class="sk"></div><p class="hint">Đang tải danh sách cấu kiện lần đầu (lần sau mở ngay)…</p>';return;}
+  if(S.compSt==='loading'){$('flt').innerHTML='';box.innerHTML='<div class="sk"></div><div class="sk"></div><div class="sk"></div><p class="hint">Đang tải tên cấu kiện lần đầu (vài giây; lần sau mở ngay)…</p>';return;}
   if(S.compSt==='err'){$('flt').innerHTML='';box.innerHTML='<div class="ban b">Không tải được danh sách: '+esc(S.compErr)+' <button type="button" id="retry">Thử lại</button></div>';return;}
   var q=$('qc').value.trim().toUpperCase().replace(/\s+/g,'');
   var base=q?S.comps.filter(function(c){return c[5].indexOf(q)>=0;}):S.comps;
@@ -453,15 +541,15 @@ function veCK(){
     if(g!==dw){dw=g;h+='<div class="dh"><b>'+(c[3]<0?'Mã đã nhập tay trên máy này':'Bản vẽ '+esc(dw||'(không ghi)'))+'</b></div>';}
     /* DS cu: van ghi trang thai nhung KHONG to mau (khong khang dinh) — ghi kem "theo DS" */
     var st=c[3]<0?['Nhập tay','no']:(ST[c[3]]||ST[0]),sh=shotOf(c[0]);
-    if(stale&&c[3]>=0)st=[st[0]+' (theo DS)','no'];
+    if(c[3]===9)st=['Đang tải trạng thái…','no'];else if(stale&&c[3]>=0)st=[st[0]+' (theo DS)','no'];
     h+='<button type="button" class="ck" data-pn="'+esc(c[0])+'"><span class="m"><b>'+esc(c[0])+'</b>'+
       '<span class="s"><span class="tag '+st[1]+'">'+st[0]+'</span>'+(sh?'<span class="tag ch">Đã chụp '+esc(sh)+'</span>':'')+(c[2]?'<span>'+N2(c[2]/1000)+' tấn</span>':'')+'</span></span>'+GO+'</button>';});
   h+='</div>';
   if(L.length>S.shown)h+='<button type="button" class="more" id="more">Hiện thêm '+Math.min(PAGE,L.length-S.shown)+' (còn '+(L.length-S.shown).toLocaleString('vi-VN')+')</button>';
   box.innerHTML=h;
 }
-$('cl').addEventListener('click',function(e){var t=e.target.closest('[data-pn],#more,#retry');if(!t)return;
-  if(t.id==='more'){S.shown+=PAGE;veCK();return;}if(t.id==='retry'){taiCK();return;}
+$('cl').addEventListener('click',function(e){var t=e.target.closest('[data-pn],#more,#retry,#reload');if(!t)return;
+  if(t.id==='more'){S.shown+=PAGE;veCK();return;}if(t.id==='retry'||t.id==='reload'){taiCK(true);return;}
   var pn=t.getAttribute('data-pn'),c=null;for(var i=0;i<S.comps.length;i++)if(S.comps[i][0]===pn){c=S.comps[i];break;}
   openCam({pn:pn,dwg:c?c[1]:''});});
 $('flt').addEventListener('click',function(e){var b=e.target.closest('[data-v]');if(!b)return;S.flt=b.dataset.v;S.shown=PAGE;veCK();});
@@ -704,6 +792,9 @@ $('btnInstall').onclick=function(){if(!_a2hs)return;_a2hs.prompt();_a2hs.userCho
 /* ================= KHOI DONG ================= */
 history.replaceState({v:'DA'},'');
 loadActive();taiReg();taiFS();kick();
+/* mo thang du an dung lan truoc (khong phai chon lai moi lan) */
+(function(){var f=LS.get('cqLast','');if(!f)return;history.replaceState({v:'DA'},'');openProj(findP(f));})();
+setTimeout(napNen,2500);
 if(!userName())setTimeout(function(){$('who').click();},300);
 </script>
 <script id="uxpmico">/* ux-pro-max (02/11/2026): doi emoji / ky hieu lam icon -> SVG ngay tren DOM hien thi. KHONG doi du lieu, chu copy/xuat file, bieu do, option, placeholder. */

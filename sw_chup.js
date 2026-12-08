@@ -4,7 +4,7 @@
    - chup_qc.html + du lieu (qcdata.js): MANG TRUOC, mat mang dung ban luu lan truoc (luon lay ban moi khi co mang).
    - Thu vien / anh: dung ban luu ngay, cap nhat ngam.
    Google Sheet, may chu FieldSnap: di thang mang (app tu luu DS cau kien + hang doi anh trong IndexedDB). */
-var CACHE='chup-qc-v3';
+var CACHE='chup-qc-v5';
 var MANG=['chup_qc.html','qcdata.js'];
 var VO=['qc_khoa.js','ddc_core.js','thiet_ke.css','app/chup.webmanifest','app/icon-192.png','app/icon-512.png'];
 self.addEventListener('install',function(e){e.waitUntil(caches.open(CACHE).then(function(c){return c.addAll(VO.concat(MANG));}).then(function(){return self.skipWaiting();}));});
