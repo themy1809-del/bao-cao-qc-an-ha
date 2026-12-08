@@ -7,8 +7,10 @@
 <meta name="theme-color" content="#14213D">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="app/chup.webmanifest">
+<link rel="apple-touch-icon" href="app/apple-touch-icon.png">
 <!--
-  CHUP_QC V3 — 08/12/2026 (V3: bao ngay cap nhat DS + canh bao DS cu > 7 ngay; danh muc doc lai moi ngay; nho ma nhap tay). Dung moi thay FieldSnap cho QC DDC An Ha.
+  CHUP_QC V4 — 08/12/2026 (V4: cai ra man hinh chinh + mo khi mat mang (sw_chup.js); quet tem QR/ma vach chon cau kien. V3: bao ngay cap nhat DS + canh bao DS cu > 7 ngay; danh muc doc lai moi ngay; nho ma nhap tay). Dung moi thay FieldSnap cho QC DDC An Ha.
   Luong: chon DU AN (lay san tu qcdata.js) -> cham 1 CAU KIEN (lay san tu file du an trong
   DANH MUC Doc Control, doc bang ddc_core.js) -> camera mo ngay -> moi lan bam chup:
   anh dong dau nhan cau kien, luu vao may (IndexedDB) va TU GUI NEN (1 anh = 1 bao cao).
@@ -128,6 +130,12 @@ input[type=search],input[type=text]{width:100%;font:inherit;font-size:16px;color
 #snapBtn{width:80px;height:80px;border-radius:50%;border:5px solid #fff;background:rgba(255,255,255,.28);flex:none}
 #snapBtn:active{background:rgba(255,255,255,.7)}
 #nextBtn{background:#fff;color:#14213D;border:0;border-radius:12px;padding:8px 12px;font:inherit;font-weight:800;font-size:14px;min-height:58px;min-width:92px;line-height:1.2}
+#scanBtn{position:absolute;right:10px;top:calc(68px + env(safe-area-inset-top));min-width:48px;height:48px;border-radius:24px;border:0;background:rgba(0,0,0,.62);color:#fff;font:inherit;font-size:13px;font-weight:700;padding:0 12px;display:none}
+#scanBtn.on{background:#fff;color:#14213D}
+#scanBox{position:absolute;left:12%;right:12%;top:30%;height:26%;border:3px solid #fff;border-radius:14px;box-shadow:0 0 0 9999px rgba(0,0,0,.35);display:none;pointer-events:none}
+#scanBox span{position:absolute;left:0;right:0;bottom:-34px;text-align:center;font-weight:700;font-size:14px;text-shadow:0 1px 3px #000}
+#cam.scan #scanBox{display:block}
+.install{display:none;width:100%;margin-top:8px}
 /* modal */
 .mbg{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:120;display:none;align-items:center;justify-content:center;padding:16px}
 .mbg.show{display:flex}
@@ -170,6 +178,7 @@ button:active,[role=button]:active{filter:brightness(.92)}
     </div>
     <div id="daNote"></div>
     <div class="pl" id="pl"><div class="sk"></div><div class="sk"></div><div class="sk"></div></div>
+    <button type="button" class="btn sec install" id="btnInstall">Cài «Chụp QC» ra màn hình chính (mở được khi mất mạng)</button>
     <p class="hint">Xếp theo: dự án vừa chụp → khối lượng (tấn) làm trong kỳ. Viền vàng = có sẵn danh sách cấu kiện.</p>
   </section>
 
@@ -185,10 +194,11 @@ button:active,[role=button]:active{filter:brightness(.92)}
       <label class="lbl" for="manual">Mã không có trong danh sách — nhập tay rồi chụp</label>
       <div class="row2"><input type="text" id="manual" placeholder="Mã cấu kiện" autocapitalize="characters" spellcheck="false">
         <button type="button" class="btn pri" id="goManual">Chụp</button></div>
+      <button type="button" class="btn pri" id="goScan" style="width:100%;margin-top:8px;display:none">Quét tem QR / mã vạch cấu kiện</button>
       <button type="button" class="btn sec" id="goNone" style="width:100%;margin-top:8px">Chụp chung dự án (không gắn cấu kiện)</button>
     </div>
   </section>
-  <p class="ver">V3 · 08/12/2026 · <span id="dsrc"></span></p>
+  <p class="ver">V4 · 08/12/2026 · <span id="dsrc"></span></p>
 </main>
 
 <!-- CAMERA -->
@@ -198,6 +208,8 @@ button:active,[role=button]:active{filter:brightness(.92)}
   <div id="lab"><div class="ck2" id="labCK"></div><div class="pj2" id="labPJ"></div></div>
   <button type="button" id="camClose" aria-label="Đóng camera">✕</button>
   <div id="upSt" aria-live="polite"></div>
+  <button type="button" id="scanBtn" aria-label="Quét tem QR / mã vạch của cấu kiện">Quét tem</button>
+  <div id="scanBox" aria-hidden="true"><span>Đưa tem QR / mã vạch vào khung</span></div>
   <div id="zoomCtl">
     <button type="button" id="zIn" aria-label="Phóng to">＋</button>
     <div id="zoomLbl">1.0×</div>
@@ -543,9 +555,9 @@ function openCam(ck){
   getCam().then(function(s){camStream=s;$('camVideo').srcObject=s;tuneTrack();setupZoom();discoverLenses();},
     function(){closeCam();alert('Chưa được cấp quyền camera. Vào cài đặt trình duyệt → cho phép Camera cho trang này.');});
 }
-function closeCam(fromPop){if(camStream){camStream.getTracks().forEach(function(t){t.stop();});camStream=null;}$('cam').classList.remove('show');
+function closeCam(fromPop){setScan(false);if(camStream){camStream.getTracks().forEach(function(t){t.stop();});camStream=null;}$('cam').classList.remove('show');
   if(!fromPop&&history.state&&history.state.v==='CAM')history.back();veCK();}
-function veLab(){$('labCK').textContent=S.ck.pn||'(Chụp chung dự án)';
+function veLab(){$('labCK').textContent=S.ck.pn||(_scanOn?'Đang quét tem…':'(Chụp chung dự án)');
   $('labPJ').textContent=(S.proj.code||'')+' '+shortName(S.proj.full)+(S.ck.dwg?' · BV '+S.ck.dwg:'');}
 function veCats(){$('cats2').innerHTML=CATS.map(function(c){var on=S.cat===c;return '<button type="button" role="radio" aria-checked="'+on+'" class="'+(on?'on':'')+'" data-c="'+esc(c)+'">'+(c?esc(c):'AI tự phân loại')+'</button>';}).join('');}
 $('cats2').addEventListener('click',function(e){var b=e.target.closest('[data-c]');if(!b)return;S.cat=b.getAttribute('data-c');LS.set('cqCat',S.cat);veCats();});
@@ -655,6 +667,39 @@ function kick(manual){
 }
 try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();}catch(e){}
 window.addEventListener('online',function(){UP.err='';kick();});
+
+/* ================= QUET TEM QR / MA VACH (BarcodeDetector cua trinh duyet) =================
+   Chrome Android co san; may khong ho tro -> an nut (khong tai them thu vien). Quet trong CUNG camera:
+   chup xong cau kien nay, bam "Quet tem" -> dua tem cau kien ke vao khung -> tu doi nhan, chup tiep. */
+var DET=null,_scanOn=false;
+if('BarcodeDetector' in window){try{BarcodeDetector.getSupportedFormats().then(function(f){if(f&&f.length){DET=new BarcodeDetector({formats:f});
+  $('scanBtn').style.display='block';$('goScan').style.display='';}}).catch(function(){});}catch(e){}}
+function setScan(on){_scanOn=!!on&&!!DET;$('cam').classList.toggle('scan',_scanOn);$('scanBtn').classList.toggle('on',_scanOn);
+  $('scanBtn').textContent=_scanOn?'Dừng quét':'Quét tem';if(S.ck&&isCamOpen())veLab();if(_scanOn)scanTick();}
+function scanTick(){if(!_scanOn||!isCamOpen())return;var v=$('camVideo');
+  if(!v.videoWidth){setTimeout(scanTick,300);return;}
+  DET.detect(v).then(function(r){if(_scanOn&&r&&r.length&&r[0].rawValue)gotCode(String(r[0].rawValue));else setTimeout(scanTick,250);},function(){setTimeout(scanTick,400);});}
+/* Tim ma trong DS: trung khop (bo khoang trang, khong phan biet hoa thuong) -> ma DS nam TRONG noi dung tem (dai nhat) -> khong co thi dung nguyen noi dung tem lam ma nhap tay */
+function matchCode(raw){var R=raw.toUpperCase().replace(/\s+/g,''),L=S.fileComps||[],best=null,i,k;
+  for(i=0;i<L.length;i++){k=String(L[i][0]).toUpperCase().replace(/\s+/g,'');if(k===R)return L[i];}
+  for(i=0;i<L.length;i++){k=String(L[i][0]).toUpperCase().replace(/\s+/g,'');if(k.length>=4&&R.indexOf(k)>=0&&(!best||k.length>String(best[0]).length))best=L[i];}
+  return best;}
+function gotCode(raw){
+  setScan(false);var c=matchCode(raw),pn;
+  if(c){S.ck={pn:c[0],dwg:c[1]};pn=c[0];}
+  else{pn=raw.trim().slice(0,60);S.ck={pn:pn,dwg:''};manAdd(pn);setComps(S.fileComps||[]);}
+  S.nCK=0;$('lastN').textContent='0';$('last').style.backgroundImage='';veLab();
+  if(navigator.vibrate)navigator.vibrate([40,60,40]);
+  toastCam(c?'Đã nhận cấu kiện '+pn:'Mã '+pn+' không có trong DS — dùng làm mã nhập tay');
+}
+$('scanBtn').onclick=function(){setScan(!_scanOn);};
+$('goScan').onclick=function(){openCam({pn:'',dwg:''});setTimeout(function(){setScan(true);},50);};
+
+/* ================= CAI APP + CHAY KHI MAT MANG ================= */
+if('serviceWorker' in navigator&&location.protocol==='https:'){try{navigator.serviceWorker.register('sw_chup.js',{scope:'chup_qc.html'});}catch(e){}}
+var _a2hs=null;
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();_a2hs=e;$('btnInstall').style.display='flex';});
+$('btnInstall').onclick=function(){if(!_a2hs)return;_a2hs.prompt();_a2hs.userChoice.then(function(){_a2hs=null;$('btnInstall').style.display='none';},function(){});};
 
 /* ================= KHOI DONG ================= */
 history.replaceState({v:'DA'},'');

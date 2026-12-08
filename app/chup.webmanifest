@@ -1,0 +1,19 @@
+{
+  "id": "../chup_qc.html",
+  "name": "Chụp QC hiện trường — DDC An Hạ",
+  "short_name": "Chụp QC",
+  "description": "Chọn dự án, chạm cấu kiện, chụp ảnh có nhãn cấu kiện — ảnh tự gửi.",
+  "lang": "vi",
+  "start_url": "../chup_qc.html",
+  "scope": "../chup_qc.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#14213D",
+  "theme_color": "#14213D",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icon-192-mask.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable"},
+    {"src": "icon-512-mask.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
