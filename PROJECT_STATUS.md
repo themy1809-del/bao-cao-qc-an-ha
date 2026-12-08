@@ -4,6 +4,7 @@
 ## STATUS
 
 ### DONE
+**Hệ 3 — 08/12/2026: `chup_qc.html` V3 — ĐÃ LÊN MAIN.** V3: ghi ngày cập nhật DS cấu kiện (cột "Cap nhat cuoi" của danh mục); DS cũ > 7 ngày → băng vàng "Danh sách cũ N ngày", nhãn trạng thái để xám + "(theo DS)"; danh mục đọc lại mỗi ngày (trước 3 ngày) và DS cấu kiện tải lại ngay khi file có bản mới; mã QC nhập tay được nhớ theo dự án trên máy (nhóm "Mã đã nhập tay"). Ngày 08/12: mọi file DS dừng cập nhật từ 21–22/11 (VIOLA DUCTING/CONDENSATE 01/10, SVĐVINFATS 21/09) — nghi KEO_DULIEU 17:00 trên PC ngừng chạy: UNKNOWN — NEED USER CONFIRMATION.
 **Hệ 3 — 08/12/2026: `chup_qc.html` V2 — APP CHỤP QC HIỆN TRƯỜNG (dựng mới thay FieldSnap) — TRÊN NHÁNH `claude/modest-faraday-i70fcf`, chưa gộp main.**
 - Luồng: chọn DỰ ÁN (lấy sẵn từ `qcdata.js`: dự án có sản lượng/nghiệm thu trong tháng, xếp theo tấn; có "30 ngày"/"Tất cả")
   → chạm 1 CẤU KIỆN (lấy sẵn từ file dự án trong DANH MUC Doc Control qua `ddc_core.js`; lọc Chưa mời / Fit-up / Đã mời final / Đã NT final / Đã chụp)
