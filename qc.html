@@ -4267,7 +4267,7 @@ function khItemTog2(i,x){ var k=_khItemKeys[i]; if(!k)return; var kk=k+'||'+x;
   if(_khOpenI[kk])delete _khOpenI[kk]; else _khOpenI[kk]=1; khDrill(_khDrillP); }
 function khItemAll(on){ _khOpenI={}; if(on)(_khItemKeys||[]).forEach(function(k){_khOpenI[k]=1;}); khDrill(_khDrillP); }
 function khDrillClose(){ _khDrillP=''; var c=document.getElementById('khDrillCard'); if(c)c.style.display='none'; }
-function khDrill(p){
+function khDrill(p,imLang){
   if(!p||!_khLive)return;
   if(p!==_khDrillP) _khOpenI={};
   _khDrillP=p;
@@ -4370,7 +4370,18 @@ function khDrill(p){
   };
   /* 09/10: co Zone nhung KHONG hang muc nao trung ten Phase/Zone SPM -> gop 4 cot thanh 1 o chi xuong bang Phase/Zone */
   var ZHIT=!!ZM && im.some(function(k){ return !!qz(k); });
-  var ntCells=function(q){
+  /* 11/12: hang muc la Milestone ma SPM khong ghep duoc -> lay so nghiem thu tu ho so QC (khMs) */
+  var HS=null; try{ HS=_khMsTheo(p); }catch(e){}
+  var hsCua=function(k,x){ if(!HS)return null; var m=HS.M[_khN(_khMsTen(k))]; if(!m)return null; return x?(HS.coX&&m.x[x]||null):m.o; };
+  var HSHIT=!!HS && im.some(function(k){ return !qz(k)&&!!hsCua(k); });
+  var hsCells=function(o){ var c=HS.coT, dv=c?'':' <span class="muted" style="font-weight:400;font-size:10.5px">cây</span>';
+    var so=function(v){ return c?fm1(v):(v||0).toLocaleString('vi-VN'); };
+    var fu=c?(o.fitInvT||0):o.fitInv, fd=c?o.finDoneT:o.finDone, ch=Math.max(c?(o.finInvT-o.finDoneT):(o.finInv-o.finDone),0);
+    var td=function(v,col,bl){ return v>0?'<td class="n" style="'+(bl?'border-left:2px solid var(--ink);':'')+'color:'+col+';font-weight:700">'+so(v)+dv+'</td>':'<td class="n muted"'+(bl?' style="border-left:2px solid var(--ink)"':'')+'>·</td>'; };
+    return td(fu,'var(--f)',1)+'<td class="n muted" title="Hồ sơ QC không theo dõi nghiệm thu hàn theo milestone">·</td>'+td(fd,'var(--fd)')+td(ch,'var(--warn)'); };
+  var ntCells=function(q,hs){
+    if(!q&&hs) return hsCells(hs);
+    if(HSHIT&&!q) return '<td class="n muted" style="border-left:2px solid var(--ink)">·</td><td class="n muted">·</td><td class="n muted">·</td><td class="n muted">·</td>';
     if(!ZM) return '<td class="n muted" colspan="4" style="border-left:2px solid var(--ink);text-align:center;font-size:11px">chưa có Zone trong SPM</td>';
     if(!ZHIT) return '<td class="n muted" colspan="4" style="border-left:2px solid var(--ink);text-align:center;font-size:11px">tên khác Phase SPM — xem bảng <b>QC theo Phase / Zone</b> ↓</td>';
     if(!q) return '<td class="n muted" style="border-left:2px solid var(--ink)">·</td><td class="n muted">·</td><td class="n muted">·</td><td class="n muted">·</td>';
@@ -4379,19 +4390,19 @@ function khDrill(p){
                  :'<td class="n muted" style="border-left:2px solid var(--ink)">·</td>')+
       nz(q.w,'var(--w)')+nz(q.fd,'var(--fd)')+nz(q.wait,'var(--warn)');
   };
-  var cell6=function(o,q){
+  var cell6=function(o,q,hs){
     var cl=Math.max(o.t-o.dl,0), pc=o.t>0?Math.round(o.dl/o.t*1000)/10:0;
     return '<td class="n"><b>'+fm1(T(o.t))+'</b></td><td class="n">'+fm1(T(o.fit))+'</td>'+
       '<td class="n">'+fm1(T(o.weld||0))+'</td><td class="n">'+fm1(T((o.paint||0)+(o.galv||0)))+'</td>'+
       '<td class="n">'+fm1(T(o.dl))+'</td>'+
       '<td class="n" style="color:'+(cl>0?'var(--bad)':'var(--mut)')+';font-weight:700">'+fm1(T(cl))+'</td>'+
-      ntCells(q)+
+      ntCells(q,hs)+
       '<td style="border-left:2px solid var(--ink)">'+pcBar(pc)+'</td>';
   };
   var h2='<thead><tr><th rowspan="2" style="vertical-align:bottom">Hạng mục · xưởng · cấu kiện</th>'+
     '<th rowspan="2" style="vertical-align:bottom">Xưởng đảm nhận</th>'+
     '<th colspan="6" class="n" style="text-align:center">Sheet DDC An Hạ</th>'+
-    '<th colspan="4" class="n" style="text-align:center;border-left:2px solid var(--ink)">QC nghiệm thu ACCEPT (SPM)</th>'+
+    '<th colspan="4" class="n" style="text-align:center;border-left:2px solid var(--ink)">'+(HSHIT?'QC nghiệm thu theo Milestone (hồ sơ QC'+(HS.coT?', tấn':', số cấu kiện')+')':'QC nghiệm thu ACCEPT (SPM)')+'</th>'+
     '<th rowspan="2" style="vertical-align:bottom;min-width:92px;border-left:2px solid var(--ink)">% giao</th></tr><tr>'+
     '<th class="n">SLPB</th><th class="n">Ráp HT</th>'+
     '<th class="n">Hàn HT</th><th class="n">Sơn+Mạ</th><th class="n">Đã giao</th><th class="n">Còn lại</th>'+
@@ -4403,14 +4414,14 @@ function khDrill(p){
     h2+='<tr class="clickable" style="cursor:pointer;background:var(--rowH)" onclick="khItemTog('+ii+')">'+
       '<td class="pjn"><span style="color:var(--acc);font-weight:800;margin-right:6px">'+(op?'▾':'▸')+'</span><b title="'+esc2(k)+'">'+esc2(k.length>42?k.slice(0,41)+'…':k)+'</b></td>'+
       '<td>'+Object.keys(q.x).sort().map(function(v){return '<span class="tag b" style="margin-right:3px">'+esc2(v)+'</span>';}).join(' ')+'</td>'+
-      cell6(q,qz(k))+'</tr>';
+      cell6(q,qz(k),hsCua(k))+'</tr>';
     if(op){
       Object.keys(q.bx).sort(function(a,b){return q.bx[b].t-q.bx[a].t;}).forEach(function(x){
         var b=q.bx[x], kx=k+'||'+x, op2=!!_khOpenI[kx];
         h2+='<tr class="clickable" style="cursor:pointer" onclick="khItemTog2('+ii+',\''+x.replace(/'/g,"\\'")+'\')">'+
           '<td style="padding-left:30px"><span style="color:var(--acc);font-weight:800;margin-right:6px">'+(op2?'▾':'▸')+'</span><span class="tag b">'+esc2(x)+'</span></td>'+
           '<td class="muted" style="font-size:11.5px">'+Object.keys(b.parts).length+' loại cấu kiện</td>'+
-          cell6(b,qz(k,x))+'</tr>';
+          cell6(b,qz(k,x),hsCua(k,x))+'</tr>';
         if(op2){
           Object.keys(b.parts).sort(function(a,c){return b.parts[c].t-b.parts[a].t;}).slice(0,40).forEach(function(pn){
             var pp=b.parts[pn], cl=Math.max(pp.t-pp.dl,0), pc=pp.t>0?Math.round(pp.dl/pp.t*1000)/10:0;
@@ -4427,14 +4438,16 @@ function khDrill(p){
   });
   document.getElementById('tKhDrillI').innerHTML=h2+'</tbody>';
   var zn=document.getElementById('khZoneNote');
-  if(zn) zn.innerHTML = (ZM&&!ZHIT)
+  if(zn) zn.innerHTML = HSHIT
+    ? 'Cột QC của các dòng <b>Milestone</b> lấy từ <b>hồ sơ QC</b> của dự án (SPM không ghi milestone): <b>Fitup</b> = đã mời nghiệm thu fitup · <b>Final DIM</b> = đã có báo cáo DIR / VIR · <b>Chờ NT</b> = đã mời final nhưng chưa có báo cáo · hồ sơ không theo dõi hàn theo milestone nên cột Welding để trống.'+(HS.tinh?' <b style="color:var(--warn)">Bản nạp tay, không tự cập nhật.</b>':'')
+    : (ZM&&!ZHIT)
     ? 'Tên hạng mục ở sheet <b>không trùng</b> tên Phase / Zone trong SPM nên bảng trên không ghép được số QC — số QC nghiệm thu nằm ở bảng <b>QC theo Phase / Zone</b> ngay bên dưới.'
     : ZM
     ? 'Cột QC ở bảng hạng mục ghép theo <b>Zone</b> trong SPM — tên Zone phải trùng tên hạng mục ở sheet thì mới ra số; tên khác nhau thì xem bảng <b>QC theo Phase / Zone</b> bên dưới.'
     : '<b style="color:var(--bad)">Bảng hạng mục chưa có cột QC:</b> <code>qcdata.js</code> hiện chưa kèm trường Zone. Chạy lại <code>spm_flatten.py</code> (bản đã vá) với file SPM mới nhất là cột Accept Fitup / Accept Weld / Chờ NT sẽ tự hiện.';
   try{ _khRenderPZ(p); }catch(e){}
   try{ khMsVe(p); }catch(e){ console.error('KHSX/ms',e); }
-  try{ document.getElementById('khDrillCard').scrollIntoView({behavior:'smooth',block:'start'}); }catch(e){}
+  if(!imLang)try{ document.getElementById('khDrillCard').scrollIntoView({behavior:'smooth',block:'start'}); }catch(e){}
 }
 /* 09/10: bang QC theo Phase / Zone cua SPM (D.Z = "PHASE | ZONE") — doc lap voi ten hang muc KHSX.
    Cung quy tac voi _khSpmByZone: Rot (isReject) · Cho NT (isTon) · accept (isAcc) · Final DIM = han + ghi chu "acc". */
@@ -7024,6 +7037,15 @@ function _khMsGom(Ps){
     o.mem+=g.mem||0;o.fitReq+=g.fitReq||0;o.fitInv+=g.fitInv||0;o.finInv+=g.finInv||0;o.finDone+=g.finDone||0;o.od+=g.od||0; }); });
   return {MS:MS,co:co,coT:coT};
 }
+function _khMsTheo(p){ var r=_khMsKQ[p]; if(!r||r.khong||!r.Ps||!r.Ps.length)return null;
+  var M={},coT=false,F=['mem','tan','fitReq','fitInv','fitInvT','finInv','finInvT','finDone','finDoneT'];
+  function cong(o,g){ F.forEach(function(f){o[f]=(o[f]||0)+(g[f]||0);}); }
+  r.Ps.forEach(function(P){ Object.keys(P.byGrp||{}).forEach(function(k){ var g=P.byGrp[k],pp=k.split('‖'),ms=_khN(_khMsTen(pp[0]));
+    if(g.finDoneT!=null&&g.tan>0)coT=true;
+    var m=M[ms]||(M[ms]={o:{},x:{}}); cong(m.o,g);
+    if(r.tinh){ var x=_khX(pp[1]); cong(m.x[x]||(m.x[x]={}),g); } }); });
+  return {M:M,coT:coT,coX:!!r.tinh,tinh:!!r.tinh};
+}
 function khMsVe(p,force){
   var el=document.getElementById('khMsBox'); if(!el||!p)return;
   var ma=(String(p).match(/\d{5}-\d{3}/)||[''])[0];
@@ -7039,7 +7061,7 @@ function khMsVe(p,force){
     hop.forEach(function(rg){ ch=ch.then(function(){ return _dcLoadProject(rg,!!force).then(function(P){Ps.push(P);},function(e){loi.push(rg.ma+': '+String(e&&e.message||e));}); }); });
     return ch.then(function(){ if(!Ps.length&&bs)return {Ps:[bs],loi:[],tinh:true}; return {Ps:Ps,loi:loi}; });
   },function(e){ var bs=(window.KH_MS_BOSUNG||{})[ma]; if(bs)return {Ps:[bs],loi:[],tinh:true}; throw e;
-  }).then(function(r){ _khMsDang[p]=0; _khMsKQ[p]=r; if(_khDrillP===p)el.innerHTML=_khMsHtml(p,r); },
+  }).then(function(r){ _khMsDang[p]=0; _khMsKQ[p]=r; if(_khDrillP===p){ el.innerHTML=_khMsHtml(p,r); try{ khDrill(p,true); }catch(e){ console.error('KHSX/ms-ve',e); } } },
   function(e){ _khMsDang[p]=0; if(_khDrillP===p)el.innerHTML='<div class="q" style="color:var(--bad)">Không đọc được danh mục hồ sơ QC ('+esc2(String(e&&e.message||e))+'). <button class="qf" onclick="khMsVe(_khDrillP,true)">Thử lại</button></div>'; });
 }
 function _khMsHtml(p,r){

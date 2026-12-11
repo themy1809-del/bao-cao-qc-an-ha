@@ -26,18 +26,18 @@ for r in it:
     ms=ten(r[C['ms']]); ph=re.sub(r'\s+',' ',str(r[C['ph']] or '?')).strip(); x=str(r[C['ws']] or '?').strip()
     if not re.match(r'^AH\d|^[A-Z .]{2,12}$',x): x='?'
     k='‖'.join([ms,x,ph,''])
-    g=G.setdefault(k,dict(mem=0,tan=0,han=0,fitReq=0,fitInv=0,fitRep=0,finInv=0,finInvT=0,finDone=0,finDoneT=0,bgHs=0,ndt=0,rev=0,od=0))
+    g=G.setdefault(k,dict(mem=0,tan=0,han=0,fitReq=0,fitInv=0,fitRep=0,fitInvT=0,finInv=0,finInvT=0,finDone=0,finDoneT=0,bgHs=0,ndt=0,rev=0,od=0))
     w=str(r[C['weld']] or '').strip().lower()=='hàn'
     g['mem']+=1; g['tan']+=t; n+=1; tot+=t
     if w:
         g['han']+=1; g['fitReq']+=1
-        if real(r[C['fur']]) or real(r[C['furD']]): g['fitInv']+=1; g['fitRep']+=1
+        if real(r[C['fur']]) or real(r[C['furD']]): g['fitInv']+=1; g['fitRep']+=1; g['fitInvT']+=t
     if real(r[C['rfi']]) or real(r[C['rfiD']]): g['finInv']+=1; g['finInvT']+=t
     if real(r[C['dir']]) or real(r[C['vt']]): g['finDone']+=1; g['finDoneT']+=t
     for d in (r[C['rfiD']],):
         if hasattr(d,'year') and d.year>2020 and (latest is None or d>latest): latest=d
 for g in G.values():
-    for f in ('tan','finInvT','finDoneT'): g[f]=round(g[f],2)
+    for f in ('tan','fitInvT','finInvT','finDoneT'): g[f]=round(g[f],2)
 print('rows',n,'tan',round(tot,1),'dup',dup,'latest RFI',latest)
 MS=collections.OrderedDict()
 for k,g in G.items():
