@@ -6995,19 +6995,18 @@ chay();if(window.MutationObserver){var k=0;new MutationObserver(function(){clear
 #v_kh .card.kg.dong>h3:after{content:'mở xem';color:var(--ink)}
 #v_kh .card.kg.dong>*:not(h3){display:none!important}
 #v_kh .card.kg.dong{padding:8px 14px}
-#v_kh .card>.q{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:0 0 6px}
-#v_kh .card>.q:hover{white-space:normal}
+#v_kh .card>.q{margin:0 0 6px}
 #v_kh .cg-lbl{margin-top:12px!important}
 #khGonBar{display:flex;gap:6px;justify-content:flex-end;margin:0 0 8px}
 #khGonBar button{font:inherit;font-size:11.5px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:6px;padding:3px 10px;cursor:pointer}
 </style>
 <script>
-(function(){var V=document.getElementById('v_kh');if(!V)return;var st={};try{st=JSON.parse(localStorage.getItem('qcKhGon')||'{}')||{};}catch(e){}
-  function luu(){try{localStorage.setItem('qcKhGon',JSON.stringify(st));}catch(e){}}
+(function(){var V=document.getElementById('v_kh');if(!V)return;var st={};try{st=JSON.parse(localStorage.getItem('qcKhGon2')||'{}')||{};}catch(e){}
+  function luu(){try{localStorage.setItem('qcKhGon2',JSON.stringify(st));}catch(e){}}
   function veLai(c){setTimeout(function(){c.querySelectorAll('.ch').forEach(function(el){try{var i=window.echarts&&echarts.getInstanceByDom(el);if(i)i.resize();}catch(e){}});try{window.dispatchEvent(new Event('resize'));}catch(e){}},40);}
   var ALL=[];
   V.querySelectorAll('.khsub').forEach(function(sub){var n=0;[].forEach.call(sub.children,function(c){if(!c.classList||!c.classList.contains('card')||c.id)return;var h=null;[].some.call(c.children,function(x){if(x.tagName==='H3'){h=x;return true;}return false;});if(!h)return;
-      var key=sub.id+'|'+(h.textContent||'').trim().slice(0,40);c.classList.add('kg');var dong=(key in st)?!!st[key]:(n>0);n++;c.classList.toggle('dong',dong);ALL.push([c,key]);
+      var key=sub.id+'|'+(h.textContent||'').trim().slice(0,40);c.classList.add('kg');var dong=(key in st)?!!st[key]:false;/* 11/12: mac dinh mo het */n++;c.classList.toggle('dong',dong);ALL.push([c,key]);
       h.addEventListener('click',function(e){if(e.target&&e.target.closest&&e.target.closest('button,select,a,input'))return;var d=!c.classList.contains('dong');c.classList.toggle('dong',d);st[key]=d;luu();if(!d)veLai(c);});});});
   var bar=document.createElement('div');bar.id='khGonBar';bar.innerHTML='<button type="button" data-a="mo">Mở tất cả khối</button><button type="button" data-a="dong">Thu gọn tất cả</button>';
   bar.addEventListener('click',function(e){var a=e.target&&e.target.getAttribute('data-a');if(!a)return;ALL.forEach(function(x){var d=a==='dong';x[0].classList.toggle('dong',d);st[x[1]]=d;if(!d)veLai(x[0]);});luu();});
@@ -7064,13 +7063,13 @@ chay();if(window.MutationObserver){var k=0;new MutationObserver(function(){clear
     V.insertBefore(box,V.firstChild);var o={k:g[0],V:V,F:box.querySelector('iframe'),T:box.querySelector('.bgT'),B:box.querySelector('button'),ten:g[2]};L.push(o);
     function dat(gon,veLai){V.classList.toggle('bg',gon);o.B.textContent=gon?'Xem bản chi tiết cũ':'Về bản gọn';o.T.textContent=gon?g[2]:'Bản chi tiết cũ';
       if(!gon&&veLai)setTimeout(function(){try{if(typeof setView==='function')setView(g[0]);}catch(e){}V.querySelectorAll('.ch').forEach(function(el){try{var i=window.echarts&&echarts.getInstanceByDom(el);if(i)i.resize();}catch(e){}});try{window.dispatchEvent(new Event('resize'));}catch(e){}},60);}
-    dat(st[g[0]]!==false,false);
+    dat(g[0]==='kh'?st.khGon2===true:st[g[0]]!==false,false);/* 11/12: KHSX mac dinh mo ban chi tiet */
     /* 03/12 tab Quan ly du an: nut mo BAO CAO quan ly du an (xuat PDF) ngay trong tab */
     if(g[0]==='ql'){var bc=document.createElement('button');bc.type='button';bc.style.cssText='background:#14213D;color:#fff;border-color:#14213D;font-weight:600';
       var veBC=function(){var dang=o.F.getAttribute('data-src')==='bao_cao_du_an.html';bc.textContent=dang?'Về bảng theo dõi':'Báo cáo quản lý dự án (xuất PDF)';};
       bc.addEventListener('click',function(){var dang=o.F.getAttribute('data-src')==='bao_cao_du_an.html',u=dang?'dieu_hanh.html?chi=ql':'bao_cao_du_an.html';o.F.setAttribute('data-src',u);o.F.setAttribute('src',u);o.F.style.height='900px';if(!V.classList.contains('bg')){st.ql=true;try{localStorage.setItem('qcBanGon',JSON.stringify(st));}catch(e){}dat(true,false);}veBC();});
       veBC();o.B.parentNode.insertBefore(bc,o.B);}
-    o.B.addEventListener('click',function(){var gon=!V.classList.contains('bg');st[g[0]]=gon;try{localStorage.setItem('qcBanGon',JSON.stringify(st));}catch(e){}dat(gon,true);});});
+    o.B.addEventListener('click',function(){var gon=!V.classList.contains('bg');st[g[0]==='kh'?'khGon2':g[0]]=gon;try{localStorage.setItem('qcBanGon',JSON.stringify(st));}catch(e){}dat(gon,true);});});
   function cao(F){try{var d=F.contentDocument;if(!d||!d.body)return;var pg=d.querySelector('.page')||d.body,h=Math.ceil(pg.getBoundingClientRect().bottom+(d.documentElement.scrollTop||0))+24;if(h>200&&Math.abs(h-F.offsetHeight)>12)F.style.height=h+'px';}catch(e){}}
   setInterval(function(){var gonDangMo=(typeof CUR!=='undefined'&&(CUR==='pb'||CUR==='dh'||CUR==='bc'||CUR==='pu'));L.forEach(function(o){if(!o.V.offsetParent)return;if(o.V.classList.contains('bg')){gonDangMo=true;if(!o.F.getAttribute('src'))o.F.setAttribute('src',o.F.getAttribute('data-src'));o.luc=Date.now();cao(o.F);}});
     /* giu toi da 2 ban gon trong bo nho: ban nao lau khong xem thi go ra, mo lai se tai lai */
