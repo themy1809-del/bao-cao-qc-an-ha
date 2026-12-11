@@ -517,7 +517,7 @@ function _dcLoadProject(rg,force){
     if(!layout)throw new Error('layout chưa hỗ trợ');
     for(var i=0;i<Math.min(4,probe.length)&&!probeCode;i++){for(var c=0;c<(probe[i]||[]).length;c++){var mm=String(probe[i][c]||'').match(/(\d{5}-\d{3})/);if(mm){probeCode=mm[1];break;}}}
     var M=DDC_CORE.buildMap(probe,layout);
-    var keys=[],k;for(k in M){if(k.charAt(0)!=='_'&&M[k]>=0)keys.push(k);}
+    var keys=[],k;for(k in M){if(k.charAt(0)!=='_'&&typeof M[k]==='number'&&M[k]>=0)keys.push(k);}
     var idxs=[];keys.forEach(function(kk){if(idxs.indexOf(M[kk])<0)idxs.push(M[kk]);});idxs.sort(function(a,b){return a-b;});
     var letters=idxs.map(_dcColL),pnL=_dcColL(M.pn),dwgL=M.dwg>=0?_dcColL(M.dwg):pnL;
     var q='select '+letters.join(',')+' where '+pnL+' is not null';
@@ -1000,7 +1000,7 @@ function _dcEnsureSel(P){
   .then(function(probe){
     var layout=DDC_CORE.detectLayout(probe);if(!layout)throw new Error('layout chưa hỗ trợ');
     var M=DDC_CORE.buildMap(probe,layout);
-    var keys=[],k;for(k in M){if(k.charAt(0)!=='_'&&M[k]>=0)keys.push(k);}
+    var keys=[],k;for(k in M){if(k.charAt(0)!=='_'&&typeof M[k]==='number'&&M[k]>=0)keys.push(k);}
     var idxs=[];keys.forEach(function(kk){if(idxs.indexOf(M[kk])<0)idxs.push(M[kk]);});idxs.sort(function(a,b){return a-b;});
     var pos={},M2={};idxs.forEach(function(v,i){pos[v]=i;});
     for(k in M){if(k.charAt(0)==='_')continue;M2[k]=(M[k]>=0&&pos[M[k]]!=null)?pos[M[k]]:-1;}
