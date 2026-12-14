@@ -139,7 +139,7 @@ function tatCa(b){BO={};if(!b)QL.ds.forEach(function(p){BO[p.ten]=1;});luuBo();v
 var ANH={tt:'',d:null};
 function anhTai(){if(ANH.tt||!window.QC_ASSIGN_API)return;ANH.tt='dang';var fn='_bcAnh_'+Math.floor(Math.random()*1e9);
   window[fn]=function(d){ANH.d=(d&&d.projects)?d:{projects:[]};ANH.tt='ok';try{delete window[fn];}catch(e){window[fn]=null;}ve();};
-  var sc=document.createElement('script');sc.src=window.QC_ASSIGN_API+'?gallery=1&cb='+fn+'&_t='+Date.now();sc.onerror=function(){ANH.tt='loi';ve();};document.head.appendChild(sc);}
+  var sc=document.createElement('script');sc.src=window.QC_ASSIGN_API+'?gallery=1&cb='+fn+'&_t='+Date.now();sc.onerror=function(){(window._qcApiDuPhong||function(u,f,l){l();})(sc.src,fn,function(){ANH.tt='loi';ve();});};document.head.appendChild(sc);}
 function anh(tab,ten){if(!ANH.d)return '';var P=ANH.d.projects,a=String(tab||'').trim().toLowerCase(),b=String(ten||'').trim().toLowerCase();
   for(var i=0;i<P.length;i++){if(String(P[i].tab||'').trim().toLowerCase()!==a)continue;var S=P[i].secs||[];for(var j=0;j<S.length;j++)if(String(S[j].n||'').trim().toLowerCase()===b){var u=String(S[j].img||'').trim();return /^(data:image\/|https:\/\/)/i.test(u)?u:'';}}return '';}
 /* ===== 03/12 Ke hoach gia cong (sheet KHGC EVAPCO TED): xuong gia cong, tien do san xuat, ke hoach xuat hang ===== */
