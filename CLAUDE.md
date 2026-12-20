@@ -219,6 +219,10 @@ Do not invent missing business rules.
 - `.claude/skills/archify/` chỉ là BẢN GHI NHỚ (SKILL.md + NGUON.txt) trỏ tới repo `tt-a1i/archify` (Apache-2.0). Nội dung thật 29 MB KHÔNG chép vào repo;
   lúc user cần vẽ sơ đồ kiến trúc / quy trình / luồng dữ liệu thì tải vào thư mục tạm rồi làm theo. Sơ đồ sinh ra giao cho user, không tự đưa vào repo.
 
+### 4J. Phần mềm cắt clip `autoclip` — bản ghi nhớ (20/12/2026)
+- `.claude/skills/autoclip/` chỉ là BẢN GHI NHỚ trỏ tới `zhouxiaoka/autoclip` (MIT): ứng dụng máy tính cắt video dài thành clip ngắn. Không chép vào repo,
+  không chạy trên máy cloud; user tự cài trên PC. Khoá API do user tự nhập trong ứng dụng; video nội bộ không gửi ra dịch vụ ngoài khi chưa hỏi.
+
 ## 5. WORKFLOW
 Before editing:
 1. Read HANDOFF.md.
