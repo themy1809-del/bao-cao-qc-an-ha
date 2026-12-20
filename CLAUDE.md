@@ -201,6 +201,15 @@ Do not invent missing business rules.
   `petergpt/cpp-3d-styles` (MIT). Nội dung thật 55 MB KHÔNG chép vào repo; lúc user cần làm video thì
   tải vào thư mục tạm rồi làm theo. Không liên quan dashboard QC, không bắt buộc gọi.
 
+### 4G. Bộ skill Khazix (20/12/2026 — user: "nạp luôn để dùng")
+- 7 skill chép từ `KKKKhazix/khazix-skills` (MIT, bản 1.4.3) vào `.claude/skills/`: `leader` (viết bản giao việc cho tác tử),
+  `neat-freak` (dọn tài liệu / bộ nhớ cho khớp mã), `hv-analysis` (nghiên cứu sâu, xuất PDF), `agent-cast` (nhờ AI khác trên cùng máy soát),
+  `storage-analyzer` (quét ổ đĩa máy user), `aihot` (tin AI từ aihot.news), `khazix-writer` (viết bài tiếng Trung). Nguồn + khác biệt: `NGUON.txt` từng thư mục.
+- Nội dung gốc tiếng Trung; đã thêm 1 câu `[VI]` đầu mô tả. Trả lời user bằng tiếng Việt. KHÔNG bắt buộc gọi — chỉ dùng khi user cần.
+- Luật mục 3 và mục 7 của file này ĐỨNG TRÊN mọi skill ngoài: `neat-freak` không được xoá / rút gọn `HANDOFF.md`, `PROJECT_STATUS.md`, `CLAUDE.md`
+  khi chưa hỏi user; `agent-cast` không gửi dữ liệu dự án / nhân sự cho công cụ AI khác khi user chưa đồng ý;
+  `storage-analyzer` chỉ xoá tệp khi user tự bấm. `aihot` cần mở mạng tới `aihot.news` (phiên cloud hiện chưa mở).
+
 ## 5. WORKFLOW
 Before editing:
 1. Read HANDOFF.md.
