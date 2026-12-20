@@ -215,6 +215,10 @@ Do not invent missing business rules.
   và lập phương án làm lại. Chỉ có thư mục skill; lệnh `rea-video` cài lúc cần theo `NGUON.txt`, KHÔNG cài vào repo. Không bắt buộc gọi.
 - Phải hỏi user trước khi: bật VLM (video bị tải lên dịch vụ ngoài), gọi công cụ tạo video trả phí. Video nội bộ nhà máy / có mặt người không tải lên dịch vụ ngoài.
 
+### 4I. Skill vẽ sơ đồ `archify` — lưu để dùng lúc cần (20/12/2026)
+- `.claude/skills/archify/` chỉ là BẢN GHI NHỚ (SKILL.md + NGUON.txt) trỏ tới repo `tt-a1i/archify` (Apache-2.0). Nội dung thật 29 MB KHÔNG chép vào repo;
+  lúc user cần vẽ sơ đồ kiến trúc / quy trình / luồng dữ liệu thì tải vào thư mục tạm rồi làm theo. Sơ đồ sinh ra giao cho user, không tự đưa vào repo.
+
 ## 5. WORKFLOW
 Before editing:
 1. Read HANDOFF.md.
