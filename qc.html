@@ -549,6 +549,7 @@ try{if(typeof renderAll==='function')renderAll();else if(typeof renderNCR==='fun
 
   <!-- 02 XƯỞNG & TỔ -->
   <section id="v_xt" class="view">
+    <div class="card bgGiu"><h3>Tiến độ theo xưởng — dạng khối 3D</h3><div id="xtTd3d"></div></div>
     <div class="card">
       <h3>Theo Xưởng · Tổ · Dự án</h3>
       <div class="q" id="xtSum">—</div>
@@ -614,6 +615,7 @@ try{if(typeof renderAll==='function')renderAll();else if(typeof renderNCR==='fun
   <!-- 06 DU AN — tien do & ton so voi BOM. Khoi phuc nguyen van tu index.html (11/08) ngay 29/09/2026 -->
   <section id="v_pj" class="view">
     <div id="qlIntakeDu" style="margin-bottom:2px"></div>
+    <div class="card bgGiu"><h3>Tiến độ dự án — dạng khối 3D</h3><div id="pjTd3d"></div></div>
     <div class="card"><h3>Tiến độ hoàn thiện dự án</h3><div class="q">Xanh = đã sơn · xám = còn tồn (so BOM cả dự án) — bấm để lọc</div><div id="cProj" class="ch tall"></div></div>
     <div class="card"><h3>Bảng dự án</h3><div class="q">Bấm dòng để lọc · cột SX đổi theo bộ lọc</div><div class="tw"><table id="tProj"></table></div></div>
     <div class="card"><h3>Khối lượng đã hoàn thành theo Xưởng — từng dự án</h3><div class="q">Đã NT · <b>cộng dồn mọi tháng</b> · bấm dự án ở bảng trên để lọc</div><div class="tw" style="max-height:460px"><table id="tProjX"></table></div></div>
@@ -744,6 +746,7 @@ try{if(typeof renderAll==='function')renderAll();else if(typeof renderNCR==='fun
   <section id="v_ql" class="view">
     <div class="card"><div class="q">Kế hoạch nhập ở <b>Google Sheet chia sẻ</b> (tab đầu) · cột "Theo dõi"=1 cho dự án cần kiểm soát · <button class="qf" onclick="_qldaLoaded=false;rQL()">Tải lại kế hoạch</button> · <a href="https://docs.google.com/spreadsheets/d/1hDz5QDbf4hEJAYJhq7JLlut9pMLK9wDXnAXaXt_1LCE/edit" target="_blank">Mở Sheet</a></div></div>
     <!-- 6/8: bo gallery rieng theo yeu cau — anh section hien TRUC TIEP canh ten trong bang theo doi (v70b); du lieu anh van tai qua secGalLoad -->
+    <div class="card bgGiu"><h3>Tiến độ dự án — dạng khối 3D</h3><div id="qlTd3d"></div></div>
     <div id="qlWrap"><div class="q" style="padding:16px">Đang tải kế hoạch…</div></div>
   </section>
 
@@ -7256,5 +7259,11 @@ function _khMsHtml(p,r){
 </style>
 <script>/* 20/12: ngay cap nhat SPM hien ngay tren nhan nguon (thay dong "Nguon SPM · ngay") */
 (function(){function gan(){try{var l=document.getElementById('liveSt');if(l&&typeof D!=='undefined'&&D.updated&&!l.getAttribute('data-ngay')){var ng=String(D.updated).slice(0,5);l.setAttribute('data-ngay',ng);l.title='Số liệu SPM cập nhật '+D.updated;l.textContent=l.textContent+' \u00b7 '+ng;}}catch(e){}}gan();setTimeout(gan,1500);setTimeout(gan,6000);})();
+</script>
+<script>/* 20/12/2026: khoi tien do 3D o cac tab Du an, Quan ly DA, Xuong & To (tien_do_3d.js; mot lan doc sheet dung chung) */
+window.addEventListener('load',function(){ try{ if(!window.TD3D)return;
+  /* dua khoi 3D vao trong khung ban gon (truoc iframe) de hien o ca ban gon lan ban chi tiet */
+  document.querySelectorAll('.view>.bgGiu').forEach(function(c){ var box=c.parentNode.querySelector('.bgBox'), f=box&&box.querySelector('iframe'); if(f)box.insertBefore(c,f); });
+  TD3D.ve('pjTd3d',{max:10}); TD3D.ve('qlTd3d',{max:10}); TD3D.ve('xtTd3d',{nhom:'xuong'}); }catch(e){ console.error('3d',e); } });
 </script>
 </body></html>

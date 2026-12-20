@@ -22,16 +22,20 @@ function tai(ep){
     function cot(k){for(var x=0;x<L.length;x++)if(L[x].indexOf(k)>=0)return x;return -1;}
     var C={t:cot('tổng khối lượng'),rh:cot('tkl ráp hoàn thiện xong'),ha:cot('tkl hàn hoàn thiện xong'),gi:cot('tkl giao xong')};
     if(C.t<0||C.rh<0||C.ha<0||C.gi<0)throw new Error('sheet đổi tên cột');
-    var P={},od=[];
+    var P={},od=[],X={},ox=[];
     J.table.rows.forEach(function(r){ var c=r.c||[], p=c[0]&&c[0].v!=null?String(c[0].v).replace(/\s+/g,' ').trim():'', hm=c[1]&&c[1].v!=null?String(c[1].v):'';
       if(!p||p.toUpperCase().indexOf('TỔNG')===0||p.indexOf('#')===0||hm.toUpperCase().indexOf('TỔNG SỐ')===0)return;
       var o=P[p]; if(!o){o=P[p]={ten:p,t:0,rh:0,ha:0,gi:0};od.push(p);}
-      o.t+=so(c[C.t])/1000;o.rh+=so(c[C.rh])/1000;o.ha+=so(c[C.ha])/1000;o.gi+=so(c[C.gi])/1000; });
-    return od.map(function(k){return P[k];}).filter(function(o){return o.t>0.05;}); });
+      var xn=c[3]&&c[3].v!=null?String(c[3].v).replace(/\s+/g,'').toUpperCase():''; if(!/^AH\d+$/.test(xn))xn='Khác';
+      var x=X[xn]; if(!x){x=X[xn]={ten:xn,t:0,rh:0,ha:0,gi:0};ox.push(xn);}
+      [o,x].forEach(function(q){q.t+=so(c[C.t])/1000;q.rh+=so(c[C.rh])/1000;q.ha+=so(c[C.ha])/1000;q.gi+=so(c[C.gi])/1000;}); });
+    function ds(M,L){return L.map(function(k){return M[k];}).filter(function(o){return o.t>0.05;});}
+    return {da:ds(P,od),xg:ds(X,ox)}; });
   return _dl;
 }
 /* Han dang CHO QC theo SPM (tan), theo ten du an; khong co QCDATA thi tra null */
-function qcPass(){ var D=window.QCDATA; if(!D||!D.P||!D.rows||!D.PL)return null; var i0=D.PL.indexOf('Chưa QC'),S={};
+function qcPass(xg){ var D=window.QCDATA; if(!D||!D.P||!D.rows||!D.PL)return null; var i0=D.PL.indexOf('Chưa QC'),S={};
+  if(xg){ if(!D.X)return null; D.rows.forEach(function(r){ if(r[6]!==i0)return; var n=String(D.X[r[1]]||'').replace(/\s+/g,'').toUpperCase(); if(!/^AH\d+$/.test(n))n='Khác'; S[n]=(S[n]||0)+(r[8]||0); }); return function(ten){return S[ten]||0;}; }
   D.rows.forEach(function(r){ if(r[6]===i0)S[r[0]]=(S[r[0]]||0)+(r[8]||0); });
   return function(ten){ var i=D.P.indexOf(ten), m=String(ten).match(/^\S+/); if(i<0&&m)for(var k=0;k<D.P.length;k++)if(String(D.P[k]).indexOf(m[0]+' ')===0){i=k;break;} return i<0?null:(S[i]||0); }; }
 function lop(o,q){ /* cong don khong giam, khong vuot tong */
@@ -43,18 +47,18 @@ function tenNgan(ten){ var m=String(ten).match(/^(\S+)\s+(?:DGRP|DG XK|DG TN|DG|
 function ve(el,opt){
   if(typeof el==='string')el=document.getElementById(el); if(!el)return; opt=opt||{};
   el.innerHTML='<p style="font-size:12px;color:#5B6472;margin:6px 0">Đang đọc tiến độ dự án…</p>';
-  tai(opt.docLai).then(function(DS){
-    var qf=qcPass(), N=opt.max||8;
+  tai(opt.docLai).then(function(R){
+    var xg=opt.nhom==='xuong', DS=xg?R.xg:R.da, qf=qcPass(xg), N=opt.max||8;
     var ds=DS.map(function(o){var q=qf?qf(o.ten):null;return {o:o,L:lop(o,q),con:Math.max(o.t-o.gi,0)};})
-      .filter(function(x){return opt.loc?opt.loc(x.o):x.con>5;}).sort(function(a,b){return b.con-a.con;}).slice(0,N);
-    if(!ds.length){el.innerHTML='<p style="font-size:12px;color:#5B6472">Không có dự án nào còn khối lượng chưa giao.</p>';return;}
+      .filter(function(x){return opt.loc?opt.loc(x.o):(xg||x.con>5);}).sort(function(a,b){return xg?((a.o.ten==='Khác')-(b.o.ten==='Khác'))||a.o.ten.localeCompare(b.o.ten,'vi',{numeric:true}):b.con-a.con;}).slice(0,xg?12:N);
+    if(!ds.length){el.innerHTML='<p style="font-size:12px;color:#5B6472">Không có khối lượng để hiển thị.</p>';return;}
     var coQC=ds.some(function(x){return x.L.coQC;});
-    var BW=50,DX=20,DY=11,P=96,HM=230,X0=34,Y0=300, W=X0+ds.length*P+26, H=Y0+78, mx=Math.max.apply(null,ds.map(function(x){return x.o.t;}));
-    var s='<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="Tiến độ dự án dạng khối 3D: '+ds.length+' dự án còn khối lượng chưa giao" style="display:block;max-width:'+Math.round(W*1.35)+'px;font-family:inherit;-webkit-print-color-adjust:exact;print-color-adjust:exact">';
+    var BW=50,DX=20,DY=11,P=96,HM=230,X0=34,Y0=300, W=X0+ds.length*P+26, H=Y0+(xg?50:78), mx=Math.max.apply(null,ds.map(function(x){return x.o.t;}));
+    var s='<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="Tiến độ '+(xg?'theo xưởng':'dự án')+' dạng khối 3D: '+ds.length+' khối" style="display:block;max-width:'+Math.round(W*1.35)+'px;font-family:inherit;-webkit-print-color-adjust:exact;print-color-adjust:exact">';
     /* mat san */
     s+='<polygon points="'+(X0-22)+','+(Y0+8)+' '+(W-30)+','+(Y0+8)+' '+(W-30+DX+16)+','+(Y0-DY-8)+' '+(X0-22+DX+16)+','+(Y0-DY-8)+'" fill="currentColor" fill-opacity=".05" stroke="currentColor" stroke-opacity=".18" stroke-width="1"/>';
     ds.forEach(function(x,i){
-      var o=x.o,x0=X0+i*P,hT=Math.max(o.t/mx*HM,6),y=Y0,tn=tenNgan(o.ten),pg=o.t>0?Math.round(o.gi/o.t*100):0;
+      var o=x.o,x0=X0+i*P,hT=Math.max(o.t/mx*HM,6),y=Y0,tn=xg?[o.ten==='Khác'?'Khác':'Xưởng '+o.ten,'','']:tenNgan(o.ten),pg=o.t>0?Math.round(o.gi/o.t*100):0;
       s+='<g><title>'+esc(o.ten)+' — tổng '+f0(o.t)+' t · đã giao '+f0(o.gi)+' t ('+pg+'%)'+' · hàn xong chưa giao '+f0(x.L.qc+x.L.cq)+' t'+(x.L.coQC?' (trong đó chờ QC hàn '+f0(x.L.cq)+' t)':'')+' · ráp xong chờ hàn '+f0(x.L.ch)+' t · chưa ráp '+f0(x.L.cr)+' t</title>';
       var dinh=null;
       LOP.forEach(function(l){ var v=x.L[l[0]]; if(v<=0)return; var h=v/o.t*hT; if(h<0.4)return; var yt=y-h;
@@ -68,12 +72,12 @@ function ve(el,opt){
       s+='<text x="'+(x0+BW/2)+'" y="'+(Y0+24)+'" text-anchor="middle" font-size="10.5" font-weight="800" fill="currentColor">'+esc(tn[0])+'</text>';
       s+='<text x="'+(x0+BW/2)+'" y="'+(Y0+37)+'" text-anchor="middle" font-size="9.5" fill="currentColor" opacity=".8">'+esc(tn[1])+'</text>';
       if(tn[2])s+='<text x="'+(x0+BW/2)+'" y="'+(Y0+49)+'" text-anchor="middle" font-size="9.5" fill="currentColor" opacity=".8">'+esc(tn[2])+'</text>';
-      s+='<text x="'+(x0+BW/2)+'" y="'+(Y0+64)+'" text-anchor="middle" font-size="10" font-weight="700" fill="currentColor">giao '+pg+'%</text></g>';
+      s+='<text x="'+(x0+BW/2)+'" y="'+(Y0+(tn[2]?64:tn[1]?52:39))+'" text-anchor="middle" font-size="10" font-weight="700" fill="currentColor">giao '+pg+'%</text></g>';
     });
     s+='</svg>';
     var cg='<div style="display:flex;flex-wrap:wrap;gap:4px 14px;font-size:11px;margin:2px 0 6px">'+LOP.filter(function(l){return coQC||l[0]!=='cq';}).map(function(l){
       return '<span style="display:inline-flex;align-items:center;gap:5px"><i style="display:inline-block;width:11px;height:11px;border-radius:2px;background:'+l[2]+';border:1px solid '+l[3]+';-webkit-print-color-adjust:exact;print-color-adjust:exact"></i>'+esc(l[1])+'</span>';}).join('')+'</div>';
-    el.innerHTML='<div class="td3d" style="color:var(--ink,#1B2430)">'+(opt.tieuDe===false?'':'<div style="font-size:11px;color:var(--mut,#5B6472);margin-bottom:4px">'+ds.length+' dự án còn khối lượng chưa giao nhiều nhất · chiều cao khối = tổng khối lượng · số trong khối = tấn</div>')+cg+s+'</div>';
+    el.innerHTML='<div class="td3d" style="color:var(--ink,#1B2430)">'+(opt.tieuDe===false?'':'<div style="font-size:11px;color:var(--mut,#5B6472);margin-bottom:4px">'+(xg?'Khối lượng phân bổ lũy kế của từng xưởng':ds.length+' dự án còn khối lượng chưa giao nhiều nhất')+' · chiều cao khối = tổng khối lượng · số trong khối = tấn</div>')+cg+s+'</div>';
   }).catch(function(e){ el.innerHTML='<p style="font-size:12px;color:#B3261E">Không đọc được tiến độ dự án ('+esc(String(e&&e.message||e))+').</p>'; });
 }
 window.TD3D={ve:ve};
