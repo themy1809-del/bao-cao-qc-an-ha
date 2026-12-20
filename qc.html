@@ -6817,12 +6817,7 @@ function draw(){
         +'<div class="bdBar"><b style="width:'+Math.min(pc,100)+'%;background:'+si[2]+'"></b></div>'
         +'<div class="r">xong <b>'+fm1(T(o.dn))+'</b> t · còn <b>'+fm1(T(rm))+'</b> t</div></div>';}).join('')
     +'</div></div>';
-  /* lịch đến hạn */
-  h+='<div class="card"><h3>Lịch đến hạn theo xưởng</h3><div class="q">Tấn còn lại theo mốc "Kết thúc" của từng công đoạn · cột đỏ = đã quá mốc · màu càng đậm càng nhiều việc · <b>bấm một ô</b> để xem dự án/hạng mục</div>'
-    +'<div class="bdChips"><button class="qf'+(stF?'':' on')+'" data-st="">Tất cả công đoạn</button>'+KH_ST.map(function(s){return '<button class="qf'+(stF===s[0]?' on':'')+'" data-st="'+s[0]+'"><span style="display:inline-block;width:8px;height:8px;border-radius:2px;background:'+s[2]+';margin-right:5px"></span>'+ES(s[1])+'</button>';}).join('')+'</div>'
-    +'<div style="overflow-x:auto">'+heat(A)+'</div>'
-    +'<div class="bdLeg"><span><i style="background:linear-gradient(90deg,rgba(192,57,43,.2),rgba(192,57,43,.9))"></i>quá hạn</span><span><i style="background:linear-gradient(90deg,rgba(37,99,235,.15),rgba(37,99,235,.8))"></i>sắp đến hạn</span><span>'+(stF?'':'"Tất cả" cộng các công đoạn — một cấu kiện có thể đến hạn ở nhiều công đoạn')+'</span></div>'
-    +detail(A)+'</div>';
+  /* 20/12/2026: user bao bo khoi "Lich den han theo xuong" (bang nhiet theo tuan). Ham heat()/detail() giu lai, khong goi nua. */
   /* dự án */
   var pk=Object.keys(A.PJ).sort(function(a,b){var pa=A.PJ[a],pb=A.PJ[b];return (pb.late-pa.late)||((pb.t-pb.fit)-(pa.t-pa.fit));}).slice(0,20);
   h+='<div class="card"><h3>Dự án — tiến độ và mốc gần nhất</h3><div class="q">20 dự án: quá hạn nhiều nhất trước, rồi khối lượng chưa ráp hoàn thiện · <b>bấm một dòng</b> để mở chi tiết dự án</div>'
