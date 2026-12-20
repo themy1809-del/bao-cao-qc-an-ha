@@ -2405,7 +2405,7 @@ function rDL(){
   document.getElementById('dlCount').innerHTML='<b>'+rows.length.toLocaleString('vi-VN')+'</b> dòng trong phạm vi lọc';
   document.getElementById('tData').innerHTML='<thead><tr><th>QCDate</th><th>WorkDate</th><th>Xưởng.Tổ</th><th>Dự án</th><th>QC</th><th>Loại</th><th class="n">Fitup</th><th class="n">Welding</th><th class="n">Painting</th><th>Ghi chú</th></tr></thead><tbody>'+
     rows.slice(0,400).map(r=>'<tr><td>'+(r[3]||'<span class="muted">—</span>')+'</td><td>'+(r[4]||'')+'</td><td>'+toKey(r)+'</td><td>'+shortP(r[0])+'</td><td>'+D.Q[r[5]]+'</td><td>'+plLabel(D.PL[r[6]])+'</td><td class="n">'+(r[7]||'')+'</td><td class="n">'+(r[8]||'')+'</td><td class="n">'+(r[9]||'')+'</td><td style="max-width:280px;white-space:normal;color:var(--mut);font-size:11px">'+(r[13]?(''+r[13]).replace(/&/g,'&amp;').replace(/</g,'&lt;'):'')+'</td></tr>').join('')+'</tbody>';
-  const all=sums(D.rows),c=D.check;const ok=Math.abs(all.f-c.f)<0.2&&Math.abs(all.w-c.w)<0.2&&Math.abs(all.p-c.p)<0.2;
+  const all=sums(D.rows.concat(D.rowsTonCu||[])),c=D.check;/* 20/12: doi chieu file goc -> cong ca dong ton da bo theo qc_quy_uoc.js */const ok=Math.abs(all.f-c.f)<0.2&&Math.abs(all.w-c.w)<0.2&&Math.abs(all.p-c.p)<0.2;
   document.getElementById('srcBox').innerHTML=
     '<div class="it"><span class="ic">'+(ok?'✔':'✕')+'</span><div>'+(ok?'<b>Đối soát ĐẠT</b> — khớp tổng SPM (lệch 0t)':'<b>Đối soát LỆCH</b>')+': F '+fm1(all.f)+' · W '+fm1(all.w)+' · P '+fm1(all.p)+' t</div></div>'+
     '<div class="it"><span class="ic">•</span><div><b>QCDate</b> = ngày QC nghiệm thu (01–16/06) · <b>WorkDate</b> = ngày gia công (giữ đầy đủ). Nút trên cùng chuyển mốc thời gian.</div></div>'+
@@ -6294,7 +6294,7 @@ function _dataHealth(){
   function it(ok,html){H.push('<div class="it"><span class="ic" style="color:'+(ok===true?'var(--good)':ok===false?'var(--bad)':'var(--warn)')+'">'+(ok===true?'✔':ok===false?'✕':'⚠')+'</span><div>'+html+'</div></div>');}
 
   /* 1. Hai duong tinh DOC LAP tu cung Pivot SPM: proj[] (dong tong phu) vs tong dong chi tiet */
-  var by={};for(i=0;i<R.length;i++){r=R[i];var o=by[r[0]]||(by[r[0]]=[0,0,0]);o[0]+=r[7];o[1]+=r[8];o[2]+=r[9];}
+  var R1=R.concat(D.rowsTonCu||[]),by={};/* 20/12: doi chieu file goc -> gom ca dong ton da bo theo qc_quy_uoc.js */for(i=0;i<R1.length;i++){r=R1[i];var o=by[r[0]]||(by[r[0]]=[0,0,0]);o[0]+=r[7];o[1]+=r[8];o[2]+=r[9];}
   var khop=0,lech=[];(D.proj||[]).forEach(function(p){var ix=D.P.indexOf(p.name),o=by[ix]||[0,0,0];
     if(Math.max(Math.abs(p.f-o[0]),Math.abs(p.w-o[1]),Math.abs(p.p-o[2]))>0.15)lech.push(p.name);else khop++;});
   it(lech.length===0,'<b>Hai đường tính độc lập khớp '+khop+'/'+(D.proj||[]).length+' dự án</b> — tổng phụ Pivot SPM (proj) so với tổng dòng chi tiết. '+

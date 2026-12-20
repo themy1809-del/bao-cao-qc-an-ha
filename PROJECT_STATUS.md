@@ -4,6 +4,20 @@
 ## STATUS
 
 ### DONE
+**Hệ 3 — 02/12 → 20/12/2026: các thay đổi làm trong phiên chat — ĐÃ COMMIT, user đẩy bằng `DAY_LEN_GITHUB.bat`.**
+- 20/12 `qc_quy_uoc.js` (mới): không tính tồn chờ NT quá 1 năm hoặc của tổ không còn được QC pass trong 90 ngày; áp cho `qc.html`, `dieu_hanh.html`,
+  `bao_cao_thang.html`, `phan_bo_nhan_su.html`, `nhat_ky.html`, `ban_do_qc.html`, `bao_cao_du_an.html`. Số 20/12: bỏ 363 dòng / 717,8 t; tồn AH6 1.580,4 → 1.149,5 t.
+  Ô "khớp check" của `qc.html` cộng cả dòng đã bỏ. Mail tự động chưa áp.
+- 20/12 `bao_cao_du_an.html`: ô tắt "Section đã đóng hàng (đã xuất)" (mặc định ẩn, có dòng nêu section đã đóng mà chưa ghi Final), cột "Việc QC cần làm", ghi đủ "Section 18".
+- 14/12 `apiurl.js` + 5 trang: đường dự phòng `_qcApiDuPhong` khi thẻ script gọi Web App lỗi (ảnh section, phân công QC).
+- 11/12 `qc.html` tab KHSX: mặc định bản chi tiết; bảng + cột "QC nghiệm thu theo Milestone" lấy từ hồ sơ QC; sửa lỗi bộ đọc hồ sơ (cột A lặp → `COLUMN_ONLY_ONCE`), sửa cả `doc.html`;
+  `ms_bo_sung.js` (mới) nạp tay Wolf Summit Steel 21.527 cấu kiện / 1.351,1 t từ checklist user gửi.
+- 11/12 `phan_bo_nhan_su.html`: số người làm tròn (lẻ trên 0,5 mới lên), hệ số độ khó theo dự án nhập tay; bật / tắt từng mục khi in; sửa bố cục bản in.
+- 04–07/12: `link_nguon.html` (mới, mọi link Sheet nguồn), lọc section theo xưởng + nhóm dự án AH3 ở tab Quản lý DA (`dieu_hanh.html`), `thiet_ke.css` + `DESIGN.md` (hệ thiết kế chung),
+  `ai_qc.js` + `cong_cu_pc/AI_QC.gs.txt` (nút "Hỏi AI", chưa triển khai máy chủ), `cong_cu_pc/punch_lay_anh.js` (xếp ảnh trước / sau theo vị trí trên Sheet).
+- Kiểm: mỗi lần giao chạy `kiem_cu_phap.js` + `kiem_link.js` = DAT và thử Puppeteer cho tính năng mới. 20/12 chạy thêm `kiem_du_lieu.js` = DAT;
+  `ui_audit`: `qc.html` DAT HET, 4 trang khác còn lỗi (xem `CLAUDE.md` mục 8). `kiem_nguon.js`: bỏ qua, môi trường chạy không có mạng tới Google.
+
 **Hệ 3 — 08/12/2026: `chup_qc.html` V6 — ĐÃ LÊN MAIN.** Bố trí lại cho hiện trường (một tay, ngón cái): thanh dưới cố định = ô gõ mã (dùng chung tìm + nhập tay; mã không có trong DS → dòng "chụp làm mã nhập tay"; Enter/Đi trên bàn phím mở camera), nút Quét tem, nút Chụp chung — bỏ thẻ nhập tay ở cuối trang. Phía trên: hàng "Đổi nhanh" dự án (chỉ khi có), báo DS cũ 1 dòng + nút Tải lại, bộ lọc 1 hàng (ẩn nút = 0). Dòng cấu kiện 1 hàng (mã + trạng thái) → thấy ~10 cấu kiện/màn (V5 ~4). Camera: 5 hạng mục vừa 1 hàng (Tự động / Fit-up / Hàn / Sơn / Final — chỉ đổi NHÃN, giá trị gửi máy chủ giữ nguyên), nút đang chọn tô màu theo khâu. Nút sáng/tối thành biểu tượng.
 **Hệ 3 — 08/12/2026: `chup_qc.html` V5 — ĐÃ LÊN MAIN.** (1) Tải tên cấu kiện nhanh: nhớ tab gốc + bản đồ cột từng file (`cqMeta`, bỏ bước dò cột 3–5 s; file đổi cấu trúc → tự dò lại 1 lần); tải 2 nhịp song song — chỉ cột MÃ + BẢN VẼ (~1 MB thay 7–13 MB) hiện trước, cột trạng thái ghép sau; file chưa đổi ngày cập nhật → KHÔNG tải lại (bỏ hạn 20'), có nút "Tải lại"; tải sẵn nền tối đa 4 dự án (gần đây + có DS, bỏ qua khi tiết kiệm dữ liệu / 2G). Đo thật: BISON 90.968 mã hiện sau ~4 s (V4 ~13 s), mở lại 0,1 s, 0 lượt gọi Google; số mã + trạng thái + kg khớp V4 lệch 0 (BISON, GREGORY). (2) Chọn dự án: mở thẳng dự án dùng lần trước; hàng "Gần đây"; lưới 2 cột chia nhóm "Có danh sách cấu kiện" / "Dự án khác — nhập mã tay"; trên màn cấu kiện có hàng đổi nhanh dự án + nút "Tất cả dự án".
 **Hệ 3 — 08/12/2026: `chup_qc.html` V4 — ĐÃ LÊN MAIN.** Học theo Fieldwire / SafetyCulture / ODK Collect: (1) cài ra màn hình chính + mở khi mất mạng — `app/chup.webmanifest` + `sw_chup.js` (scope RIÊNG `chup_qc.html`, không đụng `sw_qc.js` của ban_do_qc); (2) quét tem QR / mã vạch bằng `BarcodeDetector` của trình duyệt (Chrome Android; máy không hỗ trợ thì ẩn nút) — quét ngay trong camera, khớp mã DS (trùng hẳn hoặc mã nằm trong nội dung tem), không có thì thành mã nhập tay. Tem QR thật trên cấu kiện DDC: UNKNOWN — NEED USER CONFIRMATION.

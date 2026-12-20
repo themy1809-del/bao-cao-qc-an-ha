@@ -3,6 +3,15 @@
 
 > Cầu nối giữa các phiên Chat/Cowork và Claude Code Cloud. Cập nhật mỗi khi xong việc lớn
 > hoặc đổi việc đang làm.
+> **Cập nhật 20/12/2026 — tổng hợp các thay đổi 02/12 → 20/12 làm trong phiên chat (xem `CLAUDE.md` mục 8 và `PROJECT_STATUS.md` mục DONE đầu tiên):**
+> quy ước tồn mới (`qc_quy_uoc.js`), QC theo milestone trong tab KHSX (`ms_bo_sung.js`), đường dự phòng gọi Web App (`apiurl.js`),
+> báo cáo dự án có nút ẩn section đã đóng hàng + cột "Việc QC cần làm", phân bổ nhân sự làm tròn + hệ số độ khó.
+> VIỆC CÒN TREO: (1) user duyệt mẫu làm lại Tổng quan; (2) bấm "Cho phép truy cập" ở ô N1 tab `WEB AH3 PB THANG` (LINK CHUNG);
+> (3) mở quyền xem file DATA Wolf Summit Steel hoặc gửi lại checklist để nạp; (4) cột khối lượng của file CHECK_LIST BISON / Gregory Steel
+> (bảng milestone mới đếm theo cấu kiện); (5) tạo API key + triển khai `cong_cu_pc/AI_QC.gs.txt` cho nút "Hỏi AI"; (6) điền cột "QC phụ trách";
+> (7) 13 mục punch có ảnh sau sửa nằm nhầm cột — chưa được phép gỡ; (8) mail tự động chưa áp quy ước tồn mới;
+> (9) lỗi ui_audit ở 4 trang (danh sách trong `CLAUDE.md` mục 8) — chờ user duyệt sửa; (10) `harness.sh` trước 20/12 lưu CRLF nên không chạy
+> được trên Linux — đã đổi sang LF + `.gitattributes`.
 > **Cập nhật lần cuối: 02/11/2026 — soát giao diện bằng ui-ux-pro-max: `doc.html` có theme tối; `qc.html` 11 tab audit = 0; Doc Control nhúng theo theme cha. Chi tiết: PROJECT_STATUS.md mục DONE đầu tiên.**
 > Kiểm từng tab: `kiem_tra/ui_audit.js` chỉ đo tab mặc định — muốn đo tab khác phải gọi `setView('<mã>')` (qc.html) / `_dcSetMod('<mã>')` (doc.html) / `go('<mã>')` (app.html) trước khi đo.
 > (Bản 29/09: nâng cấp dashboard `qc.html`, trang chủ chuyển hướng về `qc.html`.)
