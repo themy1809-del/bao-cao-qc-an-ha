@@ -469,13 +469,21 @@ try{if(typeof renderAll==='function')renderAll();else if(typeof renderNCR==='fun
   <div id="sbToday" style="display:none"></div>
   <div class="nav-foot">
     <div id="sbSrc" style="margin-bottom:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:10px">Nguồn SPM · <b id="srcd"></b> · tấn</div><div id="integ" style="display:none"></div>
-    <button class="sb-btn pri" onclick="window.open('bao_cao_thang.html','_blank')" title="Báo cáo tháng chốt ngày 25 — số liệu tự động + vướng mắc + hình ảnh, xuất PDF">📑 Báo cáo tháng (25)</button>
-    <button class="sb-btn" onclick="window.open('phan_bo_nhan_su.html','_blank')" title="Phân bổ nhân sự QC theo kế hoạch gia công — nộp trước ngày 05">Phân bổ nhân sự (05)</button>
-    <button class="sb-btn" onclick="window.open('link_nguon.html','_blank')" title="Tất cả Google Sheet nguồn của dashboard — bấm là mở">Link dữ liệu gốc</button>
-    <button class="sb-btn" onclick="window.open('nhat_ky.html','_blank')" title="Ghi vướng mắc và ảnh hiện trường mỗi ngày, cuối kỳ lấy vào báo cáo tháng">Nhật ký hằng ngày</button>
-    <button class="sb-btn pri" onclick="buildReportPDF()">Xuất PDF</button>
-    <div style="display:flex;gap:6px"><button class="sb-btn" style="flex:1" onclick="buildReportImg()">Ảnh PNG</button><button class="sb-btn" style="flex:1" onclick="togTheme()">Sáng / Tối</button></div>
-    <button class="sb-btn" onclick="togTV()">▶ TV / Họp</button>
+    <!-- 20/12/2026 (user duyet): gom 8 nut + Doc Control + Du lieu vao 1 nut xo, thanh ben gon lai -->
+    <details class="sb-gop" id="sbGop"><summary class="sb-btn pri" title="Báo cáo tháng, phân bổ nhân sự, nhật ký, link dữ liệu gốc, xuất PDF / ảnh, Doc Control, dữ liệu, chế độ sáng tối và TV">Báo cáo &amp; công cụ</summary>
+      <div class="sb-gop-ds">
+        <button class="sb-btn" onclick="window.open('bao_cao_thang.html','_blank')" title="Báo cáo tháng chốt ngày 25 — số liệu tự động + vướng mắc + hình ảnh, xuất PDF">Báo cáo tháng (25)</button>
+        <button class="sb-btn" onclick="window.open('phan_bo_nhan_su.html','_blank')" title="Phân bổ nhân sự QC theo kế hoạch gia công — nộp trước ngày 05">Phân bổ nhân sự (05)</button>
+        <button class="sb-btn" onclick="window.open('nhat_ky.html','_blank')" title="Ghi vướng mắc và ảnh hiện trường mỗi ngày, cuối kỳ lấy vào báo cáo tháng">Nhật ký hằng ngày</button>
+        <button class="sb-btn" onclick="window.open('link_nguon.html','_blank')" title="Tất cả Google Sheet nguồn của dashboard — bấm là mở">Link dữ liệu gốc</button>
+        <button class="sb-btn" onclick="buildReportPDF()">Xuất PDF</button>
+        <button class="sb-btn" onclick="buildReportImg()">Xuất ảnh PNG</button>
+        <button class="sb-btn" onclick="setView('du')" title="QC Document Control">Doc Control</button>
+        <button class="sb-btn" onclick="setView('dl')" title="Dữ liệu chi tiết và sức khoẻ dữ liệu">Dữ liệu</button>
+        <button class="sb-btn" onclick="togTheme()">Giao diện sáng / tối</button>
+        <button class="sb-btn" onclick="togTV()">Chế độ TV / họp</button>
+      </div>
+    </details>
   </div>
 </aside>
 <div class="main">
@@ -2405,7 +2413,7 @@ function rDL(){
   document.getElementById('dlCount').innerHTML='<b>'+rows.length.toLocaleString('vi-VN')+'</b> dòng trong phạm vi lọc';
   document.getElementById('tData').innerHTML='<thead><tr><th>QCDate</th><th>WorkDate</th><th>Xưởng.Tổ</th><th>Dự án</th><th>QC</th><th>Loại</th><th class="n">Fitup</th><th class="n">Welding</th><th class="n">Painting</th><th>Ghi chú</th></tr></thead><tbody>'+
     rows.slice(0,400).map(r=>'<tr><td>'+(r[3]||'<span class="muted">—</span>')+'</td><td>'+(r[4]||'')+'</td><td>'+toKey(r)+'</td><td>'+shortP(r[0])+'</td><td>'+D.Q[r[5]]+'</td><td>'+plLabel(D.PL[r[6]])+'</td><td class="n">'+(r[7]||'')+'</td><td class="n">'+(r[8]||'')+'</td><td class="n">'+(r[9]||'')+'</td><td style="max-width:280px;white-space:normal;color:var(--mut);font-size:11px">'+(r[13]?(''+r[13]).replace(/&/g,'&amp;').replace(/</g,'&lt;'):'')+'</td></tr>').join('')+'</tbody>';
-  const all=sums(D.rows),c=D.check;const ok=Math.abs(all.f-c.f)<0.2&&Math.abs(all.w-c.w)<0.2&&Math.abs(all.p-c.p)<0.2;
+  const all=sums(D.rows.concat(D.rowsTonCu||[])),c=D.check;/* 20/12: doi chieu file goc -> cong ca dong ton da bo theo qc_quy_uoc.js */const ok=Math.abs(all.f-c.f)<0.2&&Math.abs(all.w-c.w)<0.2&&Math.abs(all.p-c.p)<0.2;
   document.getElementById('srcBox').innerHTML=
     '<div class="it"><span class="ic">'+(ok?'✔':'✕')+'</span><div>'+(ok?'<b>Đối soát ĐẠT</b> — khớp tổng SPM (lệch 0t)':'<b>Đối soát LỆCH</b>')+': F '+fm1(all.f)+' · W '+fm1(all.w)+' · P '+fm1(all.p)+' t</div></div>'+
     '<div class="it"><span class="ic">•</span><div><b>QCDate</b> = ngày QC nghiệm thu (01–16/06) · <b>WorkDate</b> = ngày gia công (giữ đầy đủ). Nút trên cùng chuyển mốc thời gian.</div></div>'+
@@ -6294,7 +6302,7 @@ function _dataHealth(){
   function it(ok,html){H.push('<div class="it"><span class="ic" style="color:'+(ok===true?'var(--good)':ok===false?'var(--bad)':'var(--warn)')+'">'+(ok===true?'✔':ok===false?'✕':'⚠')+'</span><div>'+html+'</div></div>');}
 
   /* 1. Hai duong tinh DOC LAP tu cung Pivot SPM: proj[] (dong tong phu) vs tong dong chi tiet */
-  var by={};for(i=0;i<R.length;i++){r=R[i];var o=by[r[0]]||(by[r[0]]=[0,0,0]);o[0]+=r[7];o[1]+=r[8];o[2]+=r[9];}
+  var R1=R.concat(D.rowsTonCu||[]),by={};/* 20/12: doi chieu file goc -> gom ca dong ton da bo theo qc_quy_uoc.js */for(i=0;i<R1.length;i++){r=R1[i];var o=by[r[0]]||(by[r[0]]=[0,0,0]);o[0]+=r[7];o[1]+=r[8];o[2]+=r[9];}
   var khop=0,lech=[];(D.proj||[]).forEach(function(p){var ix=D.P.indexOf(p.name),o=by[ix]||[0,0,0];
     if(Math.max(Math.abs(p.f-o[0]),Math.abs(p.w-o[1]),Math.abs(p.p-o[2]))>0.15)lech.push(p.name);else khop++;});
   it(lech.length===0,'<b>Hai đường tính độc lập khớp '+khop+'/'+(D.proj||[]).length+' dự án</b> — tổng phụ Pivot SPM (proj) so với tổng dòng chi tiết. '+
@@ -7191,4 +7199,22 @@ function _khMsHtml(p,r){
 </script>
 <script src="mot_link.js"></script>
 <script src="ai_qc.js" defer></script>
+<style id="sbGon">/* 20/12/2026 (user duyet): thanh ben gon — bo dong ho, the "nghiem thu moi nhat", dong nguon (ngay cap nhat dua vao nhan nguon), gom nut */
+#sbClock,#sbToday,#sbSrc{display:none!important}
+#nb_du,#nb_dl{display:none!important}
+#liveSt{margin-bottom:10px;white-space:nowrap}
+/* 20/12 (user: "dung chat qua"): khoang cach muc menu tu gian theo chieu cao man hinh — man cao thi thoang, man thap van khong phai cuon */
+@media not all and (pointer:coarse){#navBox .nav-item{padding-top:clamp(4px,calc(5px + (100vh - 700px) * .028),10px)!important;padding-bottom:clamp(4px,calc(5px + (100vh - 700px) * .028),10px)!important;margin-bottom:1px!important}#navBox .nav-grp.vach{margin-top:clamp(4px,calc(5px + (100vh - 700px) * .03),12px)!important;margin-bottom:clamp(4px,calc(5px + (100vh - 700px) * .03),12px)!important}}
+.sb-gop{margin-top:8px}
+.sb-gop>summary{list-style:none;display:block;text-align:center;margin-top:0;user-select:none}
+.sb-gop>summary::-webkit-details-marker{display:none}
+.sb-gop>summary::after{content:" \25BE";font-weight:400}
+.sb-gop[open]>summary::after{content:" \25B4"}
+.sb-gop-ds{display:flex;flex-direction:column}
+.sb-gop-ds .sb-btn{margin-top:5px;text-align:left;width:100%}
+@media (pointer:coarse){.sb-gop>summary{min-height:44px;display:flex;align-items:center;justify-content:center}}
+</style>
+<script>/* 20/12: ngay cap nhat SPM hien ngay tren nhan nguon (thay dong "Nguon SPM · ngay") */
+(function(){function gan(){try{var l=document.getElementById('liveSt');if(l&&typeof D!=='undefined'&&D.updated&&!l.getAttribute('data-ngay')){var ng=String(D.updated).slice(0,5);l.setAttribute('data-ngay',ng);l.title='Số liệu SPM cập nhật '+D.updated;l.textContent=l.textContent+' \u00b7 '+ng;}}catch(e){}}gan();setTimeout(gan,1500);setTimeout(gan,6000);})();
+</script>
 </body></html>

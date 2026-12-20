@@ -304,3 +304,42 @@ Mục đích: sửa chỗ này không làm hỏng chỗ kia; không giao thứ c
 - Sửa cho một dự án / hạng mục **không được** làm đổi dự án / hạng mục khác — phải có kiểm chứng.
 - Báo cáo ghi rõ đã chạy cổng nào, kết quả gì; cổng nào không chạy được phải nói rõ lý do. Không viết "đã test" khi chưa chạy.
 - Mã của app riêng tư **không** đưa vào repo công khai này; chỉ ghi luật, không ghi bí mật.
+
+## 8. QUY TẮC USER CHỐT THÁNG 12/2026 (ghi 20/12/2026 — áp cho mọi phiên)
+
+**Dữ liệu và thiết kế**
+- 03/12 — user: "Tuyệt đối không được thay dữ liệu." Google Sheet và app chỉ ĐỌC. Mọi thao tác ghi / sửa / xoá trên Sheet,
+  hoặc hành động ghi của app (vd `punchFixImg`, xoá ảnh punch) phải HỎI và được đồng ý cho TỪNG việc. Đã được duyệt riêng:
+  tiêu đề cột "QC phụ trách"; tab `WEB AH3 PB THANG` trong file LINK CHUNG.
+- 06/12 — user: "Chưa áp vào, tôi chưa đồng ý mà." Thiết kế mới chỉ làm MẪU; không áp vào trang thật khi user chưa nói rõ "duyệt".
+  Một chữ "tiếp tục" KHÔNG phải là duyệt. Mẫu làm lại Tổng quan vẫn đang chờ duyệt.
+- Repo công khai: không số điện thoại, ngày sinh, lương, ảnh cá nhân, API key, mã truy cập; không dùng file lương.
+  Key AI nằm trong Script Properties của Apps Script; URL máy chủ AI + mã truy cập do user nhập trên trình duyệt.
+- `.github/workflows/*`: không ghi, không tìm đường vòng. Để mẫu ở `cong_cu_pc/*_workflow.txt` và đưa user lệnh chép.
+
+**Quy ước số liệu mới**
+- 20/12 — TỒN chờ nghiệm thu (`qc_quy_uoc.js`, user chốt): KHÔNG tính dòng "Chưa QC" khi (1) đã quá `QC_TON_TOI_DA_NGAY` = 365 ngày
+  kể từ ngày gia công, HOẶC (2) thuộc tổ không còn dòng "Đã QC" nào trong `QC_TO_CON_PASS_NGAY` = 90 ngày gần đây (90 ngày là số
+  Claude chọn, user chưa phản đối). Tổ còn được QC pass thì tồn trong 1 năm tính đủ. Cách làm: `qcQuyUoc(window.QCDATA)` bỏ các
+  dòng đó khỏi `D.rows` (giữ ở `D.rowsTonCu`) TRƯỚC khi trang tính; không sửa `qcdata.js`.
+  Trang nào đọc `qcdata.js` phải nạp `qc_quy_uoc.js` và gọi `qcQuyUoc` trước khi dùng `window.QCDATA`.
+  HỆ QUẢ ĐÃ BIẾT: các dòng bị bỏ cũng ra khỏi tổng khối lượng của kỳ cũ (20/12: 363 dòng, 717,8 t tồn; tổng Fitup giảm ~313 t,
+  Welding ~288 t, Painting ~117 t — đều thuộc kỳ từ đầu 2026 trở về trước). Số "Đã QC" KHÔNG đổi. Ô "khớp check" ở `qc.html`
+  cộng cả `D.rowsTonCu` nên vẫn đối chiếu đúng file gốc. Mail tự động (Apps Script) CHƯA áp quy ước này.
+- 11/12 — Phân bổ nhân sự: số người hiện số chẵn, phần lẻ TRÊN 0,5 mới lên 1 người (`lamTron`); hệ số độ khó theo dự án do user
+  nhập tay (`DR.hs`), hệ số tính từ SPM chỉ là gợi ý, không tự áp. AH9 nhóm KT QC chỉ gồm Điệp, Tròn, Huy, Trưởng, Dinh.
+- 11/12 — tab KHSX mặc định mở BẢN CHI TIẾT, các khối mở sẵn (bản gọn còn sau nút). QC nghiệm thu THEO MILESTONE lấy từ hồ sơ QC
+  (file DATA trong danh mục Doc Control) vì SPM không ghi milestone; dự án chưa đọc trực tiếp được thì dùng bản nạp tay
+  `ms_bo_sung.js` (tạo bằng `cong_cu_pc/ms_nap_checklist.py <file checklist>`; chỉ số tổng hợp, KHÔNG tên người / mã thợ hàn).
+- 14/12 — Web App phân công / ảnh section: thẻ `<script>` JSONP bị lỗi trên trình duyệt đăng nhập nhiều tài khoản Google
+  → mọi chỗ gọi `QC_ASSIGN_API` phải có đường dự phòng `_qcApiDuPhong` (fetch không kèm cookie) khai trong `apiurl.js`.
+- 20/12 — `bao_cao_du_an.html`: mặc định ẨN section đã đóng hàng (ô "Section đã đóng hàng (đã xuất)"), có cột "Việc QC cần làm";
+  tên section ghi đủ "Section 18", không viết tắt "S18".
+
+**Tồn đọng kiểm giao diện (ui_audit chạy 20/12)**
+- `qc.html`: DAT HET. Các trang CHƯA đạt và chưa nằm trong danh sách mặc định của `ui_audit.js`:
+  `phan_bo_nhan_su.html` (tương phản 59–95 chỗ, 6 emoji, 133 nút < 44 px trên điện thoại, 3 ô thiếu nhãn),
+  `dieu_hanh.html` (3 ô thiếu nhãn, 9 nút < 44 px), `bao_cao_du_an.html` (5 nút < 44 px), `link_nguon.html` (13 chỗ tương phản 4,48, 2 nút < 44 px).
+  Sửa các lỗi này là đổi giao diện → cần user duyệt trước.
+- Các thay đổi từ 02/12 đến 20/12 được làm trong phiên chat, mới chạy kiểm cú pháp + kiểm link + thử Puppeteer từng tính năng;
+  CHƯA chạy đủ harness cho từng lần giao.
