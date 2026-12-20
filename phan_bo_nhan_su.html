@@ -416,7 +416,7 @@ details.pl[open] summary{color:var(--ink);border-bottom:1.5px solid var(--ink);m
 #tomTat .tt .so{font-size:26px;font-weight:700;line-height:1.1}#tomTat .tt .so.x{color:#B42318}#tomTat .tt .so.t{color:#1E6B3A}
 #tomTat .tt .cau{font-size:12px;font-weight:700;margin-top:2px}#tomTat .tt .ct{font-size:10.5px;color:var(--ink2);margin-top:3px;line-height:1.4}
 </style>
-<script>/* chong cache du lieu: doi moi 5 phut, de moi trang doc cung mot ban du lieu */(function(){var v=Math.floor(Date.now()/3e5);["qcdata.js","kh_pb.js","phan_bo_qc.js","pb_to.js","pb_chuan.js","apiurl.js"].forEach(function(f){document.write('<script src="'+f+'?v='+v+'"><\/script>');});})();</script>
+<script>/* chong cache du lieu: doi moi 5 phut, de moi trang doc cung mot ban du lieu */(function(){var v=Math.floor(Date.now()/3e5);["qcdata.js","qc_quy_uoc.js","kh_pb.js","phan_bo_qc.js","pb_to.js","pb_chuan.js","apiurl.js"].forEach(function(f){document.write('<script src="'+f+'?v='+v+'"><\/script>');});})();</script>
 <link rel="stylesheet" href="thiet_ke.css"><!-- he thiet ke chung, xem DESIGN.md -->
 </head><body>
 <div id="bar">
@@ -495,6 +495,7 @@ details.pl[open] summary{color:var(--ink);border-bottom:1.5px solid var(--ink);m
   <div class="src" id="foot"></div>
 </div>
 <script>
+try{window.qcQuyUoc&&window.qcQuyUoc(window.QCDATA);}catch(e){}
 var D=window.QCDATA||{rows:[],P:[],X:[],T:[],Q:[],PL:[]},PB=window.PHAN_BO_QC||{TEAMS:[],NGUOI:[]},KH=window.KHPB||null;
 var XSX=['AH2','AH3','AH4','AH6','AH9'];
 var TM=[{id:'KT',pb:'kt',ten:'Kích thước'},{id:'HAN',pb:'han',ten:'Hàn'},{id:'SON',pb:'son',ten:'Sơn'}];

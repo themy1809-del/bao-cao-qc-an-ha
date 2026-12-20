@@ -99,12 +99,13 @@ table.tg th.n{white-space:normal}
 </div>
 
 <script src="punch_doc.js"></script>
-<script>(function(){var v=Math.floor(Date.now()/3e5);["qcdata.js","apiurl.js","khgc_ted.js"].forEach(function(f){document.write('<script src="'+f+'?v='+v+'"><\/script>');});})();</script>
+<script>(function(){var v=Math.floor(Date.now()/3e5);["qcdata.js","qc_quy_uoc.js","apiurl.js","khgc_ted.js"].forEach(function(f){document.write('<script src="'+f+'?v='+v+'"><\/script>');});})();</script>
 <script>
 function $(i){return document.getElementById(i);}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
 function f0(n){return Math.round(+n||0).toLocaleString('vi-VN');}
 function f1(n){return (+n||0).toLocaleString('vi-VN',{maximumFractionDigits:1});}
+try{window.qcQuyUoc&&window.qcQuyUoc(window.QCDATA);}catch(e){}
 var D=window.QCDATA||{P:[],PL:[],rows:[]};
 /* sheet "Quan Ly Du an": tab QLDA (cot B Theo doi = 1, cot I ten tab section) + moi du an mot tab section */
 var QL_ID='1hDz5QDbf4hEJAYJhq7JLlut9pMLK9wDXnAXaXt_1LCE',QL={tt:'',ds:[],loi:''};

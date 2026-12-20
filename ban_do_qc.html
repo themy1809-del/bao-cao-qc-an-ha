@@ -842,10 +842,11 @@ label.ck input{width:20px;height:20px}
   <div id="nhapOv" class="nhov" hidden role="dialog" aria-label="Nhập kết quả nghiệm thu cuối ca"><div class="nhwrap"><div class="nhbt">BẢN THỬ — chưa ghi về hệ thống</div><div id="nhapBody"></div></div></div>
 </div>
 
-<script>/* chong cache: tham so ?v= doi moi 5 phut de trinh duyet luon lay ban moi tu GitHub Pages */(function(){var v=Math.floor(Date.now()/3e5);["qcdata.js","qc_khoa.js","apiurl.js","phan_bo_qc.js","md_to.js","pb_to.js","pb_gn.js","pms_api.js"].forEach(function(f){document.write('<script src="'+f+'?v='+v+'"><\/script>');});})();</script><!-- md_to.js: san luong TO tu MASTERDATA (PKHSX), sinh boi cong_cu_pc/md_to_trich.py -->
+<script>/* chong cache: tham so ?v= doi moi 5 phut de trinh duyet luon lay ban moi tu GitHub Pages */(function(){var v=Math.floor(Date.now()/3e5);["qcdata.js","qc_quy_uoc.js","qc_khoa.js","apiurl.js","phan_bo_qc.js","md_to.js","pb_to.js","pb_gn.js","pms_api.js"].forEach(function(f){document.write('<script src="'+f+'?v='+v+'"><\/script>');});})();</script><!-- md_to.js: san luong TO tu MASTERDATA (PKHSX), sinh boi cong_cu_pc/md_to_trich.py -->
 <script>
 (function(){
 'use strict';
+try{window.qcQuyUoc&&window.qcQuyUoc(window.QCDATA);}catch(e){}
 var D=window.QCDATA||{rows:[],P:[],X:[],T:[],Q:[],PL:[]};
 var PB=window.PHAN_BO_QC||{KHU:[],PHU:[],NGUOI:[]};
 var SELTO=null; /* 04/11: to dang chon trong xuong */

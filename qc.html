@@ -400,7 +400,7 @@ button:active,[role=button]:active{filter:brightness(.92)}
 </head>
 <body><!-- 29/09: bỏ huy hiệu "BẢN MỚI 20/9 v100" nổi góc phải — nó đè lên bảng/biểu đồ ở mọi tab --><script>window.__ERRS=[];window.onerror=function(m,src,l){try{/* 28/11: bo "Script error." khong so dong (script ten mien khac / tien ich trinh duyet — khong chi ra loi gi) */if(!l&&/^Script error\.?$/i.test(String(m)))return false;window.__ERRS.push(String(m)+" @"+l)}catch(e){};return false;};console.log("QC-BUILD v2 2026-07-10");</script>
 <div id="splash"><div class="sp"></div><div class="st">Đang tải dữ liệu QC…</div></div>
-<script>/* chong cache: tham so ?v= doi moi 5 phut de trinh duyet luon lay ban moi tu GitHub Pages */(function(){var v=Math.floor(Date.now()/3e5);["qcdata.js","qc_khoa.js","apiurl.js","ncr_data.js","khsx_data.js","ddc_data.js","ms_bo_sung.js"].forEach(function(f){document.write('<script src="'+f+'?v='+v+'"><\/script>');});})();</script><!-- 29/09: qc_khoa.js chot chan dang nhap — qcdata.js chua khoa thi khong lam gi -->
+<script>/* chong cache: tham so ?v= doi moi 5 phut de trinh duyet luon lay ban moi tu GitHub Pages */(function(){var v=Math.floor(Date.now()/3e5);["qcdata.js","qc_quy_uoc.js","qc_khoa.js","apiurl.js","ncr_data.js","khsx_data.js","ddc_data.js","ms_bo_sung.js"].forEach(function(f){document.write('<script src="'+f+'?v='+v+'"><\/script>');});})();</script><!-- 29/09: qc_khoa.js chot chan dang nhap — qcdata.js chua khoa thi khong lam gi -->
 <script>
 /* NCR LIVE tu Google Sheet (tab noi bo, gid=0) — ghi de rows cua ncr_data.js; neu offline/het quyen xem thi giu ban tinh */
 (function(){try{
@@ -960,6 +960,7 @@ try{if(typeof renderAll==='function')renderAll();else if(typeof renderNCR==='fun
 'use strict';
 if(typeof echarts==='undefined')document.getElementById('errE').style.display='block';
 if(typeof echarts!=='undefined'){echarts.registerTheme('qclight',{color:['#2563EB','#F59E0B','#16A34A','#0D9488','#0EA5E9','#d97a7a'],textStyle:{fontFamily:'Be Vietnam Pro,Inter,sans-serif',color:'#13231a'},title:{textStyle:{color:'#13231a',fontWeight:700}},categoryAxis:{axisLine:{show:false},axisTick:{show:false},axisLabel:{color:'#697c70'},splitLine:{show:false}},valueAxis:{axisLine:{show:false},axisTick:{show:false},axisLabel:{color:'#697c70'},splitLine:{lineStyle:{color:'#edf2ef'}},nameTextStyle:{color:'#9aa89f'}},legend:{textStyle:{color:'#697c70'},itemWidth:11,itemHeight:11},tooltip:{backgroundColor:'#fff',borderColor:'#e7edea',borderWidth:1,textStyle:{color:'#13231a'},extraCssText:'box-shadow:0 8px 26px rgba(16,40,28,.14);border-radius:11px;padding:9px 12px'}});}
+try{window.qcQuyUoc&&window.qcQuyUoc(window.QCDATA);}catch(e){}
 const D=window.QCDATA;
 var _UIK='qcui',_ui=1;try{var _s=parseFloat(localStorage.getItem(_UIK));if(_s>=0.6&&_s<=1.6)_ui=_s;}catch(e){}
 function _applyUi(){var m=document.querySelector('.main');if(m)m.style.zoom=(Math.abs(_ui-1)<0.001?'':_ui);}
@@ -6331,6 +6332,7 @@ function _dataHealth(){
 
   /* 7. Do moi */
   var mq='',mw='';for(i=0;i<R.length;i++){r=R[i];if(r[3]&&r[3]>mq)mq=r[3];if(r[4]&&r[4]>mw)mw=r[4];}
+  try{var _gc=window.qcTonCuGhiChu&&qcTonCuGhiChu();if(_gc)it(true,'<b>Quy ước tồn</b>: '+_dhEsc(_gc)+'.');}catch(e){}
   it(true,'<b>Độ mới</b>: file cập nhật '+_dhEsc(D.updated)+' · nghiệm thu mới nhất '+(mq?dayVN(mq)+'/'+mq.slice(0,4):'—')+' · gia công mới nhất '+(mw?dayVN(mw)+'/'+mw.slice(0,4):'—')+'.');
 
   var old=document.getElementById('dhBlock');if(old)old.remove();
