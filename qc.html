@@ -7203,7 +7203,8 @@ function _khMsHtml(p,r){
 #sbClock,#sbToday,#sbSrc{display:none!important}
 #nb_du,#nb_dl{display:none!important}
 #liveSt{margin-bottom:10px;white-space:nowrap}
-@media (pointer:fine){#navBox .nav-item{padding-top:5px;padding-bottom:5px;margin-bottom:0}#navBox .nav-grp.vach{margin-top:5px;margin-bottom:5px}}
+/* 20/12 (user: "dung chat qua"): khoang cach muc menu tu gian theo chieu cao man hinh — man cao thi thoang, man thap van khong phai cuon */
+@media not all and (pointer:coarse){#navBox .nav-item{padding-top:clamp(4px,calc(5px + (100vh - 700px) * .028),10px)!important;padding-bottom:clamp(4px,calc(5px + (100vh - 700px) * .028),10px)!important;margin-bottom:1px!important}#navBox .nav-grp.vach{margin-top:clamp(4px,calc(5px + (100vh - 700px) * .03),12px)!important;margin-bottom:clamp(4px,calc(5px + (100vh - 700px) * .03),12px)!important}}
 .sb-gop{margin-top:8px}
 .sb-gop>summary{list-style:none;display:block;text-align:center;margin-top:0;user-select:none}
 .sb-gop>summary::-webkit-details-marker{display:none}
