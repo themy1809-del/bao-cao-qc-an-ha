@@ -469,13 +469,21 @@ try{if(typeof renderAll==='function')renderAll();else if(typeof renderNCR==='fun
   <div id="sbToday" style="display:none"></div>
   <div class="nav-foot">
     <div id="sbSrc" style="margin-bottom:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:10px">Nguồn SPM · <b id="srcd"></b> · tấn</div><div id="integ" style="display:none"></div>
-    <button class="sb-btn pri" onclick="window.open('bao_cao_thang.html','_blank')" title="Báo cáo tháng chốt ngày 25 — số liệu tự động + vướng mắc + hình ảnh, xuất PDF">📑 Báo cáo tháng (25)</button>
-    <button class="sb-btn" onclick="window.open('phan_bo_nhan_su.html','_blank')" title="Phân bổ nhân sự QC theo kế hoạch gia công — nộp trước ngày 05">Phân bổ nhân sự (05)</button>
-    <button class="sb-btn" onclick="window.open('link_nguon.html','_blank')" title="Tất cả Google Sheet nguồn của dashboard — bấm là mở">Link dữ liệu gốc</button>
-    <button class="sb-btn" onclick="window.open('nhat_ky.html','_blank')" title="Ghi vướng mắc và ảnh hiện trường mỗi ngày, cuối kỳ lấy vào báo cáo tháng">Nhật ký hằng ngày</button>
-    <button class="sb-btn pri" onclick="buildReportPDF()">Xuất PDF</button>
-    <div style="display:flex;gap:6px"><button class="sb-btn" style="flex:1" onclick="buildReportImg()">Ảnh PNG</button><button class="sb-btn" style="flex:1" onclick="togTheme()">Sáng / Tối</button></div>
-    <button class="sb-btn" onclick="togTV()">▶ TV / Họp</button>
+    <!-- 20/12/2026 (user duyet): gom 8 nut + Doc Control + Du lieu vao 1 nut xo, thanh ben gon lai -->
+    <details class="sb-gop" id="sbGop"><summary class="sb-btn pri" title="Báo cáo tháng, phân bổ nhân sự, nhật ký, link dữ liệu gốc, xuất PDF / ảnh, Doc Control, dữ liệu, chế độ sáng tối và TV">Báo cáo &amp; công cụ</summary>
+      <div class="sb-gop-ds">
+        <button class="sb-btn" onclick="window.open('bao_cao_thang.html','_blank')" title="Báo cáo tháng chốt ngày 25 — số liệu tự động + vướng mắc + hình ảnh, xuất PDF">Báo cáo tháng (25)</button>
+        <button class="sb-btn" onclick="window.open('phan_bo_nhan_su.html','_blank')" title="Phân bổ nhân sự QC theo kế hoạch gia công — nộp trước ngày 05">Phân bổ nhân sự (05)</button>
+        <button class="sb-btn" onclick="window.open('nhat_ky.html','_blank')" title="Ghi vướng mắc và ảnh hiện trường mỗi ngày, cuối kỳ lấy vào báo cáo tháng">Nhật ký hằng ngày</button>
+        <button class="sb-btn" onclick="window.open('link_nguon.html','_blank')" title="Tất cả Google Sheet nguồn của dashboard — bấm là mở">Link dữ liệu gốc</button>
+        <button class="sb-btn" onclick="buildReportPDF()">Xuất PDF</button>
+        <button class="sb-btn" onclick="buildReportImg()">Xuất ảnh PNG</button>
+        <button class="sb-btn" onclick="setView('du')" title="QC Document Control">Doc Control</button>
+        <button class="sb-btn" onclick="setView('dl')" title="Dữ liệu chi tiết và sức khoẻ dữ liệu">Dữ liệu</button>
+        <button class="sb-btn" onclick="togTheme()">Giao diện sáng / tối</button>
+        <button class="sb-btn" onclick="togTV()">Chế độ TV / họp</button>
+      </div>
+    </details>
   </div>
 </aside>
 <div class="main">
@@ -7191,4 +7199,21 @@ function _khMsHtml(p,r){
 </script>
 <script src="mot_link.js"></script>
 <script src="ai_qc.js" defer></script>
+<style id="sbGon">/* 20/12/2026 (user duyet): thanh ben gon — bo dong ho, the "nghiem thu moi nhat", dong nguon (ngay cap nhat dua vao nhan nguon), gom nut */
+#sbClock,#sbToday,#sbSrc{display:none!important}
+#nb_du,#nb_dl{display:none!important}
+#liveSt{margin-bottom:10px;white-space:nowrap}
+@media (pointer:fine){#navBox .nav-item{padding-top:5px;padding-bottom:5px;margin-bottom:0}#navBox .nav-grp.vach{margin-top:5px;margin-bottom:5px}}
+.sb-gop{margin-top:8px}
+.sb-gop>summary{list-style:none;display:block;text-align:center;margin-top:0;user-select:none}
+.sb-gop>summary::-webkit-details-marker{display:none}
+.sb-gop>summary::after{content:" \25BE";font-weight:400}
+.sb-gop[open]>summary::after{content:" \25B4"}
+.sb-gop-ds{display:flex;flex-direction:column}
+.sb-gop-ds .sb-btn{margin-top:5px;text-align:left;width:100%}
+@media (pointer:coarse){.sb-gop>summary{min-height:44px;display:flex;align-items:center;justify-content:center}}
+</style>
+<script>/* 20/12: ngay cap nhat SPM hien ngay tren nhan nguon (thay dong "Nguon SPM · ngay") */
+(function(){function gan(){try{var l=document.getElementById('liveSt');if(l&&typeof D!=='undefined'&&D.updated&&!l.getAttribute('data-ngay')){var ng=String(D.updated).slice(0,5);l.setAttribute('data-ngay',ng);l.title='Số liệu SPM cập nhật '+D.updated;l.textContent=l.textContent+' \u00b7 '+ng;}}catch(e){}}gan();setTimeout(gan,1500);setTimeout(gan,6000);})();
+</script>
 </body></html>
