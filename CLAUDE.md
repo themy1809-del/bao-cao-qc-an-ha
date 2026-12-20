@@ -210,6 +210,11 @@ Do not invent missing business rules.
   khi chưa hỏi user; `agent-cast` không gửi dữ liệu dự án / nhân sự cho công cụ AI khác khi user chưa đồng ý;
   `storage-analyzer` chỉ xoá tệp khi user tự bấm. `aihot` cần mở mạng tới `aihot.news` (phiên cloud hiện chưa mở).
 
+### 4H. Skill mổ xẻ video `rea-video` (20/12/2026)
+- `.claude/skills/rea-video/` chép từ `JuneYaooo/rea-video` (Apache-2.0): phân tích ngược một video (cảnh quay thật / AI / 3D / code, phụ đề, âm thanh)
+  và lập phương án làm lại. Chỉ có thư mục skill; lệnh `rea-video` cài lúc cần theo `NGUON.txt`, KHÔNG cài vào repo. Không bắt buộc gọi.
+- Phải hỏi user trước khi: bật VLM (video bị tải lên dịch vụ ngoài), gọi công cụ tạo video trả phí. Video nội bộ nhà máy / có mặt người không tải lên dịch vụ ngoài.
+
 ## 5. WORKFLOW
 Before editing:
 1. Read HANDOFF.md.
