@@ -400,7 +400,7 @@ button:active,[role=button]:active{filter:brightness(.92)}
 </head>
 <body><!-- 29/09: bỏ huy hiệu "BẢN MỚI 20/9 v100" nổi góc phải — nó đè lên bảng/biểu đồ ở mọi tab --><script>window.__ERRS=[];window.onerror=function(m,src,l){try{/* 28/11: bo "Script error." khong so dong (script ten mien khac / tien ich trinh duyet — khong chi ra loi gi) */if(!l&&/^Script error\.?$/i.test(String(m)))return false;window.__ERRS.push(String(m)+" @"+l)}catch(e){};return false;};console.log("QC-BUILD v2 2026-07-10");</script>
 <div id="splash"><div class="sp"></div><div class="st">Đang tải dữ liệu QC…</div></div>
-<script>/* chong cache: tham so ?v= doi moi 5 phut de trinh duyet luon lay ban moi tu GitHub Pages */(function(){var v=Math.floor(Date.now()/3e5);["qcdata.js","qc_quy_uoc.js","qc_khoa.js","apiurl.js","ncr_data.js","khsx_data.js","ddc_data.js","ms_bo_sung.js"].forEach(function(f){document.write('<script src="'+f+'?v='+v+'"><\/script>');});})();</script><!-- 29/09: qc_khoa.js chot chan dang nhap — qcdata.js chua khoa thi khong lam gi -->
+<script>/* chong cache: tham so ?v= doi moi 5 phut de trinh duyet luon lay ban moi tu GitHub Pages */(function(){var v=Math.floor(Date.now()/3e5);["qcdata.js","qc_quy_uoc.js","qc_khoa.js","apiurl.js","ncr_data.js","khsx_data.js","ddc_data.js","ms_bo_sung.js","kh_pb_thang.js"].forEach(function(f){document.write('<script src="'+f+'?v='+v+'"><\/script>');});})();</script><!-- 29/09: qc_khoa.js chot chan dang nhap — qcdata.js chua khoa thi khong lam gi -->
 <script>
 /* NCR LIVE tu Google Sheet (tab noi bo, gid=0) — ghi de rows cua ncr_data.js; neu offline/het quyen xem thi giu ban tinh */
 (function(){try{
@@ -3433,7 +3433,12 @@ function _khJsonp(){return new Promise(function(res,rej){
 function _khGrid(d){var t=d.table||{},g=[],L=(t.cols||[]).map(function(c){return c.label||'';});
   if(L.some(function(x){return String(x).trim();}))g.push(L);
   (t.rows||[]).forEach(function(r){g.push((r.c||[]).map(function(c){
-    if(!c)return ''; if(c.f!=null)return String(c.f); if(c.v!=null)return String(c.v); return '';}));});
+    if(!c)return '';
+    /* 20/12/2026: o ngay cua sheet hien "dd/mm" KHONG co nam nhung gia tri that co nam (2025, 2026, 2027).
+       Lay nam that tu gia tri Date(y,m,d) -> chuoi ISO; truoc day doc chu "dd/mm" roi gan nam hien tai nen moc thang 01/2027 bi tinh la qua han. */
+    var dm=typeof c.v==='string'&&c.v.match(/^Date\((\d+),(\d+),(\d+)/);
+    if(dm)return +dm[1]<2000?'':dm[1]+'-'+('0'+(+dm[2]+1)).slice(-2)+'-'+('0'+dm[3]).slice(-2);
+    if(c.f!=null)return String(c.f); if(c.v!=null)return String(c.v); return '';}));});
   return g;}
 
 function khLiveLoad(force){
@@ -3443,12 +3448,19 @@ function khLiveLoad(force){
   _khLiveBusy=true; btn.disabled=true; st.textContent='Đang đọc sheet…';
   var urls=['https://docs.google.com/spreadsheets/d/'+KH_SHEET+'/gviz/tq?tqx=out:csv&headers=2&gid='+KH_GID,
             'https://docs.google.com/spreadsheets/d/'+KH_SHEET+'/export?format=csv&gid='+KH_GID];
+  /* 20/12/2026: doc ban JSON truoc (co nam that cua o ngay); khong duoc moi lui ve CSV / JSONP nhu cu */
+  var uj='https://docs.google.com/spreadsheets/d/'+KH_SHEET+'/gviz/tq?tqx=out:json&headers=2&gid='+KH_GID;
+  fetch(uj,{cache:'no-store'}).then(function(r){ if(!r.ok)throw new Error('HTTP '+r.status); return r.text(); })
+    .then(function(t){ var a=t.indexOf('('),b=t.lastIndexOf(')'); if(a<0||b<=a)throw new Error('sai dinh dang'); var d=JSON.parse(t.slice(a+1,b)); if(d.status!=='ok'||!d.table||!d.table.rows||!d.table.rows.length)throw new Error('rong'); _khDone(_khGrid(d)); })
+    .catch(function(){ cu(); });
+  function cu(){
   (function next(i){
     if(i>=urls.length){ _khJsonp().then(function(d){_khDone(_khGrid(d));}).catch(function(e){_khFail(e);}); return; }
     fetch(urls[i],{cache:'no-store'}).then(function(r){ if(!r.ok)throw new Error('HTTP '+r.status); return r.text(); })
       .then(function(t){ if(!t||!t.trim())throw new Error('rỗng'); _khDone(_khCSV(t)); })
       .catch(function(){ next(i+1); });
   })(0);
+  }
 }
 function _khFail(e){
   _khLiveBusy=false;
@@ -6712,6 +6724,9 @@ try{if(typeof CUR!=='undefined'&&CUR==='cl'&&typeof render==='function')render('
 .bdLeg{display:flex;flex-wrap:wrap;gap:12px;font-size:11px;color:var(--mut);margin-top:6px;align-items:center}
 .bdLeg i{display:inline-block;width:26px;height:9px;border-radius:3px;vertical-align:-1px;margin-right:4px}
 .bdPj td{vertical-align:middle}
+.bdPj tr.pbtCon td{font-size:11.5px;color:var(--ink2);padding-top:4px;padding-bottom:4px}.bdPj tr.pbtCon td:first-child{padding-left:26px}
+.bdPj tr.pbtTong td{border-top:2px solid var(--ink)}
+.bdPj td.n,.bdPj th.n{text-align:right;font-variant-numeric:tabular-nums}
 .bdPj .mini{display:flex;align-items:center;gap:6px;min-width:120px}
 .bdPj .mini .bdBar{flex:1;margin:0}
 .bdPj .mini span{font-size:11px;font-weight:800;min-width:34px;text-align:right}
@@ -6733,6 +6748,32 @@ var pct=function(a,b){return b>0?Math.round(a/b*1000)/10:0;};
 var P1=function(v){return String(v).replace('.',',');};
 function stInfo(k){for(var i=0;i<KH_ST.length;i++)if(KH_ST[i][0]===k)return KH_ST[i];return [k,k,'#64748B'];}
 
+/* 20/12/2026 — user: "Phan bo theo thang cho tung xuong". Nguon: kh_pb_thang.js (tu file TRACKING KHSX AH, tab KHGC thang moi nhat);
+   don vi tan. Bam ten xuong de mo danh sach du an cua xuong do. Chi doc. */
+var _khPbtMo={};
+function khPbtMo(x){ _khPbtMo[x]=!_khPbtMo[x]; var el=document.getElementById('khPbtBox'); if(el)el.outerHTML=khPbtHtml(); }
+window.khPbtMo=khPbtMo; /* goi tu onclick cua nut ten xuong */
+function khPbtHtml(){
+  var D=window.KHPBT; if(!D||!D.rows||!D.rows.length)return '';
+  var n0=function(v){return v?Math.round(v).toLocaleString('vi-VN'):'<span class="muted">·</span>';};
+  var th=function(ym){return 'T'+ym.slice(5)+'/'+ym.slice(0,4);};
+  var o='<div class="card" id="khPbtBox"><h3>Phân bổ theo tháng cho từng xưởng</h3><div class="q">Kế hoạch gia công, đơn vị tấn · '+ES(D.src)+' · <b>bấm tên xưởng</b> để xem từng dự án</div>'
+    +'<div class="tw"><table class="bdPj"><thead><tr><th rowspan="2">Xưởng</th><th colspan="3" style="text-align:center">'+th(D.ym)+'</th><th colspan="'+D.dk.length+'" style="text-align:center">Dự kiến</th></tr>'
+    +'<tr><th class="n">Phân bổ</th><th class="n">Xưởng đáp ứng</th><th class="n">Tồn đọng</th>'+D.dk.map(function(y){return '<th class="n">'+th(y)+'</th>';}).join('')+'</tr></thead><tbody>';
+  var TG=[0,0,0],TD=D.dk.map(function(){return 0;});
+  D.xuong.forEach(function(x){
+    var a=[0,0,0],d=D.dk.map(function(){return 0;}),ds=[];
+    D.rows.forEach(function(r){ var v=r.x[x]||[0,0,0],co=v[0]||v[1]||v[2]; a[0]+=v[0];a[1]+=v[1];a[2]+=v[2];
+      var dv=D.dk.map(function(y,i){var q=(r.dk[y]||{})[x]||0;d[i]+=q;if(q)co=1;return q;}); if(co)ds.push({p:r.p,v:v,d:dv}); });
+    a.forEach(function(v,i){TG[i]+=v;}); d.forEach(function(v,i){TD[i]+=v;});
+    var mo=!!_khPbtMo[x];
+    o+='<tr><td><button class="qf'+(mo?' on':'')+'" onclick="khPbtMo(\''+x+'\')" aria-expanded="'+mo+'">'+x+' · '+ds.length+' dự án</button></td><td class="n"><b>'+n0(a[0])+'</b></td><td class="n">'+n0(a[1])+'</td><td class="n">'+(a[2]>0.5?'<b style="color:var(--bad)">'+n0(a[2])+'</b>':n0(0))+'</td>'+d.map(function(v){return '<td class="n">'+n0(v)+'</td>';}).join('')+'</tr>';
+    if(mo)ds.sort(function(p,q){return (q.v[0]-p.v[0])||(q.d[0]-p.d[0]);}).forEach(function(r){
+      o+='<tr class="pbtCon"><td>'+ES(r.p)+'</td><td class="n">'+n0(r.v[0])+'</td><td class="n">'+n0(r.v[1])+'</td><td class="n">'+(r.v[2]>0.5?'<span style="color:var(--bad)">'+n0(r.v[2])+'</span>':n0(0))+'</td>'+r.d.map(function(v){return '<td class="n">'+n0(v)+'</td>';}).join('')+'</tr>'; });
+  });
+  o+='<tr class="pbtTong"><td><b>Tổng nhà máy</b></td><td class="n"><b>'+n0(TG[0])+'</b></td><td class="n"><b>'+n0(TG[1])+'</b></td><td class="n"><b>'+n0(TG[2])+'</b></td>'+TD.map(function(v){return '<td class="n"><b>'+n0(v)+'</b></td>';}).join('')+'</tr>';
+  return o+'</tbody></table></div></div>';
+}
 function agg(){
   var rec=_khLive.rec, today=new Date();today.setHours(0,0,0,0);var w0=_khMon(today);
   var A={tot:0,n:_khLive.n,SH:{},PJ:{},ST:{},HM:{},IT:[],late:0,d7:0,lateN:0,today:today,w0:w0};
@@ -6818,6 +6859,7 @@ function draw(){
         +'<div class="r">xong <b>'+fm1(T(o.dn))+'</b> t · còn <b>'+fm1(T(rm))+'</b> t</div></div>';}).join('')
     +'</div></div>';
   /* 20/12/2026: user bao bo khoi "Lich den han theo xuong" (bang nhiet theo tuan). Ham heat()/detail() giu lai, khong goi nua. */
+  h+=khPbtHtml();
   /* dự án */
   var pk=Object.keys(A.PJ).sort(function(a,b){var pa=A.PJ[a],pb=A.PJ[b];return (pb.late-pa.late)||((pb.t-pb.fit)-(pa.t-pa.fit));}).slice(0,20);
   h+='<div class="card"><h3>Dự án — tiến độ và mốc gần nhất</h3><div class="q">20 dự án: quá hạn nhiều nhất trước, rồi khối lượng chưa ráp hoàn thiện · <b>bấm một dòng</b> để mở chi tiết dự án</div>'
