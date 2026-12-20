@@ -173,9 +173,10 @@ function ve(el,opt){
     var ct='<div class="td3dCt"><span class="sg" role="group" aria-label="Kiểu biểu đồ"><button type="button" data-che="2d" aria-pressed="'+(!d3)+'">2D</button><button type="button" data-che="3d" aria-pressed="'+d3+'">3D</button></span>'
       +(ms?'<select aria-label="Chọn dự án xem theo milestone">'+dsMs.map(function(o){return '<option'+(o.ten===chon?' selected':'')+'>'+esc(o.ten)+'</option>';}).join('')+'</select>':'')+'</div>';
     el.innerHTML='<div class="td3d" style="color:var(--ink,#1B2430)">'+ct+'<div style="font-size:11px;color:var(--mut,#5B6472);margin-bottom:4px">'+mt+'</div>'+cg+svg+'</div>';
-    Array.prototype.forEach.call(el.querySelectorAll('button[data-che]'),function(b){ b.onclick=function(){ try{localStorage.setItem('qcBieuDo',b.getAttribute('data-che'));}catch(e){} DS_VE.forEach(function(x){ve(x.el,x.opt);}); }; });
+    Array.prototype.forEach.call(el.querySelectorAll('button[data-che]'),function(b){ b.onclick=function(){ try{localStorage.setItem('qcBieuDo',b.getAttribute('data-che'));}catch(e){} veLai(); if(window.BD3D)BD3D.ap(); }; });
     var sl=el.querySelector('select'); if(sl)sl.onchange=function(){ try{localStorage.setItem('qcBieuDoMs',sl.value);}catch(e){} opt.duAn=sl.value; ve(el,opt); };
   }).catch(function(e){ el.innerHTML='<p style="font-size:12px;color:#B3261E">Không đọc được tiến độ ('+esc(String(e&&e.message||e))+').</p>'; });
 }
-window.TD3D={ve:ve,che:che};
+function veLai(){ DS_VE.forEach(function(x){ve(x.el,x.opt);}); }
+window.TD3D={ve:ve,che:che,veLai:veLai};
 })();

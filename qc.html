@@ -10,6 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <script src="lib/echarts.min.js"></script>
+<script src="bieu_do_3d.js"></script>
 <script src="lib/xlsx.full.min.js"></script>
 <script src="lib/html2canvas.min.js"></script>
 <script src="lib/jspdf.umd.min.js"></script>
@@ -482,6 +483,7 @@ try{if(typeof renderAll==='function')renderAll();else if(typeof renderNCR==='fun
         <button class="sb-btn" onclick="setView('du')" title="QC Document Control">Doc Control</button>
         <button class="sb-btn" onclick="setView('dl')" title="Dữ liệu chi tiết và sức khoẻ dữ liệu">Dữ liệu</button>
         <button class="sb-btn" onclick="togTheme()">Giao diện sáng / tối</button>
+        <button class="sb-btn" id="sbBd3d" onclick="if(window.BD3D){var m=BD3D.doi();this.textContent='Biểu đồ: đang '+(m==='3d'?'3D':'2D')+' (bấm để đổi)';}" title="Đổi mọi biểu đồ giữa 2D và 3D; bản xuất PDF theo đúng kiểu đang chọn">Biểu đồ 2D / 3D</button>
         <button class="sb-btn" onclick="togTV()">Chế độ TV / họp</button>
       </div>
     </details>
