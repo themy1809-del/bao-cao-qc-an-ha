@@ -196,6 +196,44 @@ Do not invent missing business rules.
 - File `Code.gs - QC SO CHE - *.txt` mới nhất trong thư mục đó là bản đang chạy (bộ nạp tự lấy);
   KHÔNG bỏ file bản cũ vào thùng rác khi chưa hỏi user.
 
+### 4F. Skill làm video 3D bằng C++ — lưu để dùng lúc cần (20/12/2026)
+- `.claude/skills/code-to-video-cpp/` chỉ là BẢN GHI NHỚ (SKILL.md + NGUON.txt) trỏ tới repo
+  `petergpt/cpp-3d-styles` (MIT). Nội dung thật 55 MB KHÔNG chép vào repo; lúc user cần làm video thì
+  tải vào thư mục tạm rồi làm theo. Không liên quan dashboard QC, không bắt buộc gọi.
+
+### 4G. Bộ skill Khazix (20/12/2026 — user: "nạp luôn để dùng")
+- 7 skill chép từ `KKKKhazix/khazix-skills` (MIT, bản 1.4.3) vào `.claude/skills/`: `leader` (viết bản giao việc cho tác tử),
+  `neat-freak` (dọn tài liệu / bộ nhớ cho khớp mã), `hv-analysis` (nghiên cứu sâu, xuất PDF), `agent-cast` (nhờ AI khác trên cùng máy soát),
+  `storage-analyzer` (quét ổ đĩa máy user), `aihot` (tin AI từ aihot.news), `khazix-writer` (viết bài tiếng Trung). Nguồn + khác biệt: `NGUON.txt` từng thư mục.
+- Nội dung gốc tiếng Trung; đã thêm 1 câu `[VI]` đầu mô tả. Trả lời user bằng tiếng Việt. KHÔNG bắt buộc gọi — chỉ dùng khi user cần.
+- Luật mục 3 và mục 7 của file này ĐỨNG TRÊN mọi skill ngoài: `neat-freak` không được xoá / rút gọn `HANDOFF.md`, `PROJECT_STATUS.md`, `CLAUDE.md`
+  khi chưa hỏi user; `agent-cast` không gửi dữ liệu dự án / nhân sự cho công cụ AI khác khi user chưa đồng ý;
+  `storage-analyzer` chỉ xoá tệp khi user tự bấm. `aihot` cần mở mạng tới `aihot.news` (phiên cloud hiện chưa mở).
+
+### 4H. Skill mổ xẻ video `rea-video` (20/12/2026)
+- `.claude/skills/rea-video/` chép từ `JuneYaooo/rea-video` (Apache-2.0): phân tích ngược một video (cảnh quay thật / AI / 3D / code, phụ đề, âm thanh)
+  và lập phương án làm lại. Chỉ có thư mục skill; lệnh `rea-video` cài lúc cần theo `NGUON.txt`, KHÔNG cài vào repo. Không bắt buộc gọi.
+- Phải hỏi user trước khi: bật VLM (video bị tải lên dịch vụ ngoài), gọi công cụ tạo video trả phí. Video nội bộ nhà máy / có mặt người không tải lên dịch vụ ngoài.
+
+### 4I. Skill vẽ sơ đồ `archify` — lưu để dùng lúc cần (20/12/2026)
+- `.claude/skills/archify/` chỉ là BẢN GHI NHỚ (SKILL.md + NGUON.txt) trỏ tới repo `tt-a1i/archify` (Apache-2.0). Nội dung thật 29 MB KHÔNG chép vào repo;
+  lúc user cần vẽ sơ đồ kiến trúc / quy trình / luồng dữ liệu thì tải vào thư mục tạm rồi làm theo. Sơ đồ sinh ra giao cho user, không tự đưa vào repo.
+
+### 4J. Phần mềm cắt clip `autoclip` — bản ghi nhớ (20/12/2026)
+- `.claude/skills/autoclip/` chỉ là BẢN GHI NHỚ trỏ tới `zhouxiaoka/autoclip` (MIT): ứng dụng máy tính cắt video dài thành clip ngắn. Không chép vào repo,
+  không chạy trên máy cloud; user tự cài trên PC. Khoá API do user tự nhập trong ứng dụng; video nội bộ không gửi ra dịch vụ ngoài khi chưa hỏi.
+
+### 4K. Skill mô phỏng máy 3D `teardown` (20/12/2026 — user: "Nạp teardown")
+- `.claude/skills/teardown/` chép từ `elvarofficial/teardown` (MIT, bỏ thư mục ảnh minh hoạ): dựng mô phỏng 3D một cỗ máy thành 1 trang HTML offline tháo được từng cụm, quay được video.
+  Lần đầu dùng phải `npm install` trong thư mục skill; `node_modules/` và `teardown-out/` KHÔNG commit. Trang / video sinh ra giao cho user, không tự đưa vào repo. Không bắt buộc gọi.
+
+### 4L. Bộ skill OfficeCLI (20/12/2026 — user: "Nạp cả 11 skill")
+- 11 skill chép từ `iOfficeAI/OfficeCLI` (Apache-2.0) vào `.claude/skills/`: `officecli` (gốc), `officecli-docx` / `-xlsx` / `-pptx`, `officecli-word-form`,
+  `officecli-data-dashboard`, `officecli-financial-model`, `officecli-pitch-deck`, `officecli-academic-paper`, `morph-ppt`, `morph-ppt-3d`. Nguồn: `NGUON.txt` từng thư mục.
+- Các skill này CHỈ chạy khi máy đã có lệnh `officecli`. Lệnh KHÔNG nằm trong repo; cài phải hỏi user trước, lấy tệp chạy từ trang phát hành GitHub, đặt ngoài repo.
+  Chưa có lệnh thì dùng skill xlsx / docx / pptx có sẵn của phiên — không tự cài để "cho đủ".
+- `officecli-data-dashboard` là dashboard trong file Excel, KHÔNG liên quan `qc.html`. File xuất có dữ liệu nhân sự / số liệu nội bộ không commit vào repo công khai.
+
 ## 5. WORKFLOW
 Before editing:
 1. Read HANDOFF.md.

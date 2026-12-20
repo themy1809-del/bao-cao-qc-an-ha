@@ -1,0 +1,3 @@
+Nguon: https://github.com/zhouxiaoka/autoclip (MIT, AutoClip Team) — luu ngay 20/12/2026, ban 1.7.9, commit 94ff3724af85ddec544643f7b08f6ea3b25e5a40.
+Dung de: cat video dai / link / livestream thanh clip ngan co phu de, anh bia, tieu de (ung dung may tinh Windows / macOS).
+KHONG chep noi dung vao repo (187 MB, 3.654 tep). Chi luu ban ghi nho SKILL.md. Ban cai: https://github.com/zhouxiaoka/autoclip/releases/latest

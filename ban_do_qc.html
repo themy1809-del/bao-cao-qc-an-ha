@@ -842,10 +842,11 @@ label.ck input{width:20px;height:20px}
   <div id="nhapOv" class="nhov" hidden role="dialog" aria-label="Nhập kết quả nghiệm thu cuối ca"><div class="nhwrap"><div class="nhbt">BẢN THỬ — chưa ghi về hệ thống</div><div id="nhapBody"></div></div></div>
 </div>
 
-<script>/* chong cache: tham so ?v= doi moi 5 phut de trinh duyet luon lay ban moi tu GitHub Pages */(function(){var v=Math.floor(Date.now()/3e5);["qcdata.js","qc_khoa.js","apiurl.js","phan_bo_qc.js","md_to.js","pb_to.js","pb_gn.js","pms_api.js"].forEach(function(f){document.write('<script src="'+f+'?v='+v+'"><\/script>');});})();</script><!-- md_to.js: san luong TO tu MASTERDATA (PKHSX), sinh boi cong_cu_pc/md_to_trich.py -->
+<script>/* chong cache: tham so ?v= doi moi 5 phut de trinh duyet luon lay ban moi tu GitHub Pages */(function(){var v=Math.floor(Date.now()/3e5);["qcdata.js","qc_quy_uoc.js","qc_khoa.js","apiurl.js","phan_bo_qc.js","md_to.js","pb_to.js","pb_gn.js","pms_api.js"].forEach(function(f){document.write('<script src="'+f+'?v='+v+'"><\/script>');});})();</script><!-- md_to.js: san luong TO tu MASTERDATA (PKHSX), sinh boi cong_cu_pc/md_to_trich.py -->
 <script>
 (function(){
 'use strict';
+try{window.qcQuyUoc&&window.qcQuyUoc(window.QCDATA);}catch(e){}
 var D=window.QCDATA||{rows:[],P:[],X:[],T:[],Q:[],PL:[]};
 var PB=window.PHAN_BO_QC||{KHU:[],PHU:[],NGUOI:[]};
 var SELTO=null; /* 04/11: to dang chon trong xuong */
@@ -1266,7 +1267,7 @@ function qctoCua(code){code=String(code||'').toLowerCase();if(!code)return null;
 function qctoMap(){var M={},seen={};Object.keys(QCTO.loc).concat(Object.keys(QCTO.api||{})).forEach(function(c){c=c.toLowerCase();if(seen[c])return;seen[c]=1;(qctoCua(c)||[]).forEach(function(tk){(M[tk]=M[tk]||[]).push(c);});});return M;}
 function qctoTai(cb){if(!window.QC_ASSIGN_API){QCTO.tt='noapi';if(cb)cb();return;}var xong=false,fn='_qctoCB_'+Math.floor(Math.random()*1e9);function ra(){if(xong)return;xong=true;if(cb)cb();}
   window[fn]=function(d){QCTO.raw=(d&&typeof d==='object')?d:{};QCTO.api={};Object.keys(QCTO.raw).forEach(function(k){QCTO.api[k.toLowerCase()]=QCTO.raw[k];});QCTO.tt='ok';try{delete window[fn];}catch(e){window[fn]=null;}ra();};
-  var sc=document.createElement('script');sc.src=window.QC_ASSIGN_API+(window.QC_ASSIGN_API.indexOf('?')>-1?'&':'?')+'cb='+fn+'&_t='+Date.now();sc.onerror=function(){QCTO.tt='err';ra();};document.head.appendChild(sc);setTimeout(function(){if(!xong){QCTO.tt='err';ra();}},15000);}
+  var sc=document.createElement('script');sc.src=window.QC_ASSIGN_API+(window.QC_ASSIGN_API.indexOf('?')>-1?'&':'?')+'cb='+fn+'&_t='+Date.now();sc.onerror=function(){(window._qcApiDuPhong||function(u,f,l){l();})(sc.src,fn,function(){QCTO.tt='err';ra();});};document.head.appendChild(sc);setTimeout(function(){if(!xong){QCTO.tt='err';ra();}},15000);}
 function qctoVeLai(){try{if(TAB==='pb')veSLPB();}catch(e){}}
 function qctoMo(xw,code){var opt=QCTO.opt[xw]||[],cu=qctoCua(code)||[],M=qctoMap(),d=document.getElementById('qctoDlg');if(!d){d=document.createElement('div');d.id='qctoDlg';d.className='qctoD';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-labelledby','qctoT');document.body.appendChild(d);}
   QCTO.dlg={xw:xw,code:code,truoc:document.activeElement};
@@ -3131,7 +3132,7 @@ function pmsKeo(cb){var api=pmsApi();if(!api){PMS_SYNC.tt='local';cb&&cb();retur
     PMS.since=d.now||Date.now();pmsLuu();PMS_SYNC.tt='ok';PMS_SYNC.luc=pmLuc();PMS_SYNC.loi='';
     if(moiCuaToi)pmsBao(moiCuaToi);cb&&cb();};
   sc.src=api+(api.indexOf('?')>=0?'&':'?')+'cb='+fn+'&since='+(PMS.since||0)+'&k='+encodeURIComponent(pmsKey())+'&_t='+Date.now();
-  sc.onerror=function(){PMS_SYNC.tt='loi';PMS_SYNC.loi='không kết nối được Web App';try{delete window[fn];}catch(e){}cb&&cb();};
+  sc.onerror=function(){(window._qcApiDuPhong||function(u,f,l){l();})(sc.src,fn,function(){PMS_SYNC.tt='loi';PMS_SYNC.loi='không kết nối được Web App';try{delete window[fn];}catch(e){}cb&&cb();});};
   document.head.appendChild(sc);setTimeout(function(){if(!xong&&PMS_SYNC.tt!=='loi'){PMS_SYNC.tt='loi';PMS_SYNC.loi='quá thời gian';}},20000);}
 var _pmsT=null;function pmsDay(){if(!pmsApi())return;clearTimeout(_pmsT);_pmsT=setTimeout(pmsDayNgay,1500);}
 function pmsDayNgay(){var api=pmsApi(),key=pmsKey(),ids=Object.keys(PMS.pend);if(!api||!ids.length)return;

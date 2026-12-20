@@ -1,0 +1,3 @@
+Nguon: https://github.com/tt-a1i/archify (Apache-2.0, tt-a1i) — thu muc archify/ (skill chinh) va archify-pr/. Luu ngay 20/12/2026, ban 3.4.0, commit 7b8bf79125ce839b775cb5d538976f041ebaa3e2.
+Dung de: ve so do tuong tac dang HTML (kien truc, quy trinh, trinh tu, luong du lieu, ERD...) tu mo ta / Mermaid / ma nguon.
+KHONG chep noi dung vao repo (skill 29 MB, 789 tep). Chi luu ban ghi nho SKILL.md; luc can thi git clone repo tren vao thu muc tam roi lam theo SKILL.md goc.

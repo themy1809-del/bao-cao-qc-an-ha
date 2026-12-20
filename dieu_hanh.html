@@ -6,7 +6,7 @@
 <title>QC An Hạ — Điều hành</title>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script src="lib/echarts.min.js"></script>
-<script>/* chong cache du lieu: doi moi 5 phut */(function(){var v=Math.floor(Date.now()/3e5);["qcdata.js","ncr_data.js","ncr_snapshot.js","khsx_data.js","kh_pb.js","phan_bo_qc.js","pb_to.js","pb_chuan.js","ddc_base.js","apiurl.js","khgc_ted.js","punch_doc.js"].forEach(function(f){document.write('<script src="'+f+'?v='+v+'"><\/script>');});})();</script>
+<script>/* chong cache du lieu: doi moi 5 phut */(function(){var v=Math.floor(Date.now()/3e5);["qcdata.js","qc_quy_uoc.js","ncr_data.js","ncr_snapshot.js","khsx_data.js","kh_pb.js","phan_bo_qc.js","pb_to.js","pb_chuan.js","ddc_base.js","apiurl.js","khgc_ted.js","punch_doc.js"].forEach(function(f){document.write('<script src="'+f+'?v='+v+'"><\/script>');});})();</script>
 <style>
 :root{--brand:#C3170F;--ink:#1B2A41;--ink2:#4A5568;--mut:#7B8794;--line:#DDE2E8;--bg:#F3F5F7;--card:#fff;--f:#2563EB;--w:#D97706;--p:#15803D;--fd:#0F766E;--bad:#B91C1C;--warn:#B45309;--ok:#15803D;--ncr:#6D28D9}
 *{box-sizing:border-box}
@@ -445,6 +445,7 @@ var STG=[['Fitup','#2456B0'],['Welding','#D0A035'],['Painting','#16917A']];
 var NN_NAME={DES:'Thiết kế',MAN:'Tay nghề',MAC:'Máy móc',MET:'Quy trình',MAT:'Vật liệu',ENV:'Môi trường',MEA:'Đo lường'};
 var VIEWS=[['tq','Tổng quan'],['nd','Báo cáo ngày'],['nt','Nghiệm thu'],['xt','Xưởng & tổ'],['cl','Chất lượng'],['qc','QC viên'],['kp','Mục tiêu KPI'],['ql','Quản lý dự án'],['bc','Báo cáo']];
 
+try{window.qcQuyUoc&&window.qcQuyUoc(window.QCDATA);}catch(e){}
 var D=window.QCDATA||{rows:[],P:[],X:[],T:[],Q:[],PL:[]};
 var NCR=null,NCR_SRC='',PMODE='m',PM='',TEAM='',XF='',CUR='tq';
 
@@ -589,7 +590,7 @@ function renderTQ(S,g,P,T){
     st('Nghiệm thu trong kỳ'+(T?' · '+T.lbl:''),f1(g.nt),'t',g.n+' lượt · '+S.nDays+' ngày QC'+(T?'':' · Fitup '+f1(S.f)+' · Welding '+f1(S.w)+' · Painting '+f1(S.p)+' · Final DIM '+f1(S.fd)),capPct!=null&&!T?Math.min(100,capPct):null,'#1B5FB8',capPct!=null&&!T?('Fitup '+fp(capPct,0)+' định mức '+f0(CAP_MONTH)+' t'):null,capPct==null||T?null:(capPct>=90?'ok':capPct>=60?'wn':'no'))
    +st('Tỷ lệ NT/SX',fp(r31,1),'',f1(g.cov)+' / '+f1(g.sx)+' t sản xuất trong kỳ đã được nghiệm thu',r31,'#B8892B','mục tiêu ≥ 95%',r31==null?'nt':(r31>=95?'ok':r31>=85?'wn':'no'))
    +st('FPY chất lượng',fp(fpy,1),'',(g.errN+' lượt lỗi mã · '+f1(g.err)+' t · reject '+f1(g.rej)+' t'),fpy,'#1A6B3C','mục tiêu ≥ 98%',fpy==null?'nt':(fpy>=98?'ok':fpy>=95?'wn':'no'))
-   +st('Chờ nghiệm thu',f1(g.wait),'t',f1(g.wait30)+' t đã quá 30 ngày · NCR mở '+open.length+' ('+old7.length+' phiếu >7 ngày)',pr,'#9A5B00','tồn >30 ngày '+fp(pr,0),g.wait30>50?'no':g.wait30>0?'wn':'ok');
+   +st('Chờ nghiệm thu',f1(g.wait),'t',f1(g.wait30)+' t đã quá 30 ngày · NCR mở '+open.length+' ('+old7.length+' phiếu >7 ngày)'+((window.QC_TON_CU&&QC_TON_CU.n)?' · đã bỏ '+f1(QC_TON_CU.t)+' t tồn quá 1 năm hoặc của tổ không còn nghiệm thu (toàn nhà máy)':''),pr,'#9A5B00','tồn >30 ngày '+fp(pr,0),g.wait30>50?'no':g.wait30>0?'wn':'ok');
   /* trend 6 thang */
   var lm=latestMonth(),ms=[];for(var i=5;i>=0;i--){var y=+lm.slice(0,4),m=+lm.slice(5,7)-i;while(m<1){m+=12;y--;}ms.push(y+'-'+pad(m));}
   var tr=ms.map(function(ym){var y=+ym.slice(0,4),m=+ym.slice(5,7);var s=calc(ym+'-01',ym+'-'+pad(new Date(y,m,0).getDate()),{xf:XF});var q=pick(s);var n=(NCR||[]).filter(function(o){return o.d.slice(0,7)===ym&&(!TEAM||teamOf(o.code)===TEAM)&&(!XF||o.x===XF);}).length;return {ym:ym,nt:q.nt,sx:q.sx,r31:pct(q.cov,q.sx),fpy:fpyOf(q),ncr:n};});
@@ -772,7 +773,7 @@ function renderQC(S,g,P,T){
 function renderBC(){renderSrc();}
 function renderSrc(){var el=$('srcPanel');if(!el)return;var R=[],TT={ok:'<span style="color:#1B7F5A;font-weight:700">đã đọc</span>',loi:'<span style="color:#B42318;font-weight:700">chưa đọc được</span>',dang:'<span style="color:#8A6D1B;font-weight:700">đang đọc</span>',chua:'<span style="color:#8A94A3;font-weight:700">chưa có</span>'};
   function a(ten,dung,ghi,tt){R.push('<tr><td><b>'+ten+'</b></td><td>'+dung+'</td><td>'+(tt?TT[tt]+' · ':'')+ghi+'</td></tr>');}
-  a('SPM (qcdata.js)','Sản lượng, nghiệm thu, FPY, QC viên','cập nhật '+esc(D.updated||'—')+' · '+f0(D.rows.length)+' dòng · '+D.P.length+' dự án · '+D.Q.length+' QC');
+  a('SPM (qcdata.js)','Sản lượng, nghiệm thu, FPY, QC viên','cập nhật '+esc(D.updated||'—')+' · '+f0(D.rows.length)+' dòng · '+D.P.length+' dự án · '+D.Q.length+' QC'+((window.qcTonCuGhiChu&&qcTonCuGhiChu())?' · '+esc(qcTonCuGhiChu()):''));
   a('Sổ NCR nội bộ','NCR mở, quá hạn, theo dự án',esc(NCR_SRC||'đang tải'),/live/.test(NCR_SRC||'')?'ok':(NCR_SRC?'':'dang'));
   var K=window.KHPB;a('Kế hoạch gia công tháng (kh_pb.js)','KHGC, tồn, phân bổ mới theo dự án và xưởng',K&&K.rows?(esc(K.src||'')+' · tháng '+esc(K.ym||'')+' · '+K.rows.length+' dự án · chụp '+esc(K.built||'—')):'không có',K&&K.rows?'':'chua');
   a('Sheet KHSX nhà máy (Tổng hợp báo cáo DDC An Hạ)','Đã sản xuất trong tháng khi SPM chưa có số',(DDC.tt==='ok'?('lũy kế đọc lúc '+esc(DDC.luc)):'')+(window.DDC_BASE?((DDC.tt==='ok'?' · ':'')+'mốc đầu tháng chụp '+vnd(DDC_BASE.ngay)):' chưa có mốc đầu tháng'),DDC.tt==='ok'?'ok':(DDC.tt==='loi'?'loi':'dang'));
@@ -887,7 +888,7 @@ function qlXuat(){var p=QL.ds[QL.sel];if(!p)return;location.href='bao_cao_du_an.
 var QLA={tt:'',d:null};
 function qlAnhTai(){if(QLA.tt||!window.QC_ASSIGN_API)return;QLA.tt='dang';var fn='_qlAnh_'+Math.floor(Math.random()*1e9);
   window[fn]=function(d){QLA.d=(d&&d.projects)?d:{projects:[]};QLA.tt='ok';try{delete window[fn];}catch(e){window[fn]=null;}renderQL();};
-  var sc=document.createElement('script');sc.src=window.QC_ASSIGN_API+'?gallery=1&cb='+fn+'&_t='+Date.now();sc.onerror=function(){QLA.tt='loi';renderQL();};document.head.appendChild(sc);}
+  var sc=document.createElement('script');sc.src=window.QC_ASSIGN_API+'?gallery=1&cb='+fn+'&_t='+Date.now();sc.onerror=function(){(window._qcApiDuPhong||function(u,f,l){l();})(sc.src,fn,function(){QLA.tt='loi';renderQL();});};document.head.appendChild(sc);}
 function qlAnh(tab,ten){if(!QLA.d)return '';var P=QLA.d.projects,a=String(tab||'').trim().toLowerCase(),b=String(ten||'').trim().toLowerCase();
   for(var i=0;i<P.length;i++){if(String(P[i].tab||'').trim().toLowerCase()!==a)continue;var S=P[i].secs||[];for(var j=0;j<S.length;j++)if(String(S[j].n||'').trim().toLowerCase()===b){var u=String(S[j].img||'').trim();return /^(data:image\/|https:\/\/)/i.test(u)?u:'';}}return '';}
 function qlPhong(src){var ov=$('qlZoom');if(!ov){ov=document.createElement('div');ov.id='qlZoom';ov.style.cssText='position:fixed;inset:0;background:rgba(10,14,20,.82);z-index:99999;display:flex;align-items:center;justify-content:center;cursor:zoom-out';ov.onclick=function(){ov.style.display='none';};ov.innerHTML='<img alt="" style="max-width:92vw;max-height:92vh;background:#fff">';document.body.appendChild(ov);}ov.style.display='flex';ov.querySelector('img').src=String(src).replace('sz=w400','sz=w1600');}

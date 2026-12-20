@@ -1,0 +1,5 @@
+Nguon: https://github.com/elvarofficial/teardown (MIT, elvarofficial; dung tren whaleyxbt/claude-motion MIT; mau am thanh CC0 tu Freesound) — chep ngay 20/12/2026, ban 1.0.0, commit a91262ac1109051e014662d42ecb0b7bc1f113b1 (31/10/2026).
+Dung de: dung mo phong 3D cua mot co may thanh 1 trang HTML offline co the thao tung cum, va quay video.
+Khac ban goc: them 1 cau tieng Viet '[VI] ...' o dau description trong SKILL.md; BO thu muc docs/ (3 anh dong minh hoa, 14 MB) nen anh trong README.md khong hien.
+Lan dau dung: trong thu muc nay chay  npm install && npx playwright install chromium  (phien cloud da co Chromium + Playwright: chi can npm install). Can Node >= 20; quay video can ffmpeg + Python 3.
+node_modules/ va teardown-out/ da nam trong .gitignore cua thu muc nay — KHONG commit hai thu muc do.

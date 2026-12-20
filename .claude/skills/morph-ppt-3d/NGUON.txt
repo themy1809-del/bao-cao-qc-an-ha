@@ -1,0 +1,4 @@
+Nguon: https://github.com/iOfficeAI/OfficeCLI (Apache-2.0) — thu muc skills/morph-ppt-3d/, chep ngay 20/12/2026, commit b7f745c47e596795ca699e083dc23a43eed23c88 (15/12/2026).
+Khac ban goc: them 1 cau tieng Viet '[VI] ...' o dau description trong SKILL.md; them LICENSE + NOTICE cua repo goc.
+Lenh officecli KHONG nam trong repo. Cai luc can, sau khi user dong y: tai tep chay tu https://github.com/iOfficeAI/OfficeCLI/releases (uu tien), dat ngoai repo.
+Khong chay 'curl ... | bash' tu d.officecli.ai khi user chua dong y.
