@@ -549,7 +549,7 @@ try{if(typeof renderAll==='function')renderAll();else if(typeof renderNCR==='fun
 
   <!-- 02 XƯỞNG & TỔ -->
   <section id="v_xt" class="view">
-    <div class="card bgGiu"><h3>Tiến độ theo xưởng</h3><div id="xtTd3d"></div></div>
+    <div class="card bgGiu"><h3>Phễu công đoạn từng xưởng</h3><div id="xtTd3d"></div></div>
     <div class="card">
       <h3>Theo Xưởng · Tổ · Dự án</h3>
       <div class="q" id="xtSum">—</div>
@@ -746,7 +746,7 @@ try{if(typeof renderAll==='function')renderAll();else if(typeof renderNCR==='fun
   <section id="v_ql" class="view">
     <div class="card"><div class="q">Kế hoạch nhập ở <b>Google Sheet chia sẻ</b> (tab đầu) · cột "Theo dõi"=1 cho dự án cần kiểm soát · <button class="qf" onclick="_qldaLoaded=false;rQL()">Tải lại kế hoạch</button> · <a href="https://docs.google.com/spreadsheets/d/1hDz5QDbf4hEJAYJhq7JLlut9pMLK9wDXnAXaXt_1LCE/edit" target="_blank">Mở Sheet</a></div></div>
     <!-- 6/8: bo gallery rieng theo yeu cau — anh section hien TRUC TIEP canh ten trong bang theo doi (v70b); du lieu anh van tai qua secGalLoad -->
-    <div class="card bgGiu"><h3>Tiến độ theo milestone</h3><div id="qlTd3d"></div></div>
+    <div class="card bgGiu"><h3>Vòng tiến độ milestone từng dự án</h3><div id="qlTd3d"></div></div>
     <div id="qlWrap"><div class="q" style="padding:16px">Đang tải kế hoạch…</div></div>
   </section>
 
@@ -7264,6 +7264,6 @@ function _khMsHtml(p,r){
 window.addEventListener('load',function(){ try{ if(!window.TD3D)return;
   /* dua khoi 3D vao trong khung ban gon (truoc iframe) de hien o ca ban gon lan ban chi tiet */
   document.querySelectorAll('.view>.bgGiu').forEach(function(c){ var box=c.parentNode.querySelector('.bgBox'), f=box&&box.querySelector('iframe'); if(f)box.insertBefore(c,f); });
-  TD3D.ve('pjTd3d',{kieu:'pt',max:10}); TD3D.ve('qlTd3d',{nhom:'ms'}); TD3D.ve('xtTd3d',{nhom:'xuong'}); /* moi tab mot goc nhin, khong lap lai */ }catch(e){ console.error('3d',e); } });
+  TD3D.ve('pjTd3d',{dang:'ngang',kieu:'pt',max:12}); TD3D.ve('qlTd3d',{dang:'vong'}); TD3D.ve('xtTd3d',{dang:'pheu',nhom:'xuong'}); /* moi tab mot goc nhin, khong lap lai */ }catch(e){ console.error('3d',e); } });
 </script>
 </body></html>
