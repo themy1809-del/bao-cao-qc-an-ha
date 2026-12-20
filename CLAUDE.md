@@ -227,6 +227,13 @@ Do not invent missing business rules.
 - `.claude/skills/teardown/` chép từ `elvarofficial/teardown` (MIT, bỏ thư mục ảnh minh hoạ): dựng mô phỏng 3D một cỗ máy thành 1 trang HTML offline tháo được từng cụm, quay được video.
   Lần đầu dùng phải `npm install` trong thư mục skill; `node_modules/` và `teardown-out/` KHÔNG commit. Trang / video sinh ra giao cho user, không tự đưa vào repo. Không bắt buộc gọi.
 
+### 4L. Bộ skill OfficeCLI (20/12/2026 — user: "Nạp cả 11 skill")
+- 11 skill chép từ `iOfficeAI/OfficeCLI` (Apache-2.0) vào `.claude/skills/`: `officecli` (gốc), `officecli-docx` / `-xlsx` / `-pptx`, `officecli-word-form`,
+  `officecli-data-dashboard`, `officecli-financial-model`, `officecli-pitch-deck`, `officecli-academic-paper`, `morph-ppt`, `morph-ppt-3d`. Nguồn: `NGUON.txt` từng thư mục.
+- Các skill này CHỈ chạy khi máy đã có lệnh `officecli`. Lệnh KHÔNG nằm trong repo; cài phải hỏi user trước, lấy tệp chạy từ trang phát hành GitHub, đặt ngoài repo.
+  Chưa có lệnh thì dùng skill xlsx / docx / pptx có sẵn của phiên — không tự cài để "cho đủ".
+- `officecli-data-dashboard` là dashboard trong file Excel, KHÔNG liên quan `qc.html`. File xuất có dữ liệu nhân sự / số liệu nội bộ không commit vào repo công khai.
+
 ## 5. WORKFLOW
 Before editing:
 1. Read HANDOFF.md.
