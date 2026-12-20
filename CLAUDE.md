@@ -223,6 +223,10 @@ Do not invent missing business rules.
 - `.claude/skills/autoclip/` chỉ là BẢN GHI NHỚ trỏ tới `zhouxiaoka/autoclip` (MIT): ứng dụng máy tính cắt video dài thành clip ngắn. Không chép vào repo,
   không chạy trên máy cloud; user tự cài trên PC. Khoá API do user tự nhập trong ứng dụng; video nội bộ không gửi ra dịch vụ ngoài khi chưa hỏi.
 
+### 4K. Skill mô phỏng máy 3D `teardown` (20/12/2026 — user: "Nạp teardown")
+- `.claude/skills/teardown/` chép từ `elvarofficial/teardown` (MIT, bỏ thư mục ảnh minh hoạ): dựng mô phỏng 3D một cỗ máy thành 1 trang HTML offline tháo được từng cụm, quay được video.
+  Lần đầu dùng phải `npm install` trong thư mục skill; `node_modules/` và `teardown-out/` KHÔNG commit. Trang / video sinh ra giao cho user, không tự đưa vào repo. Không bắt buộc gọi.
+
 ## 5. WORKFLOW
 Before editing:
 1. Read HANDOFF.md.
