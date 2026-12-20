@@ -196,6 +196,11 @@ Do not invent missing business rules.
 - File `Code.gs - QC SO CHE - *.txt` mới nhất trong thư mục đó là bản đang chạy (bộ nạp tự lấy);
   KHÔNG bỏ file bản cũ vào thùng rác khi chưa hỏi user.
 
+### 4F. Skill làm video 3D bằng C++ — lưu để dùng lúc cần (20/12/2026)
+- `.claude/skills/code-to-video-cpp/` chỉ là BẢN GHI NHỚ (SKILL.md + NGUON.txt) trỏ tới repo
+  `petergpt/cpp-3d-styles` (MIT). Nội dung thật 55 MB KHÔNG chép vào repo; lúc user cần làm video thì
+  tải vào thư mục tạm rồi làm theo. Không liên quan dashboard QC, không bắt buộc gọi.
+
 ## 5. WORKFLOW
 Before editing:
 1. Read HANDOFF.md.

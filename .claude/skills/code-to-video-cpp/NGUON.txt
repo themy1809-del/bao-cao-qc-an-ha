@@ -1,0 +1,4 @@
+Nguon: https://github.com/petergpt/cpp-3d-styles (MIT, petergpt and contributors) — thu muc skills/code-to-video-cpp/. Luu ngay 20/12/2026, ban da xem: commit 839fc738a85513fc7bd14fb36076029e3d6ac89f (12/12/2026).
+Dung de: lam phim / video 3D ngan bang ma C++ (630 phong cach mau + cong thuc + ma nguon).
+KHONG chep noi dung vao repo (skill 55 MB, 3.870 tep). Chi luu ban ghi nho SKILL.md; luc can thi git clone repo tren vao thu muc tam roi lam theo SKILL.md goc.
+Goi tai rieng skill (33 MB): https://github.com/petergpt/cpp-3d-styles/releases/download/v1.0.0/code-to-video-cpp.zip
