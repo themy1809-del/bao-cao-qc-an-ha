@@ -123,35 +123,36 @@ function tai(ep){
     ST.R=J.table.rows.map(function(r){var c=r.c||[];return {p:chu(c[C.p]),hm:chu(c[C.hm]),x:chu(c[C.x]),t:so(c[C.t])/1000,rh:so(c[C.rh])/1000,ha:so(c[C.ha])/1000,
       sn:C.sn>=0?so(c[C.sn])/1000:0,ma:C.ma>=0?so(c[C.ma])/1000:0,sc:C.sc>=0?so(c[C.sc])/1000:0,mc:C.mc>=0?so(c[C.mc])/1000:0,gi:so(c[C.gi])/1000,
       g0:C.g0>=0?ngay(c[C.g0]):null,g1:C.g1>=0?ngay(c[C.g1]):null,h1:C.h1>=0?ngay(c[C.h1]):null,c0:C.c0>=0?ngay(c[C.c0]):null};})
-      .filter(function(r){return r.p&&r.p.toUpperCase().indexOf('TỔNG')!==0&&r.p.indexOf('#')!==0;});
+      .filter(function(r){return r.p&&r.p.toUpperCase().indexOf('TỔNG')!==0&&r.p.indexOf('#')!==0&&r.hm.toUpperCase().indexOf('TỔNG SỐ')!==0;});
     ST.tt='ok'; ST.luc=new Date(); ve();
   }).catch(function(e){ST.tt='loi';ST.loi=String(e&&e.message||e);ve();});
 }
 
 /* ---------- gom theo du an -> milestone -> xuong ---------- */
 function tenMs(v){ v=String(v||'').replace(/\s+/g,' ').trim(); var m=v.match(/^mil+e?stone?\s*0*(\d+)$/i); if(m)return 'Milestone '+m[1]; return v||'(chưa ghi hạng mục)'; }
-function laMs(v){ return /mil+e?stone/i.test(v); }
-function o0(){return {t:0,rh:0,ha:0,sn:0,ma:0,sc:0,mc:0,gi:0,g0:null,g1:null,h1:null,c0:null};}
+function laMs(v){ return /mil+e?ston/i.test(v); }
+function o0(){return {t:0,rh:0,ha:0,sn:0,ma:0,sc:0,mc:0,gi:0,g0:null,g1:null,h1:null,c0:null,R:[]};}
 function cong(o,r){ ['t','rh','ha','sn','ma','sc','mc','gi'].forEach(function(k){o[k]+=r[k]||0;});
+  if(r.R)o.R=o.R.concat(r.R); else o.R.push({d:r.g1,c:Math.max((r.t||0)-(r.gi||0),0)});
   if(r.g0&&(!o.g0||r.g0<o.g0))o.g0=r.g0; if(r.g1&&(!o.g1||r.g1>o.g1))o.g1=r.g1; if(r.h1&&(!o.h1||r.h1>o.h1))o.h1=r.h1; if(r.c0&&(!o.c0||r.c0<o.c0))o.c0=r.c0; }
 function gom(){ var P={},od=[];
   ST.R.forEach(function(r){ var p=P[r.p]; if(!p){p=P[r.p]={ten:r.p,M:{},om:[],tong:o0(),coMs:false};od.push(r.p);}
     var k=tenMs(r.hm), m=p.M[k]; if(!m){m=p.M[k]={ten:k,o:o0(),X:{},ox:[]};p.om.push(k);} if(laMs(r.hm))p.coMs=true;
     cong(m.o,r); cong(p.tong,r); var x=r.x||'(chưa ghi xưởng)'; if(!m.X[x]){m.X[x]=o0();m.ox.push(x);} cong(m.X[x],r); });
-  return od.map(function(k){var p=P[k]; p.om.sort(function(a,b){return a.localeCompare(b,'vi',{numeric:true});}); return p;}); }
-/* % son + ma: mau so = phan phai son hoac ma (xong + con) — du an chi ma thi khong bi keo thap vi cot son = 0 */
-function pcSM(o){ var ms=o.sn+o.sc+o.ma+o.mc; if(ms<=0)return null;
-  if(o.gi>1&&(o.sn+o.ma)<o.gi*0.9)return 'cn';   /* da giao nhieu hon so son/ma da nhap -> sheet chua nhap son/ma, khong hien 0% gay hieu lam */
-  return Math.min((o.sn+o.ma)/ms*100,100); }
+  return od.filter(function(k){return P[k].tong.t>0.05;}).map(function(k){var p=P[k]; p.om.sort(function(a,b){return a.localeCompare(b,'vi',{numeric:true});}); return p;}); }
+/* Son va ma tach 2 cot rieng (20/12, sau ra soat): cong chung thi cau kien vua son vua ma bi tinh 2 lan.
+   % = xong / (xong + con). 'cn' (chua nhap) khi ty le giao hang vuot ty le cong doan nay tren 30 diem — sheet chua ghi cong doan. */
+function pcCD(x,c,o){ c=Math.max(c,0); if(x+c<=0.05)return null; var v=Math.min(x/(x+c)*100,100); if(o.t>0&&o.gi>1&&(o.gi/o.t*100)-v>30)return 'cn'; return v; }
 function pc(a,b){ return b>0?Math.min(a/b*100,100):null; }
-function tinhTrang(o){ var g=pc(o.gi,o.t), H=hom();
-  if(o.t<=0)return {k:'xa',t:'chưa có khối lượng',s:9e9};
-  if(g!=null&&g>=99.5)return {k:'xong',t:'Đã giao xong',s:8e9};
-  if(!o.g1)return {k:'xa',t:'chưa có ngày KH',s:7e9};
-  var d=Math.round((o.g1-H)/864e5);
-  if(d<0)return {k:'tre',t:'Trễ '+(-d)+' ngày',s:d};
-  if(d<=14)return {k:'gan',t:'Còn '+d+' ngày',s:d};
-  return {k:'xa',t:'Còn '+d+' ngày',s:d}; }
+/* Tinh trang tinh theo TUNG DONG cua sheet (sau ra soat): phan da qua ngay ket thuc giao ma con khoi luong = tre;
+   so ngay tre lay theo dong qua han som nhat; neu khong co dong tre thi lay moc giao gan nhat con khoi luong. */
+function tinhTrang(o){ var g=pc(o.gi,o.t), H=hom(), tre=0, d0=null, sap=null, coN=false;
+  if(o.t<=0)return {k:'xa',t:'chưa có khối lượng',tre:0};
+  if(g!=null&&g>=99.5)return {k:'xong',t:'Đã giao xong',tre:0};
+  o.R.forEach(function(x){ if(!x.d)return; coN=true; if(x.c<=0.05)return; if(x.d<H){tre+=x.c; if(!d0||x.d<d0)d0=x.d;} else if(!sap||x.d<sap)sap=x.d; });
+  if(tre>0.5)return {k:'tre',t:'Trễ '+Math.round((H-d0)/864e5)+' ngày · '+f1(tre)+' t',tre:tre};
+  if(sap){ var d=Math.round((sap-H)/864e5); return {k:d<=14?'gan':'xa',t:'Còn '+d+' ngày',tre:0}; }
+  return {k:'xa',t:coN?'Trong kế hoạch':'chưa có ngày KH',tre:0}; }
 function oPc(v){ if(v==null)return '<span class="mut">·</span>'; if(v==='cn')return '<span class="mut">chưa nhập</span>'; var r=Math.round(v); return '<span class="pc">'+r+'%<i><u style="width:'+Math.max(Math.min(v,100),0)+'%"></u></i></span>'; }
 function maDA(t){ var m=String(t).match(/\d{5}-\d{3}/); return m?m[0]:''; }
 /* QC nghiem thu theo milestone: ho so QC tung du an (ms_qc.js), tai lan luot roi ve lai */
@@ -192,34 +193,34 @@ function ve(giu){
   if(!chon.length){$('than').innerHTML='<p class="note">Chưa chọn dự án nào.</p>';return;}
   /* tinh */
   var T={ms:0,tre:0,gan:0,con:0,treT:0}, h='';
-  chon.forEach(function(p){ p._L=p.om.map(function(k){var m=p.M[k];m.tt=tinhTrang(m.o);return m;}).filter(function(m){return m.o.t>0;});
-    p._L.forEach(function(m){ if(m.tt.k==='xong')return; T.ms++; var c=Math.max(m.o.t-m.o.gi,0); T.con+=c; if(m.tt.k==='tre'){T.tre++;T.treT+=c;} if(m.tt.k==='gan')T.gan++; });
+  chon.forEach(function(p){ p._L=p.om.map(function(k){var m=p.M[k];m.tt=tinhTrang(m.o);return m;}).filter(function(m){return m.o.t>=0.05;});
+    p._L.forEach(function(m){ T.con+=Math.max(m.o.t-m.o.gi,0); if(m.tt.k==='xong')return; T.ms++; if(m.tt.k==='tre'){T.tre++;T.treT+=m.tt.tre;} if(m.tt.k==='gan')T.gan++; });
     p._con=Math.max(p.tong.t-p.tong.gi,0); });
   chon.sort(function(a,b){ var ta=a._L.some(function(m){return m.tt.k==='tre';})?0:1, tb=b._L.some(function(m){return m.tt.k==='tre';})?0:1; return ta-tb||b._con-a._con; });
-  h+='<div class="tk"><div><b>'+chon.length+'</b><span>dự án</span></div><div><b>'+T.ms+'</b><span>milestone chưa giao xong</span></div><div class="'+(T.tre?'do':'')+'"><b>'+T.tre+'</b><span>milestone trễ kế hoạch giao'+(T.tre?' · còn '+f0(T.treT)+' t':'')+'</span></div><div class="'+(T.gan?'vg':'')+'"><b>'+T.gan+'</b><span>đến hạn trong 14 ngày</span></div><div><b>'+f0(T.con)+'</b><span>tấn còn phải giao</span></div></div>';
+  h+='<div class="tk"><div><b>'+chon.length+'</b><span>dự án</span></div><div><b>'+T.ms+'</b><span>milestone / hạng mục chưa giao xong</span></div><div class="'+(T.tre?'do':'')+'"><b>'+T.tre+'</b><span>trễ kế hoạch giao'+(T.tre?' · '+f0(T.treT)+' t quá hạn':'')+'</span></div><div class="'+(T.gan?'vg':'')+'"><b>'+T.gan+'</b><span>đến hạn trong 14 ngày</span></div><div><b>'+f0(T.con)+'</b><span>tấn còn phải giao</span></div></div>';
   var GC={qc:0,ck:0,tinh:0,loi:[]};
   chon.forEach(function(p){
     var L=p._L.filter(function(m){return ca||m.tt.k!=='xong';}), an=p._L.length-L.length, ma=maDA(p.ten), Q=QCM[ma], coQ=!!(Q&&Q.M), S=spm(p.ten);
     if(coQ)GC.qc=1; if(coQ&&!Q.coTX)GC.ck=1; if(Q&&Q.tinh)GC.tinh=1; if(Q&&Q.loi&&Q.loi.length)GC.loi.push(p.ten.split(' ')[0]+': '+Q.loi.join(' · '));
     h+='<div class="da"><h3>'+esc(p.ten)+'<span>'+f0(p.tong.t)+' t · đã giao '+Math.round(pc(p.tong.gi,p.tong.t)||0)+'% · còn '+f0(p._con)+' t'+(an?' · ẩn '+an+' milestone đã giao xong':'')+'</span></h3>';
-    h+='<div class="cuon"><table><tr><th style="width:17%">Milestone / hạng mục</th><th>KH giao hàng</th><th>Tình trạng</th><th class="n">Tổng (t)</th><th class="n">Ráp hoàn thiện</th><th class="n">Hàn</th><th class="n">Sơn + mạ</th><th class="n">Đã giao</th><th class="n">Còn giao (t)</th><th class="n">QC final pass</th></tr>';
+    h+='<div class="cuon"><table><tr><th style="width:17%">Milestone / hạng mục</th><th>KH giao hàng</th><th>Tình trạng</th><th class="n">Tổng (t)</th><th class="n">Ráp hoàn thiện</th><th class="n">Hàn</th><th class="n">Sơn</th><th class="n">Mạ</th><th class="n">Đã giao</th><th class="n">Còn giao (t)</th><th class="n">QC final pass</th></tr>';
     /* o cong doan: phan tram + thanh, dong duoi la so tan da xong */
     function o2(tan,v){ if(v==null)return '<span class="mut">·</span>'; if(v==='cn')return '<span class="mut">chưa nhập</span>';
       return '<span class="pc">'+Math.round(v)+'%<i><u style="width:'+Math.max(Math.min(v,100),0)+'%"></u></i></span><span class="tn">'+f1(tan)+' t</span>'; }
     function dong(ten,o,tt,cls,q){ var con=Math.max(o.t-o.gi,0);
-      return '<tr'+(cls?' class="'+cls+'"':'')+'><td>'+(cls==='xg'?esc(ten):'<b>'+esc(ten)+'</b>')+'</td><td style="white-space:nowrap">'+(o.g0||o.g1?esc(vn(o.g0))+(o.g1?' → '+esc(vn(o.g1)):''):'<span class="mut">—</span>')+'</td><td>'+(tt?'<span class="tt '+tt.k+'">'+esc(tt.t)+'</span>':'')+'</td><td class="n">'+f1(o.t)+'</td><td class="n">'+o2(o.rh,pc(o.rh,o.t))+'</td><td class="n">'+o2(o.ha,pc(o.ha,o.t))+'</td><td class="n">'+o2(o.sn+o.ma,pcSM(o))+'</td><td class="n">'+o2(o.gi,pc(o.gi,o.t))+'</td><td class="n">'+(con>0.05?f1(con):'<span class="mut">·</span>')+'</td><td class="n">'+(q||'')+'</td></tr>'; }
+      return '<tr'+(cls?' class="'+cls+'"':'')+'><td>'+(cls==='xg'?esc(ten):'<b>'+esc(ten)+'</b>')+'</td><td style="white-space:nowrap">'+(o.g0||o.g1?esc(vn(o.g0))+(o.g1?' → '+esc(vn(o.g1)):''):'<span class="mut">—</span>')+'</td><td>'+(tt?'<span class="tt '+tt.k+'">'+esc(tt.t)+'</span>':'')+'</td><td class="n">'+f1(o.t)+'</td><td class="n">'+o2(o.rh,pc(o.rh,o.t))+'</td><td class="n">'+o2(o.ha,pc(o.ha,o.t))+'</td><td class="n">'+o2(o.sn,pcCD(o.sn,o.sc,o))+'</td><td class="n">'+o2(o.ma,pcCD(o.ma,o.mc,o))+'</td><td class="n">'+o2(o.gi,pc(o.gi,o.t))+'</td><td class="n">'+(con>0.05?f1(con):'<span class="mut">·</span>')+'</td><td class="n">'+(q||'')+'</td></tr>'; }
     L.forEach(function(m){ h+=dong(m.ten,m.o,m.tt,'',cls0(Q,ma,m.ten));
       if(tach)m.ox.slice().sort().forEach(function(x){ if(m.X[x].t>0)h+=dong(x,m.X[x],null,'xg',''); }); });
     h+=dong('Cả dự án',p.tong,null,'tot','');
     if(S){ var cl=function(v){return '<td class="n"><b>'+f1(v)+' t</b></td>';}, th=function(a,b){var d=a-b;return '<td class="n">'+(d>5?'<b style="color:var(--bad)">'+f1(d)+' t</b>':'<span class="mut">·</span>')+'</td>';};
-      h+='<tr class="qc"><td colspan="4"><b>QC An Hạ đã pass</b> (SPM, cả dự án)</td>'+cl(S.f)+cl(S.w)+cl(S.p)+'<td colspan="3"></td></tr>';
-      h+='<tr class="qc"><td colspan="4"><b>Xưởng xong, chưa QC pass</b></td>'+th(p.tong.rh,S.f)+th(p.tong.ha,S.w)+th(p.tong.sn,S.p)+'<td colspan="3"></td></tr>'; }
+      h+='<tr class="qc"><td colspan="4"><b>QC An Hạ đã pass</b> (SPM, cả dự án)</td>'+cl(S.f)+cl(S.w)+cl(S.p)+'<td colspan="4"></td></tr>';
+      h+='<tr class="qc"><td colspan="4"><b>Xưởng xong, chưa QC pass</b></td>'+th(p.tong.rh,S.f)+th(p.tong.ha,S.w)+th(p.tong.sn,S.p)+'<td colspan="4"></td></tr>'; }
     h+='</table></div></div>'; });
   /* ghi chu: gom mot cho o cuoi bao cao, ngan gon */
-  var g=['Số tấn và phần trăm các công đoạn, ngày kế hoạch giao: <a href="'+SHEET_URL+'" target="_blank" rel="noopener">sheet Tổng hợp báo cáo DDC An Hạ, tab Data</a>. Tình trạng so ngày kết thúc giao hàng với hôm nay.',
+  var g=['Số tấn và phần trăm các công đoạn, ngày kế hoạch giao: <a href="'+SHEET_URL+'" target="_blank" rel="noopener">sheet Tổng hợp báo cáo DDC An Hạ, tab Data</a>. Trễ = phần đã qua ngày kết thúc giao mà chưa giao, tính theo từng dòng của sheet.',
     'QC An Hạ đã pass: số SPM'+(window.QCDATA&&QCDATA.updated?' ngày '+esc(QCDATA.updated):'')+', chỉ có ở mức dự án vì SPM không ghi milestone.'];
-  if(GC.qc)g.push('QC final pass theo milestone: hồ sơ QC từng dự án'+(GC.ck?'; ghi "ck" là đếm theo số cấu kiện vì file chưa có cột khối lượng':'')+(GC.tinh?'; Wolf Summit Steel là bản nạp tay':'')+'. Ô "—" là dự án chưa có hồ sơ QC trong danh mục.');
-  g.push('Sơn + mạ "chưa nhập": sheet đã ghi giao hàng nhưng chưa ghi sơn / mạ.');
+  if(GC.qc)g.push('QC final pass theo milestone: hồ sơ QC từng dự án'+(GC.ck?'; ghi "ck" là đếm theo số cấu kiện vì file chưa có cột khối lượng':'')+(GC.tinh?'; Wolf Summit Steel là bản nạp tay':'')+'. Ô "—": dòng đó chưa có số trong hồ sơ QC.');
+  g.push('Sơn, mạ ghi "chưa nhập": sheet đã ghi giao hàng nhưng chưa ghi công đoạn đó.');
   if(GC.loi.length)g.push('<span style="color:var(--bad)">Không đọc được hồ sơ QC: '+esc(GC.loi.join(' · '))+'</span>');
   h+='<div class="gc"><b>Ghi chú</b><ol><li>'+g.join('</li><li>')+'</li></ol></div>';
   $('than').innerHTML=h;
