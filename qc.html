@@ -400,7 +400,7 @@ button:active,[role=button]:active{filter:brightness(.92)}
 </head>
 <body><!-- 29/09: bỏ huy hiệu "BẢN MỚI 20/9 v100" nổi góc phải — nó đè lên bảng/biểu đồ ở mọi tab --><script>window.__ERRS=[];window.onerror=function(m,src,l){try{/* 28/11: bo "Script error." khong so dong (script ten mien khac / tien ich trinh duyet — khong chi ra loi gi) */if(!l&&/^Script error\.?$/i.test(String(m)))return false;window.__ERRS.push(String(m)+" @"+l)}catch(e){};return false;};console.log("QC-BUILD v2 2026-07-10");</script>
 <div id="splash"><div class="sp"></div><div class="st">Đang tải dữ liệu QC…</div></div>
-<script>/* chong cache: tham so ?v= doi moi 5 phut de trinh duyet luon lay ban moi tu GitHub Pages */(function(){var v=Math.floor(Date.now()/3e5);["qcdata.js","qc_quy_uoc.js","qc_khoa.js","apiurl.js","ncr_data.js","khsx_data.js","ddc_data.js","ms_bo_sung.js","kh_pb_thang.js"].forEach(function(f){document.write('<script src="'+f+'?v='+v+'"><\/script>');});})();</script><!-- 29/09: qc_khoa.js chot chan dang nhap — qcdata.js chua khoa thi khong lam gi -->
+<script>/* chong cache: tham so ?v= doi moi 5 phut de trinh duyet luon lay ban moi tu GitHub Pages */(function(){var v=Math.floor(Date.now()/3e5);["qcdata.js","qc_quy_uoc.js","qc_khoa.js","apiurl.js","ncr_data.js","khsx_data.js","ddc_data.js","ms_bo_sung.js","kh_pb_thang.js","tien_do_3d.js"].forEach(function(f){document.write('<script src="'+f+'?v='+v+'"><\/script>');});})();</script><!-- 29/09: qc_khoa.js chot chan dang nhap — qcdata.js chua khoa thi khong lam gi -->
 <script>
 /* NCR LIVE tu Google Sheet (tab noi bo, gid=0) — ghi de rows cua ncr_data.js; neu offline/het quyen xem thi giu ban tinh */
 (function(){try{
@@ -6859,6 +6859,7 @@ function draw(){
         +'<div class="r">xong <b>'+fm1(T(o.dn))+'</b> t · còn <b>'+fm1(T(rm))+'</b> t</div></div>';}).join('')
     +'</div></div>';
   /* 20/12/2026: user bao bo khoi "Lich den han theo xuong" (bang nhiet theo tuan). Ham heat()/detail() giu lai, khong goi nua. */
+  h+='<div class="card"><h3>Tiến độ dự án — dạng khối 3D</h3><div id="khTd3d"></div></div>';
   h+=khPbtHtml();
   /* dự án */
   var pk=Object.keys(A.PJ).sort(function(a,b){var pa=A.PJ[a],pb=A.PJ[b];return (pb.late-pa.late)||((pb.t-pb.fit)-(pa.t-pa.fit));}).slice(0,20);
@@ -6873,6 +6874,7 @@ function draw(){
         +'<td>'+(nx?'<b style="color:'+(nx.late?'var(--bad)':'var(--ink)')+'">'+dmy(nx.e)+'</b> · <span style="color:'+si[2]+';font-weight:700">'+ES(si[1])+'</span>':'—')+'</td><td>'+tag+'</td></tr>';}).join('')
     +'</tbody></table></div></div>';
   el.innerHTML=h;
+  try{ if(window.TD3D)TD3D.ve('khTd3d',{max:10}); }catch(e){ console.error('KHSX/3d',e); }
 }
 var bd=document.getElementById('khBd');
 if(bd)bd.addEventListener('click',function(e){
