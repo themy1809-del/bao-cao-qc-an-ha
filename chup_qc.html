@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="chup-ban" content="V14">
+<meta name="chup-ban" content="V15">
 <title>Chụp QC hiện trường — DDC An Hạ</title>
 <meta name="theme-color" content="#14213D">
 <meta name="mobile-web-app-capable" content="yes">
@@ -11,7 +11,7 @@
 <link rel="manifest" href="app/chup.webmanifest">
 <link rel="apple-touch-icon" href="app/apple-touch-icon.png">
 <!--
-  CHUP_QC V14 — 20/12/2026 (V14: KHO ANH — tab Anh xep Du an > Ngay (tu tao theo ngay chup) > Cau kien > anh, tim theo ma, cham anh xem lon (vuot trai / phai), bao cao ngay / ca du an in duoc + chep tom tat; anh nho 720px giu 90 ngay (truoc 360px / 7 ngay); nho link Drive neu may chu tra ve. V13: gop 3 mau user chon — mo app la MAN CHINH 1 trang (Du an / Hang muc / go Cau kien / nut Mo camera / anh hom nay / so da chup), nut chup tron giua thanh duoi, nhat ky dang the theo cau kien, camera co o chon Du an + Cau kien ngay tren khung ngam (doi cau kien khong thoat camera); danh sach du an thanh man chon, khong con la tab. V12: gon & chuyen nghiep — dau trang sang, o chon Du an + Hang muc tren man cau kien (kieu FieldSnap), chu & dong nho lai, camera nhan / nut nho mo nen. V11: tu cap nhat — quay lai app thi doc the meta chup-ban tren mang, co ban moi thi tu tai lai luc ranh (khong mo camera / khong hoi anh mo). V10: ap kieu Material 3 cua Framework7 v9.4 (MIT) — thanh duoi co vien thuoc chi muc dang chon, o tim bo tron, the bo goc 16; doi toan bo icon sang Lucide 1.94 (ISC). V9: khung APP dien thoai cho hien truong — thanh tieu de co o tim, thanh tab duoi day (Du an / Cau kien / Anh / Cai dat), danh sach dang o bo nhom, font he thong, cai dat gom ten nguoi chup / che do toi / chi gui Wi-Fi / cai app; man cau kien go den dau hien den do, khong bay ca DS. V8: giao dien gon + kiem soat tien do — the tien do (da chup/tong, hom nay, cho gui), gom nhom ban ve/tien to ma gap duoc co x/y da chup, loc 2 tang (Chua chup/Da chup + o chon trang thai), dong cau kien cham mau + anh nho, tom tat Hom nay o man du an. V7: hoc y tuong Immich (tu viet, khong chep ma AGPL) — nhat ky anh 7 ngay co anh nho + trang thai da gui/cho/loi; anh gan nhat + so anh tren tung cau kien; do net, anh nghi mo giu lai 8 giay de xoa/giu; tuy chon chi gui qua Wi-Fi. V6: bo tri lai cho hien truong — thanh duoi co dinh trong tam ngon cai (o go ma dung chung tim + nhap tay, quet tem, chup chung), Enter mo camera; loc 1 hang an nut = 0; bao DS cu 1 dong; dong cau kien 1 hang; camera 5 hang muc vua 1 hang to mau theo khau. V5: tai ten cau kien nhanh — nho tab+cot tung file, tai 2 nhip ma truoc/trang thai sau, khong tai lai khi file chua doi, tai san nen; chon du an gon: mo thang du an vua dung, hang doi nhanh, luoi 2 cot chia nhom co DS / nhap tay. V4: cai ra man hinh chinh + mo khi mat mang (sw_chup.js); quet tem QR/ma vach chon cau kien. V3: bao ngay cap nhat DS + canh bao DS cu > 7 ngay; danh muc doc lai moi ngay; nho ma nhap tay). Dung moi thay FieldSnap cho QC DDC An Ha.
+  CHUP_QC V15 — 20/12/2026 (V15: bao cao theo CAU KIEN (nut o man cau kien + khi tim ma), chon HANG MUC KIEM TRA ngay trong bao cao, them cot Trang thai ho so QC, anh xep theo tung cau kien. V14: KHO ANH — tab Anh xep Du an > Ngay (tu tao theo ngay chup) > Cau kien > anh, tim theo ma, cham anh xem lon (vuot trai / phai), bao cao ngay / ca du an in duoc + chep tom tat; anh nho 720px giu 90 ngay (truoc 360px / 7 ngay); nho link Drive neu may chu tra ve. V13: gop 3 mau user chon — mo app la MAN CHINH 1 trang (Du an / Hang muc / go Cau kien / nut Mo camera / anh hom nay / so da chup), nut chup tron giua thanh duoi, nhat ky dang the theo cau kien, camera co o chon Du an + Cau kien ngay tren khung ngam (doi cau kien khong thoat camera); danh sach du an thanh man chon, khong con la tab. V12: gon & chuyen nghiep — dau trang sang, o chon Du an + Hang muc tren man cau kien (kieu FieldSnap), chu & dong nho lai, camera nhan / nut nho mo nen. V11: tu cap nhat — quay lai app thi doc the meta chup-ban tren mang, co ban moi thi tu tai lai luc ranh (khong mo camera / khong hoi anh mo). V10: ap kieu Material 3 cua Framework7 v9.4 (MIT) — thanh duoi co vien thuoc chi muc dang chon, o tim bo tron, the bo goc 16; doi toan bo icon sang Lucide 1.94 (ISC). V9: khung APP dien thoai cho hien truong — thanh tieu de co o tim, thanh tab duoi day (Du an / Cau kien / Anh / Cai dat), danh sach dang o bo nhom, font he thong, cai dat gom ten nguoi chup / che do toi / chi gui Wi-Fi / cai app; man cau kien go den dau hien den do, khong bay ca DS. V8: giao dien gon + kiem soat tien do — the tien do (da chup/tong, hom nay, cho gui), gom nhom ban ve/tien to ma gap duoc co x/y da chup, loc 2 tang (Chua chup/Da chup + o chon trang thai), dong cau kien cham mau + anh nho, tom tat Hom nay o man du an. V7: hoc y tuong Immich (tu viet, khong chep ma AGPL) — nhat ky anh 7 ngay co anh nho + trang thai da gui/cho/loi; anh gan nhat + so anh tren tung cau kien; do net, anh nghi mo giu lai 8 giay de xoa/giu; tuy chon chi gui qua Wi-Fi. V6: bo tri lai cho hien truong — thanh duoi co dinh trong tam ngon cai (o go ma dung chung tim + nhap tay, quet tem, chup chung), Enter mo camera; loc 1 hang an nut = 0; bao DS cu 1 dong; dong cau kien 1 hang; camera 5 hang muc vua 1 hang to mau theo khau. V5: tai ten cau kien nhanh — nho tab+cot tung file, tai 2 nhip ma truoc/trang thai sau, khong tai lai khi file chua doi, tai san nen; chon du an gon: mo thang du an vua dung, hang doi nhanh, luoi 2 cot chia nhom co DS / nhap tay. V4: cai ra man hinh chinh + mo khi mat mang (sw_chup.js); quet tem QR/ma vach chon cau kien. V3: bao ngay cap nhat DS + canh bao DS cu > 7 ngay; danh muc doc lai moi ngay; nho ma nhap tay). Dung moi thay FieldSnap cho QC DDC An Ha.
   Luong: chon DU AN (lay san tu qcdata.js) -> cham 1 CAU KIEN (lay san tu file du an trong
   DANH MUC Doc Control, doc bang ddc_core.js) -> camera mo ngay -> moi lan bam chup:
   anh dong dau nhan cau kien, luu vao may (IndexedDB) va TU GUI NEN (1 anh = 1 bao cao).
@@ -617,12 +617,14 @@ button.lgI{display:block;padding:0;text-align:left;color:var(--ink);font:inherit
 .rpT th{background:#1C4587;color:#fff;font-weight:600;font-size:12.5px}
 #rpBody .rpT{font-size:12.5px}.rpT.koBV .bv{display:none}.rpT .nw{white-space:nowrap}
 .rpT .r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.rpT.koTT .tt{display:none}#rpC{padding:6px 10px;border-bottom:1px solid #E5E7EB;background:#fff}#rpC[hidden]{display:none}#rpC button{background:#EEF2F7;color:#14213D}#rpC button.on{background:#14213D;color:#fff}
+.rpU{margin-top:10px}.rpU h3{margin:0 0 4px;font-size:13.5px;color:#111827;border-left:3px solid #E2231A;padding-left:6px;break-after:avoid;overflow-wrap:anywhere}.rpU h3 span{display:block;font-weight:500;font-size:11.5px;color:#475569}.rpN{font-size:11.5px;color:#475569;margin:4px 0 0}
 .rpG{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
 .rpG figure{margin:0;border:1px solid #E5E7EB;border-radius:6px;overflow:hidden;break-inside:avoid}
 .rpG img,.rpG .noi{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#F1F5F9}
 .rpG .noi{display:flex;align-items:center;justify-content:center;font-size:11px;color:#475569;text-align:center}
 .rpG figcaption{padding:3px 5px;font-size:11px;color:#475569}.rpG figcaption b{display:block;color:#111827;font-size:11.5px;overflow-wrap:anywhere}
-@media print{body>*:not(#rp){display:none!important}#rp{position:static;overflow:visible}.rpBar{display:none!important}#rpBody{max-width:none;padding:0}
+@media print{body>*:not(#rp){display:none!important}#rp{position:static;overflow:visible}.rpBar,#rpC{display:none!important}#rpBody{max-width:none;padding:0}
   .rpT thead{display:table-header-group}.rpT tr{break-inside:avoid}.rpT th{-webkit-print-color-adjust:exact;print-color-adjust:exact}@page{margin:12mm}}
 </style>
 <style id="uxpm">
@@ -709,7 +711,7 @@ button:active,[role=button]:active{filter:brightness(.92)}
     <div class="cells"><button type="button" class="cell" id="btnTheme" role="switch" aria-checked="false" aria-label="Chế độ tối"><span class="ct"><b>Chế độ tối</b><small>Dễ nhìn khi trời tối / trong xưởng</small></span><span class="tg2" aria-hidden="true"></span></button></div>
     <div id="instWrap" hidden><div class="grp">Ứng dụng</div>
       <div class="cells"><button type="button" class="cell" id="btnInstall"><span class="ct"><b>Cài ra màn hình chính</b><small>Mở như app, dùng được khi mất mạng</small></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></div></div>
-    <p class="ver">Chụp QC hiện trường · V14 · 20/12/2026<br><span id="dsrc"></span></p>
+    <p class="ver">Chụp QC hiện trường · V15 · 20/12/2026<br><span id="dsrc"></span></p>
   </section>
 </main>
 
@@ -778,6 +780,7 @@ button:active,[role=button]:active{filter:brightness(.92)}
 <!-- V14: BAO CAO ANH (in / luu PDF / chep gui Zalo) -->
 <div id="rp" role="dialog" aria-modal="true" aria-labelledby="rpT" hidden>
   <div class="rpBar"><button type="button" id="rpX">Đóng</button><span></span><button type="button" id="rpCopy">Chép tóm tắt</button><button type="button" id="rpPrint" class="pri">In / Lưu PDF</button></div>
+  <div id="rpC" class="lgChips" role="group" aria-label="Chọn hạng mục kiểm tra cho báo cáo" hidden></div>
   <div id="rpBody"></div>
 </div>
 <!-- TEN NGUOI CHUP -->
@@ -1450,9 +1453,10 @@ function veLog(){
       h+='<button type="button" class="lgI" data-id="'+esc(r.id)+'" aria-label="Xem ảnh '+esc(lb)+' lúc '+pad(d.getHours())+':'+pad(d.getMinutes())+'">'+(u?'<img src="'+esc(u)+'" alt="" loading="lazy">':'<img alt="">')+
         '<span class="st '+esc(r.st)+'">'+STX[r.st]+'</span>'+(r.blur?'<span class="mo">Mờ?</span>':'')+
         '<span class="cap"><b>'+pad(d.getHours())+':'+pad(d.getMinutes())+'</b><span>'+esc(CAT_NGAN[r.meta.category]||r.meta.category||'')+'</span></span></button>';});
-    if(open)h+='</div>';if(V.length>300)h+='<p class="hint">Hiện 300 ảnh mới nhất.</p>';box.innerHTML=h;return;}
+    if(open)h+='</div>';if(V.length>300)h+='<p class="hint">Hiện 300 ảnh mới nhất.</p>';box.innerHTML='<button type="button" class="rpBtn" data-rp="1">'+IC_RP+'Báo cáo cấu kiện '+esc(LG.pn)+'</button>'+h;return;}
   /* 2) dang tim, hoac da vao 1 ngay: the theo cau kien */
-  if(q||LG.day){box.innerHTML=(LG.day&&!q?'<button type="button" class="rpBtn" data-rp="1">'+IC_RP+'Báo cáo ngày '+esc(ngayVN(LG.day))+'</button>':'')+(V.length?theLog(V,!LG.proj):'<div class="empty">Không có ảnh ở mục lọc này.</div>');return;}
+  if(q||LG.day){var motDA=!L.some(function(r){return r.meta.projKey!==L[0].meta.projKey;});
+    box.innerHTML=(q?(motDA?'<button type="button" class="rpBtn" data-rp="1">'+IC_RP+'Báo cáo theo mã “'+esc(q.toUpperCase())+'”</button>':'<p class="hint">Mã này có ở nhiều dự án — chạm 1 thẻ hoặc chọn dự án để xuất báo cáo.</p>'):'<button type="button" class="rpBtn" data-rp="1">'+IC_RP+'Báo cáo ngày '+esc(ngayVN(LG.day))+'</button>')+(V.length?theLog(V,!LG.proj):'<div class="empty">Không có ảnh ở mục lọc này.</div>');return;}
   /* 3) chua chon du an: thu muc DU AN */
   if(!LG.proj){var G=[],gi={};L.forEach(function(r){var k=r.meta.projKey,g=gi[k];if(!g){g=gi[k]={k:k,m:r.meta,n:0,d:{},last:r.ts};G.push(g);}g.n++;g.d[ngayK(r.ts)]=1;});
     h='<div class="grp">Dự án ('+G.length+')</div><div class="cells">'+G.map(function(g){return '<button type="button" class="cell" data-pj="'+esc(g.k)+'">'+IC_FD+'<span class="ct"><b>'+esc(maPJ(g.m))+'</b><small>'+esc(tenGon(tenPJ(g.m)))+'</small></span><span class="rt">'+g.n+' ảnh · '+Object.keys(g.d).length+' ngày</span>'+CHEV_S+'</button>';}).join('')+'</div>';
@@ -1510,27 +1514,48 @@ $('pvX').onclick=dongAnh;$('pvP').onclick=function(){if(PV_I>0){PV_I--;veAnh();}
 (function(){var x0=null;$('pv').addEventListener('touchstart',function(e){x0=e.touches[0].clientX;},{passive:true});
   $('pv').addEventListener('touchend',function(e){if(x0==null)return;var dx=e.changedTouches[0].clientX-x0;x0=null;if(dx>50)$('pvP').click();else if(dx<-50)$('pvN').click();},{passive:true});})();
 /* ---- BAO CAO ANH: theo ngay hoac ca du an (anh may nay da chup). In / luu PDF, chep tom tat gui Zalo ---- */
-var RP_TXT='';
-function moBaoCao(){var R=locLog().slice().sort(function(a,b){return a.ts-b.ts;});if(!R.length)return;
-  var m=R[0].meta,dsNgay={},nguoi={},U=[],ui={},cat={};
+var RP_TXT='',RP_C=null;
+/* V15: bao cao theo CAU KIEN / DU AN / HANG MUC KIEM TRA. rpC = null (tat ca) hoac 1 gia tri trong CATS */
+function moBaoCao(rpC){RP_C=(rpC===undefined)?null:rpC;
+  var R0=locLog().slice().sort(function(a,b){return a.ts-b.ts;});if(!R0.length)return;
+  var coCat={};R0.forEach(function(r){coCat[r.meta.category||'']=1;});if(RP_C!==null&&!coCat[RP_C])RP_C=null;
+  var R=RP_C===null?R0:R0.filter(function(r){return (r.meta.category||'')===RP_C;});
+  var m=R[0].meta,dsNgay={},nguoi={},U=[],ui={},cat={},q=LG.q.trim().toUpperCase();
   R.forEach(function(r){dsNgay[ngayK(r.ts)]=1;if(r.meta.user)nguoi[r.meta.user]=1;var c=r.meta.category||'';(cat[c]||(cat[c]={n:0,u:{}})).n++;cat[c].u[String(r.meta.unit||'').toUpperCase()]=1;
-    var k=String(r.meta.unit||'').toUpperCase(),g=ui[k];if(!g){g=ui[k]={pn:r.meta.unit||'(Chụp chung dự án)',dwg:r.meta.dwg||'',n:0,c:{},t0:r.ts,t1:r.ts,w:0};U.push(g);}g.n++;g.c[CAT_NGAN[c]||c||'Tự động']=1;g.t1=r.ts;if(r.st!=='ok')g.w++;});
+    var k=String(r.meta.unit||'').toUpperCase(),g=ui[k];if(!g){g=ui[k]={pn:r.meta.unit||'(Chụp chung dự án)',dwg:r.meta.dwg||'',n:0,c:{},t0:r.ts,t1:r.ts,w:0,r:[]};U.push(g);}g.n++;g.r.push(r);g.c[CAT_NGAN[c]||c||'Tự động']=1;g.t1=r.ts;if(r.st!=='ok')g.w++;});
+  U.sort(function(x,y){return x.pn<y.pn?-1:x.pn>y.pn?1:0;});
+  /* trang thai ho so QC lay tu danh sach cau kien dang nap — chi khi bao cao dung du an dang chon */
+  var pkNow=S.proj?(S.proj.code||S.proj.full):'',coTT=pkNow&&pkNow===m.projKey&&S.compSt==='ok'&&S.comps&&S.comps.length;
+  U.forEach(function(g){var c=coTT?timC(g.pn):null;g.tt=c&&c[3]>=0&&c[3]<9?(ST[c[3]]||ST[0])[0]:'';g.kl=c&&c[2]?c[2]/1000:0;if(c&&c[1]&&!g.dwg)g.dwg=c[1];});
+  var coCot=U.some(function(g){return g.tt;});
   var N=Object.keys(dsNgay).sort(),ky=N.length>1?'từ '+ngayVN(N[0])+' đến '+ngayVN(N[N.length-1])+' ('+N.length+' ngày)':'ngày '+ngayVN(N[0]),cho=R.filter(function(r){return r.st!=='ok';}).length,
-    nCK=U.filter(function(g){return g.pn.charAt(0)!=='(';}).length,coBV=U.some(function(g){return g.dwg;}),gio=function(t){var d=new Date(t);return (N.length>1?pad(d.getDate())+'/'+pad(d.getMonth()+1)+' ':'')+pad(d.getHours())+':'+pad(d.getMinutes());},now=new Date();
-  var h='<h1 id="rpT">BÁO CÁO ẢNH QC HIỆN TRƯỜNG</h1><table class="rpH"><tr><th>Dự án</th><td>'+esc(tenPJ(m))+'</td></tr><tr><th>Kỳ báo cáo</th><td>'+esc(ky)+'</td></tr><tr><th>Người chụp</th><td>'+esc(Object.keys(nguoi).join(', ')||'—')+'</td></tr>'+
+    nCK=U.filter(function(g){return g.pn.charAt(0)!=='(';}).length,coBV=U.some(function(g){return g.dwg;}),gio=function(t){var d=new Date(t);return (N.length>1?pad(d.getDate())+'/'+pad(d.getMonth()+1)+' ':'')+pad(d.getHours())+':'+pad(d.getMinutes());},now=new Date(),
+    tenC=function(c){return c?CAT_NGAN[c]+(CAT_NGAN[c]!==c?' ('+c+')':''):'Tự động (máy chủ phân loại)';},
+    pv=LG.unit?LG.pn:(q?'các mã chứa “'+q+'” ('+nCK+' cấu kiện)':'Tất cả cấu kiện đã chụp ('+nCK+')'),
+    hmuc=RP_C===null?'Tất cả hạng mục':tenC(RP_C);
+  /* chon hang muc kiem tra ngay trong bao cao */
+  var ks=Object.keys(coCat);$('rpC').hidden=ks.length<2;
+  $('rpC').innerHTML='<button type="button" data-rc="*" aria-pressed="'+(RP_C===null)+'" class="'+(RP_C===null?'on':'')+'">Tất cả</button>'+CATS.filter(function(c){return coCat[c];}).map(function(c){
+    return '<button type="button" data-rc="'+esc(c)+'" aria-pressed="'+(RP_C===c)+'" class="'+(RP_C===c?'on':'')+'">'+esc(CAT_NGAN[c])+'</button>';}).join('');
+  var h='<h1 id="rpT">BÁO CÁO ẢNH QC HIỆN TRƯỜNG</h1><table class="rpH"><tr><th>Dự án</th><td>'+esc(tenPJ(m))+'</td></tr><tr><th>Cấu kiện</th><td>'+esc(pv)+'</td></tr><tr><th>Hạng mục kiểm tra</th><td>'+esc(hmuc)+'</td></tr><tr><th>Kỳ báo cáo</th><td>'+esc(ky)+'</td></tr><tr><th>Người chụp</th><td>'+esc(Object.keys(nguoi).join(', ')||'—')+'</td></tr>'+
     '<tr><th>Lập lúc</th><td>'+pad(now.getDate())+'/'+pad(now.getMonth()+1)+'/'+now.getFullYear()+' '+pad(now.getHours())+':'+pad(now.getMinutes())+' · ảnh chụp trên máy này</td></tr></table>'+
     '<div class="rpK"><div><b>'+R.length+'</b>ảnh</div><div><b>'+nCK+'</b>cấu kiện</div><div><b>'+(R.length-cho)+'</b>đã gửi máy chủ</div><div><b>'+cho+'</b>chờ gửi</div></div>'+
-    '<h2>1. Theo hạng mục</h2><table class="rpT"><thead><tr><th>Hạng mục</th><th class="r">Số ảnh</th><th class="r">Số cấu kiện</th></tr></thead><tbody>'+
-    CATS.filter(function(c){return cat[c];}).map(function(c){return '<tr><td>'+esc(c?CAT_NGAN[c]+(CAT_NGAN[c]!==c?' ('+c+')':''):'Tự động (máy chủ phân loại)')+'</td><td class="r">'+cat[c].n+'</td><td class="r">'+Object.keys(cat[c].u).filter(Boolean).length+'</td></tr>';}).join('')+'</tbody></table>'+
-    '<h2>2. Theo cấu kiện ('+U.length+')</h2><table class="rpT'+(coBV?'':' koBV')+'"><thead><tr><th class="r">STT</th><th>Mã cấu kiện</th><th class="bv">Bản vẽ</th><th>Hạng mục</th><th class="r">Ảnh</th><th>Giờ chụp</th><th>Gửi</th></tr></thead><tbody>'+
-    U.map(function(g,i){return '<tr><td class="r">'+(i+1)+'</td><td><b>'+esc(g.pn)+'</b></td><td class="bv">'+esc(g.dwg||'—')+'</td><td>'+esc(Object.keys(g.c).join(', '))+'</td><td class="r">'+g.n+'</td><td>'+gio(g.t0)+(g.t1!==g.t0?' – '+gio(g.t1):'')+'</td><td class="nw">'+(g.w?g.w+' chờ':'✓ đủ')+'</td></tr>';}).join('')+'</tbody></table>'+
-    '<h2>3. Ảnh ('+Math.min(R.length,240)+(R.length>240?' / '+R.length:'')+')</h2><div class="rpG">'+
-    R.slice(0,240).map(function(r){var u=thumbURL(r);return '<figure>'+(u?'<img src="'+esc(u)+'" alt="">':'<div class="noi">(ảnh nhỏ đã hết hạn lưu)</div>')+'<figcaption><b>'+esc(r.meta.unit||'Chụp chung')+'</b>'+esc(CAT_NGAN[r.meta.category]||r.meta.category||'Tự động')+' · '+gio(r.ts)+'</figcaption></figure>';}).join('')+'</div>';
+    '<h2>1. Theo hạng mục kiểm tra</h2><table class="rpT"><thead><tr><th>Hạng mục</th><th class="r">Số ảnh</th><th class="r">Số cấu kiện</th></tr></thead><tbody>'+
+    CATS.filter(function(c){return cat[c];}).map(function(c){return '<tr><td>'+esc(tenC(c))+'</td><td class="r">'+cat[c].n+'</td><td class="r">'+Object.keys(cat[c].u).filter(Boolean).length+'</td></tr>';}).join('')+'</tbody></table>'+
+    '<h2>2. Theo cấu kiện ('+U.length+')</h2><table class="rpT'+(coBV?'':' koBV')+(coCot?'':' koTT')+'"><thead><tr><th class="r">STT</th><th>Mã cấu kiện</th><th class="bv">Bản vẽ</th><th class="tt">Trạng thái hồ sơ QC</th><th>Hạng mục đã chụp</th><th class="r">Ảnh</th><th>Giờ chụp</th><th>Gửi</th></tr></thead><tbody>'+
+    U.map(function(g,i){return '<tr><td class="r">'+(i+1)+'</td><td><b>'+esc(g.pn)+'</b></td><td class="bv">'+esc(g.dwg||'—')+'</td><td class="tt">'+esc(g.tt||'—')+'</td><td>'+esc(Object.keys(g.c).join(', '))+'</td><td class="r">'+g.n+'</td><td>'+gio(g.t0)+(g.t1!==g.t0?' – '+gio(g.t1):'')+'</td><td class="nw">'+(g.w?g.w+' chờ':'✓ đủ')+'</td></tr>';}).join('')+'</tbody></table>'+
+    (coCot?'<p class="rpN">Trạng thái hồ sơ QC lấy từ danh sách cấu kiện của dự án tại thời điểm lập báo cáo.</p>':'')+
+    '<h2>3. Ảnh theo từng cấu kiện</h2>',con=240;
+  U.forEach(function(g){if(con<=0)return;var A=g.r.slice(0,con);con-=A.length;
+    h+='<div class="rpU"><h3>'+esc(g.pn)+'<span>'+(g.dwg?'Bản vẽ '+esc(g.dwg)+' · ':'')+(g.kl?N2(g.kl)+' t · ':'')+(g.tt?esc(g.tt)+' · ':'')+g.n+' ảnh</span></h3><div class="rpG">'+
+      A.map(function(r){var u=thumbURL(r);return '<figure>'+(u?'<img src="'+esc(u)+'" alt="">':'<div class="noi">(ảnh nhỏ đã hết hạn lưu)</div>')+'<figcaption><b>'+esc(CAT_NGAN[r.meta.category]||r.meta.category||'Tự động')+'</b>'+gio(r.ts)+(r.meta.user?' · '+esc(r.meta.user):'')+'</figcaption></figure>';}).join('')+'</div></div>';});
+  if(R.length>240)h+='<p class="rpN">Hiện 240 / '+R.length+' ảnh — thu hẹp theo ngày hoặc cấu kiện để in đủ.</p>';
   $('rpBody').innerHTML=h;
-  RP_TXT='BÁO CÁO ẢNH QC — '+tenPJ(m)+'\nKỳ: '+ky+'\nTổng: '+R.length+' ảnh · '+nCK+' cấu kiện · '+cho+' chờ gửi\n'+
+  RP_TXT='BÁO CÁO ẢNH QC — '+tenPJ(m)+'\nCấu kiện: '+pv+'\nHạng mục kiểm tra: '+hmuc+'\nKỳ: '+ky+'\nTổng: '+R.length+' ảnh · '+nCK+' cấu kiện · '+cho+' chờ gửi\n'+
     CATS.filter(function(c){return cat[c];}).map(function(c){return '- '+(c?CAT_NGAN[c]:'Tự động')+': '+cat[c].n+' ảnh / '+Object.keys(cat[c].u).filter(Boolean).length+' cấu kiện';}).join('\n')+'\nCấu kiện:\n'+
-    U.slice(0,60).map(function(g,i){return (i+1)+'. '+g.pn+' — '+g.n+' ảnh ('+Object.keys(g.c).join(', ')+')';}).join('\n')+(U.length>60?'\n… và '+(U.length-60)+' cấu kiện khác':'')+'\nNgười chụp: '+(Object.keys(nguoi).join(', ')||'—');
-  $('rp').hidden=false;$('rp').scrollTop=0;$('rpX').focus();}
+    U.slice(0,60).map(function(g,i){return (i+1)+'. '+g.pn+' — '+g.n+' ảnh ('+Object.keys(g.c).join(', ')+')'+(g.tt?' — '+g.tt:'');}).join('\n')+(U.length>60?'\n… và '+(U.length-60)+' cấu kiện khác':'')+'\nNgười chụp: '+(Object.keys(nguoi).join(', ')||'—');
+  if($('rp').hidden){$('rp').hidden=false;$('rp').scrollTop=0;$('rpX').focus();}}
+$('rpC').addEventListener('click',function(e){var b=e.target.closest('[data-rc]');if(!b)return;var c=b.getAttribute('data-rc');moBaoCao(c==='*'?null:c);});
 function dongBaoCao(){$('rp').hidden=true;$('rpBody').innerHTML='';}
 $('rpX').onclick=dongBaoCao;$('rpPrint').onclick=function(){window.print();};
 $('rpCopy').onclick=function(){var b=this,ok=function(){b.textContent='Đã chép';setTimeout(function(){b.textContent='Chép tóm tắt';},1800);};
