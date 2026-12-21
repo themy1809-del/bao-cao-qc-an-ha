@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="chup-ban" content="V15">
+<meta name="chup-ban" content="V16">
 <title>Chụp QC hiện trường — DDC An Hạ</title>
 <meta name="theme-color" content="#14213D">
 <meta name="mobile-web-app-capable" content="yes">
@@ -11,7 +11,7 @@
 <link rel="manifest" href="app/chup.webmanifest">
 <link rel="apple-touch-icon" href="app/apple-touch-icon.png">
 <!--
-  CHUP_QC V15 — 20/12/2026 (V15: bao cao theo CAU KIEN (nut o man cau kien + khi tim ma), chon HANG MUC KIEM TRA ngay trong bao cao, them cot Trang thai ho so QC, anh xep theo tung cau kien. V14: KHO ANH — tab Anh xep Du an > Ngay (tu tao theo ngay chup) > Cau kien > anh, tim theo ma, cham anh xem lon (vuot trai / phai), bao cao ngay / ca du an in duoc + chep tom tat; anh nho 720px giu 90 ngay (truoc 360px / 7 ngay); nho link Drive neu may chu tra ve. V13: gop 3 mau user chon — mo app la MAN CHINH 1 trang (Du an / Hang muc / go Cau kien / nut Mo camera / anh hom nay / so da chup), nut chup tron giua thanh duoi, nhat ky dang the theo cau kien, camera co o chon Du an + Cau kien ngay tren khung ngam (doi cau kien khong thoat camera); danh sach du an thanh man chon, khong con la tab. V12: gon & chuyen nghiep — dau trang sang, o chon Du an + Hang muc tren man cau kien (kieu FieldSnap), chu & dong nho lai, camera nhan / nut nho mo nen. V11: tu cap nhat — quay lai app thi doc the meta chup-ban tren mang, co ban moi thi tu tai lai luc ranh (khong mo camera / khong hoi anh mo). V10: ap kieu Material 3 cua Framework7 v9.4 (MIT) — thanh duoi co vien thuoc chi muc dang chon, o tim bo tron, the bo goc 16; doi toan bo icon sang Lucide 1.94 (ISC). V9: khung APP dien thoai cho hien truong — thanh tieu de co o tim, thanh tab duoi day (Du an / Cau kien / Anh / Cai dat), danh sach dang o bo nhom, font he thong, cai dat gom ten nguoi chup / che do toi / chi gui Wi-Fi / cai app; man cau kien go den dau hien den do, khong bay ca DS. V8: giao dien gon + kiem soat tien do — the tien do (da chup/tong, hom nay, cho gui), gom nhom ban ve/tien to ma gap duoc co x/y da chup, loc 2 tang (Chua chup/Da chup + o chon trang thai), dong cau kien cham mau + anh nho, tom tat Hom nay o man du an. V7: hoc y tuong Immich (tu viet, khong chep ma AGPL) — nhat ky anh 7 ngay co anh nho + trang thai da gui/cho/loi; anh gan nhat + so anh tren tung cau kien; do net, anh nghi mo giu lai 8 giay de xoa/giu; tuy chon chi gui qua Wi-Fi. V6: bo tri lai cho hien truong — thanh duoi co dinh trong tam ngon cai (o go ma dung chung tim + nhap tay, quet tem, chup chung), Enter mo camera; loc 1 hang an nut = 0; bao DS cu 1 dong; dong cau kien 1 hang; camera 5 hang muc vua 1 hang to mau theo khau. V5: tai ten cau kien nhanh — nho tab+cot tung file, tai 2 nhip ma truoc/trang thai sau, khong tai lai khi file chua doi, tai san nen; chon du an gon: mo thang du an vua dung, hang doi nhanh, luoi 2 cot chia nhom co DS / nhap tay. V4: cai ra man hinh chinh + mo khi mat mang (sw_chup.js); quet tem QR/ma vach chon cau kien. V3: bao ngay cap nhat DS + canh bao DS cu > 7 ngay; danh muc doc lai moi ngay; nho ma nhap tay). Dung moi thay FieldSnap cho QC DDC An Ha.
+  CHUP_QC V16 — 21/12/2026 (V16: go tim du an tim trong tat ca du an; bo so tan o danh sach du an; ten nguoi chup luu du phong cookie + IndexedDB tu khoi phuc; mo app vao thang man CHON DU AN, khong tu lay du an cu; man chinh chua co du an thi o du an noi bat "Buoc 1", hang muc + cau kien mo di. V15: bao cao theo CAU KIEN (nut o man cau kien + khi tim ma), chon HANG MUC KIEM TRA ngay trong bao cao, them cot Trang thai ho so QC, anh xep theo tung cau kien. V14: KHO ANH — tab Anh xep Du an > Ngay (tu tao theo ngay chup) > Cau kien > anh, tim theo ma, cham anh xem lon (vuot trai / phai), bao cao ngay / ca du an in duoc + chep tom tat; anh nho 720px giu 90 ngay (truoc 360px / 7 ngay); nho link Drive neu may chu tra ve. V13: gop 3 mau user chon — mo app la MAN CHINH 1 trang (Du an / Hang muc / go Cau kien / nut Mo camera / anh hom nay / so da chup), nut chup tron giua thanh duoi, nhat ky dang the theo cau kien, camera co o chon Du an + Cau kien ngay tren khung ngam (doi cau kien khong thoat camera); danh sach du an thanh man chon, khong con la tab. V12: gon & chuyen nghiep — dau trang sang, o chon Du an + Hang muc tren man cau kien (kieu FieldSnap), chu & dong nho lai, camera nhan / nut nho mo nen. V11: tu cap nhat — quay lai app thi doc the meta chup-ban tren mang, co ban moi thi tu tai lai luc ranh (khong mo camera / khong hoi anh mo). V10: ap kieu Material 3 cua Framework7 v9.4 (MIT) — thanh duoi co vien thuoc chi muc dang chon, o tim bo tron, the bo goc 16; doi toan bo icon sang Lucide 1.94 (ISC). V9: khung APP dien thoai cho hien truong — thanh tieu de co o tim, thanh tab duoi day (Du an / Cau kien / Anh / Cai dat), danh sach dang o bo nhom, font he thong, cai dat gom ten nguoi chup / che do toi / chi gui Wi-Fi / cai app; man cau kien go den dau hien den do, khong bay ca DS. V8: giao dien gon + kiem soat tien do — the tien do (da chup/tong, hom nay, cho gui), gom nhom ban ve/tien to ma gap duoc co x/y da chup, loc 2 tang (Chua chup/Da chup + o chon trang thai), dong cau kien cham mau + anh nho, tom tat Hom nay o man du an. V7: hoc y tuong Immich (tu viet, khong chep ma AGPL) — nhat ky anh 7 ngay co anh nho + trang thai da gui/cho/loi; anh gan nhat + so anh tren tung cau kien; do net, anh nghi mo giu lai 8 giay de xoa/giu; tuy chon chi gui qua Wi-Fi. V6: bo tri lai cho hien truong — thanh duoi co dinh trong tam ngon cai (o go ma dung chung tim + nhap tay, quet tem, chup chung), Enter mo camera; loc 1 hang an nut = 0; bao DS cu 1 dong; dong cau kien 1 hang; camera 5 hang muc vua 1 hang to mau theo khau. V5: tai ten cau kien nhanh — nho tab+cot tung file, tai 2 nhip ma truoc/trang thai sau, khong tai lai khi file chua doi, tai san nen; chon du an gon: mo thang du an vua dung, hang doi nhanh, luoi 2 cot chia nhom co DS / nhap tay. V4: cai ra man hinh chinh + mo khi mat mang (sw_chup.js); quet tem QR/ma vach chon cau kien. V3: bao ngay cap nhat DS + canh bao DS cu > 7 ngay; danh muc doc lai moi ngay; nho ma nhap tay). Dung moi thay FieldSnap cho QC DDC An Ha.
   Luong: chon DU AN (lay san tu qcdata.js) -> cham 1 CAU KIEN (lay san tu file du an trong
   DANH MUC Doc Control, doc bang ddc_core.js) -> camera mo ngay -> moi lan bam chup:
   anh dong dau nhan cau kien, luu vao may (IndexedDB) va TU GUI NEN (1 anh = 1 bao cao).
@@ -627,6 +627,15 @@ button.lgI{display:block;padding:0;text-align:left;color:var(--ink);font:inherit
 @media print{body>*:not(#rp){display:none!important}#rp{position:static;overflow:visible}.rpBar,#rpC{display:none!important}#rpBody{max-width:none;padding:0}
   .rpT thead{display:table-header-group}.rpT tr{break-inside:avoid}.rpT th{-webkit-print-color-adjust:exact;print-color-adjust:exact}@page{margin:12mm}}
 </style>
+<style id="v16pj">
+/* V16 21/12/2026 — buoc chon du an ro rang */
+.daAsk{margin:12px 2px 4px;padding:12px 14px;border-radius:12px;background:var(--card);border:1.5px solid var(--tint)}
+.daAsk b{display:block;font-size:17px;color:var(--ink)}.daAsk span{display:block;font-size:13.5px;color:var(--ink2);margin-top:2px}
+#vHM.noPJ #hmDA{border:2px solid var(--tint);border-radius:12px;padding:8px 12px;margin:2px 0 6px}
+#vHM.noPJ #hmDAl{color:var(--tint);font-weight:700}
+#vHM.noPJ #hmDAt{color:var(--tint)}
+#vHM.noPJ #hmCat,#vHM.noPJ #hq{opacity:.45;pointer-events:none}
+</style>
 <style id="uxpm">
 /* ==== ux-pro-max (02/11/2026): lop chung theo skill ui-ux-pro-max — chi them, khong doi bo cuc ==== */
 :focus-visible{outline:2px solid currentColor;outline-offset:2px}
@@ -661,7 +670,7 @@ button:active,[role=button]:active{filter:brightness(.92)}
   <section class="view" id="vHM" aria-label="Chụp ảnh QC">
     <div class="hmHd"><span class="lg" aria-hidden="true">QC</span><b>Chụp QC</b><button type="button" class="av" id="hmWho" aria-label="Cài đặt và tên người chụp"><i id="hmWhoT">?</i></button></div>
     <div class="pan">
-      <button type="button" class="hf" id="hmDA" aria-label="Chọn dự án"><span class="g"><small>Dự án</small><b id="hmDAt">Chọn dự án</b></span><svg class="ud" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></svg></button>
+      <button type="button" class="hf" id="hmDA" aria-label="Chọn dự án"><span class="g"><small id="hmDAl">Dự án</small><b id="hmDAt">Chọn dự án</b></span><svg class="ud" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></svg></button>
       <div class="hf"><div class="g"><small id="hmCatL">Hạng mục</small><div class="seg" id="hmCat" role="radiogroup" aria-labelledby="hmCatL"></div></div></div>
       <div class="hf col"><label for="hq"><small>Cấu kiện</small></label>
         <input type="search" id="hq" placeholder="Gõ mã cấu kiện — để trống là chụp chung dự án" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="go">
@@ -711,7 +720,7 @@ button:active,[role=button]:active{filter:brightness(.92)}
     <div class="cells"><button type="button" class="cell" id="btnTheme" role="switch" aria-checked="false" aria-label="Chế độ tối"><span class="ct"><b>Chế độ tối</b><small>Dễ nhìn khi trời tối / trong xưởng</small></span><span class="tg2" aria-hidden="true"></span></button></div>
     <div id="instWrap" hidden><div class="grp">Ứng dụng</div>
       <div class="cells"><button type="button" class="cell" id="btnInstall"><span class="ct"><b>Cài ra màn hình chính</b><small>Mở như app, dùng được khi mất mạng</small></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></div></div>
-    <p class="ver">Chụp QC hiện trường · V15 · 20/12/2026<br><span id="dsrc"></span></p>
+    <p class="ver">Chụp QC hiện trường · V16 · 21/12/2026<br><span id="dsrc"></span></p>
   </section>
 </main>
 
@@ -885,18 +894,26 @@ function chipH(p){return '<button type="button" class="chip" data-pj="'+esc(p.fu
 /* 1 o danh sach du an (kieu app): ma + ten | tan + > */
 function tileH(p,has,u){return '<button type="button" class="cell" data-pj="'+esc(p.full)+'"><span class="ct"><b>'+esc(p.code||shortName(p.full))+'</b><small>'+esc(tenGon(p.full))+'</small></span>'+
   (u?'<span class="rt">'+N2(p.t)+' t</span>':'')+'<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>';}
+var _pjAll=null;
+function timPJAll(){if(_pjAll)return _pjAll;var m={},o=[];
+  function them(p){if(p&&p.full&&!m[p.full]){m[p.full]=1;o.push(p);}}
+  ACT.forEach(them);(activeProjects('all')||[]).forEach(them);
+  if(o.length>ACT.length)_pjAll=o;return o;}
 function veDA(){
   var q=noDau($('qp').value.trim()),rec=LS.getJ('cqRecent',[]);
-  var hn=homNay('');$('daSum').innerHTML=q?'':'<div class="today">Hôm nay <b>'+hn.anh+'</b> ảnh · <b>'+hn.ck+'</b> cấu kiện · <b class="'+(hn.cho?'wt':'')+'">'+hn.cho+'</b> chờ gửi</div>';
+  var hn=homNay('');$('daSum').innerHTML=q?'':(S.proj?'':'<div class="daAsk"><b>Bạn sắp chụp cho dự án nào?</b><span>Gõ mã hoặc tên vào ô Tìm ở trên, hoặc chạm một dự án bên dưới. Dự án vừa làm nằm ở mục Gần đây.</span></div>')+'<div class="today">Hôm nay <b>'+hn.anh+'</b> ảnh · <b>'+hn.ck+'</b> cấu kiện · <b class="'+(hn.cho?'wt':'')+'">'+hn.cho+'</b> chờ gửi</div>';
   /* hang "Gan day": cham 1 lan la vao (khong can tim trong danh sach) */
   $('recent').innerHTML=(!q&&rec.length)?'<div class="grp">Gần đây</div><div class="cells">'+rec.slice(0,3).map(function(f){return tileH(findP(f),false,'');}).join('')+'</div>':'';
-  var L=ACT.filter(function(p){return !q||noDau(p.full).indexOf(q)>=0;});
+  /* V16: go tim -> tim trong TAT CA du an co trong SPM (moi ky), so khop bo dau, bo gach / khoang trang (gõ 10726096 hay 10726-096 deu ra) */
+  var L;if(q){var qq=q.replace(/[^A-Z0-9]/g,''),T=timPJAll(),tok=q.split(/\s+/).filter(Boolean);
+    L=T.filter(function(p){var f=noDau(p.full),f2=f.replace(/[^A-Z0-9]/g,'');return (qq&&f2.indexOf(qq)>=0)||tok.every(function(t){return f.indexOf(t)>=0;});});}
+  else L=ACT.slice();
   L.sort(function(a,b){return b.t-a.t;});
-  if(!L.length){$('pl').innerHTML='<div class="empty">Không có dự án khớp. Thử bấm <b>Tất cả</b> hoặc gõ mã số (VD: 10725).</div>';return;}
-  var u='t';
+  if(!L.length){$('pl').innerHTML='<div class="empty">Không có dự án khớp “'+esc($('qp').value.trim())+'”. Gõ mã số (VD: 10726) hoặc vài chữ trong tên.</div>';return;}
+  var u='';   /* V16: user 21/12 "the hien du an thoi, k the hien tan" -> khong hien so tan */
   var A=[],B=[];L.forEach(function(p){(regFor(p).length?A:B).push(p);});
   var h='';
-  var kh=S.range==='m'?' · tấn tháng này':S.range==='30'?' · tấn 30 ngày':' · tấn';
+  var kh='';
   if(A.length)h+='<div class="grp">Có danh sách cấu kiện ('+A.length+')'+kh+'</div><div class="cells">'+A.slice(0,60).map(function(p){return tileH(p,true,u);}).join('')+'</div>';
   if(B.length)h+='<div class="grp">Dự án khác — nhập mã tay ('+B.length+')</div><div class="cells">'+B.slice(0,60).map(function(p){return tileH(p,false,u);}).join('')+'</div>';
   if(A.length>60||B.length>60)h+='<p class="hint">Còn dự án khác — gõ mã hoặc tên để tìm.</p>';
@@ -1214,6 +1231,11 @@ function ensureFSProj(name){
 if(!LS.get('deviceId',''))LS.set('deviceId','dev-'+(window.crypto&&crypto.randomUUID?crypto.randomUUID():Date.now()));
 var DEVICE_ID=LS.get('deviceId','');
 function userName(){return LS.get('userName','');}
+/* V16: user 21/12 "Nhap ten ng chup 1 lan la tu nho". Luu them 2 cho du phong; trinh duyet xoa localStorage thi lay lai. */
+function luuTen(n){try{document.cookie='cqTen='+encodeURIComponent(n)+';max-age=34560000;path=/;SameSite=Lax';}catch(e){}
+  try{var r=indexedDB.open('chupqc_ten',1);r.onupgradeneeded=function(){r.result.createObjectStore('k');};r.onsuccess=function(){try{var t=r.result.transaction('k','readwrite');t.objectStore('k').put({ten:n,dev:DEVICE_ID},'ten');}catch(e){}};}catch(e){}}
+window._tenP=new Promise(function(xong){if(LS.get('userName','')){xong();return;}setTimeout(xong,1500);var m=document.cookie.match(/(?:^|;\s*)cqTen=([^;]*)/);if(m){try{LS.set('userName',decodeURIComponent(m[1]));}catch(e){}xong();return;}
+  try{var r=indexedDB.open('chupqc_ten',1);r.onupgradeneeded=function(){r.result.createObjectStore('k');};r.onsuccess=function(){try{var g=r.result.transaction('k').objectStore('k').get('ten');g.onsuccess=function(){var v=g.result;if(v&&v.ten&&!LS.get('userName','')){LS.set('userName',v.ten);if(v.dev)LS.set('deviceId',v.dev);try{veWho();veHM();}catch(e){}}xong();};g.onerror=xong;}catch(e){xong();}};r.onerror=xong;}catch(e){xong();}});
 function veWho(){var n=userName(),w=n.trim().split(/\s+/).pop()||'';$('whoAv').textContent=n?w.charAt(0).toUpperCase():'?';$('whoName').textContent=n||'Chưa nhập tên — bấm để nhập';
   $('who').setAttribute('aria-label',n?'Người chụp: '+n+' — bấm để đổi tên':'Nhập tên người chụp');}
 $('who').onclick=function(){$('nameInput').value=userName();$('nameModal').classList.add('show');setTimeout(function(){$('nameInput').focus();},50);};
@@ -1221,14 +1243,14 @@ function registerUser(name,pin,silent){return post({action:'registerUser',name:n
   if(!d.ok){if(d.needPin){if(silent){if(d.name){LS.set('userName',d.name);veWho();}return d.name||null;}
     var p=prompt((d.error||'Cần mã PIN của Sếp')+'\nNhập PIN (hoặc Huỷ):');if(p===null)return null;return registerUser(name,p.trim(),false);}
     throw new Error(d.error||'Không đăng ký được');}
-  LS.set('userName',d.name||name);veWho();return d.name||name;});}
+  LS.set('userName',d.name||name);luuTen(d.name||name);veWho();return d.name||name;});}
 var _afterName=null;
 $('nameOk').onclick=function(){var n=$('nameInput').value.trim();if(!n){$('nameInput').focus();return;}
-  LS.set('userName',n);veWho();$('nameModal').classList.remove('show');
+  LS.set('userName',n);luuTen(n);veWho();$('nameModal').classList.remove('show');
   registerUser(n,'',false).then(function(r){if(r&&r!==n)alert('Tên này đã có trong hệ thống — máy được gắn với: '+r);},function(){});
   if(_afterName){var f=_afterName;_afterName=null;f();}};
 $('nameInput').addEventListener('keydown',function(e){if(e.key==='Enter')$('nameOk').click();});
-veWho();if(userName())registerUser(userName(),'',true).catch(function(){});
+veWho();if(userName()){luuTen(userName());registerUser(userName(),'',true).catch(function(){});}
 
 /* ================= CAMERA ================= */
 /* Giu co che da sua loi cua FieldSnap V46 (tat ong cu truoc khi mo ong moi; chan chup khi video chua san sang),
@@ -1667,7 +1689,7 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 setInterval(function(){if(_canCapNhat)lamCapNhat();else if(document.visibilityState==='visible'){_ktBan=0;ktBanMoi();}},20*60000);
 setInterval(function(){if(_canCapNhat)lamCapNhat();},5000);
 setTimeout(ktBanMoi,4000);
-try{var _vcn=sessionStorage.getItem('cqVuaCN');if(_vcn){sessionStorage.removeItem('cqVuaCN');setTimeout(function(){var e=document.createElement('div');e.className='cnToast';e.setAttribute('role','status');e.textContent='Đã cập nhật bản mới '+BAN_NAY;document.body.appendChild(e);setTimeout(function(){e.remove();},4000);},600);}}catch(e){}
+try{var _vcn=sessionStorage.getItem('cqVuaCN');if(_vcn){window._vuaCN=1;sessionStorage.removeItem('cqVuaCN');setTimeout(function(){var e=document.createElement('div');e.className='cnToast';e.setAttribute('role','status');e.textContent='Đã cập nhật bản mới '+BAN_NAY;document.body.appendChild(e);setTimeout(function(){e.remove();},4000);},600);}}catch(e){}
 var _a2hs=null;
 window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();_a2hs=e;$('instWrap').hidden=false;});
 $('btnInstall').onclick=function(){if(!_a2hs)return;_a2hs.prompt();_a2hs.userChoice.then(function(){_a2hs=null;$('instWrap').hidden=true;},function(){});};
@@ -1687,7 +1709,8 @@ function veGoiYHM(){var raw=$('hq').value.trim(),box=$('hs');$('hmHint').textCon
   else box.innerHTML=goiY(raw,5);
   $('hmCamT').textContent=!S.proj?'Chọn dự án để chụp':raw?'Chụp '+raw.toUpperCase():(S.ck&&S.ck.pn?'Chụp tiếp '+S.ck.pn:'Mở camera');}
 function veHM(){var p=S.proj,pk=p?(p.code||p.full):'';
-  $('hmDAt').textContent=p?((p.code?p.code+' · ':'')+tenGon(p.full)):'Chạm để chọn dự án';
+  $('hmDAt').textContent=p?((p.code?p.code+' · ':'')+tenGon(p.full)):'Chạm để chọn dự án';$('hmDAl').textContent=p?'Dự án':'Bước 1 — Chọn dự án';
+  $('vHM').classList.toggle('noPJ',!p);$('hq').disabled=!p;$('hq').placeholder=p?'Gõ mã cấu kiện — để trống là chụp chung dự án':'Chọn dự án trước';
   var n=userName().trim().split(/\s+/).filter(Boolean);$('hmWhoT').textContent=n.length?(n.length>1?n[n.length-2].charAt(0):'')+n[n.length-1].charAt(0):'?';
   veCats();veGoiYHM();
   var t0=new Date();t0.setHours(0,0,0,0);var T=LOGS.filter(function(r){return r.ts>=t0.getTime()&&(!pk||r.meta.projKey===pk);});
@@ -1748,9 +1771,10 @@ var _closeCam0=closeCam;closeCam=function(fp){dongSheet();_closeCam0(fp);};
 history.replaceState({v:'HM'},'');
 show('HM');loadActive();taiReg();taiFS();logLoad().then(function(){kick();if(!$('vHM').hidden)veHM();});
 /* mo thang du an dung lan truoc (khong phai chon lai moi lan) */
-(function(){var f=LS.get('cqLast','');if(!f)return;openProj(findP(f));})();
+/* V16: mo app la phai CHON DU AN (user 21/12: "Mo len la phai de ng biet chon du an"). Chi giu du an cu khi trang vua tu tai lai do cap nhat ban moi. */
+(function(){var f=LS.get('cqLast','');if(f&&window._vuaCN){openProj(findP(f));return;}moPicker();})();
 setTimeout(napNen,2500);
-if(!userName())setTimeout(function(){$('who').click();},300);
+window._tenP.then(function(){if(!userName()&&!$('nameModal').classList.contains('show'))$('who').click();});
 </script>
 <script id="uxpmico">/* ux-pro-max (02/11/2026): doi emoji / ky hieu lam icon -> SVG ngay tren DOM hien thi. KHONG doi du lieu, chu copy/xuat file, bieu do, option, placeholder. */
 (function(){var P={"alert": "<path d=\"M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z\"/><path d=\"M12 9v4M12 17h.01\"/>", "search": "<circle cx=\"11\" cy=\"11\" r=\"7\"/><path d=\"m21 21-4.3-4.3\"/>", "okc": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"m8 12 3 3 5-6\"/>", "bell": "<path d=\"M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9\"/><path d=\"M10.3 21a1.94 1.94 0 0 0 3.4 0\"/>", "folder": "<path d=\"M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z\"/>", "chart": "<path d=\"M3 3v18h18\"/><path d=\"M8 17V11M13 17V7M18 17v-4\"/>", "file": "<path d=\"M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9Z\"/><path d=\"M14 3v6h6\"/>", "files": "<path d=\"M15 2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7Z\"/><path d=\"M15 2v5h5\"/><path d=\"M4 7v13a2 2 0 0 0 2 2h9\"/>", "archive": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"5\" rx=\"1\"/><path d=\"M5 9v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9M10 13h4\"/>", "refresh": "<path d=\"M21 12a9 9 0 1 1-3-6.7L21 8\"/><path d=\"M21 3v5h-5\"/>", "siren": "<path d=\"M7.86 2h8.28L22 7.86v8.28L16.14 22H7.86L2 16.14V7.86Z\"/><path d=\"M12 8v4M12 16h.01\"/>", "map": "<path d=\"M9 4 3 6v14l6-2 6 2 6-2V4l-6 2Z\"/><path d=\"M9 4v14M15 6v14\"/>", "puzzle": "<rect x=\"4\" y=\"4\" width=\"7\" height=\"7\" rx=\"1\"/><rect x=\"13\" y=\"4\" width=\"7\" height=\"7\" rx=\"1\"/><rect x=\"4\" y=\"13\" width=\"7\" height=\"7\" rx=\"1\"/><rect x=\"13\" y=\"13\" width=\"7\" height=\"7\" rx=\"1\"/>", "repeat": "<path d=\"m17 2 4 4-4 4\"/><path d=\"M3 11v-1a4 4 0 0 1 4-4h14\"/><path d=\"m7 22-4-4 4-4\"/><path d=\"M21 13v1a4 4 0 0 1-4 4H3\"/>", "truck": "<path d=\"M3 6h11v10H3zM14 9h4l3 3v4h-7\"/><circle cx=\"7\" cy=\"18\" r=\"2\"/><circle cx=\"17\" cy=\"18\" r=\"2\"/>", "thumb": "<path d=\"M7 10v11H4V10Z\"/><path d=\"M7 10l4-8a3 3 0 0 1 3 3v4h5a2 2 0 0 1 2 2.3l-1.4 7A2 2 0 0 1 17.6 20H7\"/>", "monitor": "<rect x=\"2\" y=\"3\" width=\"20\" height=\"14\" rx=\"2\"/><path d=\"M8 21h8M12 17v4\"/>", "pin": "<path d=\"M12 17v5\"/><path d=\"M9 3h6l-1 5 3 3v2H7v-2l3-3Z\"/>", "note": "<path d=\"M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9Z\"/><path d=\"M8 13h8M8 17h5\"/>", "link": "<path d=\"M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7\"/><path d=\"M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7\"/>", "clip": "<rect x=\"8\" y=\"2\" width=\"8\" height=\"4\" rx=\"1\"/><path d=\"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2\"/>", "user": "<circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4 21a8 8 0 0 1 16 0\"/>", "hourglass": "<path d=\"M6 2h12M6 22h12M7 2v4l5 6 5-6V2M7 22v-4l5-6 5 6v4\"/>", "alarm": "<circle cx=\"12\" cy=\"13\" r=\"8\"/><path d=\"M12 9v4l2 2M5 3 2 6M22 6l-3-3\"/>", "x": "<path d=\"M18 6 6 18M6 6l12 12\"/>", "rot": "<path d=\"M21 12a9 9 0 1 1-3-6.7L21 8\"/><path d=\"M21 3v5h-5\"/>", "menu": "<path d=\"M4 6h16M4 12h16M4 18h16\"/>", "pen": "<path d=\"M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z\"/>", "star": "<path fill=\"currentColor\" d=\"m12 2 3 6.5 7 .8-5.2 4.8 1.5 7L12 17.6 5.7 21.1l1.5-7L2 9.3l7-.8Z\"/>", "lr": "<path d=\"m8 7-5 5 5 5M16 7l5 5-5 5\"/>", "help": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01\"/>"},M={"⚠️": "alert", "⚠": "alert", "🔍": "search", "✅": "okc", "🔔": "bell", "📁": "folder", "📊": "chart", "📄": "file", "📑": "files", "🗂️": "archive", "🗂": "archive", "🔄": "refresh", "🚨": "siren", "🗺️": "map", "🗺": "map", "🧩": "puzzle", "♻️": "repeat", "♻": "repeat", "🚚": "truck", "👍": "thumb", "🖥️": "monitor", "🖥": "monitor", "📌": "pin", "📝": "note", "🔗": "link", "📋": "clip", "👤": "user", "⏳": "hourglass", "⏰": "alarm", "✕": "x", "↻": "rot", "☰": "menu", "✎": "pen", "★": "star", "⇔": "lr", "❓": "help", "❔": "help"},DOT={"🔴": "#DC2626", "🟠": "#EA580C", "🟡": "#CA8A04", "🟢": "#16A34A", "🔵": "#2563EB", "⚪": "", "🟣": "#0E7490"};
