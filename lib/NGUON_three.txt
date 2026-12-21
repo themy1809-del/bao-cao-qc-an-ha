@@ -1,0 +1,5 @@
+three.js r170 (0.170.0) — https://github.com/mrdoob/three.js — giay phep MIT (Copyright 2010-2024 Three.js Authors).
+Lay tu goi npm 'three@0.170.0' ngay 20/12/2026:
+  three.module.min.js      = build/three.module.min.js (nguyen ban)
+  three_OrbitControls.js   = examples/jsm/controls/OrbitControls.js; SUA 1 dong: import tu './three.module.min.js' thay cho 'three' (de khong can importmap).
+Dung cho nha_may_3d.html.

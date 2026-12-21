@@ -10,6 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <script src="lib/echarts.min.js"></script>
+<script src="bieu_do_3d.js"></script>
 <script src="lib/xlsx.full.min.js"></script>
 <script src="lib/html2canvas.min.js"></script>
 <script src="lib/jspdf.umd.min.js"></script>
@@ -400,7 +401,7 @@ button:active,[role=button]:active{filter:brightness(.92)}
 </head>
 <body><!-- 29/09: bỏ huy hiệu "BẢN MỚI 20/9 v100" nổi góc phải — nó đè lên bảng/biểu đồ ở mọi tab --><script>window.__ERRS=[];window.onerror=function(m,src,l){try{/* 28/11: bo "Script error." khong so dong (script ten mien khac / tien ich trinh duyet — khong chi ra loi gi) */if(!l&&/^Script error\.?$/i.test(String(m)))return false;window.__ERRS.push(String(m)+" @"+l)}catch(e){};return false;};console.log("QC-BUILD v2 2026-07-10");</script>
 <div id="splash"><div class="sp"></div><div class="st">Đang tải dữ liệu QC…</div></div>
-<script>/* chong cache: tham so ?v= doi moi 5 phut de trinh duyet luon lay ban moi tu GitHub Pages */(function(){var v=Math.floor(Date.now()/3e5);["qcdata.js","qc_quy_uoc.js","qc_khoa.js","apiurl.js","ncr_data.js","khsx_data.js","ddc_data.js","ms_bo_sung.js"].forEach(function(f){document.write('<script src="'+f+'?v='+v+'"><\/script>');});})();</script><!-- 29/09: qc_khoa.js chot chan dang nhap — qcdata.js chua khoa thi khong lam gi -->
+<script>/* chong cache: tham so ?v= doi moi 5 phut de trinh duyet luon lay ban moi tu GitHub Pages */(function(){var v=Math.floor(Date.now()/3e5);["qcdata.js","qc_quy_uoc.js","qc_khoa.js","apiurl.js","ncr_data.js","khsx_data.js","ddc_data.js","ms_bo_sung.js","kh_pb_thang.js","tien_do_3d.js"].forEach(function(f){document.write('<script src="'+f+'?v='+v+'"><\/script>');});})();</script><!-- 29/09: qc_khoa.js chot chan dang nhap — qcdata.js chua khoa thi khong lam gi -->
 <script>
 /* NCR LIVE tu Google Sheet (tab noi bo, gid=0) — ghi de rows cua ncr_data.js; neu offline/het quyen xem thi giu ban tinh */
 (function(){try{
@@ -474,6 +475,7 @@ try{if(typeof renderAll==='function')renderAll();else if(typeof renderNCR==='fun
       <div class="sb-gop-ds">
         <button class="sb-btn" onclick="window.open('bao_cao_thang.html','_blank')" title="Báo cáo tháng chốt ngày 25 — số liệu tự động + vướng mắc + hình ảnh, xuất PDF">Báo cáo tháng (25)</button>
         <button class="sb-btn" onclick="window.open('phan_bo_nhan_su.html','_blank')" title="Phân bổ nhân sự QC theo kế hoạch gia công — nộp trước ngày 05">Phân bổ nhân sự (05)</button>
+        <button class="sb-btn" onclick="window.open('bao_cao_milestone.html','_blank')" title="Tiến độ từng milestone của các dự án: ngày kế hoạch giao, trễ hay còn bao nhiêu ngày, phần trăm ráp, hàn, sơn mạ, giao — đọc từ sheet Tổng hợp báo cáo DDC An Hạ">Báo cáo milestone</button>
         <button class="sb-btn" onclick="window.open('nhat_ky.html','_blank')" title="Ghi vướng mắc và ảnh hiện trường mỗi ngày, cuối kỳ lấy vào báo cáo tháng">Nhật ký hằng ngày</button>
         <button class="sb-btn" onclick="window.open('link_nguon.html','_blank')" title="Tất cả Google Sheet nguồn của dashboard — bấm là mở">Link dữ liệu gốc</button>
         <button class="sb-btn" onclick="buildReportPDF()">Xuất PDF</button>
@@ -481,6 +483,7 @@ try{if(typeof renderAll==='function')renderAll();else if(typeof renderNCR==='fun
         <button class="sb-btn" onclick="setView('du')" title="QC Document Control">Doc Control</button>
         <button class="sb-btn" onclick="setView('dl')" title="Dữ liệu chi tiết và sức khoẻ dữ liệu">Dữ liệu</button>
         <button class="sb-btn" onclick="togTheme()">Giao diện sáng / tối</button>
+        <button class="sb-btn" id="sbBd3d" onclick="if(window.BD3D){var m=BD3D.doi();this.textContent='Biểu đồ: đang '+(m==='3d'?'3D':'2D')+' (bấm để đổi)';}" title="Đổi mọi biểu đồ giữa 2D và 3D; bản xuất PDF theo đúng kiểu đang chọn">Biểu đồ 2D / 3D</button>
         <button class="sb-btn" onclick="togTV()">Chế độ TV / họp</button>
       </div>
     </details>
@@ -548,6 +551,7 @@ try{if(typeof renderAll==='function')renderAll();else if(typeof renderNCR==='fun
 
   <!-- 02 XƯỞNG & TỔ -->
   <section id="v_xt" class="view">
+    <div class="card bgGiu"><h3>Phễu công đoạn từng xưởng</h3><div id="xtTd3d"></div></div>
     <div class="card">
       <h3>Theo Xưởng · Tổ · Dự án</h3>
       <div class="q" id="xtSum">—</div>
@@ -613,6 +617,7 @@ try{if(typeof renderAll==='function')renderAll();else if(typeof renderNCR==='fun
   <!-- 06 DU AN — tien do & ton so voi BOM. Khoi phuc nguyen van tu index.html (11/08) ngay 29/09/2026 -->
   <section id="v_pj" class="view">
     <div id="qlIntakeDu" style="margin-bottom:2px"></div>
+    <div class="card bgGiu"><h3>Tỉ lệ hoàn thành từng dự án</h3><div id="pjTd3d"></div></div>
     <div class="card"><h3>Tiến độ hoàn thiện dự án</h3><div class="q">Xanh = đã sơn · xám = còn tồn (so BOM cả dự án) — bấm để lọc</div><div id="cProj" class="ch tall"></div></div>
     <div class="card"><h3>Bảng dự án</h3><div class="q">Bấm dòng để lọc · cột SX đổi theo bộ lọc</div><div class="tw"><table id="tProj"></table></div></div>
     <div class="card"><h3>Khối lượng đã hoàn thành theo Xưởng — từng dự án</h3><div class="q">Đã NT · <b>cộng dồn mọi tháng</b> · bấm dự án ở bảng trên để lọc</div><div class="tw" style="max-height:460px"><table id="tProjX"></table></div></div>
@@ -743,6 +748,7 @@ try{if(typeof renderAll==='function')renderAll();else if(typeof renderNCR==='fun
   <section id="v_ql" class="view">
     <div class="card"><div class="q">Kế hoạch nhập ở <b>Google Sheet chia sẻ</b> (tab đầu) · cột "Theo dõi"=1 cho dự án cần kiểm soát · <button class="qf" onclick="_qldaLoaded=false;rQL()">Tải lại kế hoạch</button> · <a href="https://docs.google.com/spreadsheets/d/1hDz5QDbf4hEJAYJhq7JLlut9pMLK9wDXnAXaXt_1LCE/edit" target="_blank">Mở Sheet</a></div></div>
     <!-- 6/8: bo gallery rieng theo yeu cau — anh section hien TRUC TIEP canh ten trong bang theo doi (v70b); du lieu anh van tai qua secGalLoad -->
+    <div class="card bgGiu"><h3>Vòng tiến độ milestone từng dự án</h3><div id="qlTd3d"></div></div>
     <div id="qlWrap"><div class="q" style="padding:16px">Đang tải kế hoạch…</div></div>
   </section>
 
@@ -3432,7 +3438,12 @@ function _khJsonp(){return new Promise(function(res,rej){
 function _khGrid(d){var t=d.table||{},g=[],L=(t.cols||[]).map(function(c){return c.label||'';});
   if(L.some(function(x){return String(x).trim();}))g.push(L);
   (t.rows||[]).forEach(function(r){g.push((r.c||[]).map(function(c){
-    if(!c)return ''; if(c.f!=null)return String(c.f); if(c.v!=null)return String(c.v); return '';}));});
+    if(!c)return '';
+    /* 20/12/2026: o ngay cua sheet hien "dd/mm" KHONG co nam nhung gia tri that co nam (2025, 2026, 2027).
+       Lay nam that tu gia tri Date(y,m,d) -> chuoi ISO; truoc day doc chu "dd/mm" roi gan nam hien tai nen moc thang 01/2027 bi tinh la qua han. */
+    var dm=typeof c.v==='string'&&c.v.match(/^Date\((\d+),(\d+),(\d+)/);
+    if(dm)return +dm[1]<2000?'':dm[1]+'-'+('0'+(+dm[2]+1)).slice(-2)+'-'+('0'+dm[3]).slice(-2);
+    if(c.f!=null)return String(c.f); if(c.v!=null)return String(c.v); return '';}));});
   return g;}
 
 function khLiveLoad(force){
@@ -3442,12 +3453,19 @@ function khLiveLoad(force){
   _khLiveBusy=true; btn.disabled=true; st.textContent='Đang đọc sheet…';
   var urls=['https://docs.google.com/spreadsheets/d/'+KH_SHEET+'/gviz/tq?tqx=out:csv&headers=2&gid='+KH_GID,
             'https://docs.google.com/spreadsheets/d/'+KH_SHEET+'/export?format=csv&gid='+KH_GID];
+  /* 20/12/2026: doc ban JSON truoc (co nam that cua o ngay); khong duoc moi lui ve CSV / JSONP nhu cu */
+  var uj='https://docs.google.com/spreadsheets/d/'+KH_SHEET+'/gviz/tq?tqx=out:json&headers=2&gid='+KH_GID;
+  fetch(uj,{cache:'no-store'}).then(function(r){ if(!r.ok)throw new Error('HTTP '+r.status); return r.text(); })
+    .then(function(t){ var a=t.indexOf('('),b=t.lastIndexOf(')'); if(a<0||b<=a)throw new Error('sai dinh dang'); var d=JSON.parse(t.slice(a+1,b)); if(d.status!=='ok'||!d.table||!d.table.rows||!d.table.rows.length)throw new Error('rong'); _khDone(_khGrid(d)); })
+    .catch(function(){ cu(); });
+  function cu(){
   (function next(i){
     if(i>=urls.length){ _khJsonp().then(function(d){_khDone(_khGrid(d));}).catch(function(e){_khFail(e);}); return; }
     fetch(urls[i],{cache:'no-store'}).then(function(r){ if(!r.ok)throw new Error('HTTP '+r.status); return r.text(); })
       .then(function(t){ if(!t||!t.trim())throw new Error('rỗng'); _khDone(_khCSV(t)); })
       .catch(function(){ next(i+1); });
   })(0);
+  }
 }
 function _khFail(e){
   _khLiveBusy=false;
@@ -6711,6 +6729,9 @@ try{if(typeof CUR!=='undefined'&&CUR==='cl'&&typeof render==='function')render('
 .bdLeg{display:flex;flex-wrap:wrap;gap:12px;font-size:11px;color:var(--mut);margin-top:6px;align-items:center}
 .bdLeg i{display:inline-block;width:26px;height:9px;border-radius:3px;vertical-align:-1px;margin-right:4px}
 .bdPj td{vertical-align:middle}
+.bdPj tr.pbtCon td{font-size:11.5px;color:var(--ink2);padding-top:4px;padding-bottom:4px}.bdPj tr.pbtCon td:first-child{padding-left:26px}
+.bdPj tr.pbtTong td{border-top:2px solid var(--ink)}
+.bdPj td.n,.bdPj th.n{text-align:right;font-variant-numeric:tabular-nums}
 .bdPj .mini{display:flex;align-items:center;gap:6px;min-width:120px}
 .bdPj .mini .bdBar{flex:1;margin:0}
 .bdPj .mini span{font-size:11px;font-weight:800;min-width:34px;text-align:right}
@@ -6732,6 +6753,32 @@ var pct=function(a,b){return b>0?Math.round(a/b*1000)/10:0;};
 var P1=function(v){return String(v).replace('.',',');};
 function stInfo(k){for(var i=0;i<KH_ST.length;i++)if(KH_ST[i][0]===k)return KH_ST[i];return [k,k,'#64748B'];}
 
+/* 20/12/2026 — user: "Phan bo theo thang cho tung xuong". Nguon: kh_pb_thang.js (tu file TRACKING KHSX AH, tab KHGC thang moi nhat);
+   don vi tan. Bam ten xuong de mo danh sach du an cua xuong do. Chi doc. */
+var _khPbtMo={};
+function khPbtMo(x){ _khPbtMo[x]=!_khPbtMo[x]; var el=document.getElementById('khPbtBox'); if(el)el.outerHTML=khPbtHtml(); }
+window.khPbtMo=khPbtMo; /* goi tu onclick cua nut ten xuong */
+function khPbtHtml(){
+  var D=window.KHPBT; if(!D||!D.rows||!D.rows.length)return '';
+  var n0=function(v){return v?Math.round(v).toLocaleString('vi-VN'):'<span class="muted">·</span>';};
+  var th=function(ym){return 'T'+ym.slice(5)+'/'+ym.slice(0,4);};
+  var o='<div class="card" id="khPbtBox"><h3>Phân bổ theo tháng cho từng xưởng</h3><div class="q">Kế hoạch gia công, đơn vị tấn · '+ES(D.src)+' · <b>bấm tên xưởng</b> để xem từng dự án</div>'
+    +'<div class="tw"><table class="bdPj"><thead><tr><th rowspan="2">Xưởng</th><th colspan="3" style="text-align:center">'+th(D.ym)+'</th><th colspan="'+D.dk.length+'" style="text-align:center">Dự kiến</th></tr>'
+    +'<tr><th class="n">Phân bổ</th><th class="n">Xưởng đáp ứng</th><th class="n">Tồn đọng</th>'+D.dk.map(function(y){return '<th class="n">'+th(y)+'</th>';}).join('')+'</tr></thead><tbody>';
+  var TG=[0,0,0],TD=D.dk.map(function(){return 0;});
+  D.xuong.forEach(function(x){
+    var a=[0,0,0],d=D.dk.map(function(){return 0;}),ds=[];
+    D.rows.forEach(function(r){ var v=r.x[x]||[0,0,0],co=v[0]||v[1]||v[2]; a[0]+=v[0];a[1]+=v[1];a[2]+=v[2];
+      var dv=D.dk.map(function(y,i){var q=(r.dk[y]||{})[x]||0;d[i]+=q;if(q)co=1;return q;}); if(co)ds.push({p:r.p,v:v,d:dv}); });
+    a.forEach(function(v,i){TG[i]+=v;}); d.forEach(function(v,i){TD[i]+=v;});
+    var mo=!!_khPbtMo[x];
+    o+='<tr><td><button class="qf'+(mo?' on':'')+'" onclick="khPbtMo(\''+x+'\')" aria-expanded="'+mo+'">'+x+' · '+ds.length+' dự án</button></td><td class="n"><b>'+n0(a[0])+'</b></td><td class="n">'+n0(a[1])+'</td><td class="n">'+(a[2]>0.5?'<b style="color:var(--bad)">'+n0(a[2])+'</b>':n0(0))+'</td>'+d.map(function(v){return '<td class="n">'+n0(v)+'</td>';}).join('')+'</tr>';
+    if(mo)ds.sort(function(p,q){return (q.v[0]-p.v[0])||(q.d[0]-p.d[0]);}).forEach(function(r){
+      o+='<tr class="pbtCon"><td>'+ES(r.p)+'</td><td class="n">'+n0(r.v[0])+'</td><td class="n">'+n0(r.v[1])+'</td><td class="n">'+(r.v[2]>0.5?'<span style="color:var(--bad)">'+n0(r.v[2])+'</span>':n0(0))+'</td>'+r.d.map(function(v){return '<td class="n">'+n0(v)+'</td>';}).join('')+'</tr>'; });
+  });
+  o+='<tr class="pbtTong"><td><b>Tổng nhà máy</b></td><td class="n"><b>'+n0(TG[0])+'</b></td><td class="n"><b>'+n0(TG[1])+'</b></td><td class="n"><b>'+n0(TG[2])+'</b></td>'+TD.map(function(v){return '<td class="n"><b>'+n0(v)+'</b></td>';}).join('')+'</tr>';
+  return o+'</tbody></table></div></div>';
+}
 function agg(){
   var rec=_khLive.rec, today=new Date();today.setHours(0,0,0,0);var w0=_khMon(today);
   var A={tot:0,n:_khLive.n,SH:{},PJ:{},ST:{},HM:{},IT:[],late:0,d7:0,lateN:0,today:today,w0:w0};
@@ -6816,12 +6863,9 @@ function draw(){
         +'<div class="bdBar"><b style="width:'+Math.min(pc,100)+'%;background:'+si[2]+'"></b></div>'
         +'<div class="r">xong <b>'+fm1(T(o.dn))+'</b> t · còn <b>'+fm1(T(rm))+'</b> t</div></div>';}).join('')
     +'</div></div>';
-  /* lịch đến hạn */
-  h+='<div class="card"><h3>Lịch đến hạn theo xưởng</h3><div class="q">Tấn còn lại theo mốc "Kết thúc" của từng công đoạn · cột đỏ = đã quá mốc · màu càng đậm càng nhiều việc · <b>bấm một ô</b> để xem dự án/hạng mục</div>'
-    +'<div class="bdChips"><button class="qf'+(stF?'':' on')+'" data-st="">Tất cả công đoạn</button>'+KH_ST.map(function(s){return '<button class="qf'+(stF===s[0]?' on':'')+'" data-st="'+s[0]+'"><span style="display:inline-block;width:8px;height:8px;border-radius:2px;background:'+s[2]+';margin-right:5px"></span>'+ES(s[1])+'</button>';}).join('')+'</div>'
-    +'<div style="overflow-x:auto">'+heat(A)+'</div>'
-    +'<div class="bdLeg"><span><i style="background:linear-gradient(90deg,rgba(192,57,43,.2),rgba(192,57,43,.9))"></i>quá hạn</span><span><i style="background:linear-gradient(90deg,rgba(37,99,235,.15),rgba(37,99,235,.8))"></i>sắp đến hạn</span><span>'+(stF?'':'"Tất cả" cộng các công đoạn — một cấu kiện có thể đến hạn ở nhiều công đoạn')+'</span></div>'
-    +detail(A)+'</div>';
+  /* 20/12/2026: user bao bo khoi "Lich den han theo xuong" (bang nhiet theo tuan). Ham heat()/detail() giu lai, khong goi nua. */
+  h+='<div class="card"><h3>Khối lượng và tiến độ dự án</h3><div id="khTd3d"></div></div>';
+  h+=khPbtHtml();
   /* dự án */
   var pk=Object.keys(A.PJ).sort(function(a,b){var pa=A.PJ[a],pb=A.PJ[b];return (pb.late-pa.late)||((pb.t-pb.fit)-(pa.t-pa.fit));}).slice(0,20);
   h+='<div class="card"><h3>Dự án — tiến độ và mốc gần nhất</h3><div class="q">20 dự án: quá hạn nhiều nhất trước, rồi khối lượng chưa ráp hoàn thiện · <b>bấm một dòng</b> để mở chi tiết dự án</div>'
@@ -6835,6 +6879,7 @@ function draw(){
         +'<td>'+(nx?'<b style="color:'+(nx.late?'var(--bad)':'var(--ink)')+'">'+dmy(nx.e)+'</b> · <span style="color:'+si[2]+';font-weight:700">'+ES(si[1])+'</span>':'—')+'</td><td>'+tag+'</td></tr>';}).join('')
     +'</tbody></table></div></div>';
   el.innerHTML=h;
+  try{ if(window.TD3D)TD3D.ve('khTd3d',{max:10}); }catch(e){ console.error('KHSX/3d',e); }
 }
 var bd=document.getElementById('khBd');
 if(bd)bd.addEventListener('click',function(e){
@@ -7216,5 +7261,11 @@ function _khMsHtml(p,r){
 </style>
 <script>/* 20/12: ngay cap nhat SPM hien ngay tren nhan nguon (thay dong "Nguon SPM · ngay") */
 (function(){function gan(){try{var l=document.getElementById('liveSt');if(l&&typeof D!=='undefined'&&D.updated&&!l.getAttribute('data-ngay')){var ng=String(D.updated).slice(0,5);l.setAttribute('data-ngay',ng);l.title='Số liệu SPM cập nhật '+D.updated;l.textContent=l.textContent+' \u00b7 '+ng;}}catch(e){}}gan();setTimeout(gan,1500);setTimeout(gan,6000);})();
+</script>
+<script>/* 20/12/2026: khoi tien do 3D o cac tab Du an, Quan ly DA, Xuong & To (tien_do_3d.js; mot lan doc sheet dung chung) */
+window.addEventListener('load',function(){ try{ if(!window.TD3D)return;
+  /* dua khoi 3D vao trong khung ban gon (truoc iframe) de hien o ca ban gon lan ban chi tiet */
+  document.querySelectorAll('.view>.bgGiu').forEach(function(c){ var box=c.parentNode.querySelector('.bgBox'), f=box&&box.querySelector('iframe'); if(f)box.insertBefore(c,f); });
+  TD3D.ve('pjTd3d',{dang:'ngang',kieu:'pt',max:12}); TD3D.ve('qlTd3d',{dang:'vong'}); TD3D.ve('xtTd3d',{dang:'pheu',nhom:'xuong'}); /* moi tab mot goc nhin, khong lap lai */ }catch(e){ console.error('3d',e); } });
 </script>
 </body></html>

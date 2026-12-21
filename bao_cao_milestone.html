@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Báo cáo tiến độ theo milestone — Phòng QC Nhà máy An Hạ</title>
+<!-- bao_cao_milestone.html (20/12/2026, user yeu cau "bao cao ro rang gom milestone").
+     Nguon: tab Data (gid 0) cua sheet "TONG HOP BAO CAO DDC AN HA" — CHINH la nguon tab KHSX dang doc. CHI DOC (gviz), khong ghi gi vao sheet.
+     Moi du an 1 bang, moi hang muc / milestone 1 dong: ngay ke hoach giao hang, tinh trang, tong khoi luong, % rap HT / han HT / son+ma / giao.
+     QC da pass: cap du an lay tu SPM (qcdata.js, chi doc); cap milestone lay tu ho so QC tung du an qua ms_qc.js (du phong ms_bo_sung.js). -->
+<style>
+:root{--ink:#1B2430;--ink2:#4A5568;--mut:#5B6472;--line:#D9DEE6;--navy:#14213D;--bad:#B3261E;--ok:#1E6B45;--warn:#7A5600;--bg:#EEF1F5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:13px/1.5 "Be Vietnam Pro","Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+.bar{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);padding:8px 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.bar .sp{flex:1}
+button{font:inherit;font-weight:600;font-size:12.5px;padding:7px 13px;border:1px solid var(--navy);background:#fff;color:var(--navy);border-radius:4px;cursor:pointer}
+button.pri{background:var(--navy);color:#fff}
+button:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid #2563EB;outline-offset:2px}
+.bar label{font-size:12.5px;color:var(--ink2);display:flex;align-items:center;gap:6px;cursor:pointer}
+.note{font-size:11.5px;color:var(--mut);margin:4px 0}
+.chon{max-width:1120px;margin:10px auto 0;background:#fff;border:1px solid var(--line);padding:8px 14px}
+.chon summary{cursor:pointer;font-weight:700;font-size:12.5px;padding:4px 0}
+.chon .ds{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:2px 14px;margin-top:6px}
+.chon label{font-size:12px;display:flex;gap:6px;align-items:flex-start;padding:3px 0;cursor:pointer}
+.page{background:#fff;max-width:1120px;margin:12px auto 40px;padding:26px 30px 30px;border:1px solid var(--line)}
+.hd{text-align:center;border-bottom:2px solid var(--navy);padding-bottom:10px;margin-bottom:12px}
+.hd .dv{font-size:11px;letter-spacing:.1em;color:var(--mut);text-transform:uppercase}
+.hd h1{font-size:21px;font-weight:800;margin:4px 0 2px}
+.hd .ky{font-size:12.5px;color:var(--mut)}
+.tk{display:grid;grid-template-columns:repeat(5,1fr);border:1px solid var(--line);margin:10px 0 6px}
+.tk div{padding:9px 12px;border-right:1px solid var(--line)}.tk div:last-child{border-right:0}
+.tk b{display:block;font-size:20px;font-weight:800;line-height:1.15}.tk span{font-size:11px;color:var(--mut)}
+.tk .do b{color:var(--bad)}.tk .vg b{color:var(--warn)}
+h3{font-size:13.5px;font-weight:700;margin:20px 0 4px;padding-bottom:3px;border-bottom:1.5px solid var(--navy);display:flex;justify-content:space-between;gap:10px;align-items:baseline;break-after:avoid}
+h3 span{font-weight:500;font-size:11.5px;color:var(--mut);text-align:right}
+table{width:100%;border-collapse:collapse;font-size:11.5px}
+th,td{text-align:left;padding:5px 7px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-size:10.5px;color:var(--ink2);font-weight:700;border-bottom:1px solid var(--navy);vertical-align:bottom;line-height:1.3}
+.n{text-align:right;white-space:nowrap}
+tr.tot td{font-weight:700;background:#F4F6F9;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+tr.xg td{font-size:11px;color:var(--ink2);background:#FAFBFC;padding-top:3px;padding-bottom:3px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+tr.xg td:first-child{padding-left:22px}
+.pc{display:flex;align-items:center;gap:6px;justify-content:flex-end;white-space:nowrap}
+.pc i{display:inline-block;width:38px;height:5px;background:#E3E7ED;border-radius:3px;overflow:hidden;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.pc u{display:block;height:100%;background:var(--navy);text-decoration:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.tt{font-weight:700;white-space:nowrap}.tt.tre{color:var(--bad)}.tt.gan{color:var(--warn)}.tt.xong{color:var(--ok)}.tt.xa{color:var(--ink2);font-weight:500}
+.mut{color:var(--mut)}
+.tn{display:block;font-size:10.5px;color:var(--mut);line-height:1.25}
+tr.qc td{background:#F4F6F9;border-bottom:1px solid var(--line);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+tr.tot td{border-top:1.5px solid var(--navy)}
+.gc{margin-top:22px;padding-top:8px;border-top:1px solid var(--line);font-size:11px;color:var(--ink2);break-inside:avoid}
+.gc ol{margin:4px 0 0;padding-left:18px}.gc li{margin:2px 0}
+.loi{border:1px solid var(--bad);color:var(--bad);padding:10px 12px;margin:10px 0;font-weight:600}
+@media (pointer:coarse){button,.chon summary{min-height:44px}.bar label,.chon label{min-height:44px;align-items:center}}
+@media (max-width:760px){.page{padding:16px 12px;margin:8px 0}.tk{grid-template-columns:1fr 1fr}.tk div{border-bottom:1px solid var(--line)}.cuon{overflow-x:auto}.cuon table{min-width:760px}}
+@page{size:A4 landscape;margin:10mm}
+@media print{
+  body{background:#fff}.noprint{display:none!important}.page{border:0;margin:0;padding:0;max-width:none}
+  h3{margin-top:12px}tr{break-inside:avoid}.da{break-inside:auto}
+}
+</style>
+<link rel="stylesheet" href="thiet_ke.css"><!-- he thiet ke chung, xem DESIGN.md -->
+</head>
+<body>
+<div class="bar noprint">
+  <b style="font-size:13.5px">Báo cáo tiến độ theo milestone</b>
+  <label><input type="checkbox" id="ckXong" onchange="doi()"> Hiện cả milestone đã giao xong</label>
+  <label><input type="checkbox" id="ckXg" onchange="doi()"> Tách theo xưởng</label>
+  <span class="sp"></span>
+  <span class="note" id="luc" style="margin:0"></span>
+  <button type="button" onclick="QCM={};tai(true)">Đọc lại sheet</button>
+  <button type="button" class="pri" onclick="window.print()">Xuất PDF</button>
+</div>
+<details class="chon noprint" id="chonBox"><summary id="chonTom">Chọn dự án đưa vào báo cáo</summary><div id="chonDs"></div></details>
+
+<div class="page">
+  <div class="hd">
+    <div class="dv">Đại Dũng · Nhà máy An Hạ · Phòng QC</div>
+    <h1>BÁO CÁO TIẾN ĐỘ THEO MILESTONE</h1>
+    <div class="ky" id="ky"></div>
+  </div>
+  <div class="da noprint-neu-trong" id="td3dBox"><h3>Mức hoàn thành từng milestone</h3><div id="td3d"></div></div>
+  <div id="than"><p class="note">Đang đọc sheet Tổng hợp báo cáo DDC An Hạ…</p></div>
+</div>
+
+<script src="qcdata.js"></script>
+<script src="ms_bo_sung.js"></script>
+<script src="ms_qc.js"></script>
+<script src="tien_do_3d.js"></script>
+<script>try{TD3D.ve('td3d',{dang:'tru',nhom:'ms'});}catch(e){}</script>
+<script>
+/* ---------- cau hinh nguon (CHI DOC) ---------- */
+var SHEET_ID='1kqMlDG4zJljpK9l6IpZf6-RAEdZj_CcwmliRcZgUMMs', GID='0';
+var SHEET_URL='https://docs.google.com/spreadsheets/d/'+SHEET_ID+'/edit#gid='+GID;
+var ST={tt:'dang',loi:'',R:[],luc:null};
+var BO=null;      /* null = chua chon tay -> mac dinh du an co milestone */
+try{var _b=JSON.parse(localStorage.getItem('bcms_chon')||'null');if(_b&&typeof _b==='object')BO=_b;}catch(e){}
+try{var _o=JSON.parse(localStorage.getItem('bcms_tuy')||'{}')||{};document.getElementById('ckXong').checked=!!_o.xong;document.getElementById('ckXg').checked=!!_o.xg;}catch(e){}
+function $(i){return document.getElementById(i);}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function f1(v){return (Math.round((v||0)*10)/10).toLocaleString('vi-VN',{minimumFractionDigits:1,maximumFractionDigits:1});}
+function f0(v){return Math.round(v||0).toLocaleString('vi-VN');}
+function hom(){var d=new Date();d.setHours(0,0,0,0);return d;}
+function vn(d){return d?('0'+d.getDate()).slice(-2)+'/'+('0'+(d.getMonth()+1)).slice(-2)+'/'+String(d.getFullYear()).slice(2):'';}
+
+/* ---------- doc sheet ---------- */
+function ngay(c){ if(!c)return null; var v=c.v, m;
+  if(typeof v==='string'&&(m=v.match(/^Date\((\d+),(\d+),(\d+)/)))return new Date(+m[1],+m[2],+m[3]);
+  var s=String(c.f||v||'').trim(); m=s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+  if(m){var a=+m[1],b=+m[2]; if(a>12)return new Date(+m[3],b-1,a); return new Date(+m[3],a-1,b);}   /* gid 0 ghi thang/ngay/nam khi la chu */
+  return null; }
+function so(c){ if(!c||c.v==null)return 0; var v=c.v; if(typeof v==='number')return v; v=parseFloat(String(v).replace(/,/g,'')); return isNaN(v)?0:v; }
+function chu(c){ return c&&c.v!=null?String(c.v).replace(/\s+/g,' ').trim():''; }
+function tai(ep){
+  ST.tt='dang'; ve();
+  var u='https://docs.google.com/spreadsheets/d/'+SHEET_ID+'/gviz/tq?tqx=out:json&headers=2&gid='+GID+(ep?'&_='+Date.now():'');
+  fetch(u,{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.text();}).then(function(t){
+    var i=t.indexOf('('),j=t.lastIndexOf(')'); if(i<0||j<=i)throw new Error('sheet trả về sai định dạng');
+    var J=JSON.parse(t.slice(i+1,j)); if(J.status!=='ok'||!J.table)throw new Error('sheet báo lỗi');
+    var L=J.table.cols.map(function(c){return String(c.label||'').toLowerCase().replace(/\s+/g,' ');});
+    function cot(k){for(var x=0;x<L.length;x++)if(L[x].indexOf(k)>=0)return x;return -1;}
+    var C={p:0,hm:1,ck:2,x:3,t:cot('tổng khối lượng'),rh:cot('tkl ráp hoàn thiện xong'),ha:cot('tkl hàn hoàn thiện xong'),sn:cot('tkl sơn hoàn thiện xong'),
+      ma:cot('tkl mạ xong'),mc:cot('tkl mạ còn'),sc:cot('tkl sơn hoàn thiện còn'),gi:cot('tkl giao xong'),g0:cot('bắt đầu giao hàng'),g1:cot('kết thúc giao hàng'),h1:cot('kết thúc hàn hoàn thiện'),c0:cot('bắt đầu cắt thép')};
+    if(C.t<0||C.rh<0||C.ha<0||C.gi<0)throw new Error('sheet đổi tên cột — không tìm thấy cột khối lượng');
+    ST.R=J.table.rows.map(function(r){var c=r.c||[];return {p:chu(c[C.p]),hm:chu(c[C.hm]),x:chu(c[C.x]),t:so(c[C.t])/1000,rh:so(c[C.rh])/1000,ha:so(c[C.ha])/1000,
+      sn:C.sn>=0?so(c[C.sn])/1000:0,ma:C.ma>=0?so(c[C.ma])/1000:0,sc:C.sc>=0?so(c[C.sc])/1000:0,mc:C.mc>=0?so(c[C.mc])/1000:0,gi:so(c[C.gi])/1000,
+      g0:C.g0>=0?ngay(c[C.g0]):null,g1:C.g1>=0?ngay(c[C.g1]):null,h1:C.h1>=0?ngay(c[C.h1]):null,c0:C.c0>=0?ngay(c[C.c0]):null};})
+      .filter(function(r){return r.p&&r.p.toUpperCase().indexOf('TỔNG')!==0&&r.p.indexOf('#')!==0&&r.hm.toUpperCase().indexOf('TỔNG SỐ')!==0;});
+    ST.tt='ok'; ST.luc=new Date(); ve();
+  }).catch(function(e){ST.tt='loi';ST.loi=String(e&&e.message||e);ve();});
+}
+
+/* ---------- gom theo du an -> milestone -> xuong ---------- */
+function tenMs(v){ v=String(v||'').replace(/\s+/g,' ').trim(); var m=v.match(/^mil+e?stone?\s*0*(\d+)$/i); if(m)return 'Milestone '+m[1]; return v||'(chưa ghi hạng mục)'; }
+function laMs(v){ return /mil+e?ston/i.test(v); }
+function o0(){return {t:0,rh:0,ha:0,sn:0,ma:0,sc:0,mc:0,gi:0,g0:null,g1:null,h1:null,c0:null,R:[]};}
+function cong(o,r){ ['t','rh','ha','sn','ma','sc','mc','gi'].forEach(function(k){o[k]+=r[k]||0;});
+  if(r.R)o.R=o.R.concat(r.R); else o.R.push({d:r.g1,c:Math.max((r.t||0)-(r.gi||0),0)});
+  if(r.g0&&(!o.g0||r.g0<o.g0))o.g0=r.g0; if(r.g1&&(!o.g1||r.g1>o.g1))o.g1=r.g1; if(r.h1&&(!o.h1||r.h1>o.h1))o.h1=r.h1; if(r.c0&&(!o.c0||r.c0<o.c0))o.c0=r.c0; }
+function gom(){ var P={},od=[];
+  ST.R.forEach(function(r){ var p=P[r.p]; if(!p){p=P[r.p]={ten:r.p,M:{},om:[],tong:o0(),coMs:false};od.push(r.p);}
+    var k=tenMs(r.hm), m=p.M[k]; if(!m){m=p.M[k]={ten:k,o:o0(),X:{},ox:[]};p.om.push(k);} if(laMs(r.hm))p.coMs=true;
+    cong(m.o,r); cong(p.tong,r); var x=r.x||'(chưa ghi xưởng)'; if(!m.X[x]){m.X[x]=o0();m.ox.push(x);} cong(m.X[x],r); });
+  return od.filter(function(k){return P[k].tong.t>0.05;}).map(function(k){var p=P[k]; p.om.sort(function(a,b){return a.localeCompare(b,'vi',{numeric:true});}); return p;}); }
+/* Son va ma tach 2 cot rieng (20/12, sau ra soat): cong chung thi cau kien vua son vua ma bi tinh 2 lan.
+   % = xong / (xong + con). 'cn' (chua nhap) khi ty le giao hang vuot ty le cong doan nay tren 30 diem — sheet chua ghi cong doan. */
+function pcCD(x,c,o){ c=Math.max(c,0); if(x+c<=0.05)return null; var v=Math.min(x/(x+c)*100,100); if(o.t>0&&o.gi>1&&(o.gi/o.t*100)-v>30)return 'cn'; return v; }
+function pc(a,b){ return b>0?Math.min(a/b*100,100):null; }
+/* Tinh trang tinh theo TUNG DONG cua sheet (sau ra soat): phan da qua ngay ket thuc giao ma con khoi luong = tre;
+   so ngay tre lay theo dong qua han som nhat; neu khong co dong tre thi lay moc giao gan nhat con khoi luong. */
+function tinhTrang(o){ var g=pc(o.gi,o.t), H=hom(), tre=0, d0=null, sap=null, coN=false;
+  if(o.t<=0)return {k:'xa',t:'chưa có khối lượng',tre:0};
+  if(g!=null&&g>=99.5)return {k:'xong',t:'Đã giao xong',tre:0};
+  o.R.forEach(function(x){ if(!x.d)return; coN=true; if(x.c<=0.05)return; if(x.d<H){tre+=x.c; if(!d0||x.d<d0)d0=x.d;} else if(!sap||x.d<sap)sap=x.d; });
+  if(tre>0.5)return {k:'tre',t:'Trễ '+Math.round((H-d0)/864e5)+' ngày · '+f1(tre)+' t',tre:tre};
+  if(sap){ var d=Math.round((sap-H)/864e5); return {k:d<=14?'gan':'xa',t:'Còn '+d+' ngày',tre:0}; }
+  return {k:'xa',t:coN?'Trong kế hoạch':'chưa có ngày KH',tre:0}; }
+function oPc(v){ if(v==null)return '<span class="mut">·</span>'; if(v==='cn')return '<span class="mut">chưa nhập</span>'; var r=Math.round(v); return '<span class="pc">'+r+'%<i><u style="width:'+Math.max(Math.min(v,100),0)+'%"></u></i></span>'; }
+function maDA(t){ var m=String(t).match(/\d{5}-\d{3}/); return m?m[0]:''; }
+/* QC nghiem thu theo milestone: ho so QC tung du an (ms_qc.js), tai lan luot roi ve lai */
+var QCM={}, QCDANG={};
+function taiQC(ds,ep){ if(!window.MSQC)return; var ch=Promise.resolve();
+  ds.forEach(function(p){ var ma=maDA(p.ten); if(!ma||(QCM[ma]&&!ep)||QCDANG[ma])return; QCDANG[ma]=1;
+    ch=ch.then(function(){return MSQC.tai(ma,ep);}).then(function(r){QCM[ma]=r;QCDANG[ma]=0;ve(true);},function(){QCM[ma]={khong:true};QCDANG[ma]=0;ve(true);}); }); }
+function cls0(Q,ma,ten){ if(Q&&Q.M)return oQC(Q,ten); if(QCDANG[ma])return '<span class="mut">đang đọc…</span>'; return '<span class="mut">—</span>'; }
+function oQC(Q,ten){ var q=Q&&Q.M&&Q.M[ten]; if(!q||!q.mem)return '<span class="mut">—</span>';
+  if(Q.coTX&&q.tan>0)return '<span class="pc">'+Math.round(q.finDoneT/q.tan*100)+'%<i><u style="width:'+Math.min(q.finDoneT/q.tan*100,100)+'%"></u></i></span><span class="tn">'+f1(q.finDoneT)+' / '+f1(q.tan)+' t</span>';
+  return '<span class="pc">'+Math.round(q.finDone/q.mem*100)+'%<i><u style="width:'+Math.min(q.finDone/q.mem*100,100)+'%"></u></i></span><span class="tn">'+f0(q.finDone)+' / '+f0(q.mem)+' ck</span>'; }
+/* QC da pass theo SPM (qcdata.js) — chi co o cap du an vi SPM khong ghi milestone */
+var _spm=null;
+function spm(ten){ var D=window.QCDATA; if(!D||!D.P||!D.rows)return null;
+  if(!_spm){ _spm={}; var iP=D.PL.indexOf('Đã QC (AH)'); D.rows.concat(D.rowsTonCu||[]).forEach(function(r){ if(r[6]!==iP)return; var o=_spm[r[0]]||(_spm[r[0]]={f:0,w:0,p:0}); o.f+=r[7]||0;o.w+=r[8]||0;o.p+=r[9]||0; }); }
+  var i=D.P.indexOf(ten), ma=maDA(ten); if(i<0&&ma)for(var k=0;k<D.P.length;k++)if(String(D.P[k]).indexOf(ma)===0){i=k;break;}
+  if(i<0)return null; return _spm[i]||{f:0,w:0,p:0}; }
+
+/* ---------- ve ---------- */
+function luuTuy(){try{localStorage.setItem('bcms_tuy',JSON.stringify({xong:$('ckXong').checked,xg:$('ckXg').checked}));}catch(e){}}
+function doi(){luuTuy();ve();}
+function chonDA(el){ var ds=gom(); if(!BO){BO={};ds.forEach(function(p){if(!p.coMs)BO[p.ten]=1;});} if(el.checked)delete BO[el.getAttribute('data-p')];else BO[el.getAttribute('data-p')]=1;
+  try{localStorage.setItem('bcms_chon',JSON.stringify(BO));}catch(e){} ve(); }
+function macDinh(){ BO=null; try{localStorage.removeItem('bcms_chon');}catch(e){} ve(); }
+function duocChon(p){ return BO?!BO[p.ten]:p.coMs; }
+function ve(giu){
+  var n=new Date(); $('ky').textContent='Ngày '+vn(n).slice(0,6)+n.getFullYear()+' · nguồn: sheet Tổng hợp báo cáo DDC An Hạ (tab Data)';
+  if(ST.tt==='dang'){$('than').innerHTML='<p class="note">Đang đọc sheet Tổng hợp báo cáo DDC An Hạ…</p>';return;}
+  if(ST.tt==='loi'){$('than').innerHTML='<div class="loi">Không đọc được sheet ('+esc(ST.loi)+'). Kiểm tra mạng và quyền chia sẻ "Bất kỳ ai có link: Người xem", rồi bấm "Đọc lại sheet".</div>';return;}
+  $('luc').textContent=ST.luc?'Đọc lúc '+('0'+ST.luc.getHours()).slice(-2)+':'+('0'+ST.luc.getMinutes()).slice(-2):'';
+  var DS=gom(), chon=DS.filter(duocChon), ca=$('ckXong').checked, tach=$('ckXg').checked;
+  if(!giu)taiQC(chon,false);
+  /* o chon du an */
+  var coMs=DS.filter(function(p){return p.coMs;}), kh=DS.filter(function(p){return !p.coMs;});
+  function o1(p){return '<label><input type="checkbox" data-p="'+esc(p.ten)+'"'+(duocChon(p)?' checked':'')+' onchange="chonDA(this)"><span>'+esc(p.ten)+' <span class="mut">· '+f0(p.tong.t)+' t</span></span></label>';}
+  $('chonTom').textContent='Chọn dự án đưa vào báo cáo · đang chọn '+chon.length+' / '+DS.length;
+  $('chonDs').innerHTML='<p class="note">Mặc định lấy các dự án có hạng mục ghi theo milestone. <button type="button" onclick="macDinh()">Về mặc định</button></p><b style="font-size:12px">Dự án có milestone ('+coMs.length+')</b><div class="ds">'+coMs.map(o1).join('')+'</div><b style="font-size:12px;display:block;margin-top:8px">Dự án khác ('+kh.length+') — hạng mục ghi theo zone / hạng mục công trình</b><div class="ds">'+kh.map(o1).join('')+'</div>';
+  if(!chon.length){$('than').innerHTML='<p class="note">Chưa chọn dự án nào.</p>';return;}
+  /* tinh */
+  var T={ms:0,tre:0,gan:0,con:0,treT:0}, h='';
+  chon.forEach(function(p){ p._L=p.om.map(function(k){var m=p.M[k];m.tt=tinhTrang(m.o);return m;}).filter(function(m){return m.o.t>=0.05;});
+    p._L.forEach(function(m){ T.con+=Math.max(m.o.t-m.o.gi,0); if(m.tt.k==='xong')return; T.ms++; if(m.tt.k==='tre'){T.tre++;T.treT+=m.tt.tre;} if(m.tt.k==='gan')T.gan++; });
+    p._con=Math.max(p.tong.t-p.tong.gi,0); });
+  chon.sort(function(a,b){ var ta=a._L.some(function(m){return m.tt.k==='tre';})?0:1, tb=b._L.some(function(m){return m.tt.k==='tre';})?0:1; return ta-tb||b._con-a._con; });
+  h+='<div class="tk"><div><b>'+chon.length+'</b><span>dự án</span></div><div><b>'+T.ms+'</b><span>milestone / hạng mục chưa giao xong</span></div><div class="'+(T.tre?'do':'')+'"><b>'+T.tre+'</b><span>trễ kế hoạch giao'+(T.tre?' · '+f0(T.treT)+' t quá hạn':'')+'</span></div><div class="'+(T.gan?'vg':'')+'"><b>'+T.gan+'</b><span>đến hạn trong 14 ngày</span></div><div><b>'+f0(T.con)+'</b><span>tấn còn phải giao</span></div></div>';
+  var GC={qc:0,ck:0,tinh:0,loi:[]};
+  chon.forEach(function(p){
+    var L=p._L.filter(function(m){return ca||m.tt.k!=='xong';}), an=p._L.length-L.length, ma=maDA(p.ten), Q=QCM[ma], coQ=!!(Q&&Q.M), S=spm(p.ten);
+    if(coQ)GC.qc=1; if(coQ&&!Q.coTX)GC.ck=1; if(Q&&Q.tinh)GC.tinh=1; if(Q&&Q.loi&&Q.loi.length)GC.loi.push(p.ten.split(' ')[0]+': '+Q.loi.join(' · '));
+    h+='<div class="da"><h3>'+esc(p.ten)+'<span>'+f0(p.tong.t)+' t · đã giao '+Math.round(pc(p.tong.gi,p.tong.t)||0)+'% · còn '+f0(p._con)+' t'+(an?' · ẩn '+an+' milestone đã giao xong':'')+'</span></h3>';
+    h+='<div class="cuon"><table><tr><th style="width:17%">Milestone / hạng mục</th><th>KH giao hàng</th><th>Tình trạng</th><th class="n">Tổng (t)</th><th class="n">Ráp hoàn thiện</th><th class="n">Hàn</th><th class="n">Sơn</th><th class="n">Mạ</th><th class="n">Đã giao</th><th class="n">Còn giao (t)</th><th class="n">QC final pass</th></tr>';
+    /* o cong doan: phan tram + thanh, dong duoi la so tan da xong */
+    function o2(tan,v){ if(v==null)return '<span class="mut">·</span>'; if(v==='cn')return '<span class="mut">chưa nhập</span>';
+      return '<span class="pc">'+Math.round(v)+'%<i><u style="width:'+Math.max(Math.min(v,100),0)+'%"></u></i></span><span class="tn">'+f1(tan)+' t</span>'; }
+    function dong(ten,o,tt,cls,q){ var con=Math.max(o.t-o.gi,0);
+      return '<tr'+(cls?' class="'+cls+'"':'')+'><td>'+(cls==='xg'?esc(ten):'<b>'+esc(ten)+'</b>')+'</td><td style="white-space:nowrap">'+(o.g0||o.g1?esc(vn(o.g0))+(o.g1?' → '+esc(vn(o.g1)):''):'<span class="mut">—</span>')+'</td><td>'+(tt?'<span class="tt '+tt.k+'">'+esc(tt.t)+'</span>':'')+'</td><td class="n">'+f1(o.t)+'</td><td class="n">'+o2(o.rh,pc(o.rh,o.t))+'</td><td class="n">'+o2(o.ha,pc(o.ha,o.t))+'</td><td class="n">'+o2(o.sn,pcCD(o.sn,o.sc,o))+'</td><td class="n">'+o2(o.ma,pcCD(o.ma,o.mc,o))+'</td><td class="n">'+o2(o.gi,pc(o.gi,o.t))+'</td><td class="n">'+(con>0.05?f1(con):'<span class="mut">·</span>')+'</td><td class="n">'+(q||'')+'</td></tr>'; }
+    L.forEach(function(m){ h+=dong(m.ten,m.o,m.tt,'',cls0(Q,ma,m.ten));
+      if(tach)m.ox.slice().sort().forEach(function(x){ if(m.X[x].t>0)h+=dong(x,m.X[x],null,'xg',''); }); });
+    h+=dong('Cả dự án',p.tong,null,'tot','');
+    if(S){ var cl=function(v){return '<td class="n"><b>'+f1(v)+' t</b></td>';}, th=function(a,b){var d=a-b;return '<td class="n">'+(d>5?'<b style="color:var(--bad)">'+f1(d)+' t</b>':'<span class="mut">·</span>')+'</td>';};
+      h+='<tr class="qc"><td colspan="4"><b>QC An Hạ đã pass</b> (SPM, cả dự án)</td>'+cl(S.f)+cl(S.w)+cl(S.p)+'<td colspan="4"></td></tr>';
+      h+='<tr class="qc"><td colspan="4"><b>Xưởng xong, chưa QC pass</b></td>'+th(p.tong.rh,S.f)+th(p.tong.ha,S.w)+th(p.tong.sn,S.p)+'<td colspan="4"></td></tr>'; }
+    h+='</table></div></div>'; });
+  /* ghi chu: gom mot cho o cuoi bao cao, ngan gon */
+  var g=['Số tấn và phần trăm các công đoạn, ngày kế hoạch giao: <a href="'+SHEET_URL+'" target="_blank" rel="noopener">sheet Tổng hợp báo cáo DDC An Hạ, tab Data</a>. Trễ = phần đã qua ngày kết thúc giao mà chưa giao, tính theo từng dòng của sheet.',
+    'QC An Hạ đã pass: số SPM'+(window.QCDATA&&QCDATA.updated?' ngày '+esc(QCDATA.updated):'')+', chỉ có ở mức dự án vì SPM không ghi milestone.'];
+  if(GC.qc)g.push('QC final pass theo milestone: hồ sơ QC từng dự án'+(GC.ck?'; ghi "ck" là đếm theo số cấu kiện vì file chưa có cột khối lượng':'')+(GC.tinh?'; Wolf Summit Steel là bản nạp tay':'')+'. Ô "—": dòng đó chưa có số trong hồ sơ QC.');
+  g.push('Sơn, mạ ghi "chưa nhập": sheet đã ghi giao hàng nhưng chưa ghi công đoạn đó.');
+  if(GC.loi.length)g.push('<span style="color:var(--bad)">Không đọc được hồ sơ QC: '+esc(GC.loi.join(' · '))+'</span>');
+  h+='<div class="gc"><b>Ghi chú</b><ol><li>'+g.join('</li><li>')+'</li></ol></div>';
+  $('than').innerHTML=h;
+}
+tai(false);
+</script>
+</body>
+</html>
