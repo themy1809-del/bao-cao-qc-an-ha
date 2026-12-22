@@ -4,6 +4,8 @@
 ## STATUS
 
 ### DONE
+**Hệ 3 — 22/12/2026: `chup_qc.html` V18.1.** Màn admin hiện mã cấu kiện: app gửi mã ở trường `unit` nhưng `listReports` trả về ở `gate`. Đã xác minh ảnh gửi từ app nằm trên Drive `themy1809@gmail.com` (ảnh gốc, tên `IMG_<ngày>_<giờ>_1.jpg`).
+
 **Hệ 3 — 22/12/2026: `chup_qc.html` V18 — MÀN ADMIN "THEO DÕI QC CHỤP ẢNH".** User: "Tôi là admin có quyền xem hết được và theo dõi QC có chụp hình không" + "lấy theo máy chủ FieldSnap cũ". Cài đặt → Quản trị: đọc `listReports` + `projectsFull` của máy chủ FieldSnap (CHỈ ĐỌC): người đã chụp / chưa chụp theo Hôm nay, Hôm qua, 7, 30 ngày, tất cả; lọc người / dự án; chi tiết có link ảnh Drive; In PDF; chép tóm tắt. (Đính chính V14: máy chủ CÓ lệnh tra cứu là `listReports`.) HẠN CHẾ BẢO MẬT: khoá API nằm trong trang công khai, máy chủ chưa đặt PIN quản lý (`verifyPin` trả open) → ai có link cũng xem được. LƯU Ý: các bài thử V16–V17 không chặn mạng nên đã đăng ký tên thử ("Nguyễn Văn Test", "A") vào danh sách người dùng của máy chủ; bài thử sau phải chặn `script.google.com`.
 
 **Hệ 3 — 22/12/2026: `chup_qc.html` V17 — NÚT TRANG CHỦ.** User: "k có chức năng quay trang chủ". Tab "Chụp" đổi nhãn thành "Trang chủ"; thanh dưới hiện cả ở màn Chọn dự án. Đã kiểm: s17 0 lỗi JS, ui_audit DAT HET, harness --nhanh DAT HET.
