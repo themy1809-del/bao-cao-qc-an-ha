@@ -4,6 +4,8 @@
 ## STATUS
 
 ### DONE
+**Hệ 3 — 22/12/2026: `chup_qc.html` V21 — MỞ NHANH (user: "mở app lên chụp đợi phải 5s, quá lâu").** `sw_chup.js` mở ngay bản lưu trong máy, tải bản mới ngầm (dữ liệu SPM mới hiện ở lần mở kế tiếp); riêng yêu cầu `?ban=` vẫn mạng trước nên app vẫn tự lên bản mới. Camera được mở sẵn khi sắp chụp (chỉ khi đã cấp quyền) và giữ 25 giây sau khi đóng, ẩn app thì tắt ngay. Đo giả lập mạng chậm + CPU chậm 4x: sẵn sàng ~2,4 giây → ~0,45 giây. Đã kiểm: s21 / s22 (lên bản mới, mất mạng, tắt camera) 0 lỗi JS, harness --nhanh DAT HET. Chưa đo trên điện thoại thật.
+
 **Hệ 3 — 22/12/2026: `chup_qc.html` V20 — BỚT THAO TÁC (user: "Duyệt, phát V20").** Giữ nút chụp = chụp liên tục (~0,9 giây/ảnh, tối đa 20 ảnh/lần giữ, thả tay là dừng); tối đa 3 mã kế tiếp cùng bản vẽ / nhóm chưa chụp trên máy đó, 1 chạm là đổi; nhớ cấu kiện đang chụp trong ngày theo dự án (`cqCK`). Đã kiểm: s20 / s21 (chặn mạng tới máy chủ) 0 lỗi JS, ui_audit màn camera + harness --nhanh DAT HET. Chưa thử trên điện thoại thật.
 
 **Hệ 3 — 22/12/2026: `chup_qc.html` V19 — 3 ĐIỂM BẮT BUỘC (user: "Sửa 3 điểm", "chọn tên QC làm 1 lần ghi nhớ").** (1) Tên người chụp chọn từ danh sách người dùng của máy chủ, 1 lần, máy nhớ; không có thì nhập tay. (2) Bỏ hạng mục "Tự động", phải chọn Fit-up / Hàn / Sơn / Final (ảnh cũ không hạng mục vẫn đọc được). (3) Phải có mã cấu kiện; ảnh chung bấm nút riêng "Chụp chung dự án"; nút chụp trong camera cũng chặn. Đã kiểm: s19 / s20 (chặn mạng tới máy chủ) 0 lỗi JS, ui_audit 3 trạng thái mới + harness --nhanh DAT HET. Chưa thử trên điện thoại thật.
