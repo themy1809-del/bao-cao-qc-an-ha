@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="chup-ban" content="V22">
+<meta name="chup-ban" content="V23">
 <title>Chụp QC hiện trường — DDC An Hạ</title>
 <meta name="theme-color" content="#14213D">
 <meta name="mobile-web-app-capable" content="yes">
@@ -11,7 +11,7 @@
 <link rel="manifest" href="app/chup.webmanifest">
 <link rel="apple-touch-icon" href="app/apple-touch-icon.png">
 <!--
-  CHUP_QC V22 — 22/12/2026 (V22: den pin, zoom 1x-5x + chum 2 ngon. V21: mo app tu ban luu trong may, cap nhat ngam; ham nong camera. V20: giu nut = chup lien tuc, 3 ma ke tiep 1 cham, nho cau kien trong ngay. V19: chon ten QC tu danh sach 1 lan, may nho; bat buoc chon hang muc (bo Tu dong) va ma cau kien, chup chung phai bam nut rieng. V18.1: man admin hien ma cau kien (may chu tra o cot gate). V18: man ADMIN "Theo doi QC" trong Cai dat — doc listReports cua may chu FieldSnap (chi doc): ai da chup / chua chup, loc ky / nguoi / du an, chi tiet co link anh, in PDF, chep tom tat. V17: nut "Trang chu" o thanh duoi, hien ca tren man Chon du an. V16: go tim du an tim trong tat ca du an; bo so tan o danh sach du an; ten nguoi chup luu du phong cookie + IndexedDB tu khoi phuc; mo app vao thang man CHON DU AN, khong tu lay du an cu; man chinh chua co du an thi o du an noi bat "Buoc 1", hang muc + cau kien mo di. V15: bao cao theo CAU KIEN (nut o man cau kien + khi tim ma), chon HANG MUC KIEM TRA ngay trong bao cao, them cot Trang thai ho so QC, anh xep theo tung cau kien. V14: KHO ANH — tab Anh xep Du an > Ngay (tu tao theo ngay chup) > Cau kien > anh, tim theo ma, cham anh xem lon (vuot trai / phai), bao cao ngay / ca du an in duoc + chep tom tat; anh nho 720px giu 90 ngay (truoc 360px / 7 ngay); nho link Drive neu may chu tra ve. V13: gop 3 mau user chon — mo app la MAN CHINH 1 trang (Du an / Hang muc / go Cau kien / nut Mo camera / anh hom nay / so da chup), nut chup tron giua thanh duoi, nhat ky dang the theo cau kien, camera co o chon Du an + Cau kien ngay tren khung ngam (doi cau kien khong thoat camera); danh sach du an thanh man chon, khong con la tab. V12: gon & chuyen nghiep — dau trang sang, o chon Du an + Hang muc tren man cau kien (kieu FieldSnap), chu & dong nho lai, camera nhan / nut nho mo nen. V11: tu cap nhat — quay lai app thi doc the meta chup-ban tren mang, co ban moi thi tu tai lai luc ranh (khong mo camera / khong hoi anh mo). V10: ap kieu Material 3 cua Framework7 v9.4 (MIT) — thanh duoi co vien thuoc chi muc dang chon, o tim bo tron, the bo goc 16; doi toan bo icon sang Lucide 1.94 (ISC). V9: khung APP dien thoai cho hien truong — thanh tieu de co o tim, thanh tab duoi day (Du an / Cau kien / Anh / Cai dat), danh sach dang o bo nhom, font he thong, cai dat gom ten nguoi chup / che do toi / chi gui Wi-Fi / cai app; man cau kien go den dau hien den do, khong bay ca DS. V8: giao dien gon + kiem soat tien do — the tien do (da chup/tong, hom nay, cho gui), gom nhom ban ve/tien to ma gap duoc co x/y da chup, loc 2 tang (Chua chup/Da chup + o chon trang thai), dong cau kien cham mau + anh nho, tom tat Hom nay o man du an. V7: hoc y tuong Immich (tu viet, khong chep ma AGPL) — nhat ky anh 7 ngay co anh nho + trang thai da gui/cho/loi; anh gan nhat + so anh tren tung cau kien; do net, anh nghi mo giu lai 8 giay de xoa/giu; tuy chon chi gui qua Wi-Fi. V6: bo tri lai cho hien truong — thanh duoi co dinh trong tam ngon cai (o go ma dung chung tim + nhap tay, quet tem, chup chung), Enter mo camera; loc 1 hang an nut = 0; bao DS cu 1 dong; dong cau kien 1 hang; camera 5 hang muc vua 1 hang to mau theo khau. V5: tai ten cau kien nhanh — nho tab+cot tung file, tai 2 nhip ma truoc/trang thai sau, khong tai lai khi file chua doi, tai san nen; chon du an gon: mo thang du an vua dung, hang doi nhanh, luoi 2 cot chia nhom co DS / nhap tay. V4: cai ra man hinh chinh + mo khi mat mang (sw_chup.js); quet tem QR/ma vach chon cau kien. V3: bao ngay cap nhat DS + canh bao DS cu > 7 ngay; danh muc doc lai moi ngay; nho ma nhap tay). Dung moi thay FieldSnap cho QC DDC An Ha.
+  CHUP_QC V23 — 22/12/2026 (V23: anh ngang theo cam bien trong luc + nut Doc / Ngang, man camera ngang. V22: den pin, zoom 1x-5x + chum 2 ngon. V21: mo app tu ban luu trong may, cap nhat ngam; ham nong camera. V20: giu nut = chup lien tuc, 3 ma ke tiep 1 cham, nho cau kien trong ngay. V19: chon ten QC tu danh sach 1 lan, may nho; bat buoc chon hang muc (bo Tu dong) va ma cau kien, chup chung phai bam nut rieng. V18.1: man admin hien ma cau kien (may chu tra o cot gate). V18: man ADMIN "Theo doi QC" trong Cai dat — doc listReports cua may chu FieldSnap (chi doc): ai da chup / chua chup, loc ky / nguoi / du an, chi tiet co link anh, in PDF, chep tom tat. V17: nut "Trang chu" o thanh duoi, hien ca tren man Chon du an. V16: go tim du an tim trong tat ca du an; bo so tan o danh sach du an; ten nguoi chup luu du phong cookie + IndexedDB tu khoi phuc; mo app vao thang man CHON DU AN, khong tu lay du an cu; man chinh chua co du an thi o du an noi bat "Buoc 1", hang muc + cau kien mo di. V15: bao cao theo CAU KIEN (nut o man cau kien + khi tim ma), chon HANG MUC KIEM TRA ngay trong bao cao, them cot Trang thai ho so QC, anh xep theo tung cau kien. V14: KHO ANH — tab Anh xep Du an > Ngay (tu tao theo ngay chup) > Cau kien > anh, tim theo ma, cham anh xem lon (vuot trai / phai), bao cao ngay / ca du an in duoc + chep tom tat; anh nho 720px giu 90 ngay (truoc 360px / 7 ngay); nho link Drive neu may chu tra ve. V13: gop 3 mau user chon — mo app la MAN CHINH 1 trang (Du an / Hang muc / go Cau kien / nut Mo camera / anh hom nay / so da chup), nut chup tron giua thanh duoi, nhat ky dang the theo cau kien, camera co o chon Du an + Cau kien ngay tren khung ngam (doi cau kien khong thoat camera); danh sach du an thanh man chon, khong con la tab. V12: gon & chuyen nghiep — dau trang sang, o chon Du an + Hang muc tren man cau kien (kieu FieldSnap), chu & dong nho lai, camera nhan / nut nho mo nen. V11: tu cap nhat — quay lai app thi doc the meta chup-ban tren mang, co ban moi thi tu tai lai luc ranh (khong mo camera / khong hoi anh mo). V10: ap kieu Material 3 cua Framework7 v9.4 (MIT) — thanh duoi co vien thuoc chi muc dang chon, o tim bo tron, the bo goc 16; doi toan bo icon sang Lucide 1.94 (ISC). V9: khung APP dien thoai cho hien truong — thanh tieu de co o tim, thanh tab duoi day (Du an / Cau kien / Anh / Cai dat), danh sach dang o bo nhom, font he thong, cai dat gom ten nguoi chup / che do toi / chi gui Wi-Fi / cai app; man cau kien go den dau hien den do, khong bay ca DS. V8: giao dien gon + kiem soat tien do — the tien do (da chup/tong, hom nay, cho gui), gom nhom ban ve/tien to ma gap duoc co x/y da chup, loc 2 tang (Chua chup/Da chup + o chon trang thai), dong cau kien cham mau + anh nho, tom tat Hom nay o man du an. V7: hoc y tuong Immich (tu viet, khong chep ma AGPL) — nhat ky anh 7 ngay co anh nho + trang thai da gui/cho/loi; anh gan nhat + so anh tren tung cau kien; do net, anh nghi mo giu lai 8 giay de xoa/giu; tuy chon chi gui qua Wi-Fi. V6: bo tri lai cho hien truong — thanh duoi co dinh trong tam ngon cai (o go ma dung chung tim + nhap tay, quet tem, chup chung), Enter mo camera; loc 1 hang an nut = 0; bao DS cu 1 dong; dong cau kien 1 hang; camera 5 hang muc vua 1 hang to mau theo khau. V5: tai ten cau kien nhanh — nho tab+cot tung file, tai 2 nhip ma truoc/trang thai sau, khong tai lai khi file chua doi, tai san nen; chon du an gon: mo thang du an vua dung, hang doi nhanh, luoi 2 cot chia nhom co DS / nhap tay. V4: cai ra man hinh chinh + mo khi mat mang (sw_chup.js); quet tem QR/ma vach chon cau kien. V3: bao ngay cap nhat DS + canh bao DS cu > 7 ngay; danh muc doc lai moi ngay; nho ma nhap tay). Dung moi thay FieldSnap cho QC DDC An Ha.
   Luong: chon DU AN (lay san tu qcdata.js) -> cham 1 CAU KIEN (lay san tu file du an trong
   DANH MUC Doc Control, doc bang ddc_core.js) -> camera mo ngay -> moi lan bam chup:
   anh dong dau nhan cau kien, luu vao may (IndexedDB) va TU GUI NEN (1 anh = 1 bao cao).
@@ -670,6 +670,18 @@ button.lgI{display:block;padding:0;text-align:left;color:var(--ink);font:inherit
 #zPre{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(230px + env(safe-area-inset-bottom));display:flex;gap:2px;padding:2px;border-radius:26px;background:rgba(0,0,0,.6)}
 #zPre button{min-width:46px;height:46px;padding:0 6px;border:0;border-radius:23px;background:none;color:#fff;font:inherit;font-size:14px;font-weight:600}
 #zPre button.on{background:#fff;color:#14213D;font-weight:700}
+#xoayBtn{position:absolute;right:10px;top:calc(170px + env(safe-area-inset-top));width:52px;height:56px;margin-right:-2px;border:0;border-radius:16px;background:rgba(0,0,0,.6);color:#fff;font:inherit;font-size:12px;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+#xoayBtn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;transition:transform .2s}
+#xoayBtn.on{background:#fff;color:#14213D}#xoayBtn.on svg{transform:rotate(90deg)}
+#denBtn svg,#zPre button{transition:transform .2s}#denBtn svg,#zPre button{transform:rotate(var(--xo,0deg))}
+@media (orientation:landscape) and (max-height:520px){
+#camBar{left:auto;top:64px;width:112px;flex-direction:column-reverse;justify-content:space-around;padding:6px 8px;background:none}
+#cats2{right:122px;margin-right:0;bottom:calc(10px + env(safe-area-inset-bottom))}
+#keCK{right:122px;bottom:calc(66px + env(safe-area-inset-bottom))}
+#zPre{left:10px;transform:none;top:100px;bottom:auto}
+#denBtn{right:122px;top:62px}#xoayBtn{right:124px;top:116px}
+#scanBtn{right:182px}
+#moBox{right:122px}}
 #cam.cho::after{content:'Đang mở camera…';position:absolute;left:0;right:0;top:44%;text-align:center;color:#fff;font-size:15px;font-weight:600;pointer-events:none}
 #snapBtn.lt{background:#E2231A}
 #keCK{position:absolute;left:10px;right:10px;bottom:calc(178px + env(safe-area-inset-bottom));display:flex;gap:6px;align-items:center;overflow-x:auto}
@@ -763,7 +775,7 @@ button:active,[role=button]:active{filter:brightness(.92)}
     <div class="cells"><button type="button" class="cell" id="btnTheme" role="switch" aria-checked="false" aria-label="Chế độ tối"><span class="ct"><b>Chế độ tối</b><small>Dễ nhìn khi trời tối / trong xưởng</small></span><span class="tg2" aria-hidden="true"></span></button></div>
     <div id="instWrap" hidden><div class="grp">Ứng dụng</div>
       <div class="cells"><button type="button" class="cell" id="btnInstall"><span class="ct"><b>Cài ra màn hình chính</b><small>Mở như app, dùng được khi mất mạng</small></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></div></div>
-    <p class="ver">Chụp QC hiện trường · V22 · 22/12/2026<br><span id="dsrc"></span></p>
+    <p class="ver">Chụp QC hiện trường · V23 · 22/12/2026<br><span id="dsrc"></span></p>
   </section>
 </main>
 
@@ -786,6 +798,7 @@ button:active,[role=button]:active{filter:brightness(.92)}
   <button type="button" id="scanBtn" aria-label="Quét tem QR / mã vạch của cấu kiện">Quét tem</button>
   <div id="scanBox" aria-hidden="true"><span>Đưa tem QR / mã vạch vào khung</span></div>
   <button type="button" id="denBtn" aria-label="Đèn pin" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6c0 2-2 2-2 4v10a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2V10c0-2-2-2-2-4V2h12z"/><path d="M6 6h12"/><path d="M12 12v.01"/></svg></button>
+  <button type="button" id="xoayBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg><span id="xoayT">Dọc</span></button>
   <div id="zPre" role="group" aria-label="Phóng to, thu nhỏ"></div>
   <div id="keCK" role="group" aria-label="Cấu kiện kế tiếp" hidden></div>
   <div id="cats2" role="radiogroup" aria-label="Hạng mục"></div>
@@ -1319,11 +1332,26 @@ veWho();if(userName()){luuTen(userName());registerUser(userName(),'',true).catch
 /* Giu co che da sua loi cua FieldSnap V46 (tat ong cu truoc khi mo ong moi; chan chup khi video chua san sang),
    xoay anh theo cam bien (V40), zoom phan cung/so (V37). Them: xin do phan giai cao, lay net lien tuc,
    ma hoa JPEG bat dong bo (toBlob) de bam chup lien tuc khong khung. */
-var camStream=null,_gamma=null,_motionOn=false,_motionAsked=false;
-function attachMotion(){if(_motionOn)return;_motionOn=true;try{window.addEventListener('deviceorientation',function(e){if(e.gamma!=null)_gamma=e.gamma;});}catch(e){}}
+var camStream=null,_motionOn=false,_motionAsked=false;
+/* V23: ANH NGANG. Huong cam may do bang trong luc (devicemotion): chuc may xuong san thi GIU huong gan nhat.
+   _hd = huong cam theo cam bien (0 doc, -90 / 90 ngang), _hTay = QC bam nut (null = theo cam bien; xoay may that thi bo chon tay). */
+var _hd=0,_hTay=null,_hNgang=-90,_hCho=null,_hTu=0,_coTL=false,_ro=false;   /* _ro = may dang dung / nam ngang RO RANG, khong cho ep nguoc (anh se bi nghieng) */
+var IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+function huongMoi(h){if(h===_hd){_hCho=null;return;}var n=Date.now();if(_hCho!==h){_hCho=h;_hTu=n;return;}if(n-_hTu<250)return;   /* on dinh 0,25 giay moi doi */
+  _hCho=null;_hd=h;if(h)_hNgang=h;_hTay=null;veXoay();}
+function docTL(e){var a=e.accelerationIncludingGravity;if(!a||a.x==null||a.y==null)return;_coTL=true;var x=IOS?-a.x:a.x,y=IOS?-a.y:a.y,ax=Math.abs(x),ay=Math.abs(y);
+  _ro=Math.max(ax,ay)>6.5&&(ax>ay*1.4||ay>ax*1.4);if(_ro&&_hTay!=null&&(ax>ay)===(_hd!==0)){_hTay=null;veXoay();}
+  if(Math.max(ax,ay)<3.5)return;if(ax>ay*1.4)huongMoi(x>0?-90:90);else if(ay>ax*1.4)huongMoi(0);}
+function docGN(e){if(_coTL||e.gamma==null)return;var g=e.gamma;huongMoi(Math.abs(g)>50?(g>0?90:-90):Math.abs(g)<35?0:_hd);}
+function attachMotion(){if(_motionOn)return;_motionOn=true;try{window.addEventListener('devicemotion',docTL);window.addEventListener('deviceorientation',docGN);}catch(e){}}
 function ensureMotion(){if(_motionAsked){attachMotion();return;}_motionAsked=true;
-  try{if(window.DeviceOrientationEvent&&typeof DeviceOrientationEvent.requestPermission==='function')DeviceOrientationEvent.requestPermission().then(function(s){if(s==='granted')attachMotion();}).catch(function(){});else attachMotion();}catch(e){attachMotion();}}
-function captureDeg(land){if(_gamma==null)return 0;var w=Math.abs(_gamma)>45;if(w===land)return 0;return _gamma>0?90:-90;}
+  try{var M=window.DeviceMotionEvent,O=window.DeviceOrientationEvent,q=[M,O].filter(function(c){return c&&typeof c.requestPermission==='function';});
+    if(q.length)Promise.all(q.map(function(c){return c.requestPermission().catch(function(){});})).then(attachMotion);else attachMotion();}catch(e){attachMotion();}}
+function manNgang(){return window.innerWidth>window.innerHeight;}
+function huong(){return _hTay==null?_hd:_hTay;}   /* huong anh se luu */
+function captureDeg(land){var h=huong();if(land)return 0;return h;}   /* khung hinh da ngang (may tu xoay man hinh) thi giu nguyen */
+function veXoay(){var h=manNgang()?0:huong(),ng=manNgang()||h!==0;$('cam').style.setProperty('--xo',(-h)+'deg');$('xoayT').textContent=ng?'Ngang':'Dọc';$('xoayBtn').classList.toggle('on',ng);
+  $('xoayBtn').setAttribute('aria-label','Ảnh đang chụp '+(ng?'ngang':'dọc')+', chạm để đổi');}
 function vcons(extra){return Object.assign({width:{ideal:3840},height:{ideal:2160}},extra);}
 var _uwId=null,_mainId=null,_backCount=0,_curUW=false,_lensReady=false,_lensBusy=false;
 /* V21: user 22/12 "mo app len chup doi phai 5s" — HAM NONG camera (chi khi da duoc cap quyen): mo san luc sap chup, giu san HAM_MS sau khi dong; an app thi tat ngay */
@@ -1390,7 +1418,7 @@ function openCam(ck){
   if(!S.cat){hoiCat(function(){openCam(ck);});return;}
   S.ck=ck;veLab();veCats();veLast();
   if(isCamOpen())return;
-  ensureMotion();_curUW=false;
+  ensureMotion();_hTay=null;veXoay();_curUW=false;
   $('cam').classList.add('show');history.pushState({v:'CAM'},'');veUp();
   if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){closeCam();alert('Trình duyệt không mở được camera. Hãy mở trang bằng Chrome / Safari.');return;}
   $('cam').classList.add('cho');getCam().then(function(s){if(!isCamOpen()||camStream){tatS(s);return;}camStream=s;$('camVideo').srcObject=s;tuneTrack();setupZoom();discoverLenses();},
@@ -1408,6 +1436,8 @@ $('cats2').addEventListener('click',function(e){var b=e.target.closest('[data-c]
 $('camClose').onclick=function(){closeCam();};
 $('nextBtn').onclick=function(){moSheet();};
 $('zPre').addEventListener('click',function(e){var b=e.target.closest('[data-z]');if(b)chonZoom(+b.getAttribute('data-z'));});
+$('xoayBtn').onclick=function(){if(manNgang()){toastCam('Đang cầm ngang, ảnh lưu ngang');return;}if(_ro){toastCam(_hd?'Đang cầm ngang, ảnh lưu ngang. Dựng máy lên là ảnh dọc':'Cầm ngang máy là ảnh tự lưu ngang');return;}_hTay=huong()?0:_hNgang;veXoay();toastCam(_hTay?'Ảnh sẽ lưu NGANG':'Ảnh sẽ lưu DỌC');};
+window.addEventListener('resize',veXoay);
 $('denBtn').onclick=function(){if(!camStream)return;if(!capCam().torch){veDen();toastCam(_curUW?'Ống 0,5× không bật được đèn, chuyển về 1×':'Trình duyệt máy này không cho bật đèn pin');return;}
   _den=!_den;veDen();var muon=_den;apCam().then(function(){try{var g=camStream.getVideoTracks()[0].getSettings();if(muon&&g.torch===false){denTat();toastCam('Máy không bật được đèn pin');}}catch(e){}});};
 (function(){var d0=0,z0=1,c=$('cam');function kc(e){var a=e.touches[0],b=e.touches[1];return Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY);}

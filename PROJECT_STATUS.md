@@ -4,6 +4,8 @@
 ## STATUS
 
 ### DONE
+**Hệ 3 — 22/12/2026: `chup_qc.html` V23 — ẢNH NGANG (user: "tôi muốn nhận ảnh xoay ngang").** Hướng ảnh theo cảm biến trọng lực (chúc máy xuống thì giữ hướng gần nhất), nút Dọc / Ngang báo hướng đang lưu và đổi tay khi máy nằm ngửa hoặc không có cảm biến; màn camera có bố cục riêng khi trình duyệt tự xoay ngang. Đã kiểm s24 (Android + iPhone giả lập, soi điểm ảnh đúng chiều), s21–s23, ui_audit, harness --nhanh. Chưa thử trên điện thoại thật.
+
 **Hệ 3 — 22/12/2026: `chup_qc.html` V22 — ĐÈN PIN + ZOOM (user: "app chụp không có đèn pin, chức năng zoom").** Nút đèn pin (tuỳ trình duyệt có hỗ trợ `torch`; đóng camera là tắt). Zoom 1× / 2× / 3× / 5× (0,5× nếu máy có ống góc rộng) + chụm 2 ngón; bản cũ mỗi lần bấm + chỉ tăng 1 `step` của máy nên gần như không thấy. Mọi chế độ camera đặt ở một hàm `apCam()`. Đã kiểm giả lập 3 loại camera (s23), s21 / s22, ui_audit màn camera, harness --nhanh DAT HET. Chưa thử trên điện thoại thật.
 **Tên ảnh trên Drive theo cấu kiện:** user chạy mã riêng trong tài khoản chứa ảnh (không commit vì có khoá), tên `Mã_DựÁn_HạngMục_NgàyGiờ_STT.jpg`, tự đổi 10 phút/lần.
 
