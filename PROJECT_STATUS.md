@@ -4,6 +4,8 @@
 ## STATUS
 
 ### DONE
+**Hệ 3 — 22/12/2026: `chup_qc.html` V20 — BỚT THAO TÁC (user: "Duyệt, phát V20").** Giữ nút chụp = chụp liên tục (~0,9 giây/ảnh, tối đa 20 ảnh/lần giữ, thả tay là dừng); tối đa 3 mã kế tiếp cùng bản vẽ / nhóm chưa chụp trên máy đó, 1 chạm là đổi; nhớ cấu kiện đang chụp trong ngày theo dự án (`cqCK`). Đã kiểm: s20 / s21 (chặn mạng tới máy chủ) 0 lỗi JS, ui_audit màn camera + harness --nhanh DAT HET. Chưa thử trên điện thoại thật.
+
 **Hệ 3 — 22/12/2026: `chup_qc.html` V19 — 3 ĐIỂM BẮT BUỘC (user: "Sửa 3 điểm", "chọn tên QC làm 1 lần ghi nhớ").** (1) Tên người chụp chọn từ danh sách người dùng của máy chủ, 1 lần, máy nhớ; không có thì nhập tay. (2) Bỏ hạng mục "Tự động", phải chọn Fit-up / Hàn / Sơn / Final (ảnh cũ không hạng mục vẫn đọc được). (3) Phải có mã cấu kiện; ảnh chung bấm nút riêng "Chụp chung dự án"; nút chụp trong camera cũng chặn. Đã kiểm: s19 / s20 (chặn mạng tới máy chủ) 0 lỗi JS, ui_audit 3 trạng thái mới + harness --nhanh DAT HET. Chưa thử trên điện thoại thật.
 
 **Hệ 3 — 22/12/2026: `chup_qc.html` V18.1.** Màn admin hiện mã cấu kiện: app gửi mã ở trường `unit` nhưng `listReports` trả về ở `gate`. Đã xác minh ảnh gửi từ app nằm trên Drive `themy1809@gmail.com` (ảnh gốc, tên `IMG_<ngày>_<giờ>_1.jpg`).
