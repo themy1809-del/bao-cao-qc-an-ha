@@ -4,6 +4,8 @@
 ## STATUS
 
 ### DONE
+**Hệ 3 — 22/12/2026: `chup_qc.html` V19 — 3 ĐIỂM BẮT BUỘC (user: "Sửa 3 điểm", "chọn tên QC làm 1 lần ghi nhớ").** (1) Tên người chụp chọn từ danh sách người dùng của máy chủ, 1 lần, máy nhớ; không có thì nhập tay. (2) Bỏ hạng mục "Tự động", phải chọn Fit-up / Hàn / Sơn / Final (ảnh cũ không hạng mục vẫn đọc được). (3) Phải có mã cấu kiện; ảnh chung bấm nút riêng "Chụp chung dự án"; nút chụp trong camera cũng chặn. Đã kiểm: s19 / s20 (chặn mạng tới máy chủ) 0 lỗi JS, ui_audit 3 trạng thái mới + harness --nhanh DAT HET. Chưa thử trên điện thoại thật.
+
 **Hệ 3 — 22/12/2026: `chup_qc.html` V18.1.** Màn admin hiện mã cấu kiện: app gửi mã ở trường `unit` nhưng `listReports` trả về ở `gate`. Đã xác minh ảnh gửi từ app nằm trên Drive `themy1809@gmail.com` (ảnh gốc, tên `IMG_<ngày>_<giờ>_1.jpg`).
 
 **Hệ 3 — 22/12/2026: `chup_qc.html` V18 — MÀN ADMIN "THEO DÕI QC CHỤP ẢNH".** User: "Tôi là admin có quyền xem hết được và theo dõi QC có chụp hình không" + "lấy theo máy chủ FieldSnap cũ". Cài đặt → Quản trị: đọc `listReports` + `projectsFull` của máy chủ FieldSnap (CHỈ ĐỌC): người đã chụp / chưa chụp theo Hôm nay, Hôm qua, 7, 30 ngày, tất cả; lọc người / dự án; chi tiết có link ảnh Drive; In PDF; chép tóm tắt. (Đính chính V14: máy chủ CÓ lệnh tra cứu là `listReports`.) HẠN CHẾ BẢO MẬT: khoá API nằm trong trang công khai, máy chủ chưa đặt PIN quản lý (`verifyPin` trả open) → ai có link cũng xem được. LƯU Ý: các bài thử V16–V17 không chặn mạng nên đã đăng ký tên thử ("Nguyễn Văn Test", "A") vào danh sách người dùng của máy chủ; bài thử sau phải chặn `script.google.com`.
