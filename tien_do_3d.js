@@ -153,25 +153,30 @@ var OC=[['Ráp','Ráp hoàn thiện','#6F8FCF'],['Hàn','Hàn','#D0A035'],['Sơn
 function ptO(m){ var P=function(a,b){return b>0?Math.min(a/b*100,100):null;}, g=P(m.gi,m.t), sm=(m.sn+m.sc>m.t*0.05)?P(m.sn,m.sn+m.sc):(m.ma+m.mc>m.t*0.05?P(m.ma,m.ma+m.mc):null);
   if(sm!=null&&g!=null&&g-sm>30)sm='cn';        /* da giao nhieu hon han so son/ma da ghi -> sheet chua nhap */
   return [P(m.rh,m.t),P(m.ha,m.t),sm,g]; }
-function veO(dsP,c){ var d3=c.d3,LX=206,CW=124,CH=66,GX=12,RH=84,DX=d3?9:0,DY=d3?7:0,mxc=0,hang=dsP.map(function(o){ var ms=o.om.map(function(k){return o.M[k];}).filter(function(m){return m.t>0.05;}).sort(function(a,b){return a.ten.localeCompare(b.ten,'vi',{numeric:true});}); if(ms.length>mxc)mxc=ms.length; return {o:o,ms:ms}; });
-  var MAXC=6, yc=14; hang.forEach(function(hh){ hh.y=yc; hh.dong=Math.max(Math.ceil(hh.ms.length/MAXC),1); yc+=hh.dong*(CH+12)+6; });   /* du an nhieu hon 6 milestone thi xuong dong de chu khong bi nho */
-  var W=LX+Math.min(mxc,MAXC)*(CW+GX)+118,H=yc+4,s=svg0(W,H,'Bảng ô milestone, '+hang.length+' dự án','dN');
-  hang.forEach(function(hh,i){ var o=hh.o,y0=hh.y,y=y0,tn=tenNgan(o.ten),v0=ptO(o);
-    s+='<g>'+T(LX-12,y+CH/2-3,esc(tn[0]),11.5,800,'','end')+T(LX-12,y+CH/2+10,esc((tn[1]+' '+tn[2]).trim()),9.5,400,'','end',.8)+T(LX-12,y+CH/2+23,f0(o.t)+' t',9.5,700,'','end');
-    hh.ms.forEach(function(m,k){ var x=LX+(k%MAXC)*(CW+GX),y=y0+Math.floor(k/MAXC)*(CH+12),v=ptO(m),xong=v[3]!=null&&v[3]>=99.5,so=(m.ten.match(/\d+/)||[''])[0],vien=xong?'#2E7D5B':'#B4BDCC';
-      if(d3){ s+='<polygon points="'+x+','+y+' '+(x+CW)+','+y+' '+(x+CW+DX)+','+(y-DY)+' '+(x+DX)+','+(y-DY)+'" fill="'+(xong?'#BFE0CF':'#F4F6FA')+'" stroke="'+vien+'" stroke-width=".7"/>'
-             +'<polygon points="'+(x+CW)+','+y+' '+(x+CW+DX)+','+(y-DY)+' '+(x+CW+DX)+','+(y+CH-DY)+' '+(x+CW)+','+(y+CH)+'" fill="'+(xong?'#8FC3A8':'#CBD2DE')+'" stroke="'+vien+'" stroke-width=".7"/>'; }
-      s+='<rect x="'+x+'" y="'+y+'" width="'+CW+'" height="'+CH+'" fill="'+(xong?'#EEF8F2':'#fff')+'" stroke="'+vien+'" stroke-width="'+(xong?1.6:.9)+'"/>'
-        +T(x+6,y+13,'M'+so,11,800,'','start')+T(x+CW-6,y+13,f0(m.t)+' t'+(xong?' · xong':''),9,700,xong?'#1F5A41':'#4A5568','end');
-      OC.forEach(function(cd,r){ var yy=y+19+r*11.4,p=v[r],bx=x+31,bw=CW-31-36;
-        s+=T(x+6,yy+7.4,cd[0],8.8,600,'#4A5568','start')+'<rect x="'+bx+'" y="'+yy+'" width="'+bw+'" height="7" rx="1.5" fill="#E6EAF1"/>';
-        if(p==='cn')s+=T(x+CW-5,yy+7.4,'chưa nhập',7.6,600,'#5B6472','end');
-        else if(p==null)s+=T(x+CW-5,yy+7.4,'—',8.8,700,'#5B6472','end');
-        else s+=(p>0?'<rect x="'+bx+'" y="'+yy+'" width="'+Math.max(bw*p/100,1.2).toFixed(1)+'" height="7" rx="1.5" fill="'+cd[2]+'"/>':'')+T(x+CW-5,yy+7.4,Math.round(p)+'%',8.8,800,'#1B2430','end'); });
-      s+='<title>'+esc(o.ten)+' · '+esc(m.ten)+' — '+f0(m.t)+' t · ráp hoàn thiện '+f0(m.rh)+' t · hàn '+f0(m.ha)+' t · sơn '+f0(m.sn)+' t · mạ '+f0(m.ma)+' t · đã giao '+f0(m.gi)+' t</title>'; });
-    var fmt=function(p){return p==='cn'||p==null?'—':Math.round(p)+'%';}, xr=LX+Math.min(hh.ms.length,MAXC)*(CW+GX)+DX+4;
-    s+=T(xr,y+13,'Cả dự án',10,800,'','start'); OC.forEach(function(cd,r){ s+=T(xr,y+26+r*11.4,cd[0]+' '+fmt(v0[r]),9.5,r===3?800:600,'','start'); });
-    s+='</g>'; });
+function veO(dsP,c){ /* ban 3 (23/12, user: "hoi roi, lam cho dep them"): nhan Rap/Han/Son/Giao chi ghi MOT lan o dau hang; o bo goc, thoang; 0% va 100% in nhat de mat chi dung o cho dang lam do */
+  var d3=c.d3,LX=190,NX=46,CW=112,GX=14,HD=22,BP=13,CH=HD+4*BP+8,MAXC=6,mxc=0,yc=10;
+  var hang=dsP.map(function(o){ var ms=o.om.map(function(k){return o.M[k];}).filter(function(m){return m.t>0.05;}).sort(function(a,b){return a.ten.localeCompare(b.ten,'vi',{numeric:true});}); if(ms.length>mxc)mxc=ms.length; return {o:o,ms:ms}; });
+  hang.forEach(function(hh){ hh.y=yc; hh.dong=Math.max(Math.ceil(hh.ms.length/MAXC),1); yc+=hh.dong*(CH+14)+18; });
+  var X0=LX+NX, W=X0+(Math.min(mxc,MAXC)+1)*(CW+GX)+10, H=yc, s=svg0(W,H,'Bảng ô milestone, '+hang.length+' dự án','dN');
+  function o1(x,y,ten,phu,v,kieu){ /* kieu: '' thuong · 'x' da giao xong · 't' tong ca du an */
+    var vien=kieu==='x'?'#2E7D5B':kieu==='t'?'#14213D':'#CFD6E2', dau=kieu==='x'?'#2E7D5B':kieu==='t'?'#14213D':'#EEF1F6', chu=kieu?'#fff':'#14213D', h='';
+    if(d3)h+='<rect x="'+(x+4)+'" y="'+(y+5)+'" width="'+CW+'" height="'+CH+'" rx="7" fill="'+(kieu==='x'?'#1F5A41':kieu==='t'?'#0C152A':'#B9C2D2')+'" fill-opacity="'+(kieu?'.55':'.6')+'"/>';
+    h+='<rect x="'+x+'" y="'+y+'" width="'+CW+'" height="'+CH+'" rx="7" fill="#fff" stroke="'+vien+'" stroke-width="'+(kieu?1.4:1)+'"/>'
+      +'<path d="M'+x+','+(y+HD)+' v-'+(HD-7)+' a7,7 0 0 1 7,-7 h'+(CW-14)+' a7,7 0 0 1 7,7 v'+(HD-7)+' z" fill="'+dau+'"/>'
+      +T(x+9,y+15,ten,11.5,800,chu,'start')+T(x+CW-9,y+15,phu,9.5,600,kieu?'#E3EAF7':'#4A5568','end');
+    OC.forEach(function(cd,r){ var yy=y+HD+6+r*BP,p=v[r],bx=x+9,bw=CW-18-30;
+      h+='<rect x="'+bx+'" y="'+yy+'" width="'+bw+'" height="7" rx="3.5" fill="#E9EDF3"/>';
+      if(p==='cn'||p==null){ h+=T(x+CW-9,yy+7.2,'—',9.5,600,'#5B6472','end'); return; }
+      if(p>0)h+='<rect x="'+bx+'" y="'+yy+'" width="'+Math.max(bw*p/100,3).toFixed(1)+'" height="7" rx="3.5" fill="'+cd[2]+'"/>';
+      var nhat=p<0.5||p>=99.5; h+=T(x+CW-9,yy+7.2,Math.round(p)+'%',9.5,nhat?500:800,nhat?'#5B6472':'#14213D','end'); });
+    return h; }
+  hang.forEach(function(hh,i){ var o=hh.o,y0=hh.y,tn=tenNgan(o.ten),cao=hh.dong*(CH+14)-14;
+    if(i)s+='<line x1="0" y1="'+(y0-9)+'" x2="'+W+'" y2="'+(y0-9)+'" stroke="#E3E7ED" stroke-width="1"/>';
+    s+='<g>'+T(LX-8,y0+20,esc(tn[0]),12.5,800,'','end')+T(LX-8,y0+34,esc((tn[1]+' '+tn[2]).trim()),9.5,400,'','end',.8)+T(LX-8,y0+48,f0(o.t)+' t · '+hh.ms.length+' milestone',9.5,600,'','end',.8);
+    for(var dg=0;dg<hh.dong;dg++)OC.forEach(function(cd,r){ s+=T(X0-8,y0+dg*(CH+14)+HD+13.2+r*BP,cd[0],9.5,700,cd[2]==='#D0A035'?'#8A6414':cd[2],'end'); });
+    hh.ms.forEach(function(m,k){ var x=X0+(k%MAXC)*(CW+GX),y=y0+Math.floor(k/MAXC)*(CH+14),v=ptO(m),xong=v[3]!=null&&v[3]>=99.5,so=(m.ten.match(/\d+/)||[''])[0];
+      s+=o1(x,y,'M'+so,xong?'đã giao xong':f0(m.t)+' t',v,xong?'x':'')+'<title>'+esc(o.ten)+' · '+esc(m.ten)+' — '+f0(m.t)+' t · ráp hoàn thiện '+f0(m.rh)+' t · hàn '+f0(m.ha)+' t · sơn '+f0(m.sn)+' t · mạ '+f0(m.ma)+' t · đã giao '+f0(m.gi)+' t</title>'; });
+    s+=o1(X0+Math.min(hh.ms.length,MAXC)*(CW+GX)+6,y0,'Cả dự án',f0(o.t)+' t',ptO(o),'t')+'</g>'; });
   return s+'</svg>'; }
 function chuGiai(L){return '<div style="display:flex;flex-wrap:wrap;gap:4px 14px;font-size:11px;margin:2px 0 6px">'+L.map(function(l){return '<span style="display:inline-flex;align-items:center;gap:5px"><i style="display:inline-block;width:11px;height:11px;border-radius:2px;background:'+l[1]+';border:1px solid '+l[2]+';'+W1+'"></i>'+esc(l[0])+'</span>';}).join('')+'</div>';}
 function ve(el,opt){
@@ -183,7 +188,7 @@ function ve(el,opt){
     dsMs=R.da.filter(function(o){return o.om.length>=2;}).sort(function(a,b){return (b.t-b.gi)-(a.t-a.gi);});
     if(dang==='o'){
       if(!dsMs.length){el.innerHTML='<p style="font-size:12px;color:#5B6472">Chưa có dự án nào ghi hạng mục theo milestone.</p>';return;}
-      svg=veO(dsMs.slice(0,opt.max||9),{d3:d3}); cg=chuGiai(OC.map(function(c){return [c[1],c[2],c[2]];}).concat([['Ô viền xanh lá = milestone đã giao xong','#EEF8F2','#2E7D5B']])); mt='Mỗi hàng một dự án, mỗi ô một milestone (M1, M2…) · 4 thanh trong ô = phần trăm đã xong của ráp hoàn thiện, hàn, sơn / mạ và giao hàng';
+      svg=veO(dsMs.slice(0,opt.max||9),{d3:d3}); cg=chuGiai(OC.map(function(c){return [c[1],c[2],c[2]];}).concat([['Ô đầu xanh lá = milestone đã giao xong','#2E7D5B','#2E7D5B'],['Ô đầu xanh đậm = cả dự án','#14213D','#14213D']])); mt='Mỗi hàng một dự án, mỗi ô một milestone · 4 thanh = phần trăm đã xong của ráp hoàn thiện, hàn, sơn / mạ, giao hàng · dấu — là sheet chưa ghi';
     } else if(dang==='vong'){
       if(!dsMs.length){el.innerHTML='<p style="font-size:12px;color:#5B6472">Chưa có dự án nào ghi hạng mục theo milestone.</p>';return;}
       svg=veVong(dsMs.slice(0,opt.max||9),{d3:d3}); cg=chuGiai(VM.map(function(m,i){return ['Đã giao '+VN[i],m,'#8497BD'];}));
