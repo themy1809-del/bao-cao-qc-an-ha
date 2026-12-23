@@ -201,7 +201,8 @@ function veK(el,opt,dsMs){
   el.querySelector('.msKc').innerHTML='<div class="td3dCt">'+nutKieu('k')+'<select aria-label="Chọn tổng quan hoặc một dự án"><option value=""'+(pj?'':' selected')+'>Tổng quan — tất cả dự án</option>'+dsMs.map(function(o){return '<option'+(pj&&o.ten===pj.ten?' selected':'')+'>'+esc(o.ten)+'</option>';}).join('')+'</select></div>'
     +'<div class="td3dCt"><span class="sg" role="group" aria-label="Công đoạn"><button type="button" data-cd="-1" aria-pressed="'+(cd<0)+'">Cả 4 công đoạn</button>'+OC.map(function(c,i){return '<button type="button" data-cd="'+i+'" aria-pressed="'+(cd===i)+'">'+c[1]+'</button>';}).join('')+'</span></div>'
     +'<div style="font-size:11px;color:var(--mut,#5B6472);margin-bottom:6px">'+mt+'</div>';
-  var cfg={tienTo:'',max:100,beCot:cd<0?1.05:2.6,cachHang:6.6,sauTruoc:true,gocCao:true,mo2:0.3,motHang:5,ds:ds,
+  var cfg={tienTo:'',max:100,beCot:cd<0?1.05:2.6,cachHang:6.6,sauTruoc:true,gocCao:true,mo2:0.3,motHang:5,ds:ds,goc:!pj?[0,40]:cd<0?[32,54]:[64,64],   /* tong quan: nhin tu tren xuong · mot du an: goc 3/4 · mot cong doan: ha thap, lai gan */
+    
     chuGiai:(cd<0?OC:[OC[cd]]).map(function(c){return [c[1],c[2]];}).concat([['Phần trong mờ = chưa xong','#D5DDEA'],['— = sheet chưa ghi','#fff']]),
     khiBam:function(ten,k){ if(!pj){ if(ma[ten]){opt.duAn=ma[ten]; ve(el,opt);} return; } if(k==null)return; opt.cd=cd<0?k:-1; ve(el,opt); }};
   try{ if(window.X3D)X3D.ve(id,cfg); else (window.X3DQ=window.X3DQ||[]).push([id,cfg]); }catch(e){ console.error('x3d',e); }
