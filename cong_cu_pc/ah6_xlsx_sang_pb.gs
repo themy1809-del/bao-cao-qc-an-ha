@@ -9,7 +9,7 @@
      3. Cai dat du an (banh rang) -> Mui gio (GMT+07:00) Ho Chi Minh.
      4. Chon ham caiDat -> Chay -> cho phep quyen. (tao trigger 30 phut; chay thu 1 lan luon)
    Chi DOC file xuong; chi GHI vao tab gid 2003 cua LINK CHUNG (khong dung tab khac). Ghi de tai cho, khong xoa / tao lai tab. */
-var PHIEN_BAN = '14/11 ah6-linkchung';
+var PHIEN_BAN = '23/12 ah6-tenTab';   /* 23/12/2026: doc thang tu TEN TAB (ke ca ten bi Excel cat cut "THANG 12.202"), nam thieu thi suy tu cot ngay; sau ngay 20 uu tien tab thang sau (giong trang ban do QC) */
 var NGUON_ID = '1RfEk6C4suWi4PoBhNW1WIg3ctFjvm8eh';            // file Excel ke hoach gia cong AH6 (cua xuong, chi xem)
 var DICH_ID = '1mD6Y3kalSDp7uXLHmRQ8ybkOGIEN_ruE7atPm1920BQ';   // LINK CHUNG cua anh (14/11 gom ve 1 link)
 var DICH_GID = 2003;   // tab WEB AH6 PHAN BO
@@ -45,22 +45,39 @@ function chayAH6(epBuoc) {
   }
 }
 
-/* Chon tab cua THANG HIEN TAI; chua co thi lay thang lon nhat. Chi lay to RAP HOAN THIEN (TO RAP HTn) — khau Kich thuoc. */
+/* Chon tab cua KY DANG XEM (sau ngay 20: thang sau, giong trang); chua co thi thang hien tai; chua co nua thi thang lon nhat. Chi lay to RAP HOAN THIEN (TO RAP HTn) — khau Kich thuoc.
+   23/12/2026: tab "KẾ HOẠCH GIA CÔNG THÁNG 12.202" (ten bi Excel cat con 31 ky tu, o A1 chi con "KE") truoc day KHONG nhan ra -> trang dung mai o thang 11. */
+function thangCuaTab(ten, v, namNay, thangNay) {
+  var dau = [];
+  for (var i = 0; i < Math.min(6, v.length); i++) dau.push(v[i].join(' '));
+  var nguon = [dau.join(' '), String(ten || '')], m = null, k;
+  for (k = 0; k < nguon.length && !m; k++) m = /TH[AÁ]NG\s*(\d{1,2})\s*[.\/]\s*(\d{4})/i.exec(nguon[k]);      // du 4 so nam
+  if (m) return m[2] + '-' + ('0' + m[1]).slice(-2);
+  for (k = 0; k < nguon.length && !m; k++) m = /TH[AÁ]NG\s*(\d{1,2})\s*[.\/]\s*\d{0,3}/i.exec(nguon[k]);      // nam bi cat cut
+  if (!m) return '';
+  var th = +m[1]; if (!(th >= 1 && th <= 12)) return '';
+  var dem = {}, nam = 0, lon = 0;                                                                        // suy nam tu cac o ngay cung thang trong bang
+  for (var r = 0; r < v.length; r++) for (var c = 0; c < v[r].length; c++) {
+    var s = String(v[r][c]), d = /^(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{4})$/.exec(s.trim()) || null, y = 0, mo = 0;
+    if (d) { y = +d[3]; mo = (+d[2] === th || +d[1] !== th) ? +d[2] : +d[1]; if (+d[1] === th && +d[2] !== th) mo = +d[1]; }
+    else { d = /^(\d{4})-(\d{2})-(\d{2})/.exec(s.trim()); if (d) { y = +d[1]; mo = +d[2]; } }
+    if (y && mo === th) { dem[y] = (dem[y] || 0) + 1; if (dem[y] > lon) { lon = dem[y]; nam = y; } }
+  }
+  if (!nam) nam = (th < thangNay - 6) ? namNay + 1 : namNay;                                              // khong co ngay nao: thang 1 lap vao thang 12 la nam sau
+  return nam + '-' + ('0' + th).slice(-2);
+}
 function docKeHoach(ss) {
-  var nay = Utilities.formatDate(new Date(), TZ, 'yyyy-MM'), cac = [];
+  var bay = new Date(), nay = Utilities.formatDate(bay, TZ, 'yyyy-MM'), namNay = +nay.slice(0, 4), thangNay = +nay.slice(5), ngay = +Utilities.formatDate(bay, TZ, 'd'), cac = [];
+  var sau = thangNay === 12 ? (namNay + 1) + '-01' : namNay + '-' + ('0' + (thangNay + 1)).slice(-2);
   ss.getSheets().forEach(function (sh) {
     var n = Math.min(sh.getLastRow(), 400), c = Math.min(sh.getLastColumn(), 12);
     if (n < 3 || c < 6) return;
-    var v = sh.getRange(1, 1, n, c).getDisplayValues(), ym = '';
-    for (var i = 0; i < Math.min(6, v.length) && !ym; i++) {
-      var m = /TH[AÁ]NG\s*(\d{1,2})\s*[.\/]\s*(\d{4})/i.exec(v[i].join(' '));
-      if (m) ym = m[2] + '-' + ('0' + m[1]).slice(-2);
-    }
+    var v = sh.getRange(1, 1, n, c).getDisplayValues(), ym = thangCuaTab(sh.getName(), v, namNay, thangNay);
     if (ym) cac.push({ ym: ym, v: v });
   });
   if (!cac.length) return null;
   cac.sort(function (a, b) { return a.ym < b.ym ? 1 : -1; });
-  var chon = cac.filter(function (x) { return x.ym === nay; })[0] || cac[0];
+  var chon = (ngay > 20 ? cac.filter(function (x) { return x.ym === sau; })[0] : null) || cac.filter(function (x) { return x.ym === nay; })[0] || cac[0];
   var v = chon.v, dau = -1;
   for (var i = 0; i < v.length; i++) if (/^stt$/i.test(String(v[i][0]).trim())) { dau = i; break; }
   if (dau < 0) return null;
