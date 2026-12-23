@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="chup-ban" content="V23">
+<meta name="chup-ban" content="V24">
 <title>Chụp QC hiện trường — DDC An Hạ</title>
 <meta name="theme-color" content="#14213D">
 <meta name="mobile-web-app-capable" content="yes">
@@ -11,7 +11,7 @@
 <link rel="manifest" href="app/chup.webmanifest">
 <link rel="apple-touch-icon" href="app/apple-touch-icon.png">
 <!--
-  CHUP_QC V23 — 22/12/2026 (V23: anh ngang theo cam bien trong luc + nut Doc / Ngang, man camera ngang. V22: den pin, zoom 1x-5x + chum 2 ngon. V21: mo app tu ban luu trong may, cap nhat ngam; ham nong camera. V20: giu nut = chup lien tuc, 3 ma ke tiep 1 cham, nho cau kien trong ngay. V19: chon ten QC tu danh sach 1 lan, may nho; bat buoc chon hang muc (bo Tu dong) va ma cau kien, chup chung phai bam nut rieng. V18.1: man admin hien ma cau kien (may chu tra o cot gate). V18: man ADMIN "Theo doi QC" trong Cai dat — doc listReports cua may chu FieldSnap (chi doc): ai da chup / chua chup, loc ky / nguoi / du an, chi tiet co link anh, in PDF, chep tom tat. V17: nut "Trang chu" o thanh duoi, hien ca tren man Chon du an. V16: go tim du an tim trong tat ca du an; bo so tan o danh sach du an; ten nguoi chup luu du phong cookie + IndexedDB tu khoi phuc; mo app vao thang man CHON DU AN, khong tu lay du an cu; man chinh chua co du an thi o du an noi bat "Buoc 1", hang muc + cau kien mo di. V15: bao cao theo CAU KIEN (nut o man cau kien + khi tim ma), chon HANG MUC KIEM TRA ngay trong bao cao, them cot Trang thai ho so QC, anh xep theo tung cau kien. V14: KHO ANH — tab Anh xep Du an > Ngay (tu tao theo ngay chup) > Cau kien > anh, tim theo ma, cham anh xem lon (vuot trai / phai), bao cao ngay / ca du an in duoc + chep tom tat; anh nho 720px giu 90 ngay (truoc 360px / 7 ngay); nho link Drive neu may chu tra ve. V13: gop 3 mau user chon — mo app la MAN CHINH 1 trang (Du an / Hang muc / go Cau kien / nut Mo camera / anh hom nay / so da chup), nut chup tron giua thanh duoi, nhat ky dang the theo cau kien, camera co o chon Du an + Cau kien ngay tren khung ngam (doi cau kien khong thoat camera); danh sach du an thanh man chon, khong con la tab. V12: gon & chuyen nghiep — dau trang sang, o chon Du an + Hang muc tren man cau kien (kieu FieldSnap), chu & dong nho lai, camera nhan / nut nho mo nen. V11: tu cap nhat — quay lai app thi doc the meta chup-ban tren mang, co ban moi thi tu tai lai luc ranh (khong mo camera / khong hoi anh mo). V10: ap kieu Material 3 cua Framework7 v9.4 (MIT) — thanh duoi co vien thuoc chi muc dang chon, o tim bo tron, the bo goc 16; doi toan bo icon sang Lucide 1.94 (ISC). V9: khung APP dien thoai cho hien truong — thanh tieu de co o tim, thanh tab duoi day (Du an / Cau kien / Anh / Cai dat), danh sach dang o bo nhom, font he thong, cai dat gom ten nguoi chup / che do toi / chi gui Wi-Fi / cai app; man cau kien go den dau hien den do, khong bay ca DS. V8: giao dien gon + kiem soat tien do — the tien do (da chup/tong, hom nay, cho gui), gom nhom ban ve/tien to ma gap duoc co x/y da chup, loc 2 tang (Chua chup/Da chup + o chon trang thai), dong cau kien cham mau + anh nho, tom tat Hom nay o man du an. V7: hoc y tuong Immich (tu viet, khong chep ma AGPL) — nhat ky anh 7 ngay co anh nho + trang thai da gui/cho/loi; anh gan nhat + so anh tren tung cau kien; do net, anh nghi mo giu lai 8 giay de xoa/giu; tuy chon chi gui qua Wi-Fi. V6: bo tri lai cho hien truong — thanh duoi co dinh trong tam ngon cai (o go ma dung chung tim + nhap tay, quet tem, chup chung), Enter mo camera; loc 1 hang an nut = 0; bao DS cu 1 dong; dong cau kien 1 hang; camera 5 hang muc vua 1 hang to mau theo khau. V5: tai ten cau kien nhanh — nho tab+cot tung file, tai 2 nhip ma truoc/trang thai sau, khong tai lai khi file chua doi, tai san nen; chon du an gon: mo thang du an vua dung, hang doi nhanh, luoi 2 cot chia nhom co DS / nhap tay. V4: cai ra man hinh chinh + mo khi mat mang (sw_chup.js); quet tem QR/ma vach chon cau kien. V3: bao ngay cap nhat DS + canh bao DS cu > 7 ngay; danh muc doc lai moi ngay; nho ma nhap tay). Dung moi thay FieldSnap cho QC DDC An Ha.
+  CHUP_QC V24 — 23/12/2026 (V24: giao dien moi user duyet 23/12 — dau trang xanh dam, loi chao + trang thai gui + vong tien do, the noi, nut chup do. V23: anh ngang theo cam bien trong luc + nut Doc / Ngang, man camera ngang. V22: den pin, zoom 1x-5x + chum 2 ngon. V21: mo app tu ban luu trong may, cap nhat ngam; ham nong camera. V20: giu nut = chup lien tuc, 3 ma ke tiep 1 cham, nho cau kien trong ngay. V19: chon ten QC tu danh sach 1 lan, may nho; bat buoc chon hang muc (bo Tu dong) va ma cau kien, chup chung phai bam nut rieng. V18.1: man admin hien ma cau kien (may chu tra o cot gate). V18: man ADMIN "Theo doi QC" trong Cai dat — doc listReports cua may chu FieldSnap (chi doc): ai da chup / chua chup, loc ky / nguoi / du an, chi tiet co link anh, in PDF, chep tom tat. V17: nut "Trang chu" o thanh duoi, hien ca tren man Chon du an. V16: go tim du an tim trong tat ca du an; bo so tan o danh sach du an; ten nguoi chup luu du phong cookie + IndexedDB tu khoi phuc; mo app vao thang man CHON DU AN, khong tu lay du an cu; man chinh chua co du an thi o du an noi bat "Buoc 1", hang muc + cau kien mo di. V15: bao cao theo CAU KIEN (nut o man cau kien + khi tim ma), chon HANG MUC KIEM TRA ngay trong bao cao, them cot Trang thai ho so QC, anh xep theo tung cau kien. V14: KHO ANH — tab Anh xep Du an > Ngay (tu tao theo ngay chup) > Cau kien > anh, tim theo ma, cham anh xem lon (vuot trai / phai), bao cao ngay / ca du an in duoc + chep tom tat; anh nho 720px giu 90 ngay (truoc 360px / 7 ngay); nho link Drive neu may chu tra ve. V13: gop 3 mau user chon — mo app la MAN CHINH 1 trang (Du an / Hang muc / go Cau kien / nut Mo camera / anh hom nay / so da chup), nut chup tron giua thanh duoi, nhat ky dang the theo cau kien, camera co o chon Du an + Cau kien ngay tren khung ngam (doi cau kien khong thoat camera); danh sach du an thanh man chon, khong con la tab. V12: gon & chuyen nghiep — dau trang sang, o chon Du an + Hang muc tren man cau kien (kieu FieldSnap), chu & dong nho lai, camera nhan / nut nho mo nen. V11: tu cap nhat — quay lai app thi doc the meta chup-ban tren mang, co ban moi thi tu tai lai luc ranh (khong mo camera / khong hoi anh mo). V10: ap kieu Material 3 cua Framework7 v9.4 (MIT) — thanh duoi co vien thuoc chi muc dang chon, o tim bo tron, the bo goc 16; doi toan bo icon sang Lucide 1.94 (ISC). V9: khung APP dien thoai cho hien truong — thanh tieu de co o tim, thanh tab duoi day (Du an / Cau kien / Anh / Cai dat), danh sach dang o bo nhom, font he thong, cai dat gom ten nguoi chup / che do toi / chi gui Wi-Fi / cai app; man cau kien go den dau hien den do, khong bay ca DS. V8: giao dien gon + kiem soat tien do — the tien do (da chup/tong, hom nay, cho gui), gom nhom ban ve/tien to ma gap duoc co x/y da chup, loc 2 tang (Chua chup/Da chup + o chon trang thai), dong cau kien cham mau + anh nho, tom tat Hom nay o man du an. V7: hoc y tuong Immich (tu viet, khong chep ma AGPL) — nhat ky anh 7 ngay co anh nho + trang thai da gui/cho/loi; anh gan nhat + so anh tren tung cau kien; do net, anh nghi mo giu lai 8 giay de xoa/giu; tuy chon chi gui qua Wi-Fi. V6: bo tri lai cho hien truong — thanh duoi co dinh trong tam ngon cai (o go ma dung chung tim + nhap tay, quet tem, chup chung), Enter mo camera; loc 1 hang an nut = 0; bao DS cu 1 dong; dong cau kien 1 hang; camera 5 hang muc vua 1 hang to mau theo khau. V5: tai ten cau kien nhanh — nho tab+cot tung file, tai 2 nhip ma truoc/trang thai sau, khong tai lai khi file chua doi, tai san nen; chon du an gon: mo thang du an vua dung, hang doi nhanh, luoi 2 cot chia nhom co DS / nhap tay. V4: cai ra man hinh chinh + mo khi mat mang (sw_chup.js); quet tem QR/ma vach chon cau kien. V3: bao ngay cap nhat DS + canh bao DS cu > 7 ngay; danh muc doc lai moi ngay; nho ma nhap tay). Dung moi thay FieldSnap cho QC DDC An Ha.
   Luong: chon DU AN (lay san tu qcdata.js) -> cham 1 CAU KIEN (lay san tu file du an trong
   DANH MUC Doc Control, doc bang ddc_core.js) -> camera mo ngay -> moi lan bam chup:
   anh dong dau nhan cau kien, luu vao may (IndexedDB) va TU GUI NEN (1 anh = 1 bao cao).
@@ -689,6 +689,92 @@ button.lgI{display:block;padding:0;text-align:left;color:var(--ink);font:inherit
 #keCK small{flex:none;padding:4px 8px;border-radius:8px;background:rgba(0,0,0,.72);color:#fff;font-size:12px}
 #keCK button{flex:none;min-height:44px;padding:0 12px;border:0;border-radius:11px;background:rgba(0,0,0,.72);color:#fff;font:inherit;font-size:13.5px;font-weight:600;white-space:nowrap}
 </style>
+<style id="v24">
+/* ===== V24 — lop giao dien "cao cap": dau trang xanh dam thuong hieu, the noi, nut chup do Dai Dung ===== */
+:root{--bg:#EEF1F6;--hero1:#0E1930;--hero2:#1D3160;--sh2:0 1px 2px rgba(16,24,40,.05),0 10px 28px rgba(16,24,40,.09)}
+[data-theme=dark]{--bg:#0A111E;--hero1:#0A1326;--hero2:#16264A;--sh2:0 1px 2px rgba(0,0,0,.5),0 10px 28px rgba(0,0,0,.4)}
+body{background:var(--bg)}
+/* thanh tren cac man phu */
+.nav{background:linear-gradient(160deg,var(--hero1),var(--hero2));border:0;border-radius:0 0 22px 22px;box-shadow:0 8px 22px rgba(14,25,48,.2);padding-bottom:12px}
+.nav .tt b{color:#fff;letter-spacing:-.01em}.nav .tt small{color:rgba(255,255,255,.8)}
+.nav .back{color:#fff}
+.nav .sfield{background:var(--card);box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.nav .pk{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);color:#fff}
+.nav .pk small{color:rgba(255,255,255,.82)}.nav .pk b,.nav .pk select{color:#fff}.nav .pk select option{color:#1B2430}
+.nav .pk svg{stroke:#fff}
+.nav .nic{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);color:#fff}
+/* TRANG CHU */
+.hmHero{position:relative;isolation:isolate;color:#fff;padding-bottom:4px}
+.hmHero::before{content:'';position:absolute;z-index:-1;left:50%;width:100vw;transform:translateX(-50%);top:-160px;bottom:-72px;background:linear-gradient(160deg,var(--hero1),var(--hero2));border-radius:0 0 28px 28px}
+.hmHd b{color:#fff;font-size:19px;letter-spacing:-.01em}
+.hmHd .av{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);color:#fff}
+.mauTag{font-style:normal;font-size:12px;font-weight:700;color:#14213D;background:#FDE047;border-radius:8px;padding:2px 8px;margin-left:8px}
+#vHM #hmDA,#vHM.noPJ #hmDA{display:flex;align-items:center;width:100%;text-align:left;margin:14px 0 0;padding:12px 14px;min-height:68px;border-radius:16px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.2);color:#fff}
+#vHM.noPJ #hmDA{border:2px solid #fff;background:rgba(255,255,255,.14)}
+#vHM #hmDAl,#vHM.noPJ #hmDAl{color:rgba(255,255,255,.8);font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase}
+#vHM #hmDAt,#vHM.noPJ #hmDAt{color:#fff;font-size:17px;font-weight:700;line-height:1.3;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#vHM #hmDA svg{stroke:#fff;flex:none}
+#vHM .pan{position:relative;background:var(--card);border-radius:20px;box-shadow:var(--sh2);padding:8px 16px 12px;margin-top:14px}
+#vHM .hf small{font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+#vHM .seg{padding:4px;border-radius:14px}#vHM .seg button{min-height:46px;border-radius:11px;font-size:15px;font-weight:600}
+#hq{height:54px;margin-top:6px;padding:0 14px;border:1.5px solid var(--line2);border-radius:13px;background:var(--card);font-size:17px;font-weight:600}
+#hq:focus{border-color:var(--tint);box-shadow:0 0 0 4px rgba(29,49,96,.14);outline:0}
+.cta{min-height:60px;border-radius:17px;font-size:17px;background:linear-gradient(180deg,#22386D,#14213D);box-shadow:0 10px 22px rgba(20,33,61,.3)}
+.hmRow span{font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+#hmStat{background:none;padding:0;gap:10px}
+#hmStat div{background:var(--card);border-radius:16px;padding:12px 14px;box-shadow:var(--sh)}
+#hmStat b{font-size:22px;letter-spacing:-.01em}
+/* danh sach, the */
+.cells{border-radius:16px;box-shadow:var(--sh);overflow:hidden}
+.grp{font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase}
+.daAsk{border:0;border-left:4px solid #E2231A;border-radius:14px;box-shadow:var(--sh)}
+.pcard{border:0;border-radius:18px;box-shadow:var(--sh2)}.pbar{height:10px;border-radius:5px}.pbar i{border-radius:5px}
+.tabs{border-radius:13px}
+/* thanh duoi + nut chup */
+.tabbar{background:var(--card);border-top:0;border-radius:22px 22px 0 0;box-shadow:0 -8px 26px rgba(16,24,40,.1)}
+.tabbar .fab{width:66px;height:66px;margin-left:-33px;top:-26px;border:5px solid var(--card);background:linear-gradient(180deg,#EF3A30,#C51D15);box-shadow:0 10px 22px rgba(197,29,21,.42)}
+.tabbar .fab svg{width:28px;height:28px}
+/* camera */
+#snapBtn{width:70px;height:70px;border:0;background:#fff;box-shadow:0 0 0 4px rgba(0,0,0,.35),0 0 0 8px #fff}
+#denBtn,#xoayBtn{border-radius:16px;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+#denBtn{width:52px;height:52px;margin-right:-2px}
+/* sua vong 2 */
+#vHM #hq{height:54px;margin-top:6px;padding:0 14px!important;border:1.5px solid var(--line2)!important;border-radius:13px!important;background:var(--card)!important}
+#vHM #hq:focus{border-color:var(--tint)!important;box-shadow:0 0 0 4px rgba(29,49,96,.14)!important}
+#nav .pk select{color:#fff!important}
+#hmStat div{font-size:12px;line-height:1.3}
+/* kho anh: dau trang cung kieu */
+#logV .lgTop{background:linear-gradient(160deg,var(--hero1),var(--hero2));color:#fff;border:0;border-radius:0 0 20px 20px;box-shadow:0 8px 22px rgba(14,25,48,.2)}
+#logV .lgTop b{color:#fff}#logV .lgTop button{color:#fff}
+#logV .lgBar{background:none;border:0;padding-top:12px}
+#logV .lgBar .sfield{background:var(--card);box-shadow:var(--sh)}
+/* ===== vong 3: nang them ===== */
+.hmHero{background-color:var(--hero2)}
+[data-theme=dark] .nav{background:linear-gradient(160deg,var(--hero1),var(--hero2));border:0}
+[data-theme=dark] .tabbar .fab{background:linear-gradient(180deg,#EF3A30,#C51D15);color:#fff;border-color:var(--card)}
+#hmHi{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-top:10px;padding:0 2px}
+#hmHi b{font-size:22px;font-weight:700;letter-spacing:-.02em;color:#fff}
+#hmHi span{font-size:13px;color:rgba(255,255,255,.82);white-space:nowrap}
+#hmSync{display:inline-flex;align-items:center;gap:6px;margin-top:8px;padding:5px 11px;border-radius:999px;font-size:12.5px;font-weight:600;background:rgba(255,255,255,.12);color:#fff}
+#hmSync i{width:8px;height:8px;border-radius:50%;background:#4ADE80}#hmSync.cho i{background:#FBBF24}
+#hmRing{flex:none;width:54px;height:54px;position:relative;margin-left:8px}
+#hmRing svg{width:54px;height:54px;transform:rotate(-90deg);fill:none;stroke-width:5;stroke-linecap:round}
+#hmRing .t{stroke:rgba(255,255,255,.2)}#hmRing .v{stroke:#4ADE80;transition:stroke-dashoffset .5s ease}
+#hmRing b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#fff;font-variant-numeric:tabular-nums}
+#hmRing[hidden]{display:none}
+#vHM #hmDA .g{flex:1;min-width:0}
+#hmStrip{gap:10px;padding:2px 2px 6px}
+#hmStrip .hti{width:84px;height:84px;border-radius:16px;box-shadow:var(--sh);flex:none}
+#hmStrip .hti img{border-radius:16px}
+.hmE{border-radius:16px;box-shadow:var(--sh)}
+/* phan hoi khi cham + chuyen man */
+.cta,.cell,.tabbar .fab,.seg button,#hmDA,.hti,.chip,.btn{transition:transform .12s ease,box-shadow .12s ease}
+.cta:active,.cell:active,.seg button:active,#hmDA:active,.hti:active,.chip:active,.btn:active{transform:scale(.975)}
+.tabbar .fab:active{transform:scale(.93)}
+@keyframes vIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.view:not([hidden])>*{animation:vIn .24s ease-out both}
+.view:not([hidden])>*:nth-child(2){animation-delay:.03s}.view:not([hidden])>*:nth-child(3){animation-delay:.06s}.view:not([hidden])>*:nth-child(n+4){animation-delay:.09s}
+</style>
 <style id="uxpm">
 /* ==== ux-pro-max (02/11/2026): lop chung theo skill ui-ux-pro-max — chi them, khong doi bo cuc ==== */
 :focus-visible{outline:2px solid currentColor;outline-offset:2px}
@@ -721,9 +807,11 @@ button:active,[role=button]:active{filter:brightness(.92)}
 <main class="wrap">
   <!-- TAB 1: DU AN -->
   <section class="view" id="vHM" aria-label="Chụp ảnh QC">
-    <div class="hmHd"><span class="lg" aria-hidden="true">QC</span><b>Chụp QC</b><button type="button" class="av" id="hmWho" aria-label="Cài đặt và tên người chụp"><i id="hmWhoT">?</i></button></div>
+    <div class="hmHero"><div class="hmHd"><span class="lg" aria-hidden="true">QC</span><b>Chụp QC</b><button type="button" class="av" id="hmWho" aria-label="Cài đặt và tên người chụp"><i id="hmWhoT">?</i></button></div>
+      <div id="hmHi"><b id="hmHiT"></b><span id="hmHiD"></span></div><div id="hmSync" role="status"><i aria-hidden="true"></i><span id="hmSyncT"></span></div>
+      <button type="button" class="hf" id="hmDA" aria-label="Chọn dự án"><span class="g"><small id="hmDAl">Dự án</small><b id="hmDAt">Chọn dự án</b></span><span id="hmRing" hidden><svg viewBox="0 0 54 54" aria-hidden="true"><circle class="t" cx="27" cy="27" r="23"/><circle class="v" id="hmRingV" cx="27" cy="27" r="23" stroke-dasharray="144.5" stroke-dashoffset="144.5"/></svg><b id="hmRingT"></b></span><svg class="ud" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></svg></button>
+    </div>
     <div class="pan">
-      <button type="button" class="hf" id="hmDA" aria-label="Chọn dự án"><span class="g"><small id="hmDAl">Dự án</small><b id="hmDAt">Chọn dự án</b></span><svg class="ud" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></svg></button>
       <div class="hf"><div class="g"><small id="hmCatL">Hạng mục</small><div class="seg" id="hmCat" role="radiogroup" aria-labelledby="hmCatL"></div></div></div>
       <div class="hf col"><label for="hq"><small>Cấu kiện</small></label>
         <input type="search" id="hq" placeholder="Gõ mã cấu kiện" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="go">
@@ -775,7 +863,7 @@ button:active,[role=button]:active{filter:brightness(.92)}
     <div class="cells"><button type="button" class="cell" id="btnTheme" role="switch" aria-checked="false" aria-label="Chế độ tối"><span class="ct"><b>Chế độ tối</b><small>Dễ nhìn khi trời tối / trong xưởng</small></span><span class="tg2" aria-hidden="true"></span></button></div>
     <div id="instWrap" hidden><div class="grp">Ứng dụng</div>
       <div class="cells"><button type="button" class="cell" id="btnInstall"><span class="ct"><b>Cài ra màn hình chính</b><small>Mở như app, dùng được khi mất mạng</small></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></div></div>
-    <p class="ver">Chụp QC hiện trường · V23 · 22/12/2026<br><span id="dsrc"></span></p>
+    <p class="ver">Chụp QC hiện trường · V24 · 23/12/2026<br><span id="dsrc"></span></p>
   </section>
 </main>
 
@@ -1872,14 +1960,21 @@ function veHM(){var p=S.proj,pk=p?(p.code||p.full):'';
   $('hmStrip').innerHTML=T.length?T.slice(0,12).map(function(r){var u=thumbURL(r),lb=r.meta.unit||'Chụp chung';
     return '<button type="button" class="hti" data-lu="'+esc(logKey(r.meta))+'" data-lp="'+esc(lb)+'" aria-label="Ảnh '+esc(lb)+' — '+(r.st==='ok'?'đã gửi':r.st==='err'?'gửi lỗi':'chờ gửi')+'">'+(u?'<img src="'+esc(u)+'" alt="">':'')+'<i class="'+esc(r.st)+'"></i></button>';}).join(''):
     '<div class="hmE">Chưa có ảnh hôm nay. Chọn cấu kiện rồi bấm nút chụp.</div>';
-  if(!p){$('hmStat').innerHTML='';return;}
+  if(!p){$('hmStat').innerHTML='';veHero(null);return;}
   var F=S.fileComps||[],ns=0;for(var i=0;i<F.length;i++)if(shotOf(F[i][0]))ns++;var hn=homNay(pk);
-  $('hmStat').innerHTML=(F.length?'<div><b>'+ns.toLocaleString('vi-VN')+' / '+F.length.toLocaleString('vi-VN')+'</b>cấu kiện đã chụp</div>':'')+'<div><b>'+hn.anh+'</b>ảnh hôm nay</div><div><b class="'+(hn.cho?'wt':'')+'">'+hn.cho+'</b>chờ gửi</div>';}
+  $('hmStat').innerHTML=(F.length?'<div><b>'+ns.toLocaleString('vi-VN')+' / '+F.length.toLocaleString('vi-VN')+'</b>cấu kiện đã chụp</div>':'')+'<div><b>'+hn.anh+'</b>ảnh hôm nay</div><div><b class="'+(hn.cho?'wt':'')+'">'+hn.cho+'</b>chờ gửi</div>';veHero(p,ns,F.length,hn);}
 var _hqt;$('hq').addEventListener('input',function(){clearTimeout(_hqt);_hqt=setTimeout(veGoiYHM,150);});
 /* bam ket qua goi y (dung chung cho man chinh va bang chon trong camera) */
 function chonTu(box,raw,chon){var b=box.querySelectorAll('[data-pn]'),U=raw.toUpperCase().replace(/\s+/g,'');
   for(var i=0;i<b.length;i++)if(b[i].getAttribute('data-pn').toUpperCase().replace(/\s+/g,'')===U){chon(b[i].getAttribute('data-pn'));return 1;}
   if(b.length===1){chon(b[0].getAttribute('data-pn'));return 1;}return b.length?0:-1;}
+/* V24: dau trang chu — loi chao, trang thai gui, vong tien do chup cua du an */
+function veHero(p,ns,tong,hn){var n=userName().trim().split(/\s+/).pop()||'',d=new Date(),T=['Chủ nhật','Thứ Hai','Thứ Ba','Thứ Tư','Thứ Năm','Thứ Sáu','Thứ Bảy'];
+  $('hmHiT').textContent=n?'Xin chào, '+n:'Xin chào';$('hmHiD').textContent=T[d.getDay()]+', '+pad(d.getDate())+'/'+pad(d.getMonth()+1);
+  var cho=hn?hn.cho:0,anh=hn?hn.anh:0;$('hmSync').classList.toggle('cho',cho>0);
+  $('hmSyncT').textContent=!p?'Chọn dự án để bắt đầu':cho>0?cho+' ảnh đang chờ gửi':anh>0?'Đã gửi hết · '+anh+' ảnh hôm nay':'Sẵn sàng chụp';
+  var co=!!(p&&tong>0),pc=co?Math.round(ns/tong*100):0;$('hmRing').hidden=!co;if(co){$('hmRingT').textContent=pc+'%';$('hmRingV').style.strokeDashoffset=(144.5*(1-ns/tong)).toFixed(1);
+    $('hmRing').setAttribute('aria-label','Đã chụp '+ns+' trên '+tong+' cấu kiện');$('hmRing').setAttribute('role','img');}}
 function canMa(){if(curV()!=='HM')show('HM');$('hmHint').textContent='Nhập mã cấu kiện trước khi chụp. Ảnh không gắn cấu kiện thì bấm “Chụp chung dự án”.';$('hq').focus();}
 function chupHM(){if(!S.proj){moPicker();return;}var raw=$('hq').value.trim();
   if(!raw){if(S.ck&&S.ck.pn)openCam(S.ck);else canMa();return;}
