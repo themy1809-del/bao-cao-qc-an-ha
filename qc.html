@@ -401,7 +401,7 @@ button:active,[role=button]:active{filter:brightness(.92)}
 </head>
 <body><!-- 29/09: bỏ huy hiệu "BẢN MỚI 20/9 v100" nổi góc phải — nó đè lên bảng/biểu đồ ở mọi tab --><script>window.__ERRS=[];window.onerror=function(m,src,l){try{/* 28/11: bo "Script error." khong so dong (script ten mien khac / tien ich trinh duyet — khong chi ra loi gi) */if(!l&&/^Script error\.?$/i.test(String(m)))return false;window.__ERRS.push(String(m)+" @"+l)}catch(e){};return false;};console.log("QC-BUILD v2 2026-07-10");</script>
 <div id="splash"><div class="sp"></div><div class="st">Đang tải dữ liệu QC…</div></div>
-<script>/* chong cache: tham so ?v= doi moi 5 phut de trinh duyet luon lay ban moi tu GitHub Pages */(function(){var v=Math.floor(Date.now()/3e5);["qcdata.js","qc_quy_uoc.js","qc_khoa.js","apiurl.js","ncr_data.js","khsx_data.js","ddc_data.js","ms_bo_sung.js","ms_qc.js","kh_pb_thang.js","tien_do_3d.js"].forEach(function(f){document.write('<script src="'+f+'?v='+v+'"><\/script>');});})();</script><!-- 29/09: qc_khoa.js chot chan dang nhap — qcdata.js chua khoa thi khong lam gi -->
+<script>/* chong cache: tham so ?v= doi moi 5 phut de trinh duyet luon lay ban moi tu GitHub Pages */(function(){var v=Math.floor(Date.now()/3e5);["qcdata.js","qc_quy_uoc.js","qc_khoa.js","apiurl.js","ncr_data.js","khsx_data.js","ddc_data.js","ms_bo_sung.js","ms_qc.js","kh_pb_thang.js","kh_pb_live.js","tien_do_3d.js"].forEach(function(f){document.write('<script src="'+f+'?v='+v+'"><\/script>');});})();</script><!-- 29/09: qc_khoa.js chot chan dang nhap — qcdata.js chua khoa thi khong lam gi -->
 <script>
 /* NCR LIVE tu Google Sheet (tab noi bo, gid=0) — ghi de rows cua ncr_data.js; neu offline/het quyen xem thi giu ban tinh */
 (function(){try{
@@ -6760,7 +6760,7 @@ function stInfo(k){for(var i=0;i<KH_ST.length;i++)if(KH_ST[i][0]===k)return KH_S
    don vi tan. Bam ten xuong de mo danh sach du an cua xuong do. Chi doc. */
 var _khPbtMo={};
 function khPbtMo(x){ _khPbtMo[x]=!_khPbtMo[x]; var el=document.getElementById('khPbtBox'); if(el)el.outerHTML=khPbtHtml(); }
-window.khPbtMo=khPbtMo; /* goi tu onclick cua nut ten xuong */
+window.khPbtMo=khPbtMo; window.khPbtVeLai=function(){ var el=document.getElementById('khPbtBox'); if(el)el.outerHTML=khPbtHtml(); }; /* goi tu onclick cua nut ten xuong */
 function khPbtHtml(){
   var D=window.KHPBT; if(!D||!D.rows||!D.rows.length)return '';
   var n0=function(v){return v?Math.round(v).toLocaleString('vi-VN'):'<span class="muted">·</span>';};
@@ -6775,7 +6775,7 @@ function khPbtHtml(){
   if(coGH)_khLive.rec.forEach(function(r){ var g=r.s&&r.s.deliv; if(!g)return; var x=String(r.x||'').replace(/\s+/g,'').toUpperCase(), k=x+'|'+ma1(r.p), dn=(g.dn||0)/1000, cn=Math.max((r.t||0)-(g.dn||0),0)/1000, a=GHx[x]||(GHx[x]=[0,0]), b=GHxp[k]||(GHxp[k]=[0,0]); a[0]+=dn;a[1]+=cn;b[0]+=dn;b[1]+=cn; });
   var ghO=function(v,dam){ return coGH?v.map(function(q){return '<td class="n">'+(dam?'<b>':'')+n0(q)+(dam?'</b>':'')+'</td>';}).join(''):''; };
   var qcO=function(v,dam){ return coQC?v.map(function(q){return '<td class="n">'+(dam?'<b>':'')+n0(q)+(dam?'</b>':'')+'</td>';}).join(''):''; };
-  var o='<div class="card" id="khPbtBox"><h3>Phân bổ theo tháng cho từng xưởng</h3><div class="q">Kế hoạch gia công, đơn vị tấn · '+ES(D.src)+' · <b>bấm tên xưởng</b> để xem từng dự án'+(coQC?' · QC nghiệm thu lấy từ SPM theo ngày QC trong tháng (cập nhật '+ES(QD.updated||'')+'); SPM và KHSX cân khác phạm vi nên chỉ để đối chiếu, không trừ cho nhau':'')+(coGH?' · xuất hàng là số lũy kế đến nay (sheet không ghi số giao riêng từng tháng)':'')+'</div>'
+  var o='<div class="card" id="khPbtBox"><h3>Phân bổ theo tháng cho từng xưởng</h3><div class="q">Kế hoạch gia công, đơn vị tấn · '+ES(D.src)+' · <b>bấm tên xưởng</b> để xem từng dự án'+(coQC?' · QC nghiệm thu lấy từ SPM theo ngày QC trong tháng (cập nhật '+ES(QD.updated||'')+'); SPM và KHSX cân khác phạm vi nên chỉ để đối chiếu, không trừ cho nhau':'')+(coGH?' · xuất hàng là số lũy kế đến nay (sheet không ghi số giao riêng từng tháng)':'')+(D.live?'':' · <b>đang dùng bản chụp'+(D.built?' ngày '+ES(D.built):'')+'</b>'+(window.KHPBT_TT&&window.KHPBT_TT.loi?' vì chưa đọc trực tiếp được: '+ES(window.KHPBT_TT.loi):''))+'</div>'
     +'<div class="tw"><table class="bdPj"><thead><tr><th rowspan="2">Xưởng</th><th colspan="3" style="text-align:center">'+th(D.ym)+'</th>'+(coQC?'<th colspan="3" style="text-align:center">QC nghiệm thu '+th(D.ym)+'</th>':'')+(coGH?'<th colspan="2" style="text-align:center">Xuất hàng lũy kế</th>':'')+'<th colspan="'+D.dk.length+'" style="text-align:center">Dự kiến</th></tr>'
     +'<tr><th class="n">Phân bổ</th><th class="n">Xưởng đáp ứng</th><th class="n">Tồn đọng</th>'+(coQC?'<th class="n">Ráp (Fitup)</th><th class="n">Hàn (Welding)</th><th class="n">Sơn (Painting)</th>':'')+(coGH?'<th class="n">Đã giao</th><th class="n">Còn giao</th>':'')+D.dk.map(function(y){return '<th class="n">'+th(y)+'</th>';}).join('')+'</tr></thead><tbody>';
   var TG=[0,0,0],TD=D.dk.map(function(){return 0;}),TQ=[0,0,0],TH=[0,0];
