@@ -74,13 +74,13 @@ function load(cb){onCh=cb||null;LIVE={};BH={};ERR={};
       DM={tt:'ok',luc:gio(),n:n};taiSheets();},function(m){DM={tt:'loi',loi:m};taiSheets();});
   else taiSheets();
   var C=PB.AH1_SHEET;if(C&&C.id){AH1.tt='dang';[['cat',C.gidCat],['kh',C.gidKh]].forEach(function(p){lay(G(C.id,'headers=1&gid='+p[1]),function(t){var o=ah1Doc(t);if(!o){AH1.tt='loi';AH1.loi='tab sai mẫu';return;}AH1[p[0]]=o;AH1.tt='ok';AH1.luc=gio();},function(m){if(AH1.tt!=='ok'){AH1.tt='loi';AH1.loi=m;}});});}
-  var L=PB.AH1_LENH;if(L&&L.id){AH1L.tt='dang';lay(G(L.id,'gid='+L.gid+(L.range?'&range='+L.range:'')),function(t){var R=_csv(t);if(!R.length){AH1L.tt='loi';AH1L.loi='trống';return;}var H=R[0].map(function(c){return String(c||'').trim();});function ix(n){return H.indexOf(n);}
+  var L=PB.AH1_LENH;if(L&&L.id){AH1L.tt='dang';var _lt={};/* 23/12/2026: doc ca tab nam moi (L.them), gop theo LSX, tab sau de len tab truoc */[L.gid].concat(L.them||[]).forEach(function(gidL,thuL){lay(G(L.id,'gid='+gidL+(L.range?'&range='+L.range:'')),function(t){var R=_csv(t);if(!R.length){if(!thuL){AH1L.tt='loi';AH1L.loi='trống';}return;}var H=R[0].map(function(c){return String(c||'').trim();});function ix(n){return H.indexOf(n);}
       var iL=ix('LSX'),iH=ix('Hạng mục'),iX=ix('ĐVGC'),iM=ix('MÃ DA'),iD=ix('DA'),iT=ix('Tổng KL (T)'),iC=ix('Đã cắt (T)'),iB=ix('NGÀY BAN HÀNH'),iE=ix('Kết thúc'),iW=ix('Cảnh báo trễ'),iN=ix('Ngày Trễ');
-      if(iL<0||iT<0||iC<0||iB<0){AH1L.tt='loi';AH1L.loi='tab sai mẫu';return;}var ds=[];
+      if(iL<0||iT<0||iC<0||iB<0){if(!thuL){AH1L.tt='loi';AH1L.loi='tab sai mẫu';}return;}var ds=[];
       R.slice(1).forEach(function(r){var l=String(r[iL]||'').trim();if(!l||l==='999_999')return;var tk=pbGnSo(r[iT])||0,dc=pbGnSo(r[iC])||0,m=/^(\d{1,2})\/(\d{1,2})\/(\d{4})/.exec(String(r[iB]||'').trim());
         var ma=String(r[iM]||'').trim(),da=String(r[iD]||'').trim(),w=iW>=0?String(r[iW]||''):'',nt=iN>=0?(pbGnSo(r[iN])||0):0;
         ds.push({l:l,hm:iH>=0?String(r[iH]||'').trim():'',x:String(r[iX]||'').trim()||'—',ma:ma,da:da,qc:ah1QC(ma,da),t:tk,c:dc,con:Math.max(0,tk-dc),ym:m?m[3]+'-'+_pad2(+m[2]):'',kt:iE>=0?String(r[iE]||'').trim():'',tre:/trễ/i.test(w)?(nt||parseInt((/(\d+)/.exec(w)||[0,0])[1],10)||1):0});});
-      AH1L.ds=ds;AH1L.tt='ok';AH1L.luc=gio();},function(m){AH1L.tt='loi';AH1L.loi=m;});}
+      _lt[thuL]=ds;var _M={},_thu=[];Object.keys(_lt).sort(function(a,b){return a-b;}).forEach(function(i){_lt[i].forEach(function(o){if(!(o.l in _M))_thu.push(o.l);_M[o.l]=o;});});AH1L.ds=_thu.map(function(l){return _M[l];});AH1L.tt='ok';AH1L.luc=gio();},function(m){if(!thuL){AH1L.tt='loi';AH1L.loi=m;}});});}
   if(!pend&&onCh)onCh();}
 /* phan bo to cua 1 xuong trong thang ym; tu/den = ky dang xem (dung cho sheet ban hanh gia cong) */
 function xuong(xw,ym,tu,den){if(BH[xw])return pbBHThang(xw,tu,den);var z=(LIVE[xw]||{})[ym];if(z)return z;z=(((window.PB_TO||{}).xuong||{})[xw]||{})[ym];if(z)return {src:'bản lưu pb_to.js ('+((window.PB_TO||{}).built||'')+')',rows:z.rows,live:0};return null;}
