@@ -198,7 +198,7 @@ function veK(el,opt,dsMs){
   var ds, mt, ma={}, duoi=xg?' · chỉ tính phần xưởng '+esc(xg):'';
   if(pj){ var pq=lay(pj)||pj, ca=ptO(pq);
     ds=pj.om.map(function(k){return pj.M[k];}).sort(function(a,b){return a.ten.localeCompare(b.ten,'vi',{numeric:true});}).map(function(m){ var q=lay(m); if(!q)return null; var v=ptO(q),xong=v[3]!=null&&v[3]>=99.5;
-      return {ten:'M'+(m.ten.match(/\d+/)||[''])[0],goc:m,q:q,phu:xong?'đã giao xong':f0(q.t)+' t',cot:cotCua(q),dong:dongCua(q,m)}; }).filter(Boolean);
+      return {ten:'M'+(m.ten.match(/\d+/)||[''])[0],goc:m,q:q,phu:xong?'đã giao':f0(q.t)+' t',cot:cotCua(q),dong:dongCua(q,m)}; }).filter(Boolean);
     mt=esc(tenNgan(pj.ten)[0])+' · '+f0(pq.t)+' t · '+OC.map(function(c,i){return c[0].toLowerCase()+' '+(ca[i]==null||ca[i]==='cn'?'—':Math.round(ca[i])+'%');}).join(', ')+duoi+' · mỗi lô một milestone · bấm nút M1, M2… (hoặc bấm vào milestone trên hình) để xem bảng trả lời bên dưới hình';
   } else if(theoX){
     ds=dsX.map(function(x){ var q={ten:x,t:0,rh:0,ha:0,gi:0,sn:0,sc:0,ma:0,mc:0},n=0; dsMs.forEach(function(o){ var a=o.X&&o.X[x]; if(!a||a.t<=0.05)return; n++; ['t','rh','ha','gi','sn','sc','ma','mc'].forEach(function(k){q[k]+=a[k];}); });
@@ -242,7 +242,7 @@ function veK(el,opt,dsMs){
         return '<tr><th scope="row" style="text-align:left;font-weight:700;padding:6px 10px;border-bottom:1px solid var(--line,#E3E7ED)"><i style="display:inline-block;width:10px;height:10px;border-radius:2px;background:'+h[3]+';margin-right:7px"></i>'+h[0]+'</th>'
           +(co?'<td style="'+o+'">'+f1(h[1])+'</td><td style="'+o+'">'+Math.round(pc)+'%</td><td style="'+o+';font-weight:800">'+f1(h[2])+'</td>':'<td colspan="3" style="'+o+';color:var(--mut,#5B6472)">sheet chưa ghi</td>')+'</tr>'; }).join('')
       +'</tbody></table><div style="margin-top:9px;font-size:13px">'+cauQC+'</div></div>'; }
-  var cfg={tienTo:'',max:100,beCot:cd<0?1.05:2.6,cachHang:6.6,sauTruoc:true,gocCao:true,mo2:0.3,motHang:5,ds:ds,goc:!pj?[0,40]:cd<0?[24,52]:[42,60],   /* tong quan: nhin tu tren xuong · mot du an: goc 3/4 · mot cong doan: ha thap, lai gan */
+  var cfg={tienTo:'',max:100,beCot:cd<0?1.05:2.6,cachHang:6.6,sauTruoc:true,gocCao:true,mo2:0.3,motHang:5,tenTren:true,ds:ds,goc:!pj?[0,40]:cd<0?[24,52]:[42,60],   /* tong quan: nhin tu tren xuong · mot du an: goc 3/4 · mot cong doan: ha thap, lai gan */
     chuGiai:(cd<0?OC:[OC[cd]]).map(function(c){return [c[1],c[2]];}).concat([['Phần trong mờ = chưa xong','#D5DDEA'],['— = sheet chưa ghi','#fff']]),
     chon:pj?msC:'',
     khiBam:function(ten){ if(theoX){ opt.xg=ten; opt.duAn=''; ve(el,opt); return; } if(!pj){ if(ma[ten]){opt.duAn=ma[ten]; ve(el,opt);} return; } opt.msChon=(msC===ten?'':ten); opt.cuon=1; ve(el,opt); }};
