@@ -3562,6 +3562,8 @@ function _khBuild(rows){
     var r2=rows[t]; if(!r2)continue;
     var pj=String(r2[cP]==null?'':r2[cP]).trim();
     if(!pj||_khN(pj)==='tên dự án')continue;
+    /* 23/12/2026 (ra soat so lieu): bo cac dong CONG GOP trong sheet ("Tổng số …" o cot du an hoac cot hang muc, dong bat dau bang #) — truoc day bi cong hai lan, lam tong KHSX lon hon cac trang khac 451 t */
+    var pjU=pj.toUpperCase(), hmU=String(r2[cI]==null?'':r2[cI]).trim().toUpperCase(); if(pjU.indexOf('TỔNG')===0||pjU.charAt(0)==='#'||hmU.indexOf('TỔNG SỐ')===0)continue;
     n++;
     var rec={p:pj,i:String(r2[cI]==null?'':r2[cI]).trim(),x:String(r2[cX]==null?'':r2[cX]).trim()||'(chưa ghi)',
               t:_khParseNum(r2[cT]),q0:_khParseNum(r2[cQ]),s:{}};
@@ -6767,24 +6769,28 @@ function khPbtHtml(){
      SPM va KHSX can khac pham vi nen CHI dat canh nhau de doi chieu, KHONG tru cho nhau. */
   var QD=window.QCDATA, QCx={}, QCxp={}, coQC=!!(QD&&QD.rows&&QD.X&&QD.P&&QD.PL), ma1=function(t){return (String(t).match(/^\S+/)||[''])[0];};
   if(coQC)QD.rows.forEach(function(r){ if(String(r[3]).slice(0,7)!==D.ym)return; var pl=QD.PL[r[6]]; if(pl!=='Đã QC (AH)'&&pl!=='QC khác')return;
-    var x=String(QD.X[r[1]]||'').replace(/\s+/g,'').toUpperCase(), k=x+'|'+ma1(QD.P[r[0]]), a=QCx[x]||(QCx[x]=[0,0]), b=QCxp[k]||(QCxp[k]=[0,0]); a[0]+=+r[7]||0; a[1]+=+r[8]||0; b[0]+=+r[7]||0; b[1]+=+r[8]||0; });
-  var qcO=function(v,dam){ return coQC?'<td class="n">'+(dam?'<b>':'')+n0(v[0])+(dam?'</b>':'')+'</td><td class="n">'+(dam?'<b>':'')+n0(v[1])+(dam?'</b>':'')+'</td>':''; };
-  var o='<div class="card" id="khPbtBox"><h3>Phân bổ theo tháng cho từng xưởng</h3><div class="q">Kế hoạch gia công, đơn vị tấn · '+ES(D.src)+' · <b>bấm tên xưởng</b> để xem từng dự án'+(coQC?' · QC nghiệm thu lấy từ SPM theo ngày QC trong tháng (cập nhật '+ES(QD.updated||'')+'); SPM và KHSX cân khác phạm vi nên chỉ để đối chiếu, không trừ cho nhau':'')+'</div>'
-    +'<div class="tw"><table class="bdPj"><thead><tr><th rowspan="2">Xưởng</th><th colspan="3" style="text-align:center">'+th(D.ym)+'</th>'+(coQC?'<th colspan="2" style="text-align:center">QC nghiệm thu '+th(D.ym)+'</th>':'')+'<th colspan="'+D.dk.length+'" style="text-align:center">Dự kiến</th></tr>'
-    +'<tr><th class="n">Phân bổ</th><th class="n">Xưởng đáp ứng</th><th class="n">Tồn đọng</th>'+(coQC?'<th class="n">Ráp (Fitup)</th><th class="n">Hàn (Welding)</th>':'')+D.dk.map(function(y){return '<th class="n">'+th(y)+'</th>';}).join('')+'</tr></thead><tbody>';
-  var TG=[0,0,0],TD=D.dk.map(function(){return 0;}),TQ=[0,0];
+    var x=String(QD.X[r[1]]||'').replace(/\s+/g,'').toUpperCase(), k=x+'|'+ma1(QD.P[r[0]]), a=QCx[x]||(QCx[x]=[0,0,0]), b=QCxp[k]||(QCxp[k]=[0,0,0]); [0,1,2].forEach(function(i){ var v=+r[7+i]||0; a[i]+=v; b[i]+=v; }); });
+  /* xuat hang (user 23/12: 'them thong tin xuat hang'): sheet chi co so GIAO LUY KE, khong co so giao rieng trong thang -> hien Da giao / Con giao luy ke theo xuong va du an, lay tu ban sheet tab KHSX vua doc */
+  var GHx={}, GHxp={}, coGH=!!(_khLive&&_khLive.rec&&_khLive.rec.length);
+  if(coGH)_khLive.rec.forEach(function(r){ var g=r.s&&r.s.deliv; if(!g)return; var x=String(r.x||'').replace(/\s+/g,'').toUpperCase(), k=x+'|'+ma1(r.p), dn=(g.dn||0)/1000, cn=Math.max((r.t||0)-(g.dn||0),0)/1000, a=GHx[x]||(GHx[x]=[0,0]), b=GHxp[k]||(GHxp[k]=[0,0]); a[0]+=dn;a[1]+=cn;b[0]+=dn;b[1]+=cn; });
+  var ghO=function(v,dam){ return coGH?v.map(function(q){return '<td class="n">'+(dam?'<b>':'')+n0(q)+(dam?'</b>':'')+'</td>';}).join(''):''; };
+  var qcO=function(v,dam){ return coQC?v.map(function(q){return '<td class="n">'+(dam?'<b>':'')+n0(q)+(dam?'</b>':'')+'</td>';}).join(''):''; };
+  var o='<div class="card" id="khPbtBox"><h3>Phân bổ theo tháng cho từng xưởng</h3><div class="q">Kế hoạch gia công, đơn vị tấn · '+ES(D.src)+' · <b>bấm tên xưởng</b> để xem từng dự án'+(coQC?' · QC nghiệm thu lấy từ SPM theo ngày QC trong tháng (cập nhật '+ES(QD.updated||'')+'); SPM và KHSX cân khác phạm vi nên chỉ để đối chiếu, không trừ cho nhau':'')+(coGH?' · xuất hàng là số lũy kế đến nay (sheet không ghi số giao riêng từng tháng)':'')+'</div>'
+    +'<div class="tw"><table class="bdPj"><thead><tr><th rowspan="2">Xưởng</th><th colspan="3" style="text-align:center">'+th(D.ym)+'</th>'+(coQC?'<th colspan="3" style="text-align:center">QC nghiệm thu '+th(D.ym)+'</th>':'')+(coGH?'<th colspan="2" style="text-align:center">Xuất hàng lũy kế</th>':'')+'<th colspan="'+D.dk.length+'" style="text-align:center">Dự kiến</th></tr>'
+    +'<tr><th class="n">Phân bổ</th><th class="n">Xưởng đáp ứng</th><th class="n">Tồn đọng</th>'+(coQC?'<th class="n">Ráp (Fitup)</th><th class="n">Hàn (Welding)</th><th class="n">Sơn (Painting)</th>':'')+(coGH?'<th class="n">Đã giao</th><th class="n">Còn giao</th>':'')+D.dk.map(function(y){return '<th class="n">'+th(y)+'</th>';}).join('')+'</tr></thead><tbody>';
+  var TG=[0,0,0],TD=D.dk.map(function(){return 0;}),TQ=[0,0,0],TH=[0,0];
   D.xuong.forEach(function(x){
     var a=[0,0,0],d=D.dk.map(function(){return 0;}),ds=[];
     D.rows.forEach(function(r){ var v=r.x[x]||[0,0,0],co=v[0]||v[1]||v[2]; a[0]+=v[0];a[1]+=v[1];a[2]+=v[2];
       var dv=D.dk.map(function(y,i){var q=(r.dk[y]||{})[x]||0;d[i]+=q;if(q)co=1;return q;}); if(co)ds.push({p:r.p,v:v,d:dv}); });
     a.forEach(function(v,i){TG[i]+=v;}); d.forEach(function(v,i){TD[i]+=v;});
-    var mo=!!_khPbtMo[x], qx=QCx[x]||[0,0], qCon=[0,0]; TQ[0]+=qx[0]; TQ[1]+=qx[1];
-    o+='<tr><td><button class="qf'+(mo?' on':'')+'" onclick="khPbtMo(\''+x+'\')" aria-expanded="'+mo+'">'+x+' · '+ds.length+' dự án</button></td><td class="n"><b>'+n0(a[0])+'</b></td><td class="n">'+n0(a[1])+'</td><td class="n">'+(a[2]>0.5?'<b style="color:var(--bad)">'+n0(a[2])+'</b>':n0(0))+'</td>'+qcO(qx,1)+d.map(function(v){return '<td class="n">'+n0(v)+'</td>';}).join('')+'</tr>';
-    if(mo){ ds.sort(function(p,q){return (q.v[0]-p.v[0])||(q.d[0]-p.d[0]);}).forEach(function(r){ var qp=QCxp[x+'|'+ma1(r.p)]||[0,0]; qCon[0]+=qp[0]; qCon[1]+=qp[1];
-      o+='<tr class="pbtCon"><td>'+ES(r.p)+'</td><td class="n">'+n0(r.v[0])+'</td><td class="n">'+n0(r.v[1])+'</td><td class="n">'+(r.v[2]>0.5?'<span style="color:var(--bad)">'+n0(r.v[2])+'</span>':n0(0))+'</td>'+qcO(qp)+r.d.map(function(v){return '<td class="n">'+n0(v)+'</td>';}).join('')+'</tr>'; });
-      if(coQC&&(qx[0]-qCon[0]>0.5||qx[1]-qCon[1]>0.5))o+='<tr class="pbtCon"><td><span class="muted">Dự án khác, QC có nghiệm thu nhưng không nằm trong phân bổ tháng</span></td><td class="n">'+n0(0)+'</td><td class="n">'+n0(0)+'</td><td class="n">'+n0(0)+'</td>'+qcO([qx[0]-qCon[0],qx[1]-qCon[1]])+D.dk.map(function(){return '<td class="n">'+n0(0)+'</td>';}).join('')+'</tr>'; }
+    var mo=!!_khPbtMo[x], qx=QCx[x]||[0,0,0], qCon=[0,0,0], gCon=[0,0], gx=GHx[x]||[0,0]; qx.forEach(function(v,i){TQ[i]+=v;}); TH[0]+=gx[0]; TH[1]+=gx[1];
+    o+='<tr><td><button class="qf'+(mo?' on':'')+'" onclick="khPbtMo(\''+x+'\')" aria-expanded="'+mo+'">'+x+' · '+ds.length+' dự án</button></td><td class="n"><b>'+n0(a[0])+'</b></td><td class="n">'+n0(a[1])+'</td><td class="n">'+(a[2]>0.5?'<b style="color:var(--bad)">'+n0(a[2])+'</b>':n0(0))+'</td>'+qcO(qx,1)+ghO(gx,1)+d.map(function(v){return '<td class="n">'+n0(v)+'</td>';}).join('')+'</tr>';
+    if(mo){ ds.sort(function(p,q){return (q.v[0]-p.v[0])||(q.d[0]-p.d[0]);}).forEach(function(r){ var qp=QCxp[x+'|'+ma1(r.p)]||[0,0,0]; qp.forEach(function(v,i){qCon[i]+=v;}); var gp=GHxp[x+'|'+ma1(r.p)]||[0,0]; gCon[0]+=gp[0]; gCon[1]+=gp[1];
+      o+='<tr class="pbtCon"><td>'+ES(r.p)+'</td><td class="n">'+n0(r.v[0])+'</td><td class="n">'+n0(r.v[1])+'</td><td class="n">'+(r.v[2]>0.5?'<span style="color:var(--bad)">'+n0(r.v[2])+'</span>':n0(0))+'</td>'+qcO(qp)+ghO(gp)+r.d.map(function(v){return '<td class="n">'+n0(v)+'</td>';}).join('')+'</tr>'; });
+      if((coQC&&qx.some(function(v,i){return v-qCon[i]>0.5;}))||(coGH&&(gx[0]-gCon[0]>0.5||gx[1]-gCon[1]>0.5)))o+='<tr class="pbtCon"><td><span class="muted">Các dự án khác của xưởng, không nằm trong phân bổ tháng</span></td><td class="n">'+n0(0)+'</td><td class="n">'+n0(0)+'</td><td class="n">'+n0(0)+'</td>'+qcO(qx.map(function(v,i){return Math.max(v-qCon[i],0);}))+ghO([Math.max(gx[0]-gCon[0],0),Math.max(gx[1]-gCon[1],0)])+D.dk.map(function(){return '<td class="n">'+n0(0)+'</td>';}).join('')+'</tr>'; }
   });
-  o+='<tr class="pbtTong"><td><b>Tổng nhà máy</b></td><td class="n"><b>'+n0(TG[0])+'</b></td><td class="n"><b>'+n0(TG[1])+'</b></td><td class="n"><b>'+n0(TG[2])+'</b></td>'+qcO(TQ,1)+TD.map(function(v){return '<td class="n"><b>'+n0(v)+'</b></td>';}).join('')+'</tr>';
+  o+='<tr class="pbtTong"><td><b>Tổng nhà máy</b></td><td class="n"><b>'+n0(TG[0])+'</b></td><td class="n"><b>'+n0(TG[1])+'</b></td><td class="n"><b>'+n0(TG[2])+'</b></td>'+qcO(TQ,1)+ghO(TH,1)+TD.map(function(v){return '<td class="n"><b>'+n0(v)+'</b></td>';}).join('')+'</tr>';
   return o+'</tbody></table></div></div>';
 }
 function agg(){
