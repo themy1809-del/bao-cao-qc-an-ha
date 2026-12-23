@@ -3,7 +3,7 @@
    Dung:  <div id="x"></div> + <script src="tien_do_3d.js"></script> + TD3D.ve('x',{kieu:...});
    Moi tab mot DANG khac nhau de nguoi xem khong nham (opt.dang):
      'cot'   cot khoi (mac dinh)      'ngang' thanh ngang      'tru' binh tru (muc day = %)
-     'pheu'  pheu cong doan           'vong'  vong milestone (moi du an mot vong)
+     'pheu'  pheu cong doan           'vong'  vong milestone (moi du an mot vong)   'o' bang o milestone (hang = du an, o = milestone)
    Kem: {kieu:'pt'} to theo phan tram · {nhom:'xuong'} theo xuong · {nhom:'ms'} theo milestone cua mot du an (co o chon) · {max:N}
    Nut 2D / 3D: nho lua chon trong may (localStorage 'qcBieuDo'), ap cho moi bieu do va ca ban xuat PDF.
    Nguon (CHI DOC): sheet TONG HOP BAO CAO DDC AN HA tab Data (gviz JSON) + khoi luong han CHO QC tu SPM (window.QCDATA neu trang co nap qcdata.js).
@@ -146,6 +146,21 @@ function veVong(dsP,c){ var d3=c.d3,P=124,R=40,SW=17,X0=8,CY=72,KY=d3?.74:1,W=X0
         a+=da; }); }
     s+=T(cx,CY+5,Math.round(tong>0?gi/tong*100:0)+'%',15,800)+T(cx,CY+R+26,esc(tn[0]),10.5,800)+T(cx,CY+R+38,esc(tn[1]),9.5,400,'','',.8)+T(cx,CY+R+51,ms.length+' milestone · '+f0(tong)+' t',9.5,700)+'</g>'; });
   return s+'</svg>'; }
+/* o milestone (23/12, thay cho vong vi user bao "nhin khong hieu"): moi HANG mot du an, moi O mot milestone theo thu tu M1, M2...;
+   thanh to trong o = phan tram da giao cua milestone do; xanh la = da giao xong. Doc nhu mot bang. */
+var OM=[['Đã giao xong','#2E7D5B','#1F5A41'],['Đang giao (phần tô = % đã giao)','#3A5BA0','#2C467D'],['Chưa giao','#E6EAF1','#CBD2DE']];
+function veO(dsP,c){ var d3=c.d3,LX=206,CW=78,CH=30,GX=10,RH=46,DX=d3?8:0,DY=d3?6:0,mxc=0,hang=dsP.map(function(o){ var ms=o.om.map(function(k){return o.M[k];}).filter(function(m){return m.t>0.05;}).sort(function(a,b){return a.ten.localeCompare(b.ten,'vi',{numeric:true});}); if(ms.length>mxc)mxc=ms.length; return {o:o,ms:ms}; });
+  var W=LX+mxc*(CW+GX)+86,H=hang.length*RH+16,s=svg0(W,H,'Bảng ô milestone, '+hang.length+' dự án','dN');
+  hang.forEach(function(hh,i){ var o=hh.o,y=12+i*RH,tn=tenNgan(o.ten),tong=0,gi=0; hh.ms.forEach(function(m){tong+=m.t;gi+=m.gi;});
+    s+='<g>'+T(LX-12,y+CH/2-1,esc(tn[0]),11,800,'','end')+T(LX-12,y+CH/2+11,esc((tn[1]+' '+tn[2]).trim()),9.5,400,'','end',.8);
+    hh.ms.forEach(function(m,k){ var x=LX+k*(CW+GX),p=m.t>0?Math.min(m.gi/m.t,1):0,xong=p>=0.995,w=xong?CW:Math.round(CW*p),so=(m.ten.match(/\d+/)||[''])[0],L=xong?OM[0]:OM[1];
+      if(d3){ s+='<polygon points="'+x+','+y+' '+(x+CW)+','+y+' '+(x+CW+DX)+','+(y-DY)+' '+(x+DX)+','+(y-DY)+'" fill="'+(xong?'#5FA886':'#F4F6FA')+'" stroke="#B4BDCC" stroke-width=".6"/>'
+             +'<polygon points="'+(x+CW)+','+y+' '+(x+CW+DX)+','+(y-DY)+' '+(x+CW+DX)+','+(y+CH-DY)+' '+(x+CW)+','+(y+CH)+'" fill="'+(xong?OM[0][2]:'#CBD2DE')+'" stroke="#B4BDCC" stroke-width=".6"/>'; }
+      s+='<rect x="'+x+'" y="'+y+'" width="'+CW+'" height="'+CH+'" fill="'+OM[2][1]+'" stroke="#B4BDCC" stroke-width=".8"/>';
+      if(w>0)s+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+CH+'" fill="'+L[1]+'"/>';
+      s+='<text x="'+(x+CW/2)+'" y="'+(y+CH/2+4)+'" text-anchor="middle" font-size="10.5" font-weight="700" '+(p>0.3?'fill="#fff" stroke="#14213D" stroke-width="2.4" paint-order="stroke" stroke-linejoin="round"':'fill="#1B2430"')+'>M'+so+' · '+Math.round(p*100)+'%</text><title>'+esc(o.ten)+' · '+esc(m.ten)+' — '+f0(m.t)+' t · đã giao '+f0(m.gi)+' t ('+Math.round(p*100)+'%)</title>'; });
+    s+=T(LX+hh.ms.length*(CW+GX)+DX+4,y+CH/2+4,'cả dự án '+Math.round(tong>0?gi/tong*100:0)+'%',10.5,700,'','start')+'</g>'; });
+  return s+'</svg>'; }
 function chuGiai(L){return '<div style="display:flex;flex-wrap:wrap;gap:4px 14px;font-size:11px;margin:2px 0 6px">'+L.map(function(l){return '<span style="display:inline-flex;align-items:center;gap:5px"><i style="display:inline-block;width:11px;height:11px;border-radius:2px;background:'+l[1]+';border:1px solid '+l[2]+';'+W1+'"></i>'+esc(l[0])+'</span>';}).join('')+'</div>';}
 function ve(el,opt){
   if(typeof el==='string')el=document.getElementById(el); if(!el)return; opt=opt||{};
@@ -154,7 +169,10 @@ function ve(el,opt){
   tai(opt.docLai).then(function(R){ opt.docLai=false;
     var dang=opt.dang||'cot', xg=opt.nhom==='xuong', ms=opt.nhom==='ms', pt=opt.kieu==='pt'||dang==='tru', d3=che()==='3d', N=opt.max||8, DS, qf=null, chon='', dsMs=[], svg, cg, mt;
     dsMs=R.da.filter(function(o){return o.om.length>=2;}).sort(function(a,b){return (b.t-b.gi)-(a.t-a.gi);});
-    if(dang==='vong'){
+    if(dang==='o'){
+      if(!dsMs.length){el.innerHTML='<p style="font-size:12px;color:#5B6472">Chưa có dự án nào ghi hạng mục theo milestone.</p>';return;}
+      svg=veO(dsMs.slice(0,opt.max||9),{d3:d3}); cg=chuGiai(OM); mt='Mỗi hàng một dự án, mỗi ô một milestone theo thứ tự M1, M2… · số trong ô = phần trăm đã giao của milestone đó';
+    } else if(dang==='vong'){
       if(!dsMs.length){el.innerHTML='<p style="font-size:12px;color:#5B6472">Chưa có dự án nào ghi hạng mục theo milestone.</p>';return;}
       svg=veVong(dsMs.slice(0,opt.max||9),{d3:d3}); cg=chuGiai(VM.map(function(m,i){return ['Đã giao '+VN[i],m,'#8497BD'];}));
       mt='Mỗi vòng một dự án, mỗi cung một milestone (dài theo khối lượng) · số giữa vòng = tỉ lệ đã giao của cả dự án';
