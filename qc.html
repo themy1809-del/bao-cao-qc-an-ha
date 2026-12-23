@@ -7263,6 +7263,7 @@ function _khMsHtml(p,r){
 <script>/* 20/12: ngay cap nhat SPM hien ngay tren nhan nguon (thay dong "Nguon SPM · ngay") */
 (function(){function gan(){try{var l=document.getElementById('liveSt');if(l&&typeof D!=='undefined'&&D.updated&&!l.getAttribute('data-ngay')){var ng=String(D.updated).slice(0,5);l.setAttribute('data-ngay',ng);l.title='Số liệu SPM cập nhật '+D.updated;l.textContent=l.textContent+' \u00b7 '+ng;}}catch(e){}}gan();setTimeout(gan,1500);setTimeout(gan,6000);})();
 </script>
+<script type="module" src="lib/xuong_3d.js"></script>
 <script>/* 20/12/2026: khoi tien do 3D o cac tab Du an, Quan ly DA, Xuong & To (tien_do_3d.js; mot lan doc sheet dung chung) */
 window.addEventListener('load',function(){ try{ if(!window.TD3D)return;
   /* dua khoi 3D vao trong khung ban gon (truoc iframe) de hien o ca ban gon lan ban chi tiet */
