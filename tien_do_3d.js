@@ -173,7 +173,7 @@ function veO(dsP,c){ /* ban 3 (23/12, user: "hoi roi, lam cho dep them"): nhan R
     return h; }
   hang.forEach(function(hh,i){ var o=hh.o,y0=hh.y,tn=tenNgan(o.ten),cao=hh.dong*(CH+14)-14;
     if(i)s+='<line x1="0" y1="'+(y0-9)+'" x2="'+W+'" y2="'+(y0-9)+'" stroke="#E3E7ED" stroke-width="1"/>';
-    s+='<g>'+T(LX-8,y0+20,esc(tn[0]),12.5,800,'','end')+T(LX-8,y0+34,esc((tn[1]+' '+tn[2]).trim()),9.5,400,'','end',.8)+T(LX-8,y0+48,f0(o.t)+' t · '+hh.ms.length+' milestone',9.5,600,'','end',.8);
+    var tg=tenGon(o.ten); s+='<g>'+T(LX-8,y0+20,esc(tg[0]),12.5,800,'','end')+T(LX-8,y0+34,esc((tg[1]?tg[1]+' · ':'')+tn[0]),9.5,400,'','end',.8)+T(LX-8,y0+48,f0(o.t)+' t · '+hh.ms.length+' milestone',9.5,600,'','end',.8);
     for(var dg=0;dg<hh.dong;dg++)OC.forEach(function(cd,r){ s+=T(X0-8,y0+dg*(CH+14)+HD+13.2+r*BP,cd[0],9.5,700,cd[2]==='#D0A035'?'#8A6414':cd[2],'end'); });
     hh.ms.forEach(function(m,k){ var x=X0+(k%MAXC)*(CW+GX),y=y0+Math.floor(k/MAXC)*(CH+14),v=ptO(m),xong=v[3]!=null&&v[3]>=99.5,so=(m.ten.match(/\d+/)||[''])[0];
       s+=o1(x,y,'M'+so,xong?'đã giao xong':f0(m.t)+' t',v,xong?'x':'')+'<title>'+esc(o.ten)+' · '+esc(m.ten)+' — '+f0(m.t)+' t · ráp hoàn thiện '+f0(m.rh)+' t · hàn '+f0(m.ha)+' t · sơn '+f0(m.sn)+' t · mạ '+f0(m.ma)+' t · đã giao '+f0(m.gi)+' t</title>'; });
@@ -182,6 +182,11 @@ function veO(dsP,c){ /* ban 3 (23/12, user: "hoi roi, lam cho dep them"): nhan R
 function chuGiai(L){return '<div style="display:flex;flex-wrap:wrap;gap:4px 14px;font-size:11px;margin:2px 0 6px">'+L.map(function(l){return '<span style="display:inline-flex;align-items:center;gap:5px"><i style="display:inline-block;width:11px;height:11px;border-radius:2px;background:'+l[1]+';border:1px solid '+l[2]+';'+W1+'"></i>'+esc(l[0])+'</span>';}).join('')+'</div>';}
 /* 23/12/2026 (user: "ngoai cach bo tri nay con cach khac k, 3d chuyen dong dc" + "bam xem tung cong doan dc luon"): cung so lieu voi bang o, ve thanh KHOI 3D xoay duoc (lib/xuong_3d.js).
    Moi lo = mot milestone cua du an dang chon; moi cot = mot cong doan, phan dam = da xong, phan nhat = con lai. Bam nut cong doan (hoac bam thang vao cot) de chi xem cong doan do. */
+/* 23/12 (user: "nen ghi ten dung ghi ma du an"): ten gon de in len hinh — [ten chinh, loai] vd ["WOLF SUMMIT","Structural steel"]; ma du an chi con o dong phu / khi re chuot */
+function tenGon(ten){ var s=String(ten||'').replace(/^\s*\S*\d{3,}\S*\s+/,'').replace(/^(DGRP|DG\s+XK|DG\s+TN|NS\s+TN|DG)\s+/i,'').replace(/\s+PRJ\b/i,'').replace(/\s+/g,' ').trim();
+  var m=/\b(STRUCTUR\w*|DUCTING|SDM)\b/i.exec(s), a=s, b='';
+  if(m&&m.index>0){ a=s.slice(0,m.index).replace(/[\s\-–]+$/,''); b=s.slice(m.index).replace(/\s+AND\s+/i,' & ').toLowerCase(); b=b.charAt(0).toUpperCase()+b.slice(1); b=b.replace(/\bsdm\b/ig,'SDM').replace(/\bted\b/ig,'TED').replace(/\bato\b/ig,'ATO'); }
+  if(a.length>20)a=a.slice(0,19).trim()+'…'; if(b.length>22)b=b.slice(0,21).trim()+'…'; return [a||String(ten||''),b]; }
 function kieuMs(){ try{ return localStorage.getItem('qcMsKieu')==='o'?'o':'k'; }catch(e){ return 'k'; } }
 function nutKieu(k){ return '<span class="sg" role="group" aria-label="Cách bố trí"><button type="button" data-kieu="k" aria-pressed="'+(k==='k')+'">Khối 3D xoay được</button><button type="button" data-kieu="o" aria-pressed="'+(k==='o')+'">Bảng ô</button></span>'; }
 function ganKieu(el,opt){ Array.prototype.forEach.call(el.querySelectorAll('button[data-kieu]'),function(b){ b.onclick=function(){ try{localStorage.setItem('qcMsKieu',b.getAttribute('data-kieu'));}catch(e){} ve(el,opt); }; }); }
@@ -199,13 +204,13 @@ function veK(el,opt,dsMs){
   if(pj){ var pq=lay(pj)||pj, ca=ptO(pq);
     ds=pj.om.map(function(k){return pj.M[k];}).sort(function(a,b){return a.ten.localeCompare(b.ten,'vi',{numeric:true});}).map(function(m){ var q=lay(m); if(!q)return null; var v=ptO(q),xong=v[3]!=null&&v[3]>=99.5;
       return {ten:'M'+(m.ten.match(/\d+/)||[''])[0],goc:m,q:q,phu:xong?'đã giao':f0(q.t)+' t',cot:cotCua(q),dong:dongCua(q,m)}; }).filter(Boolean);
-    mt=esc(tenNgan(pj.ten)[0])+' · '+f0(pq.t)+' t · '+OC.map(function(c,i){return c[0].toLowerCase()+' '+(ca[i]==null||ca[i]==='cn'?'—':Math.round(ca[i])+'%');}).join(', ')+duoi+' · mỗi lô một milestone · bấm nút M1, M2… (hoặc bấm vào milestone trên hình) để xem bảng trả lời bên dưới hình';
+    mt=esc(tenGon(pj.ten).join(' ').trim())+' · '+f0(pq.t)+' t · '+OC.map(function(c,i){return c[0].toLowerCase()+' '+(ca[i]==null||ca[i]==='cn'?'—':Math.round(ca[i])+'%');}).join(', ')+duoi+' · mỗi lô một milestone · bấm nút M1, M2… (hoặc bấm vào milestone trên hình) để xem bảng trả lời bên dưới hình';
   } else if(theoX){
     ds=dsX.map(function(x){ var q={ten:x,t:0,rh:0,ha:0,gi:0,sn:0,sc:0,ma:0,mc:0},n=0; dsMs.forEach(function(o){ var a=o.X&&o.X[x]; if(!a||a.t<=0.05)return; n++; ['t','rh','ha','gi','sn','sc','ma','mc'].forEach(function(k){q[k]+=a[k];}); });
       return {ten:x,phu:f0(q.t)+' t',cot:cotCua(q),dong:[['Số dự án có milestone',String(n)]].concat(dongCua(q))}; });
     mt='Tổng quan theo xưởng · mỗi lô một xưởng, cộng các dự án có milestone · bấm vào một xưởng để xem các dự án của xưởng đó';
   } else {
-    ds=dsMs.map(function(o){ var q=lay(o); if(!q)return null; var tn=tenNgan(o.ten); ma[tn[0]]=o.ten; return {ten:tn[0],phu:'',cot:cotCua(q),dong:[['Dự án',(tn[1]+' '+tn[2]).trim()],['Số milestone',String(o.om.length)]].concat(dongCua(q,o))}; }).filter(Boolean);
+    ds=dsMs.map(function(o){ var q=lay(o); if(!q)return null; var tn=tenNgan(o.ten),tg=tenGon(o.ten); ma[tn[0]]=o.ten; return {ten:tg[0],ten2:tg[1],khoa:tn[0],phu:'',cot:cotCua(q),dong:[['Dự án',o.ten],['Số milestone',String(o.om.length)]].concat(dongCua(q,o))}; }).filter(Boolean);
     mt='Tổng quan '+ds.length+' dự án có milestone'+duoi+' · mỗi lô một dự án · bấm vào một dự án để xem từng milestone';
   }
   mt+=' · kéo để xoay, rê chuột để xem tấn và xưởng làm';
@@ -235,7 +240,7 @@ function veK(el,opt,dsMs){
       else cauQC='<b>QC final pass '+f0(don)+' / '+f0(mem)+' cấu kiện ('+Math.round(don/mem*100)+'%)</b> · còn <b>'+f0(Math.max(mem-don,0))+' cấu kiện</b> chưa nghiệm thu (hồ sơ dự án này ghi theo cấu kiện, chưa có tấn)';
       if(xg)cauQC+=' · số QC tính cả milestone, hồ sơ QC không tách xưởng'; }
     kp.innerHTML='<div style="margin-top:10px;border:1px solid var(--line,#C9D0DA);border-radius:8px;padding:12px 14px;background:var(--card,#fff)">'
-      +'<div style="font-size:14px;font-weight:800;margin-bottom:2px">'+esc(maDA)+' · '+(dC?esc(tenDu):'cả dự án')+(xg?' · xưởng '+esc(xg):'')+' — tổng '+f1(Q.t)+' t</div>'
+      +'<div style="font-size:14px;font-weight:800;margin-bottom:2px">'+esc(tenGon(pj.ten).join(' ').trim())+' · '+(dC?esc(tenDu):'cả dự án')+(xg?' · xưởng '+esc(xg):'')+' — tổng '+f1(Q.t)+' t</div>'
       +'<div style="font-size:11.5px;color:var(--mut,#5B6472);margin-bottom:8px">'+(dC?'Bấm lại vào milestone để về số cả dự án.':'Bấm vào một milestone trên hình để xem riêng milestone đó.')+(dC&&!xg&&chiaX(dC.goc)?' Xưởng làm: '+esc(chiaX(dC.goc))+'.':'')+'</div>'
       +'<table style="border-collapse:collapse;width:100%;max-width:760px;font-size:13px"><thead><tr>'+['Công đoạn','Đã xong (t)','Tỉ lệ','Còn lại (t)'].map(function(h,i){return '<th scope="col" style="text-align:'+(i?'right':'left')+';padding:5px 10px;border-bottom:2px solid var(--line,#C9D0DA);font-size:11.5px">'+h+'</th>';}).join('')+'</tr></thead><tbody>'
       +H.map(function(h){ var co=h[1]!=null,pc=co&&Q.t>0?Math.min(h[1]/(h[1]+h[2]||1)*100,100):0, o='padding:6px 10px;border-bottom:1px solid var(--line,#E3E7ED);text-align:right';
