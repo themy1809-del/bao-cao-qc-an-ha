@@ -1,4 +1,4 @@
-/* soche_core.js — SINH TỰ ĐỘNG từ nt_core.js (build_github.py). KHÔNG SỬA TAY. Phiên bản 24/12 ban-33 */
+/* soche_core.js — SINH TỰ ĐỘNG từ nt_core.js (build_github.py). KHÔNG SỬA TAY. Phiên bản 24/12 ban-34 */
 /* nt_core.js — LÕI DÙNG CHUNG app "Nghiệm thu Vật tư & Sơ chế" (giao diện điện thoại + web)
    PHIEN_BAN '17/11 mau-giao-dien' — BẢN MẪU: dữ liệu mẫu, lưu tạm trên trình duyệt.
    NT.API giả lập ĐÚNG TÊN HÀM sẽ viết ở Apps Script. Khi nối thật: thay phần "KHO" bằng google.script.run,
@@ -11,8 +11,8 @@
   var QUA_GAS = typeof window !== 'undefined' && typeof google !== 'undefined' && google.script && google.script.run;
   var NT_URL = typeof window !== 'undefined' && !QUA_GAS && window.NT_API_URL ? String(window.NT_API_URL) : '';
   var CHE_DO = typeof window === 'undefined' ? 'may_chu' : (QUA_GAS || NT_URL ? 'that' : 'mau');
-  var PHIEN_BAN = '24/12 ban-33';
-  var BAN_SO = 2026122402; /* số bản giao diện, TĂNG mỗi lần phát hành: trang GitHub so số này với máy chủ để tự lấy giao diện mới */
+  var PHIEN_BAN = '24/12 ban-34';
+  var BAN_SO = 2026122403; /* số bản giao diện, TĂNG mỗi lần phát hành: trang GitHub so số này với máy chủ để tự lấy giao diện mới */
 
   /* ---------- tiện ích ---------- */
   function pad(n, k) { return String(n).padStart(k || 2, '0'); }
@@ -1211,7 +1211,8 @@
         ngay = chuanNgay(ngay) || homNay(); var d = new Date(ngay + 'T00:00:00'); d.setDate(d.getDate() - 6); var tu = isoNgay(d), daNT = {}, s0 = function (v) { var k = so(v); return isFinite(k) ? k : 0; };
         S.phieu.forEach(function (p) { if (p.trang_thai !== 'HUY') daNT[chuanHeat(p.ma_chi_tiet)] = p.ma_phieu; });
         (S.kn || []).forEach(function (x) { var k2 = chuanHeat(x.ma_chi_tiet); if (x.kq === 'DAT' && !daNT[k2]) daNT[k2] = x.ma_kn; });
-        var cat = (S.ah1_cat || []).map(function (x) { return { ten_chi_tiet: x.ten_chi_tiet, lsx: x.lsx, cong_trinh: x.cong_trinh || '', may: x.may || '', ngay: chuanNgay(x.ngay_ra_bai), kl: s0(x.kl_tong) / 1000, sl_tong: x.sl_tong || '', du_an: duAnTheoTenAH1(x.cong_trinh), ma_phieu: daNT[chuanHeat(x.ten_chi_tiet)] || '', ngay_ra_bai: x.ngay_ra_bai, ca: x.ca || '', giao_dvgc: x.giao_dvgc || '' }; })
+        var n34 = S.ah1_cn ? 'DATA' : 'SO'; /* bản 34: kho có NGÀY CẮT THẬT → lượt cắt lấy theo ngày cắt; chưa có thì theo ngày ra bài của sổ nhập liệu như cũ */
+        var cat = (n34 === 'DATA' ? S.ah1_cn.map(function (x) { return { ten_chi_tiet: x.ten_chi_tiet, lsx: x.lsx, cong_trinh: x.du_an || '', may: x.may_cat_tt || x.may_cat || '', ngay_ra_bai: x.ngay_cat, kl_tong: s0(x.sl) * s0(x.kl_1_tam), sl_tong: x.sl || '', ca: x.ca_may || '', giao_dvgc: x.dvgc || '' }; }) : (S.ah1_cat || [])).map(function (x) { return { ten_chi_tiet: x.ten_chi_tiet, lsx: x.lsx, cong_trinh: x.cong_trinh || '', may: x.may || '', ngay: chuanNgay(x.ngay_ra_bai), kl: s0(x.kl_tong) / 1000, sl_tong: x.sl_tong || '', du_an: duAnTheoTenAH1(x.cong_trinh), ma_phieu: daNT[chuanHeat(x.ten_chi_tiet)] || '', ngay_ra_bai: x.ngay_ra_bai, ca: x.ca || '', giao_dvgc: x.giao_dvgc || '' }; })
           .filter(function (x) { return x.ten_chi_tiet && x.ngay >= tu && x.ngay <= ngay && (!daChon || !x.du_an || x.du_an === daChon); });
         var hn = cat.filter(function (x) { return x.ngay === ngay; }), ton = cat.filter(function (x) { return !x.ma_phieu; }).sort(function (a, b) { return a.ngay < b.ngay ? -1 : a.ngay > b.ngay ? 1 : 0; });
         var ph = S.phieu.map(ganDA).filter(function (p) { return p.ngay === ngay && p.trang_thai !== 'HUY' && theoDA(p.du_an); }), theoQC = {}, mCT = {}, ctr = [];
@@ -1219,8 +1220,8 @@
         hn.forEach(function (x) { var k = x.cong_trinh || '(chưa ghi công trình)', g = mCT[k]; if (!g) { g = mCT[k] = { cong_trinh: k, luot: 0, tan: 0, da_kiem: 0 }; ctr.push(g); } g.luot++; g.tan += x.kl; if (x.ma_phieu) g.da_kiem++; });
         var pu = S.punch.map(ganDA).filter(function (u) { return u.trang_thai !== 'DA_DONG' && theoDA(u.du_an); }), xn = (S.xn || []).filter(function (x) { return x.trang_thai !== 'HUY' && x.ngay === ngay; });
         var ganNhat = null;
-        if (!hn.length) { var mN = {}; cat.forEach(function (x) { if (x.ngay < ngay) mN[x.ngay] = (mN[x.ngay] || 0) + 1; }); var ksN = Object.keys(mN).sort(); if (ksN.length) ganNhat = { ngay: ksN[ksN.length - 1], luot: mN[ksN[ksN.length - 1]] }; }
-        return sao({ ngay: ngay, tu: tu, gan_nhat: ganNhat, ra_bai: { luot: hn.length, tan: hn.reduce(function (s, x) { return s + x.kl; }, 0), da_kiem: hn.filter(function (x) { return x.ma_phieu; }).length },
+        if (!hn.length) { var mN = {}; cat.forEach(function (x) { if (x.ngay < ngay) mN[x.ngay] = (mN[x.ngay] || 0) + 1; }); var ksN = Object.keys(mN).sort(); if (ksN.length) ganNhat = { ngay: ksN[ksN.length - 1], luot: mN[ksN[ksN.length - 1]] }; else if (n34 === 'DATA' && S.ah1_cn_truoc) ganNhat = { ngay: S.ah1_cn_truoc, luot: 0 }; }
+        return sao({ ngay: ngay, tu: tu, nguon_cat: n34, gan_nhat: ganNhat, ra_bai: { luot: hn.length, tan: hn.reduce(function (s, x) { return s + x.kl; }, 0), da_kiem: hn.filter(function (x) { return x.ma_phieu; }).length },
           ton: { so: ton.length, ds: ton.slice(0, 60) }, phieu: { so: ph.length, dat: ph.filter(function (p) { return p.trang_thai === 'DAT'; }).length, cho_punch: ph.filter(function (p) { return p.trang_thai === 'CHO_DONG_PUNCH'; }).length },
           theo_qc: Object.keys(theoQC).map(function (k) { return theoQC[k]; }), theo_ct: ctr.sort(function (a, b) { return b.tan - a.tan; }),
           punch: { mo: pu.length, qua_han: pu.filter(function (u) { return u.han && u.han < homNay(); }).length }, xn: { so: xn.length, tan: xn.reduce(function (s, x) { return s + s0(x.kl_tan); }, 0) },
@@ -1236,8 +1237,11 @@
         var tTr32 = (function () { var y = Number(thang.slice(0, 4)), m = Number(thang.slice(5)) - 1; if (m < 1) { m = 12; y--; } return y + '-' + (m < 10 ? '0' : '') + m + '-01'; })();
         var ds = (S.ah1_lsx || []).map(function (x) {
           var a = chuanNgay(x.bat_dau), b = chuanNgay(x.ket_thuc), tong = s0(x.tong_kl), cat = s0(x.da_cat), ton = s0(x.con_lai);
-          var tt = ton <= 0.005 && tong > 0 ? 'XONG' : (String(x.canh_bao_tre || '').indexOf('Trễ') >= 0 || (b && b < hn && ton > 0.005)) ? 'TRE' : (a && a > hn) ? 'SAP' : 'DANG';
-          return { lsx: x.lsx, zone: x.zone || '', hang_muc: x.hang_muc || '', dvgc: x.dvgc || '', ma_da: x.ma_da || '', cong_trinh: x.du_an || '', du_an: duAnTheoTenAH1(x.du_an), tong: tong, da_cat: cat, ton: ton, bat_dau: a, ket_thuc: b, tt: tt, xn: klXacNhan(x.lsx),
+          /* bản 34: lệnh có theo dõi NGÀY CẮT THẬT (DATA-AH1) → đã cắt / còn tồn theo tỉ lệ kg chi tiết đã có ngày cắt; không có thì giữ số của sổ kế hoạch */
+          var g34 = S.ah1_tc && S.ah1_tc[String(x.lsx || '').toUpperCase().replace(/\s+/g, '').replace(/-/g, '_')], n34 = '';
+          if (g34 && g34[4] && g34[2] > 0) { var p34 = Math.min(1, g34[3] / g34[2]); if (!(tong > 0)) tong = g34[2] / 1000; cat = tong * p34; ton = tong - cat; n34 = 'DATA'; }
+          var tt = ton <= 0.005 && tong > 0 ? 'XONG' : ((!n34 && String(x.canh_bao_tre || '').indexOf('Trễ') >= 0) || (b && b < hn && ton > 0.005)) ? 'TRE' : (a && a > hn) ? 'SAP' : 'DANG';
+          return { lsx: x.lsx, zone: x.zone || '', hang_muc: x.hang_muc || '', dvgc: x.dvgc || '', ma_da: x.ma_da || '', cong_trinh: x.du_an || '', du_an: duAnTheoTenAH1(x.du_an), tong: tong, da_cat: cat, ton: ton, bat_dau: a, ket_thuc: b, tt: tt, xn: klXacNhan(x.lsx), nguon_cat: n34, so_ct: g34 ? g34[0] : 0, so_cat: g34 ? g34[1] : 0, cat_cuoi: g34 ? g34[5] : '',
             tre_ngay: tt === 'TRE' && b && b < hn ? soNgay(b, hn) : 0 };
         }).filter(function (x) {
           if (!(x.lsx && x.bat_dau && x.ket_thuc) || !(!daChon || !x.du_an || x.du_an === daChon)) return false;
