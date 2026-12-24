@@ -1,4 +1,4 @@
-/* soche_core.js — SINH TỰ ĐỘNG từ nt_core.js (build_github.py). KHÔNG SỬA TAY. Phiên bản 30/11 ban-31 */
+/* soche_core.js — SINH TỰ ĐỘNG từ nt_core.js (build_github.py). KHÔNG SỬA TAY. Phiên bản 24/12 ban-32 */
 /* nt_core.js — LÕI DÙNG CHUNG app "Nghiệm thu Vật tư & Sơ chế" (giao diện điện thoại + web)
    PHIEN_BAN '17/11 mau-giao-dien' — BẢN MẪU: dữ liệu mẫu, lưu tạm trên trình duyệt.
    NT.API giả lập ĐÚNG TÊN HÀM sẽ viết ở Apps Script. Khi nối thật: thay phần "KHO" bằng google.script.run,
@@ -11,8 +11,8 @@
   var QUA_GAS = typeof window !== 'undefined' && typeof google !== 'undefined' && google.script && google.script.run;
   var NT_URL = typeof window !== 'undefined' && !QUA_GAS && window.NT_API_URL ? String(window.NT_API_URL) : '';
   var CHE_DO = typeof window === 'undefined' ? 'may_chu' : (QUA_GAS || NT_URL ? 'that' : 'mau');
-  var PHIEN_BAN = '30/11 ban-31';
-  var BAN_SO = 2026113001; /* số bản giao diện, TĂNG mỗi lần phát hành: trang GitHub so số này với máy chủ để tự lấy giao diện mới */
+  var PHIEN_BAN = '24/12 ban-32';
+  var BAN_SO = 2026122401; /* số bản giao diện, TĂNG mỗi lần phát hành: trang GitHub so số này với máy chủ để tự lấy giao diện mới */
 
   /* ---------- tiện ích ---------- */
   function pad(n, k) { return String(n).padStart(k || 2, '0'); }
@@ -1103,9 +1103,14 @@
     timAH1: function (q) {
       return goi(function () {
         var k = chuanHeat(q), kl = k.replace(/-/g, '_'); if (!k) return { cat: [], ct: [], lsx: [], tt: S.ah1_tt || null };
-        return sao({ cat: (S.ah1_cat || []).filter(function (x) { return x.k_ten === k || x.k_lsx === kl; }),
-          ct: (S.ah1_ct || []).filter(function (x) { return x.k_ten === k || x.k_code === k || x.k_lsx === kl; }),
-          lsx: (S.ah1_lsx || []).filter(function (x) { return x.k_lsx === kl; }), tt: S.ah1_tt || null });
+        /* bản 32: tra theo TÊN part / CODE thì chỉ lấy dòng của dự án đang chọn (part trùng tên giữa các dự án);
+           tra theo SỐ LỆNH không lọc. Phần bị ẩn được đếm để giao diện báo + nút "Xem tất cả dự án". */
+        var an32 = { so: 0, du_an: [] }, md32 = {};
+        var giu32 = function (x, f) { if (!daChon || x.k_lsx === kl) return true; var t = String(x[f] || '').trim(); if (duAnTheoTenAH1(t) === daChon) return true;
+          an32.so++; t = t || '(chưa ghi công trình)'; if (!md32[t]) { md32[t] = 1; an32.du_an.push(t); } return false; };
+        return sao({ cat: (S.ah1_cat || []).filter(function (x) { return (x.k_ten === k || x.k_lsx === kl) && giu32(x, 'cong_trinh'); }),
+          ct: (S.ah1_ct || []).filter(function (x) { return (x.k_ten === k || x.k_code === k || x.k_lsx === kl) && giu32(x, 'du_an'); }),
+          lsx: (S.ah1_lsx || []).filter(function (x) { return x.k_lsx === kl; }), tt: S.ah1_tt || null, an: an32 });
       });
     },
     dsChoNT: function () {
@@ -1228,12 +1233,20 @@
       return goi(function () {
         if (!/^\d{4}-\d{2}$/.test(String(thang || ''))) thang = homNay().slice(0, 7);
         var t0 = thang + '-01', t1 = thang + '-31', hn = homNay(), s0 = function (v) { var k = so(v); return isFinite(k) ? k : 0; };
+        var tTr32 = (function () { var y = Number(thang.slice(0, 4)), m = Number(thang.slice(5)) - 1; if (m < 1) { m = 12; y--; } return y + '-' + (m < 10 ? '0' : '') + m + '-01'; })();
         var ds = (S.ah1_lsx || []).map(function (x) {
           var a = chuanNgay(x.bat_dau), b = chuanNgay(x.ket_thuc), tong = s0(x.tong_kl), cat = s0(x.da_cat), ton = s0(x.con_lai);
           var tt = ton <= 0.005 && tong > 0 ? 'XONG' : (String(x.canh_bao_tre || '').indexOf('Trễ') >= 0 || (b && b < hn && ton > 0.005)) ? 'TRE' : (a && a > hn) ? 'SAP' : 'DANG';
           return { lsx: x.lsx, zone: x.zone || '', hang_muc: x.hang_muc || '', dvgc: x.dvgc || '', ma_da: x.ma_da || '', cong_trinh: x.du_an || '', du_an: duAnTheoTenAH1(x.du_an), tong: tong, da_cat: cat, ton: ton, bat_dau: a, ket_thuc: b, tt: tt, xn: klXacNhan(x.lsx),
             tre_ngay: tt === 'TRE' && b && b < hn ? soNgay(b, hn) : 0 };
-        }).filter(function (x) { return x.lsx && x.bat_dau && x.ket_thuc && x.bat_dau <= t1 && x.ket_thuc >= t0 && (!daChon || !x.du_an || x.du_an === daChon); });
+        }).filter(function (x) {
+          if (!(x.lsx && x.bat_dau && x.ket_thuc) || !(!daChon || !x.du_an || x.du_an === daChon)) return false;
+          if (x.bat_dau <= t1 && x.ket_thuc >= t0) return true;
+          /* bản 32: tháng ĐANG CHẠY còn hiện lệnh TRỄ chưa cắt xong của tháng liền trước (trước đây sang tháng mới là màn trống) */
+          if (thang === hn.slice(0, 7) && x.tt === 'TRE' && x.ket_thuc < t0 && x.ket_thuc >= tTr32) { x.tu_truoc = 1; return true; }
+          return false;
+        });
+        var m32 = {}; ds.forEach(function (x, i) { m32[x.lsx] = i; }); ds = ds.filter(function (x, i) { return m32[x.lsx] === i; }); /* 1 số lệnh 1 dòng (nguồn nối nhiều tab) */
         var thuTu = { TRE: 0, DANG: 1, SAP: 2, XONG: 3 };
         ds.sort(function (a, b) { return thuTu[a.tt] - thuTu[b.tt] || (a.ket_thuc < b.ket_thuc ? -1 : a.ket_thuc > b.ket_thuc ? 1 : 0) || b.ton - a.ton; });
         var tg = { so: ds.length, tong: 0, da_cat: 0, ton: 0, xn: 0, TRE: 0, DANG: 0, SAP: 0, XONG: 0 }, mDA = {}, da = [];

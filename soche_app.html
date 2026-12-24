@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <title>QC Sơ chế An Hạ</title>
-<!-- SINH TỰ ĐỘNG (build_github.py) từ mã app phiên bản 30/11 ban-31 — KHÔNG SỬA TAY. Dữ liệu KHÔNG nằm trong repo: trang gọi Web App Apps Script, đăng nhập email + PIN. -->
+<!-- SINH TỰ ĐỘNG (build_github.py) từ mã app phiên bản 24/12 ban-32 — KHÔNG SỬA TAY. Dữ liệu KHÔNG nằm trong repo: trang gọi Web App Apps Script, đăng nhập email + PIN. -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap">
 <link rel="stylesheet" href="soche_core.css?v=3011ban31">
 <style>
@@ -972,7 +972,7 @@ function veKHXBang(){var r=khxR;if(!r)return;var t=$('#khxTT').value,d=$('#khxDV
   da.sort(function(a,b){return b.ton-a.ton||b.tong-a.tong;});
   $('#khxKpi').innerHTML=[['Kế hoạch (tấn)',f2(g.tong),g.so+' lệnh · '+da.length+' dự án',''],['Xưởng đã cắt (tấn)',f2(g.da_cat),ptr(g.da_cat,g.tong)+' kế hoạch',''],['QC đã xác nhận (tấn)',f2(g.xn),ptr(g.xn,g.da_cat)+' phần đã cắt','xanh'],['Còn tồn chưa cắt (tấn)',f2(g.ton),g.TRE?g.TRE+' lệnh đang trễ':'không có lệnh trễ',g.TRE?'do':'vang']]
     .map(function(k){return '<div class="'+k[3]+'"><b>'+E(k[1])+'</b><span>'+E(k[0])+'</span><small>'+E(k[2])+'</small></div>';}).join('');
-  $('#khxDem').textContent='Tháng '+r.thang.slice(5)+'/'+r.thang.slice(0,4)+' · hiện '+ds.length+' / '+r.ds.length+' lệnh cắt · nguồn sổ xưởng AH1, chỉ đọc';
+  $('#khxDem').textContent='Tháng '+r.thang.slice(5)+'/'+r.thang.slice(0,4)+' · hiện '+ds.length+' / '+r.ds.length+' lệnh cắt'+(function(){var n=r.ds.filter(function(x){return x.tu_truoc;}).length;return n?' · gồm '+n+' lệnh TRỄ chuyển từ tháng trước':'';})()+' · nguồn sổ xưởng AH1, chỉ đọc';
   cache.khx=[['Dự án','Số lệnh','Hạng mục','Zone','Giao xưởng','Kế hoạch (tấn)','Xưởng đã cắt (tấn)','QC xác nhận (tấn)','Còn tồn (tấn)','% đã cắt','Bắt đầu','Kết thúc','Tình trạng']].concat(ds.map(function(x){return [x.cong_trinh,x.lsx,x.hang_muc,x.zone,x.dvgc,f2(x.tong),f2(x.da_cat),f2(x.xn),f2(x.ton),ptr(x.da_cat,x.tong),NT.hienNgay(x.bat_dau),NT.hienNgay(x.ket_thuc),KHX_TT[x.tt][0]+(x.tre_ngay?' '+x.tre_ngay+' ngày':'')];}));
   $('#khxDA').innerHTML=da.length?da.map(function(o,i){var mo=!!khxMo[o.cong_trinh]||da.length===1||$('#khxCT').value===o.cong_trinh;
     return '<article class="da-the'+(o.TRE?' tre':'')+'"><h3>'+E(o.cong_trinh)+'</h3>'+
@@ -1332,11 +1332,11 @@ function txTim(q,tuMo){q=String(q||'').trim();if(!q)return;txHT=null;
    '<div class="tx-skel" aria-hidden="true"><div style="width:62%"></div><div style="width:88%"></div><div style="width:74%"></div><div style="width:81%"></div></div></div>';
   var txDH=setInterval(function(){var o=document.getElementById('txDoi');if(!o){clearInterval(txDH);return;}
     o.textContent='Đã chờ '+Math.round((Date.now()-txD0)/1000)+' giây… Lần đầu với mã mới app quét ~195.000 dòng (10–15 giây); các lần sau trong 6 giờ có ngay.';},1000);
-  Promise.all([A.truyXuat(q),A.timAH1(q).catch(function(){return {cat:[],ct:[],lsx:[]};}),A.truyXuatTX(q).catch(function(){return null;})]).then(function(kq){var ds=kq[0];themAH1(ds,kq[1],q);
+  Promise.all([A.truyXuat(q),A.timAH1(q).catch(function(){return {cat:[],ct:[],lsx:[]};}),A.truyXuatTX(q).catch(function(){return null;})]).then(function(kq){var ds=kq[0];themAH1(ds,kq[1],q);var an32=anAH1(kq[1],q);
     var tx=kq[2];if(tx&&(tx.ct.length||tx.vt.length))ds.unshift({loai:'TX',ma:tx.q.trim(),nhan:'Hồ sơ truy xuất "'+tx.q.trim()+'" (khớp '+tx.khop.join(', ')+')',phu:(tx.tom.du_an||[]).join(', ')+' · '+tx.tong_ct+' dòng part · '+tx.tom.heat.length+' heat · '+tx.vt.length+' tấm vật tư'+(tx.loc&&(tx.loc.an_ct+tx.loc.an_vt)?' · ẩn '+(tx.loc.an_ct+tx.loc.an_vt)+' dòng dự án khác':'')+(tx.khac_da?' · KHÔNG thuộc dự án đang chọn':'')+(tx.canh.length?' · '+tx.canh.length+' cảnh báo':'')});
     if(tuMo&&ds.length===1){txLS=[];txMo(ds[0].loai,ds[0].ma);return;}
-    $('#txMan').removeAttribute('data-rong');if(!ds.length){$('#txMan').innerHTML='<div class="hop"><h2>Không tìm thấy "'+E(q)+'"</h2>'+(txKho&&txKho.da.length?'<p class="nho">Kho đang có hồ sơ của: <b>'+txKho.da.map(function(d){return E(d.ten);}).join('</b> · <b>')+'</b>.</p>':'')+'<ul class="nho"><li>Kiểm tra lại mã, bỏ dấu cách thừa.</li><li>Đang lọc dự án <b>'+E(NT.layDA()?NT.tenDuAn(NT.layDA()):'Tất cả')+'</b>. Thử chọn "Tất cả dự án".</li><li>Nhập ít nhất 3 ký tự để tìm gần đúng.</li></ul></div>';return;}
-    $('#txMan').innerHTML='<p class="nho">'+ds.length+' kết quả cho "'+E(q)+'"</p><div class="kq">'+ds.map(function(x){return '<button type="button" class="kq-i" data-mo="'+x.loai+'" data-ma="'+E(x.ma)+'"><span class="kq-l">'+E(NHAN[x.loai])+'</span><span class="kq-m"><b>'+E(x.nhan)+'</b><span>'+E(x.phu)+'</span></span>'+(x.tt?NT.pill('VT',x.tt):'')+ic('chev')+'</button>';}).join('')+'</div>';});}
+    $('#txMan').removeAttribute('data-rong');if(!ds.length){$('#txMan').innerHTML='<div class="hop"><h2>Không tìm thấy "'+E(q)+'"'+(an32?' trong dự án đang chọn':'')+'</h2>'+an32+(txKho&&txKho.da.length?'<p class="nho">Kho đang có hồ sơ của: <b>'+txKho.da.map(function(d){return E(d.ten);}).join('</b> · <b>')+'</b>.</p>':'')+'<ul class="nho"><li>Kiểm tra lại mã, bỏ dấu cách thừa.</li><li>Đang lọc dự án <b>'+E(NT.layDA()?NT.tenDuAn(NT.layDA()):'Tất cả')+'</b>. Thử chọn "Tất cả dự án".</li><li>Nhập ít nhất 3 ký tự để tìm gần đúng.</li></ul></div>';return;}
+    $('#txMan').innerHTML='<p class="nho">'+ds.length+' kết quả cho "'+E(q)+'"</p>'+an32+'<div class="kq">'+ds.map(function(x){return '<button type="button" class="kq-i" data-mo="'+x.loai+'" data-ma="'+E(x.ma)+'"><span class="kq-l">'+E(NHAN[x.loai])+'</span><span class="kq-m"><b>'+E(x.nhan)+'</b><span>'+E(x.phu)+'</span></span>'+(x.tt?NT.pill('VT',x.tt):'')+ic('chev')+'</button>';}).join('')+'</div>';});}
 $('#fTx').addEventListener('submit',function(e){e.preventDefault();clearTimeout(txHen);txTim($('#txQ').value,true);});
 $('#txQ').addEventListener('input',function(){clearTimeout(txHen);var v=this.value;txHen=setTimeout(function(){if(v.trim().length>=3)txTim(v,false);},300);});
 $('#txGoi').addEventListener('click',function(e){var b=e.target.closest('[data-goi]');if(!b)return;$('#txQ').value=b.getAttribute('data-goi');txTim(b.getAttribute('data-goi'),true);});
@@ -1403,11 +1403,13 @@ function hsLSX(ma){return A.timAH1(ma).then(function(a){var l=a.lsx[0]||{};var l
   $('#txMan').innerHTML=dauHS('LSX',lsx,E(l.du_an||'')+(l.hang_muc?' · '+E(l.hang_muc):'')+(l.dvgc?' · ĐVGC '+E(l.dvgc):''),l.canh_bao_tre?'<span class="pill p-n">'+E(l.canh_bao_tre)+'</span>':'',van)+
    (a.lsx.length?'<dl class="nt-dl"><div><dt>Mã DA</dt><dd class="mono">'+E(l.ma_da||'—')+'</dd></div><div><dt>Tổng KL (T)</dt><dd>'+E(l.tong_kl||'—')+'</dd></div><div><dt>Đã cắt (T)</dt><dd>'+E(l.da_cat||'—')+'</dd></div><div><dt>Còn lại (T)</dt><dd>'+E(l.con_lai||'—')+'</dd></div><div><dt>Bắt đầu – kết thúc</dt><dd>'+E((l.bat_dau||'')+' – '+(l.ket_thuc||''))+'</dd></div></dl>':'')+
    bangAH1(a.cat,a.ct)+ghiChuAH1(a.tt)+'</section>';});}
+function anAH1(a,q){if(!a||!a.an||!a.an.so)return '';var d=a.an.du_an||[];
+  return '<p class="nho" style="margin:8px 0">Đang lọc theo dự án <b>'+E(NT.tenDuAn(NT.layDA()))+'</b> — đã ẩn <b>'+a.an.so+'</b> dòng sổ xưởng AH1 cùng mã nhưng thuộc dự án khác ('+E(d.slice(0,4).join(', '))+(d.length>4?' và '+(d.length-4)+' dự án nữa':'')+'). <button type="button" class="nb" data-tx-tatca="'+E(q)+'">Xem tất cả dự án</button></p>';}
 function hsCT(ma){return Promise.all([A.hoSoChiTiet(ma).catch(function(e){return {loi:e};}),A.timAH1(ma).catch(function(){return {cat:[],ct:[],lsx:[]};})]).then(function(kq){var h=kq[0],a=kq[1];
   var coAH1=a.cat.length||a.ct.length;
-  if(h.loi&&!coAH1)throw h.loi;
+  if(h.loi&&!coAH1){if(a.an&&a.an.so){$('#txMan').innerHTML=nutVe()+'<div class="hop"><h2>"'+E(ma)+'" không có trong dự án đang chọn</h2>'+anAH1(a,ma)+'</div>';return;}throw h.loi;}
   if(h.loi){var van0=['HỒ SƠ PART '+ma+' (chỉ có dữ liệu sản xuất AH1)'].concat(a.cat.map(function(x){return '  - LSX '+x.lsx+' · '+x.may+' · ra bài '+NT.hienNgay(NT.chuanNgay(x.ngay_ra_bai))+' ca '+x.ca+' · mời NT '+NT.hienNgay(NT.chuanNgay(x.moi_nghiem_thu));})).join('\n');
-    $('#txMan').innerHTML=dauHS('CT',ma,'Chưa có phiếu sơ chế / sơ đồ cắt trong app · có '+a.cat.length+' lượt cắt, '+a.ct.length+' dòng chi tiết AH1','<span class="pill p-w">'+ic('clock')+'Chưa nghiệm thu sơ chế</span>',van0)+bangAH1(a.cat,a.ct)+ghiChuAH1(a.tt)+'</section>';return;}
+    $('#txMan').innerHTML=dauHS('CT',ma,'Chưa có phiếu sơ chế / sơ đồ cắt trong app · có '+a.cat.length+' lượt cắt, '+a.ct.length+' dòng chi tiết AH1','<span class="pill p-w">'+ic('clock')+'Chưa nghiệm thu sơ chế</span>',van0)+anAH1(a,ma)+bangAH1(a.cat,a.ct)+ghiChuAH1(a.tt)+'</section>';return;}
   return veHsCT(h,a);});}
 function veHsCT(h,a){
   var van=['HỒ SƠ TRUY XUẤT PART MARK '+h.ma,'Dự án: '+NT.tenDuAn(h.du_an),'Đã cắt: '+h.slCat+' cái từ '+h.sdc.length+' dòng sơ đồ cắt'].concat(h.sdc.map(function(d){return '  - '+d.ma_sdc+' cắt '+NT.hienNgay(d.ngay_cat)+' · heat '+d.so_heat+' '+d.quy_cach+' · '+d.sl+' cái';})).concat(['Vật tư (heat): '+(h.vatTu.map(function(v){return v.so_heat+' '+v.quy_cach+' MTC '+(v.so_mtc||'chưa có')+' MIR '+(v.so_mir||'—');}).join(' / ')||'chưa ghi nhận'),
