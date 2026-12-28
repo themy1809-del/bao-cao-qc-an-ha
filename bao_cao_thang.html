@@ -963,7 +963,7 @@ function renderPBS2(K,X,Q,cot,tenC){var box=$('pbs2Box');if(!box)return;var T=TE
 function renderPbHan(S){var box=$('pbHanBox');if(TEAM&&TEAM!=='HAN'){box.style.display='none';return;}box.style.display='';
   var xs=['AH2','AH3','AH4','AH6','AH9'];
   var qs=Object.keys(S.byQ).map(function(k){var o=S.byQ[k];o.qc=k;return o;}).filter(function(o){return o.w>0&&o.w>=Math.max(o.f+(o.fd||0),o.p);}).sort(function(a,b){return b.w-a.w;});
-  var K=window.KHPB,kx={},km='';if(K&&K.rows){km=+K.ym.slice(5,7);xs.forEach(function(x){kx[x]=0;});K.rows.forEach(function(o){xs.forEach(function(x){kx[x]+=o.x[x]||0;});});}
+  var K=window.KHPB_CHON?(function(){var y=+PER.ym.slice(0,4),m=+PER.ym.slice(5,7)+1;if(m>12){m=1;y++;}var s=y+'-'+pad(m),k=KHPB_CHON(s);return k&&k.ym===s?k:KHPB_CHON(PER.ym);})():window.KHPB,kx={},km='';if(K&&K.rows){km=+K.ym.slice(5,7);xs.forEach(function(x){kx[x]=0;});K.rows.forEach(function(o){xs.forEach(function(x){kx[x]+=o.x[x]||0;});});}
   var h='<tr class="gh"><th colspan="2"></th><th colspan="5" class="gx">Welding đã nghiệm thu theo xưởng (t)</th><th colspan="3"></th><th class="ge">Kế hoạch</th></tr><tr><th>#</th><th>QC hàn</th>'+xs.map(function(x){return '<th class="n cx">'+x+'</th>';}).join('')+'<th class="n">Tổng (t)</th><th class="n">Lượt</th><th>Dự án chính trong kỳ</th><th class="ce">Giao tháng tới (xưởng · dự án)</th></tr>';
   var TX={},cnt={};xs.forEach(function(x){TX[x]=0;cnt[x]=0;});var tot=0;
   qs.forEach(function(o,i){var wx=o.wx||{},wp=o.wp||{};tot+=o.w;var main=xs.filter(function(x){return (wx[x]||0)>=o.w*0.15;});main.forEach(function(x){cnt[x]++;});
@@ -978,7 +978,7 @@ function renderPbHan(S){var box=$('pbHanBox');if(TEAM&&TEAM!=='HAN'){box.style.d
   $('tPbHan').innerHTML=h;}
 
 /* ===================== KE HOACH GIA CONG PHAN BO ===================== */
-function renderKH(){var K=window.KHPB;if(!K||!K.rows||!K.rows.length){$('khBox').style.display='none';return;}
+function renderKH(){var K=window.KHPB_CHON?KHPB_CHON(PER.ym):window.KHPB;if(!K||!K.rows||!K.rows.length){$('khBox').style.display='none';return;}
   var y=+K.ym.slice(0,4),m=+K.ym.slice(5,7),dim=new Date(y,m,0).getDate(),pm=+K.prev.slice(5,7);
   var keep=PER;PER={ym:K.ym,a:K.ym+'-01',b:K.ym+'-'+pad(dim)};var S2=calc();PER=keep;
   var xs=['AH2','AH3','AH4','AH6','AH9'];var codeMap={};Object.keys(S2.byP).forEach(function(k){var c=(k.match(/^[0-9A-Z][0-9A-Z.\-]{4,}/i)||[''])[0].toUpperCase();if(c)codeMap[c]=S2.byP[k];});
