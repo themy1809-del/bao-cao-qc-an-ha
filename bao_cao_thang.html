@@ -425,7 +425,7 @@ function setPeriod(ym){  /* ym = 'yyyy-mm' : ky = 26/(m-1) -> 25/m */
   if(PER.ym&&PER.ym!==ym)saveDraft(true);   /* luu nhap ky dang mo truoc khi doi ky */
   var y=+ym.slice(0,4),m=+ym.slice(5,7);
   var pm=m-1,py=y;if(pm<1){pm=12;py--;}
-  PER={ym:ym,a:py+'-'+pad(pm)+'-'+pad(CUTOFF+1),b:y+'-'+pad(m)+'-'+pad(CUTOFF)};
+  PER={ym:ym,a:py+'-'+pad(pm)+'-'+pad(CUTOFF+1),b:y+'-'+pad(m)+'-'+pad(CUTOFF)};try{ncrTuDat(ym);}catch(e){}
   $('per').value=ym;
   $('perTxt').textContent='Kỳ: '+vn(PER.a)+' → '+vn(PER.b)+' · Tháng '+m+'/'+y;
   var t=new Date();t.setHours(0,0,0,0);var due=new Date(y,m-1,CUTOFF);var dd=Math.round((due-t)/864e5);
@@ -506,7 +506,8 @@ function sum3(a){return a[0]+a[1]+a[2];}
 function pick(o){var T=TEAM&&TEAM_DEF[TEAM];if(!T)return {nt:o.f+o.w+o.p,sx:sum3(o.sx),cov:sum3(o.cov),wait:sum3(o.wait),rej:sum3(o.rej),err:sum3(o.err),errN:sum3(o.errN),fd:o.fd};
   var k=T.st,nt=[o.f,o.w,o.p][k];return {nt:nt,sx:o.sx[k],cov:o.cov[k],wait:o.wait[k],rej:o.rej[k],err:o.err[k],errN:o.errN[k],fd:T.fd?o.fd:0};}
 /* 28/12/2026 (sep xem lai bao cao): 'so lieu NCR noi bo thay co thong ke ca 2024-2025, bo ra' -> moi so NCR cua bao cao chi tinh phieu lap tu ngay NCR_TU tro di */
-var NCR_TU='2026-01-01';
+/* 28/12/2026 (user chot: 'THANG 10 2026'): moc theo NIEN DO nhu bao cao NCR dinh ky cua phong — nien do bat dau 01/10; NCR_TU tu doi theo ky dang xem (setPeriod) */
+var NCR_TU='2026-10-01';function ncrTuDat(ym){var y=+ym.slice(0,4),m=+ym.slice(5,7);NCR_TU=(m>=10?y:y-1)+'-10-01';}
 function ncrPeriod(){var a=PER.a,b=PER.b;return (NCR||[]).filter(function(o){return o.d>=NCR_TU&&o.d>=a&&o.d<=b&&(!TEAM||teamOf(o.code)===TEAM);});}
 function ncrAllOpen(){return (NCR||[]).filter(function(o){return o.d>=NCR_TU&&isOpen(o)&&(!TEAM||teamOf(o.code)===TEAM);});}
 function isOpen(o){return !(/ĐÓNG|DONG|CLOSED|OK/.test(o.st));}
@@ -890,7 +891,7 @@ function renderNKH(){var box=$('nkhBox'),A=nkhTinh();if(!box)return;if(!A){box.s
 function gomDem(L,k){var m={};L.forEach(function(o){var v=o[k]||'—';m[v]=(m[v]||0)+1;});return Object.keys(m).sort(function(p,q){return m[q]-m[p];}).slice(0,4).map(function(v){return v+' '+m[v];}).join(' · ');}
 
 /* --- Kiem soat tang ca: doc live tab "TONG HOP OT 2026" cua so "TONG HOP TANG CA CAC TEAM QC" (so dang chia se theo link); khong doc duoc thi dung ot_qc.js (so gop theo nhom, khong co ten nguoi).
-   OT_GH = nguong gio OT / nguoi / thang de canh bao — TAM DAT 40 gio (muc tran thong thuong theo Bo luat Lao dong); UNKNOWN — NEED USER CONFIRMATION neu cong ty ap dung muc khac. */
+   OT_GH = nguong gio OT / nguoi / thang de canh bao — user chot 28/12/2026: 40 gio. */
 var OT_SHEET='1wNUMBqC8i-wiLoP5cRMBUracr3ra1K8QlcO8l9D0vtg',OT_GID='1597698092',OT_GH=40,OT_LIVE=null,OT_TT='';
 var OT_NHOM=[['QC Kích thước','KT'],['QC Hàn','HAN'],['QC Sơn & Đóng gói','SON']].map(function(n){return [n[0].normalize?n[0].normalize('NFC'):n[0],n[1]];});
 function otSo(v){v=String(v==null?'':v).trim();if(!/^[\d.,]+$/.test(v))return null;if(v.indexOf(',')>=0)v=v.replace(/\./g,'').replace(',','.');var n=parseFloat(v);return isNaN(n)?null:n;}
@@ -918,7 +919,7 @@ function renderOT(){var box=$('otBox');if(!box)return;var K=otKy(),A=K.A,B=K.B;i
   var dong=function(ten,a,b,cls){var dd=b?a[1]-b[1]:null;return '<tr'+(cls?' class="'+cls+'"':'')+'><td>'+esc(ten)+'</td><td class="n">'+a[0]+'</td><td class="n">'+f0(a[1])+'</td><td class="n">'+f1(a[0]?a[1]/a[0]:0)+'</td><td class="n">'+f1(a[2])+'</td><td class="n">'+(a[3]?'<b style="color:#b3261e">'+a[3]+'</b>':'0')+'</td><td class="n">'+(b?f0(b[1]):'—')+'</td><td class="n">'+(dd==null?'—':(Math.abs(dd)<0.5?'bằng':(dd>0?'▲ ':'▼ ')+f0(Math.abs(dd))))+'</td></tr>';};
   $('tOT').innerHTML='<colgroup><col style="width:24%"></colgroup><tr><th>Nhóm</th><th class="n">Số người</th><th class="n">Giờ OT tháng '+m+'</th><th class="n">Bình quân giờ/người</th><th class="n">Cao nhất (giờ)</th><th class="n">Số người trên '+OT_GH+' giờ</th><th class="n">Giờ OT tháng '+K.pm+'</th><th class="n">So tháng '+K.pm+'</th></tr>'+A.ds.map(function(x){return dong(x[0],x[1],bm[x[0]]);}).join('')+(A.ds.length>1?dong('Cộng',A.t,B?B.t:null,'tot'):'');
   $('otVuot').innerHTML=(A.vuot&&A.vuot.length)?'<b>Người trên '+OT_GH+' giờ:</b> '+A.vuot.slice(0,12).map(function(o){return esc(o.ten.toLowerCase().replace(/(^|\s)\S/g,function(c){return c.toUpperCase();}))+' '+f1(o.g)+' giờ';}).join(' · ')+(A.vuot.length>12?' · và '+(A.vuot.length-12)+' người khác':'')+'.':'';
-  $('otNote').textContent='Nguồn: sổ "TỔNG HỢP TĂNG CA CÁC TEAM QC", tab "TỔNG HỢP OT 2026"'+(A.live?' (đọc trực tiếp)':' (bản chụp ngày '+((window.OT_QC||{}).updated||'')+', chưa đọc được sổ trực tiếp)')+'. Giờ OT theo tháng chấm công, không theo kỳ 26–25. Ngưỡng '+OT_GH+' giờ/người/tháng là mức tạm đặt để cảnh báo.';}
+  $('otNote').textContent='Nguồn: sổ "TỔNG HỢP TĂNG CA CÁC TEAM QC", tab "TỔNG HỢP OT 2026"'+(A.live?' (đọc trực tiếp)':' (bản chụp ngày '+((window.OT_QC||{}).updated||'')+', chưa đọc được sổ trực tiếp)')+'. Giờ OT theo tháng chấm công, không theo kỳ 26–25. Ngưỡng cảnh báo: '+OT_GH+' giờ/người/tháng.';}
 
 /* --- Phan bo cong viec QC thang sau (so bo): KHGC du kien theo xuong (kh_pb_sau.js) + QC dang phu trach xuong theo so do phan bo hien hanh (phan_bo_qc.js). Chi hien khi thang cua kh_pb_sau.js la thang ke tiep ky bao cao (hoac chinh thang do). */
 function pbsQC(){var P=window.PHAN_BO_QC||{},gop={};(P.KHU||[]).forEach(function(k){if(k.gop)gop[k.id]=k.gop;});var out={KT:{},HAN:{},SON:{}};
