@@ -80,6 +80,8 @@ table.xh select{font:inherit;font-size:11px;padding:3px;border:1px solid #cbd5e1
 .src{font-size:10px;color:#9ca3af;margin-top:14px;border-top:1px solid var(--line);padding-top:6px}
 .warn{background:#fff7ed;border:1px solid #fdba74;color:#9a3412;border-radius:8px;padding:7px 10px;font-size:11.5px;margin:6px 0}
 .pb{page-break-before:always}
+/* 28/12/2026 (user gui anh PDF: cot AH9 cua bieu do bi cat, 'bi che mat'): bieu do ve theo be rong MAN HINH roi moi in nen tran khung giay. Truoc khi in, ep trang ve dung be rong vung in A4 (210 - 2x10 mm = 190 mm ~ 718px) va ve lai bieu do; in xong tra lai. */
+body.inpdf #paper{width:718px;max-width:718px;padding:0;margin:0 auto;box-shadow:none}
 @media print{
   @page{size:A4;margin:11mm 10mm 12mm}
   html,body{background:#fff}
@@ -893,7 +895,9 @@ document.addEventListener('change',function(e){if(e.target.closest&&e.target.clo
 
 /* ===================== PDF ===================== */
 document.body.classList.toggle('tt1',!!BAN);document.body.classList.toggle('cu',!BAN);(function(){var e=document.getElementById('ban');if(e)e.value=BAN;})();
-function exportPDF(){saveDraft(true);var old=document.title;document.title='BaoCaoQC_'+PER.ym.replace('-','_')+(TEAM?'_'+TEAM:'')+'_AnHa';for(var k in CH){try{CH[k].resize();}catch(e){}}setTimeout(function(){window.print();document.title=old;},300);}
+function inChuanBi(b){document.body.classList.toggle('inpdf',!!b);var ve=function(){for(var k in CH){try{CH[k].resize();}catch(e){}}};ve();if(!b)setTimeout(ve,120);}
+window.addEventListener('beforeprint',function(){inChuanBi(true);});window.addEventListener('afterprint',function(){inChuanBi(false);});
+function exportPDF(){saveDraft(true);var old=document.title;document.title='BaoCaoQC_'+PER.ym.replace('-','_')+(TEAM?'_'+TEAM:'')+'_AnHa';inChuanBi(true);setTimeout(function(){window.print();document.title=old;setTimeout(function(){inChuanBi(false);},500);},350);}
 window.addEventListener('resize',function(){for(var k in CH){try{CH[k].resize();}catch(e){}}});
 
 /* ===================== KHOI DONG ===================== */
