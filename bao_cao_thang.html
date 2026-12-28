@@ -499,9 +499,9 @@ var VDT={};
 /* 28/12/2026 (user, chi vao muc 'hang cho nghiem thu da qua 30 ngay'): "cai nay neu AH6 thi bo ra, khong la giai trinh" -> hang cho qua 30 ngay cua xuong AH6 KHONG tinh vao chi tieu va muc van de cua bao cao thang (van nam trong tong dang cho va cac bang chi tiet). Them/bot xuong: sua mang nay. */
 var TON30_BO_XUONG=['AH6'];
 function phanTich(){var a=PER.a,b=PER.b,T=TEAM&&TEAM_DEF[TEAM],ks=T?[T.st]:[0,1,2],R=D.rows,today=new Date();today.setHours(0,0,0,0);var hn=new Date().toISOString().slice(0,10),moc=b<hn?b:hn,db=new Date(moc);db.setDate(db.getDate()-6);var late=db.toISOString().slice(0,10);
-  var A={g:0,gLate:0,gSt:[0,0,0],gX:{},gTo:{},w:[0,0,0],wSt:[0,0,0],wP:{},wX:{},qx:{}};
+  var A={g:0,gLate:0,gSt:[0,0,0],gX:{},gXL:{},gTo:{},w:[0,0,0],wSt:[0,0,0],wP:{},wX:{},qx:{}};
   for(var i=0;i<R.length;i++){var r=R[i],pl=D.PL[r[6]],x=D.X[r[1]]||'?',V=[+r[7]||0,+r[8]||0,+r[9]||0],q=iso(r[3]),wd=iso(r[4]),mm=String(r[13]||'').trim(),v=0;ks.forEach(function(k){v+=V[k];});if(v<=0)continue;
-    if(wd&&wd>=a&&wd<=b&&pl!=='Miễn QC'&&!(q&&isNT(pl)&&!REJRE.test(mm))){A.g+=v;if(wd>=late)A.gLate+=v;ks.forEach(function(k){A.gSt[k]+=V[k];});var gx=A.gX[x]=A.gX[x]||[0,0,0];ks.forEach(function(k){gx[k]+=V[k];});var tk=x+' '+(D.T[r[2]]||'?');A.gTo[tk]=(A.gTo[tk]||0)+v;}
+    if(wd&&wd>=a&&wd<=b&&pl!=='Miễn QC'&&!(q&&isNT(pl)&&!REJRE.test(mm))){A.g+=v;if(wd>=late)A.gLate+=v;ks.forEach(function(k){A.gSt[k]+=V[k];});var gx=A.gX[x]=A.gX[x]||[0,0,0];ks.forEach(function(k){gx[k]+=V[k];});if(wd>=late)A.gXL[x]=(A.gXL[x]||0)+v;var tk=x+' '+(D.T[r[2]]||'?');A.gTo[tk]=(A.gTo[tk]||0)+v;}
     if(pl==='Chưa QC'&&wd&&TON30_BO_XUONG.indexOf(x)<0){var d=daysBetween(wd,today);if(d>30){A.w[d>90?2:(d>60?1:0)]+=v;ks.forEach(function(k){A.wSt[k]+=V[k];});var pj=D.P[r[0]]||'?';A.wP[pj]=(A.wP[pj]||0)+v;A.wX[x]=(A.wX[x]||0)+v;}}
     if(pl==='Đã QC (AH)'&&q&&q>=a&&q<=b){var qn=D.Q[r[5]];if(qn&&qn!=='—'){var o=A.qx[x]=A.qx[x]||{};o[qn]=(o[qn]||0)+v;}}}
   return A;}
@@ -596,8 +596,8 @@ function renderAll(){
   /* diem chinh: 3 y nguoi xem chi can doc */
   var xw=xs.map(function(x){return [x,pick(S.byX[x]).wait];}).sort(function(a,b){return b[1]-a[1];}).filter(function(a){return a[1]>0.5;});
   $('diemChinh').innerHTML=
-    '<div class="tt"><div class="so '+(r31==null?'':(r31>=95?'t':'x'))+'">'+fp(r31,0)+'</div><div class="cau">hàng gia công trong kỳ đã được nghiệm thu</div><div class="ct2">'+(r31==null?'Chưa có sản xuất trong kỳ.':(r31>=95?'Đạt mục tiêu 95%.':'Chưa đạt mục tiêu 95%, còn '+f0(g.sx-g.cov)+' t chưa nghiệm thu.')+(GRP.kb.length?' Chậm nhất: '+GRP.kb.slice(0,3).map(function(q){return esc(shortN0(q.name))+' '+f0(q.sx-q.cov)+' t';}).join(' · ')+'.':''))+'</div></div>'
-   +'<div class="tt"><div class="so '+(w30>0.5?'v':'t')+'">'+f0(g.wait)+' t</div><div class="cau">đang chờ nghiệm thu'+(T?' '+T.lbl:'')+'</div><div class="ct2">'+(w30>0.5?'Trong đó '+f0(w30)+' t đã chờ quá 30 ngày. ':'Không có hàng chờ quá 30 ngày. ')+(w30Ghi?w30Ghi.trim()+' ':'')+(xw.length?'Nhiều nhất: '+xw.slice(0,3).map(function(a){return a[0]+' '+f0(a[1])+' t';}).join(' · ')+'.':'')+'</div></div>'
+    '<div class="tt"><div class="so '+(r31==null?'':(r31>=95?'t':'x'))+'">'+fp(r31,0)+'</div><div class="cau">hàng gia công trong kỳ đã được nghiệm thu</div><div class="ct2">'+(r31==null?'Chưa có sản xuất trong kỳ.':(r31>=95?'Đạt mục tiêu 95%.':'Chưa đạt mục tiêu 95%, còn '+f0(g.sx-g.cov)+' t chưa nghiệm thu.')+(function(){var k=ps.filter(function(q){return q.sx>0.05&&pct(q.cov,q.sx)<95;}).sort(function(a,b){return (b.sx-b.cov)-(a.sx-a.cov);});return k.length?' Còn nhiều nhất: '+k.slice(0,3).map(function(q){return esc(shortN0(q.name))+' '+f0(q.sx-q.cov)+' t';}).join(' · ')+'.':'';})())+'</div></div>'
+   +'<div class="tt"><div class="so '+(w30>0.5?'v':'t')+'">'+f0(g.wait)+' t</div><div class="cau">đang chờ nghiệm thu'+(T?' '+T.lbl:'')+'</div><div class="ct2">'+(xw.length?'Nhiều nhất: '+xw.slice(0,3).map(function(a){return a[0]+' '+f0(a[1])+' t';}).join(' · ')+'. ':'')+(w30>0.5?'Trong tổng này có '+f0(w30)+' t đã chờ quá 30 ngày.':'Không có hàng chờ quá 30 ngày.')+(w30Ghi?' '+w30Ghi.trim():'')+'</div></div>'
    +'<div class="tt"><div class="so '+(fpy==null?'':(fpy>=98?'t':'x'))+'">'+fp(fpy,1)+'</div><div class="cau">đạt ngay lần đầu (FPY), mục tiêu 98%</div><div class="ct2">Reject '+f1(g.rej)+' t · lỗi mã '+f1(g.err)+' t. NCR trong kỳ '+N.length+' phiếu, '+nOpen.length+' phiếu chưa đóng.</div></div>'
    /* 28/12/2026 (user: 'k thay final'): bao cao Team Kich thuoc ghi 'Fitup + Final DIM' ma phan tom tat chi co Fitup -> them o va dong Final DIM */
    +(T&&T.fd?'<div class="tt"><div class="so">'+f0(g.fd)+' t</div><div class="cau">Final DIM đã nghiệm thu trong kỳ</div><div class="ct2">'+(function(){var a=xs.map(function(x){return [x,S.byX[x].fd||0];}).sort(function(p,q){return q[1]-p[1];}).filter(function(v){return v[1]>0.5;});return a.length?'Nhiều nhất: '+a.slice(0,3).map(function(v){return v[0]+' '+f0(v[1])+' t';}).join(' · ')+'.':'Chưa có Final DIM trong kỳ.';})()+' Ghi nhận theo tên QC trong memo dòng hàn.</div></div>':'');
@@ -631,10 +631,22 @@ function renderAll(){
       V.push(['nt','x','Nghiệm thu chậm hơn sản xuất ở '+kbAll.length+' dự án, còn '+f0(gs)+' t chưa nghiệm thu',kbAll.slice(0,4).map(function(q){return esc(shortN0(q.name))+' còn '+f0(q.sx-q.cov)+' t';}).join(' · '),L1,
         'Yêu cầu xưởng báo nghiệm thu ngay khi hoàn thành công đoạn; QC ưu tiên nghiệm thu các dự án nêu trên trong tuần tới.']);}
     var xk=xs.map(function(x){var o=pick(S.byX[x]);return [x,pct(o.cov,o.sx),o.sx-o.cov];}).filter(function(a){return a[1]!=null&&a[1]<85;}).sort(function(a,b){return a[1]-b[1];});
-    if(xk.length)V.push(['xuong','x','Xưởng '+xk.map(function(a){return a[0];}).join(', ')+' có tỷ lệ nghiệm thu trên sản xuất dưới 85%',xk.map(function(a){return a[0]+' đạt '+fp(a[1],0)+', còn '+f0(a[2])+' t';}).join(' · '),
-      xk.map(function(a){var x=a[0],gx=A.gX[x]||[0,0,0],sm=[0,1,2].sort(function(p,q){return gx[q]-gx[p];})[0],qv=QX[x]||[0,0];
-        return x+': '+qv[0]+' QC nghiệm thu, bình quân '+f0(qv[1])+' t/người (toàn phòng '+f0(tbq)+' t)'+(tbq>0?(qv[1]>tbq*1.15?' → mỗi QC đang nghiệm thu nhiều hơn mức chung, xưởng thiếu QC':(qv[1]<tbq*0.85?' → mỗi QC nghiệm thu ít hơn mức chung, chậm không phải do thiếu QC mà do xưởng báo nghiệm thu chậm':' → mỗi QC nghiệm thu ngang mức chung của phòng, chậm không phải do thiếu QC')):'')+(T?'':'; thiếu nhiều nhất ở '+ST[sm]+' '+f0(gx[sm])+' t')+'.';}),
-      'Xưởng thiếu QC: bổ sung hoặc điều chuyển QC theo báo cáo phân bổ nhân sự. Xưởng không thiếu QC: đề nghị quản đốc xưởng báo nghiệm thu ngay khi xong công đoạn, không dồn cuối kỳ.']);
+    /* 28/12/2026 (user: "doc khong thay co su tuong thich"): moi xuong mot dong, nguyen nhan tach tu chinh so 'con ... t' o Hien trang (moi gia cong <=7 ngay / da xong tren 7 ngay), huong xu ly ghi theo dung nhom nguyen nhan cua xuong do */
+    if(xk.length){var NH={moi:[],qc:[],bao:[]},Lx=xk.map(function(a){var x=a[0],gx=A.gX[x]||[0,0,0],tot=gx[0]+gx[1]+gx[2],moi=Math.min(tot,A.gXL[x]||0),cu=tot-moi,sm=[0,1,2].sort(function(p,q){return gx[q]-gx[p];})[0],qv=QX[x]||[0,0];
+        var to=Object.keys(A.gTo).filter(function(k){return k.indexOf(x+' ')===0;}).sort(function(p,q){return A.gTo[q]-A.gTo[p];})[0];
+        var nh=(tot>0&&moi>=tot*0.7)?'moi':((tbq>0&&qv[0]>0&&qv[1]>tbq*1.15)?'qc':'bao');NH[nh].push(x);
+        var s2=x+' còn '+f0(a[2])+' t: ';
+        if(cu>0.5&&moi>0.5)s2+=f0(cu)+' t đã gia công xong trên 7 ngày chưa nghiệm thu, '+f0(moi)+' t mới gia công trong 7 ngày gần nhất';
+        else if(cu>0.5)s2+='toàn bộ đã gia công xong trên 7 ngày chưa nghiệm thu';
+        else s2+='toàn bộ mới gia công trong 7 ngày gần nhất, chưa tới lượt nghiệm thu';
+        s2+=(T?'':'; nhiều nhất ở '+ST[sm]+' '+f0(gx[sm])+' t')+(to?(T?'; nhiều nhất ở ':', ')+'tổ '+to.slice(x.length+1)+' '+f0(A.gTo[to])+' t':'')+'.';
+        if(qv[0]>0)s2+=' Xưởng có '+qv[0]+' QC nghiệm thu, mỗi người '+f0(qv[1])+' t trong kỳ (mức chung của phòng '+f0(tbq)+' t).';
+        s2+=nh==='moi'?' → Chủ yếu là hàng mới xong, chưa phải nghiệm thu chậm.':(nh==='qc'?' → Hàng xong trên 7 ngày còn tồn trong khi mỗi QC đã nghiệm thu nhiều hơn mức chung: xưởng thiếu QC.':' → Hàng xong trên 7 ngày còn tồn trong khi QC không nghiệm thu nhiều hơn mức chung: cần xưởng xác nhận đã báo nghiệm thu chưa.');
+        return s2;}),HX=[];
+      if(NH.qc.length)HX.push(NH.qc.join(', ')+': bổ sung hoặc điều chuyển QC theo báo cáo phân bổ nhân sự.');
+      if(NH.bao.length)HX.push(NH.bao.join(', ')+': đề nghị quản đốc xưởng báo nghiệm thu ngay khi xong công đoạn, không dồn cuối kỳ.');
+      if(NH.moi.length)HX.push(NH.moi.join(', ')+': QC nghiệm thu dứt điểm phần mới gia công trong tuần tới.');
+      V.push(['xuong','x','Xưởng '+xk.map(function(a){return a[0];}).join(', ')+' có tỷ lệ nghiệm thu trên sản xuất dưới 85%',xk.map(function(a){return a[0]+' đạt '+fp(a[1],0)+', còn '+f0(a[2])+' t';}).join(' · '),Lx,HX.join(' ')]);}
     if(w30>0.5){var xw2=xs.map(function(x){return [x,pick(S.byX[x]).wait];}).sort(function(a,b){return b[1]-a[1];}).filter(function(a){return a[1]>0.5;}),wt=A.w[0]+A.w[1]+A.w[2],pw=Object.keys(A.wP).sort(function(x,y){return A.wP[y]-A.wP[x];}).slice(0,3),L3=[];
       L3.push('Chờ trên 90 ngày: '+f0(A.w[2])+' t ('+pc0(A.w[2],wt)+'); 61–90 ngày: '+f0(A.w[1])+' t; 31–60 ngày: '+f0(A.w[0])+' t.');
       if(!T)L3.push('Theo công đoạn: '+[0,1,2].sort(function(p,q){return A.wSt[q]-A.wSt[p];}).map(function(k){return ST[k]+' '+f0(A.wSt[k])+' t';}).join(', ')+'.');
