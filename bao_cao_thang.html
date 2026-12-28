@@ -238,7 +238,7 @@ body.cu .qt{display:none!important}
 </style>
 <style>/* 03/12: ban in an tieu de muc 7 khi chua co vuong mac nao */@media print{h2#h7:not(:has(~ #vmGroups .vmg:not(.empty))){display:none}}</style>
 <link rel="stylesheet" href="thiet_ke.css"><!-- he thiet ke chung, xem DESIGN.md -->
-<style>/* 28/12/2026: 3 muc moi — bang co do rong cot co dinh, chu xuong dong, khong cat '…' */#tNKH,#tPBS,#tOT{table-layout:fixed;width:100%}#tNKH td,#tPBS td,#tOT td,#tNKH th,#tPBS th,#tOT th{white-space:normal;overflow:visible;text-overflow:clip;vertical-align:top}#tNKH td{font-size:10.5px}@media print{#tNKH tr,#tPBS tr,#tOT tr{break-inside:avoid}}</style>
+<style>/* 28/12/2026: 3 muc moi — bang co do rong cot co dinh, chu xuong dong, khong cat '…' */#tNKH,#tPBS,#tOT,#tPBS2{table-layout:fixed;width:100%}#tPBS2 td,#tPBS2 th,#tNKH td,#tPBS td,#tOT td,#tNKH th,#tPBS th,#tOT th{white-space:normal;overflow:visible;text-overflow:clip;vertical-align:top}#tNKH td{font-size:10.5px}#tPBS2 td{font-size:10.5px}#tPBS2 tr.xg td{background:#EEF1F5;font-size:11px;border-top:2px solid #14213D}@media print{#tNKH tr,#tPBS tr,#tOT tr,#tPBS2 tr{break-inside:avoid}}</style>
 </head>
 <body>
 <div id="bar">
@@ -378,6 +378,9 @@ body.cu .qt{display:none!important}
   <div class="kpis" id="kpiPBS"></div>
   <table id="tPBS" class="grp" style="margin-top:8px"></table>
   <div class="muted" id="pbsNote" style="font-size:10.5px;margin-top:3px"></div>
+  <div class="ct" id="pbs2Box"><h3 id="pbs2Ttl" style="margin-top:10px"></h3>
+  <table id="tPBS2"></table>
+  <div class="muted" id="pbs2Note" style="font-size:10.5px;margin-top:3px"></div></div>
   </div>
   <div contenteditable id="keHoach" data-ph="Mục tiêu sản lượng NT, chất lượng (FPY ≥ 98%, NT/SX ≥ 95%), hành động trọng tâm…"></div>
 
@@ -939,7 +942,23 @@ function renderPBS(){var box=$('pbsBox');if(!box)return;var K=window.KHPB_SAU;va
       +cot.map(function(c){var L=Q[c][x]||[];tq[c]=(tq[c]||0)+L.length;return '<td style="font-size:10.5px">'+(L.length?'<b>'+L.length+' người</b>: '+L.map(esc).join(', '):'<span class="muted">chưa gắn xưởng cố định</span>')+'</td>';}).join('')+(cot.indexOf('KT')>=0?'<td class="n">'+(nk?f0(b.kh/nk):'—')+'</td>':'')+'</tr>';}).join('');
   h+='<tr class="tot"><td>Cộng</td><td class="n">'+f0(tot.kh)+'</td>'+(coTr?'<td class="n">'+(function(){var s=0;X.forEach(function(x){s+=truoc[x]||0;});var d=tot.kh-s;return (d>0?'▲ ':'▼ ')+f0(Math.abs(d));})()+'</td>':'')+'<td>'+K.rows.length+' dự án</td>'+cot.map(function(c){var k=(Q[c]['?']||[]).length;return '<td>'+(tq[c]||0)+' người'+(k?' · thêm '+k+' người chưa gắn xưởng':'')+'</td>';}).join('')+(cot.indexOf('KT')>=0?'<td class="n">'+(tq.KT?f0(tot.kh/tq.KT):'—')+'</td>':'')+'</tr>';
   $('tPBS').innerHTML=h;
+  try{renderPBS2(K,X,Q,cot,tenC);}catch(e){$('pbs2Box').style.display='none';}
   $('pbsNote').textContent='Kế hoạch: '+K.src+', đọc ngày '+K.built+' — số dự kiến, chờ bản KHGC chính thức. QC phụ trách lấy theo sơ đồ phân bổ hiện hành (không tính trưởng nhóm, người đang vắng); chưa điều chỉnh riêng cho tháng '+km+'.';}
+
+/* 28/12/2026 (user: 'khong ro ke hoach phan bo khoi luong du an cho tung to'): bang chi tiet du an x xuong cua KHGC thang sau.
+   Xuong CHUA ban hanh phan bo to cho thang sau (AH3, AH6 moi co den thang hien tai; AH2, AH4, AH9 chua co link) -> cot to lay TO DANG GIA CONG du an do tai xuong theo SPM 30 ngay gan nhat (so thuc te, de tham khao khi xep QC), KHONG phai ke hoach. */
+function pbsMa(n){n=String(n||'').trim();var c=(n.match(/^[0-9A-Z][0-9A-Z.\-]{4,}/i)||[''])[0].toUpperCase();return c||n.toUpperCase().replace(/\s+/g,' ');}
+function renderPBS2(K,X,Q,cot,tenC){var box=$('pbs2Box');if(!box)return;var T=TEAM&&TEAM_DEF[TEAM],st=T?T.st:0,ST=['Fitup','Welding','Painting'],km=+K.ym.slice(5,7);
+  var hn=new Date().toISOString().slice(0,10),moc=PER.b<hn?PER.b:hn,d0=new Date(moc+'T00:00:00');d0.setDate(d0.getDate()-30);var tu=d0.getFullYear()+'-'+pad(d0.getMonth()+1)+'-'+pad(d0.getDate());
+  var M={},R=D.rows;for(var i=0;i<R.length;i++){var r=R[i],wd=iso(r[4]);if(!wd||wd<tu||wd>moc)continue;var v=+r[7+st]||0;if(v<=0)continue;var x=D.X[r[1]]||'',ma=pbsMa(D.P[r[0]]),to=D.T[r[2]]||'?';var o=(M[x]=M[x]||{});o=(o[ma]=o[ma]||{});o[to]=(o[to]||0)+v;}
+  var h='<colgroup><col style="width:36%"><col style="width:10%"><col style="width:54%"></colgroup><tr><th>Xưởng / dự án</th><th class="n">KHGC T'+km+' (t)</th><th>Tổ đang gia công dự án tại xưởng — tấn '+ST[st]+' trong 30 ngày gần nhất</th></tr>',coTo=0,tong=0;
+  X.forEach(function(x){var ds=[],s=0;K.rows.forEach(function(o){var v=(o.x||{})[x]||0;if(v>0){ds.push([o.p,v]);s+=v;}});if(!ds.length)return;ds.sort(function(a,b){return b[1]-a[1];});
+    h+='<tr class="xg"><td><b>'+x+'</b> · '+ds.length+' dự án</td><td class="n"><b>'+f0(s)+'</b></td><td>'+cot.map(function(c){var L=Q[c][x]||[];return '<b>'+tenC[c]+':</b> '+(L.length?L.map(esc).join(', '):'chưa gắn xưởng cố định');}).join(' · ')+'</td></tr>';
+    ds.forEach(function(a){tong++;var m=(M[x]||{})[pbsMa(a[0])]||{},tl=Object.keys(m).filter(function(k){return m[k]>=0.5;}).sort(function(p,q){return m[q]-m[p];});if(tl.length)coTo++;
+      h+='<tr><td>'+esc(shortN0(a[0]))+'</td><td class="n">'+f0(a[1])+'</td><td>'+(tl.length?tl.slice(0,5).map(function(k){return '<b>'+esc(k)+'</b> '+f0(m[k]);}).join(' · ')+(tl.length>5?' · và '+(tl.length-5)+' tổ khác':''):'<span class="muted">chưa có tổ gia công trong 30 ngày gần nhất</span>')+'</td></tr>';});});
+  $('pbs2Ttl').textContent='9.2 Kế hoạch khối lượng từng dự án theo xưởng tháng '+pad(km)+'/'+K.ym.slice(0,4)+' và tổ đang gia công';
+  $('tPBS2').innerHTML=h;
+  $('pbs2Note').textContent='Các xưởng chưa ban hành phân bổ tổ cho tháng '+km+' (AH3, AH6 mới có đến tháng '+(+K.prev.slice(5,7))+'; AH2, AH4, AH9 chưa có link phân bổ tổ). Cột tổ là tổ đang gia công thực tế theo SPM từ '+vn(tu)+' đến '+vn(moc)+', dùng để tham khảo khi xếp QC, không phải kế hoạch. '+coTo+'/'+tong+' dòng dự án có tổ đang làm.';}
 
 function renderPbHan(S){var box=$('pbHanBox');if(TEAM&&TEAM!=='HAN'){box.style.display='none';return;}box.style.display='';
   var xs=['AH2','AH3','AH4','AH6','AH9'];
