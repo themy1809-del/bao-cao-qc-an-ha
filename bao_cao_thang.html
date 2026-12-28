@@ -454,7 +454,7 @@ function teamOf(code){code=String(code||'').toUpperCase().slice(0,3);for(var k i
 function setTeam(t){if(PER.ym)saveDraft(true);TEAM=t||'';var sel=$('team');if(sel&&sel.value!==TEAM)sel.value=TEAM;loadDraft();renderAll();setTimeout(function(){try{tuNhatKy(true);}catch(e){}},300);}
 
 /* ===================== TINH TOAN SPM ===================== */
-function shortN0(n){n=String(n||'').replace(/^[0-9A-Z.\-]+\s+/,'').replace(/^(DGRP|DG|D2)\s+/i,'').replace(/^(TN|XK)\s+/i,'');return n.length>22?n.slice(0,21)+'…':n;}
+function shortN0(n){n=String(n||'').replace(/^[0-9A-Z.\-]+\s+/,'').replace(/^(DGRP|DG|D2)\s+/i,'').replace(/^(TN|XK)\s+/i,'');/* 28/12/2026 (user gach do cac ten bi cat '…' trong muc Cac van de can xu ly): ghi du ten du an, khong cat giua chu; chi ten qua dai (>48 ky tu) moi cat o cuoi mot tu */if(n.length>48){var c=n.slice(0,48),i=c.lastIndexOf(' ');n=(i>24?c.slice(0,i):c).replace(/[\s\-–&,]+$/,'');}return n;}
 function z3(){return [0,0,0];}
 function mk(){return {f:0,w:0,p:0,fd:0,n:0,nS:z3(),pcs:0,sx:z3(),cov:z3(),wait:z3(),rej:z3(),err:z3(),errN:z3(),x:{}};}
 function stOf(f,w,p){return f>=w&&f>=p?0:(w>=p?1:2);}   /* dong thuoc cong doan nao (cot co tan lon nhat) */
