@@ -248,6 +248,7 @@ body.pkm #pbsTtl,body.pkm #kpiPBS,body.pkm #tPBS,body.pkm #pbsNote,body.pkm #pbs
   <b>BÁO CÁO THÁNG QC</b>
   <label>Kỳ <input type="month" id="per"></label>
   <label>Phạm vi <select id="team" onchange="setTeam(this.value)"><option value="">Toàn phòng QC</option><option value="KT">Team Kích thước (Fitup + Final DIM)</option><option value="HAN">Team Hàn (Welding)</option><option value="SON">Team Sơn (Painting)</option><option value="PK">Team Packing (Đóng gói)</option></select></label>
+  <label title="Kéo ngày cuối kỳ đến hôm nay thay vì ngày 25"><input type="checkbox" id="denNay" onchange="setDenNay(this.checked)"> Lấy số đến hôm nay</label>
   <span id="due"></span>
   <button class="btn" onclick="loadNCR(true)">⟳ Tải lại NCR</button>
   <button class="btn" onclick="saveDraft(true)">💾 Lưu nháp</button>
@@ -456,18 +457,22 @@ function fdName(r){if(!(r[8]>0&&r[13]&&/acc/i.test(''+r[13])))return '';var nm=S
 function isNT(pl){return pl==='Đã QC (AH)'||pl==='QC khác';}
 
 /* ===================== KY BAO CAO ===================== */
+/* 29/12/2026 — 'Lay so den hom nay' (user: 'lay so lieu den hom nay'): keo ngay cuoi ky tu 25 den hom nay; ky bao cao (ym), ban nhap, OT theo thang giu nguyen. */
+var DEN_NAY=false;try{DEN_NAY=localStorage.getItem('bct_den_nay')==='1';}catch(e){}
+function denNayHomNay(){var d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());}
+function setDenNay(v){DEN_NAY=!!v;try{localStorage.setItem('bct_den_nay',DEN_NAY?'1':'0');}catch(e){}setPeriod(PER.ym);renderAll();}
 function setPeriod(ym){  /* ym = 'yyyy-mm' : ky = 26/(m-1) -> 25/m */
   if(PER.ym&&PER.ym!==ym)saveDraft(true);   /* luu nhap ky dang mo truoc khi doi ky */
   var y=+ym.slice(0,4),m=+ym.slice(5,7);
   var pm=m-1,py=y;if(pm<1){pm=12;py--;}
-  PER={ym:ym,a:py+'-'+pad(pm)+'-'+pad(CUTOFF+1),b:y+'-'+pad(m)+'-'+pad(CUTOFF)};try{ncrTuDat(ym);}catch(e){}
-  $('per').value=ym;
+  PER={ym:ym,a:py+'-'+pad(pm)+'-'+pad(CUTOFF+1),b:y+'-'+pad(m)+'-'+pad(CUTOFF)};PER.b0=PER.b;try{var hn_=denNayHomNay();if(DEN_NAY&&hn_>PER.b)PER.b=hn_;}catch(e){}try{ncrTuDat(ym);}catch(e){}
+  $('per').value=ym;try{$('denNay').checked=DEN_NAY;}catch(e){}
   $('perTxt').textContent='Kỳ: '+vn(PER.a)+' → '+vn(PER.b)+' · Tháng '+m+'/'+y;
   var t=new Date();t.setHours(0,0,0,0);var due=new Date(y,m-1,CUTOFF);var dd=Math.round((due-t)/864e5);
   var el=$('due');
   if(dd>0){el.textContent='Còn '+dd+' ngày tới hạn nộp (25/'+m+')';el.className='';}
   else if(dd===0){el.textContent='HÔM NAY là hạn nộp báo cáo (25/'+m+')';el.className='late';}
-  else{el.textContent='Kỳ đã chốt '+vn(PER.b)+' — nộp báo cáo';el.className=dd>-6?'late':'ok';}
+  else{el.textContent='Kỳ đã chốt '+vn(PER.b0||PER.b)+' — nộp báo cáo';el.className=dd>-6?'late':'ok';}
   loadDraft(); renderAll(); setTimeout(function(){try{tuNhatKy(true);}catch(e){}},500);
 }
 function defaultYM(){var t=new Date();var y=t.getFullYear(),m=t.getMonth()+1;if(t.getDate()>CUTOFF){m++;if(m>12){m=1;y++;}}return y+'-'+pad(m);}
@@ -595,7 +600,7 @@ function barW(v,mx){if(!(v>0.05))return '<span class="zero">0</span>';return '<s
 function renderAll(){
   var S=calc();window.__S=S;var T=TEAM&&TEAM_DEF[TEAM];var g=pick(S);var N=ncrPeriod();var nOpen=N.filter(isOpen),nKg=0;N.forEach(function(o){nKg+=o.kg;});
   var y=+PER.ym.slice(0,4),m=+PER.ym.slice(5,7);
-  $('perTxt').textContent='Kết quả nghiệm thu và chất lượng'+(T?' '+T.lbl+(T.fd?' + Final DIM':''):'')+' · kỳ '+vn(PER.a)+' – '+vn(PER.b);
+  $('perTxt').textContent=(TEAM==='PK'?'Kết quả kiểm tra đóng cont và xuất hàng':'Kết quả nghiệm thu và chất lượng')+(T?' '+T.lbl+(T.fd?' + Final DIM':''):'')+' · kỳ '+vn(PER.a)+' – '+vn(PER.b)+(PER.b0&&PER.b>PER.b0?' (số đến hôm nay, kỳ chốt '+vn(PER.b0)+')':'');
   document.body.classList.toggle('pkm',TEAM==='PK');
   $('ttl2').textContent=TEAM==='PK'?'BÁO CÁO THÁNG '+m+'/'+y+' — TEAM QC PACKING':T?'BÁO CÁO THÁNG '+m+'/'+y+' — '+String(T.name).toUpperCase():'BÁO CÁO THÁNG '+m+'/'+y+' — PHÒNG QC';
   $('srcTxt').textContent='Nguồn SPM cập nhật '+(D.updated||'—')+' · '+(NCR_SRC||'NCR…');
