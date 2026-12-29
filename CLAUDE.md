@@ -169,6 +169,10 @@ Do not invent missing business rules.
   Dùng khi xuất ghi chú / vault Obsidian: `node cong_cu_pc/obsidian_dump.js data.json` rồi
   `python cong_cu_pc/obsidian_xuat.py data.json khsx.csv <thư mục vault> [YYYY-MM]`. Vault sinh ra có tên nhân sự → không commit.
 
+### 4C-2. Skill `diagnosing-bugs` (29/12/2026)
+- `.claude/skills/diagnosing-bugs/` (MIT, nguồn trong `NGUON.txt`). Dùng khi QC báo lỗi / app chậm mà chưa rõ nguyên nhân:
+  tái hiện được lỗi trước → sửa → thêm bài kiểm chặn lỗi đó. Không thay luật nào ở mục 3 và mục 7.
+
 ### 4D. HARNESS (14/11/2026) — tự động hoá kiểm tra & chốt chặn
 - **Lệnh tổng**: `bash kiem_tra/harness.sh` (đầy đủ ~5 phút) · `--nhanh` (bỏ giao diện, ~5 giây) · `--trang ban_do_qc.html`.
   Gồm: 1 cú pháp JS mọi trang + tệp .js (`kiem_tra/kiem_cu_phap.js`) · 2 dữ liệu: `qcdata.js` khớp `check`, `phan_bo_qc.js`/`pb_to.js`/`md_to.js` nạp được (`kiem_tra/kiem_du_lieu.js`)

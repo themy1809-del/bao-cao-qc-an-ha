@@ -1,0 +1,3 @@
+Nguon: https://github.com/mattpocock/skills (MIT, Matt Pocock) — skills/engineering/diagnosing-bugs, ban 558baad, chep ngay 29/12/2026.
+Dung de: tim loi kho / loi cham — tai hien duoc loi truoc, sua sau, them bai kiem chan loi do.
+Cap nhat: git clone repo tren roi chep de SKILL.md + scripts/ len thu muc nay.
