@@ -234,6 +234,12 @@ Do not invent missing business rules.
   Chưa có lệnh thì dùng skill xlsx / docx / pptx có sẵn của phiên — không tự cài để "cho đủ".
 - `officecli-data-dashboard` là dashboard trong file Excel, KHÔNG liên quan `qc.html`. File xuất có dữ liệu nhân sự / số liệu nội bộ không commit vào repo công khai.
 
+### 4M. 4 skill của Matt Pocock (29/12/2026 — user gửi link repo)
+- Chép từ `mattpocock/skills` (MIT) vào `.claude/skills/`: `grilling` (hỏi dồn làm rõ kế hoạch), `to-questionnaire` (soạn phiếu hỏi gửi người khác),
+  `diagnosing-bugs` (tìm lỗi khó: tái hiện trước, sửa sau), `prototype` (bản mẫu để chọn phương án). Nguồn: `NGUON.txt` từng thư mục. Không bắt buộc gọi.
+- Luật mục 3, 7, 8 đứng trên: bản mẫu giao diện không nối thao tác ghi thật, không áp vào trang thật khi user chưa nói "duyệt", vẫn theo mục 4B;
+  phiếu hỏi / bản ghi lỗi có tên người, số liệu nội bộ thì để ngoài repo; `grilling` chỉ dùng khi user muốn được hỏi — việc thường vẫn tự làm hết theo mục 6.
+
 ## 5. WORKFLOW
 Before editing:
 1. Read HANDOFF.md.
