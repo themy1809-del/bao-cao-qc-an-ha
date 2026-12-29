@@ -1,0 +1,1 @@
+Nguon: https://github.com/mattpocock/skills (MIT, xem LICENSE) commit 558baad, skills/engineering/diagnosing-bugs, nap 29/12/2026. Khong sua noi dung; bo agents/openai.yaml.

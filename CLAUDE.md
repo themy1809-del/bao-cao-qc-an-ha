@@ -193,6 +193,8 @@ Do not invent missing business rules.
   7 cổng kiểm phải DAT trước khi giao, và các bẫy đã gặp. Không giao bản chưa qua đủ cổng.
 - Mã nguồn + bộ kiểm của app KHÔNG nằm trong repo công khai: gói `GOI NGUON - QC SO CHE - <bản>.tar.gz`
   trong thư mục Drive mã nguồn (id `1Cn-CzgOb18Um6XSeNurS-nOeqQd6L6Kw`); mỗi bản phát hành đóng gói lại.
+- Khi user báo lỗi / chậm (mọi hệ): gọi skill `diagnosing-bugs` (`.claude/skills/diagnosing-bugs/`, MIT, nguồn trong `NGUON.txt`) —
+  tái hiện đúng triệu chứng trước rồi mới sửa; không dừng chờ duyệt giả thuyết. Quy tắc bài kiểm của app sơ chế: mục 4B của skill `soche-kiem-soat`.
 - File `Code.gs - QC SO CHE - *.txt` mới nhất trong thư mục đó là bản đang chạy (bộ nạp tự lấy);
   KHÔNG bỏ file bản cũ vào thùng rác khi chưa hỏi user.
 
