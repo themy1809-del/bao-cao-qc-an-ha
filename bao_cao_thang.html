@@ -238,7 +238,7 @@ body.cu .qt{display:none!important}
 </style>
 <style>/* 03/12: ban in an tieu de muc 7 khi chua co vuong mac nao */@media print{h2#h7:not(:has(~ #vmGroups .vmg:not(.empty))){display:none}}</style>
 <link rel="stylesheet" href="thiet_ke.css"><!-- he thiet ke chung, xem DESIGN.md -->
-<style>/* 28/12/2026: 3 muc moi — bang co do rong cot co dinh, chu xuong dong, khong cat '…' */#tNKH,#tPBS,#tOT,#tPBS2,#tPBS3,#tPBS4,#tPK,#tPKQ,#tSXM,#tDT{table-layout:fixed;width:100%}#tDT td,#tDT th{white-space:normal;overflow:visible;text-overflow:clip;vertical-align:top;font-size:10.5px}#paper h2[data-phan]::before{content:attr(data-phan);display:block;font-size:11px;font-weight:700;letter-spacing:.03em;color:#F2D9A0;margin-bottom:2px}#mucLuc{margin:10px 0 6px}#mucLuc .mlT{font-size:12.5px;font-weight:800;color:#B3261E;letter-spacing:.02em;border-bottom:2px solid #B3261E;padding-bottom:4px;margin-bottom:5px}#mucLuc .mlR{display:flex;gap:12px;align-items:baseline;padding:5px 10px;margin-bottom:3px;border:1px solid #d5dae3;border-radius:4px;background:#fff;color:inherit;text-decoration:none;break-inside:avoid}#mucLuc .mlR:hover{background:#f3f5f8}#mucLuc .mlP{flex:0 0 74px;font-weight:800;color:#B3261E;font-size:12px}#mucLuc .mlN b{display:block;color:#14213D;font-size:12px}#mucLuc .mlN small{display:block;color:#5b6472;font-size:10.5px;line-height:1.4}
+<style>/* 28/12/2026: 3 muc moi — bang co do rong cot co dinh, chu xuong dong, khong cat '…' */#tNKH,#tPBS,#tOT,#tPBS2,#tPBS3,#tPBS4,#tPK,#tPKQ,#tSXM,#tDT{table-layout:fixed;width:100%}#tDT td,#tDT th{white-space:normal;overflow:visible;text-overflow:clip;vertical-align:top;font-size:10.5px}#paper h2{break-inside:avoid;break-after:avoid}#paper h2[data-phan]::before{content:attr(data-phan);display:block;font-size:11px;font-weight:700;letter-spacing:.03em;color:#F2D9A0;margin-bottom:2px}#mucLuc{margin:10px 0 6px}#mucLuc .mlT{font-size:12.5px;font-weight:800;color:#B3261E;letter-spacing:.02em;border-bottom:2px solid #B3261E;padding-bottom:4px;margin-bottom:5px}#mucLuc .mlR{display:flex;gap:12px;align-items:baseline;padding:5px 10px;margin-bottom:3px;border:1px solid #d5dae3;border-radius:4px;background:#fff;color:inherit;text-decoration:none;break-inside:avoid}#mucLuc .mlR:hover{background:#f3f5f8}#mucLuc .mlP{flex:0 0 74px;font-weight:800;color:#B3261E;font-size:12px}#mucLuc .mlN b{display:block;color:#14213D;font-size:12px}#mucLuc .mlN small{display:block;color:#5b6472;font-size:10.5px;line-height:1.4}
 /* 29/12/2026 — pham vi Team Packing: chi giu cac muc cua nhom dong goi (packing, OT, xuat hang, vuong mac, ke hoach) */
 body.pkm #paper>*:not(.hd):not(#xhBox):not(#otBox):not(#pkBox):not(#dtBox):not(#mucLuc):not(#h7):not(#ptVM):not(#vmGroups):not(.noprint):not(#pbsBox):not(#keHoach):not(.sig):not(#foot):not(#h9){display:none!important}
 body.pkm #pbsTtl,body.pkm #kpiPBS,body.pkm #tPBS,body.pkm #pbsNote,body.pkm #pbs2Box{display:none!important}#tPBS4 td,#tPBS4 th,#tPK td,#tPK th,#tPKQ td,#tPKQ th,#tPBS3 td,#tPBS3 th,#tPBS2 td,#tPBS2 th,#tNKH td,#tPBS td,#tOT td,#tNKH th,#tPBS th,#tOT th{white-space:normal;overflow:visible;text-overflow:clip;vertical-align:top}#tNKH td{font-size:10.5px}#tPBS2 td{font-size:10.5px}#tPBS2 td [contenteditable]{min-height:18px;padding:2px 5px}#tPBS4 td{font-size:10.5px}#tPBS2 tr.xg td,#tPBS3 tr.xg td,#tPBS4 tr.xg td{background:#EEF1F5;font-size:11px;border-top:2px solid #14213D}.evt{font-size:9.5px;font-weight:700;color:#14213D;border:1px solid #C9A24A;border-radius:3px;padding:0 3px;margin-left:4px;white-space:nowrap}@media print{#tNKH tr,#tPBS tr,#tOT tr,#tPBS2 tr{break-inside:avoid}}</style>
@@ -301,8 +301,28 @@ body.pkm #pbsTtl,body.pkm #kpiPBS,body.pkm #tPBS,body.pkm #pbsNote,body.pkm #pbs
   <div class="muted" style="font-size:10.5px;margin-top:3px">Dự án "hoạt động" = có sản xuất hoặc nghiệm thu trong kỳ. NT/SX = phần hàng gia công trong kỳ đã được nghiệm thu. NCR ghép theo mã dự án (vd 10725-007).</div>
 
   </div>
+  <div class="ct"><h2 class="pb">4. Sản phẩm không phù hợp (NCR) trong kỳ</h2>
+  <div class="warn" id="warnNcr2" style="display:none"></div>
+  <div class="kpis" id="kpiN"></div>
+  <div class="two" style="margin-top:8px"><div class="box"><div class="chart" id="cNx"></div></div><div class="box"><div class="chart" id="cNc"></div></div></div>
+  </div><div class="ct"><div class="two"><div><h3>4.1 NCR theo xưởng</h3><table id="tNx"></table></div><div><h3>4.2 NCR theo người lập</h3><table id="tNp"></table></div></div>
+  <h3>4.3 NCR theo nhóm nguyên nhân và mã lỗi</h3><div class="two"><table id="tNn"></table><table id="tNm"></table></div>
+  <h3>4.4 Danh sách phiếu NCR trong kỳ</h3><table id="tNl" class="tight"></table>
+  <h3>4.5 NCR còn mở — tồn theo xưởng và tuổi phiếu (tính đến ngày lập báo cáo)</h3><table id="tNa" class="grp"></table>
+  <h3 id="hNo">10 phiếu mở lâu nhất</h3><table id="tNo" class="tight"></table></div>
+  <h3>Nhận xét về chất lượng</h3>
+  <div contenteditable id="nxNcr" data-ph="Phân tích nguyên nhân, xu hướng NCR, xưởng/tổ cần lưu ý…"></div>
+
+  <div id="nkhBox" style="display:none">
+  <h2 id="nkhTtl">4b. NCR khách hàng / dự án</h2>
+  <div class="kpis" id="kpiNKH"></div>
+  <h3 id="nkhH3" style="margin-top:8px"></h3>
+  <table id="tNKH"></table>
+  <div class="muted" id="nkhNote" style="font-size:10.5px;margin-top:3px"></div>
+  </div>
+
   <div id="sxmBox" style="display:none">
-  <h2 id="sxmTtl">3a. Sản lượng sản xuất theo MASTERDATA của KHSX</h2>
+  <h2 id="sxmTtl">5a. Sản lượng sản xuất theo MASTERDATA của KHSX</h2>
   <div class="kpis" id="kpiSXM" style="grid-template-columns:repeat(4,1fr)"></div>
   <div class="two" style="margin-top:8px"><div class="box"><div class="chart" id="cSXM" style="height:210px"></div></div><div class="box"><div class="chart" id="cSXD" style="height:210px"></div></div></div>
   <table id="tSXM" style="margin-top:8px"></table>
@@ -318,37 +338,47 @@ body.pkm #pbsTtl,body.pkm #kpiPBS,body.pkm #tPBS,body.pkm #pbsNote,body.pkm #pbs
   </div>
 
   <div id="pbBox" class="ct">
-  <h2 id="pbTtl">3c. Phân bổ sản lượng tổ của các xưởng</h2>
+  <h2 id="pbTtl">5c. Phân bổ sản lượng tổ của các xưởng</h2>
   <div class="kpis" id="kpiPB" style="grid-template-columns:repeat(5,1fr)"></div>
   <table id="tPB" class="grp" style="margin-top:8px;table-layout:fixed;width:100%"></table>
   <div class="muted" id="pbNote" style="font-size:10.5px;margin-top:3px"></div>
   </div>
 
   <div id="scBox" class="ct">
-  <h2 id="scTtl">3d. Sơ chế AH1 — kế hoạch cắt · khoan</h2>
+  <h2 id="scTtl">5d. Sơ chế AH1 — kế hoạch cắt · khoan</h2>
   <div class="kpis" id="kpiSC" style="grid-template-columns:repeat(5,1fr)"></div>
   <div class="two" style="margin-top:8px;grid-template-columns:2fr 3fr"><table id="tSCx" class="grp"></table><table id="tSCl" class="tight"></table></div>
   <div class="muted" id="scNote" style="font-size:10.5px;margin-top:3px"></div>
   </div>
 
-  <div id="xhBox"><h2>4. Kế hoạch xuất hàng trong tháng</h2>
+  <div id="xhBox"><h2>5e. Kế hoạch xuất hàng trong tháng</h2>
   <div class="kpis" id="kpiXH" style="grid-template-columns:repeat(4,1fr)"></div>
   <div class="noprint" style="display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 6px"><button class="btn sm" onclick="addXH()">+ Thêm dòng</button><button class="btn sm" onclick="xhFromKHSX()">⤓ Lấy kế hoạch từ file KHSX (nếu có tháng này)</button><button class="btn sm" onclick="xhFromActive()">⤓ Lấy từ dự án đang hoạt động</button><span class="muted" style="font-size:11px;align-self:center">"Đã NT Painting" tự lấy từ SPM theo dự án · KL kế hoạch / đã xuất / ngày nhập tay</span></div>
   <div style="overflow-x:auto"><table id="tXH"></table></div>
   <h3>Nhận xét về tiến độ xuất hàng</h3>
   <div contenteditable id="nxXH" data-ph="Dự án nào kịp / không kịp xuất, nguyên nhân, cần hỗ trợ gì…"></div></div>
 
-  <div class="ct"><h2>5. Năng suất QC viên trong kỳ — theo team</h2>
+  <h2 class="pb" id="h7">6. Vướng mắc, nguyên nhân và giải pháp</h2>
+  <div class="noprint" style="display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 8px"><button class="btn sm pri" onclick="tuNhatKy()">Lấy vướng mắc và ảnh từ nhật ký trong kỳ</button><a class="btn sm" href="nhat_ky.html" target="_blank">Mở nhật ký hằng ngày</a><button class="btn sm" onclick="carryOver()">Kéo vướng mắc chưa xong của kỳ trước</button><span class="muted" style="font-size:11px;align-self:center">Mỗi nhóm thêm nhiều dòng; nhóm trống sẽ không in.</span></div>
+  <div class="noprint muted" id="nkTT" style="font-size:11px;margin:0 0 8px"></div>
+  <div id="ptVM"></div>
+  <div id="vmGroups"></div>
+
+  <div class="ct"><h2 id="h8a">7. Hình ảnh minh hoạ</h2>
+  <div id="imgs"></div>
+  <div id="drop" class="noprint">📷 Bấm để chọn ảnh, hoặc kéo-thả / dán (Ctrl+V) ảnh vào đây — nhiều ảnh cùng lúc<input type="file" id="fimg" accept="image/*" multiple style="display:none"></div></div>
+
+  <div class="ct"><h2>8. Năng suất QC viên trong kỳ — theo team</h2>
   <table id="tQ"></table></div>
 
   <div id="pbHanBox" class="ct">
-  <h2>5b. Phân bổ QC Hàn — thực tế trong kỳ &amp; giao tháng tới</h2>
+  <h2>8b. Phân bổ QC Hàn — thực tế trong kỳ &amp; giao tháng tới</h2>
   <table id="tPbHan" class="grp"></table>
   <div class="muted" style="font-size:10.5px;margin-top:3px">Số trong ô = tấn Welding QC đó đã nghiệm thu tại xưởng trong kỳ (theo SPM); 0 = không làm ở xưởng đó. Cột "Giao tháng tới" gõ trực tiếp — mặc định gợi ý theo xưởng QC đang làm chính.</div>
   </div>
 
   <div id="otBox" style="display:none">
-  <h2 id="otTtl">5c. Kiểm soát tăng ca (OT) của Phòng QC</h2>
+  <h2 id="otTtl">8c. Kiểm soát tăng ca (OT) của Phòng QC</h2>
   <div class="kpis" id="kpiOT"></div>
   <div class="two" style="margin-top:8px"><div class="box"><div class="chart" id="cOT" style="height:210px"></div></div><div class="box"><div class="chart" id="cOT2" style="height:210px"></div></div></div>
   <table id="tOT"></table>
@@ -357,7 +387,7 @@ body.pkm #pbsTtl,body.pkm #kpiPBS,body.pkm #tPBS,body.pkm #pbsNote,body.pkm #pbs
   </div>
 
   <div id="pkBox" style="display:none">
-  <h2 id="pkTtl">5d. QC Packing — kiểm tra đóng cont trong kỳ</h2>
+  <h2 id="pkTtl">8d. QC Packing — kiểm tra đóng cont trong kỳ</h2>
   <div class="kpis" id="kpiPK"></div>
   <div class="two" style="margin-top:8px"><div class="box"><div class="chart" id="cPK" style="height:210px"></div></div><div class="box"><div class="chart" id="cPK2" style="height:210px"></div></div></div>
   <h3 style="margin-top:8px">Theo dự án</h3>
@@ -369,42 +399,12 @@ body.pkm #pbsTtl,body.pkm #kpiPBS,body.pkm #tPBS,body.pkm #pbsNote,body.pkm #pbs
   </div>
 
   <div id="dtBox">
-  <h2 id="dtTtl">5e. Đào tạo nội bộ đã triển khai</h2>
+  <h2 id="dtTtl">8e. Đào tạo nội bộ đã triển khai</h2>
   <div class="kpis" id="kpiDT" style="grid-template-columns:repeat(3,1fr)"></div>
   <div class="noprint" style="display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 6px"><button class="btn sm" onclick="dtAdd()">+ Thêm khóa</button><button class="btn sm" onclick="dtLayLai()">⤓ Lấy lại từ sổ đào tạo</button><span class="muted" style="font-size:11px;align-self:center">Các ô đều sửa được; số người thực tế và kết quả nhập tay</span></div>
   <table id="tDT" class="xh"></table>
   <div class="muted" id="dtNote" style="font-size:10.5px;margin-top:3px"></div>
   </div>
-
-  <div class="ct"><h2 class="pb">6. Sản phẩm không phù hợp (NCR) trong kỳ</h2>
-  <div class="warn" id="warnNcr2" style="display:none"></div>
-  <div class="kpis" id="kpiN"></div>
-  <div class="two" style="margin-top:8px"><div class="box"><div class="chart" id="cNx"></div></div><div class="box"><div class="chart" id="cNc"></div></div></div>
-  </div><div class="ct"><div class="two"><div><h3>6.1 NCR theo xưởng</h3><table id="tNx"></table></div><div><h3>6.2 NCR theo người lập</h3><table id="tNp"></table></div></div>
-  <h3>6.3 NCR theo nhóm nguyên nhân và mã lỗi</h3><div class="two"><table id="tNn"></table><table id="tNm"></table></div>
-  <h3>6.4 Danh sách phiếu NCR trong kỳ</h3><table id="tNl" class="tight"></table>
-  <h3>6.5 NCR còn mở — tồn theo xưởng và tuổi phiếu (tính đến ngày lập báo cáo)</h3><table id="tNa" class="grp"></table>
-  <h3 id="hNo">10 phiếu mở lâu nhất</h3><table id="tNo" class="tight"></table></div>
-  <h3>Nhận xét về chất lượng</h3>
-  <div contenteditable id="nxNcr" data-ph="Phân tích nguyên nhân, xu hướng NCR, xưởng/tổ cần lưu ý…"></div>
-
-  <div id="nkhBox" style="display:none">
-  <h2 id="nkhTtl">6b. NCR khách hàng / dự án</h2>
-  <div class="kpis" id="kpiNKH"></div>
-  <h3 id="nkhH3" style="margin-top:8px"></h3>
-  <table id="tNKH"></table>
-  <div class="muted" id="nkhNote" style="font-size:10.5px;margin-top:3px"></div>
-  </div>
-
-  <h2 class="pb" id="h7">7. Vướng mắc, nguyên nhân và giải pháp</h2>
-  <div class="noprint" style="display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 8px"><button class="btn sm pri" onclick="tuNhatKy()">Lấy vướng mắc và ảnh từ nhật ký trong kỳ</button><a class="btn sm" href="nhat_ky.html" target="_blank">Mở nhật ký hằng ngày</a><button class="btn sm" onclick="carryOver()">Kéo vướng mắc chưa xong của kỳ trước</button><span class="muted" style="font-size:11px;align-self:center">Mỗi nhóm thêm nhiều dòng; nhóm trống sẽ không in.</span></div>
-  <div class="noprint muted" id="nkTT" style="font-size:11px;margin:0 0 8px"></div>
-  <div id="ptVM"></div>
-  <div id="vmGroups"></div>
-
-  <div class="ct"><h2>8. Hình ảnh minh hoạ</h2>
-  <div id="imgs"></div>
-  <div id="drop" class="noprint">📷 Bấm để chọn ảnh, hoặc kéo-thả / dán (Ctrl+V) ảnh vào đây — nhiều ảnh cùng lúc<input type="file" id="fimg" accept="image/*" multiple style="display:none"></div></div>
 
   <h2 id="h9">9. Kế hoạch &amp; mục tiêu tháng sau</h2>
   <div id="pbsBox" style="display:none">
@@ -749,7 +749,7 @@ function renderAll(){
       V.push(['ot','v',A.t[3]+' QC tăng ca trên '+OT_GH+' giờ trong tháng '+(+OK.ym.slice(5,7)),'Tổng '+f0(A.t[1])+' giờ OT, '+A.t[0]+' người, bình quân '+f1(A.t[0]?A.t[1]/A.t[0]:0)+' giờ/người'+(OK.B?' · tháng '+OK.pm+': '+f0(OK.B.t[1])+' giờ':''),L,
         'Rà lại phân công ca và khối lượng nghiệm thu của các QC vượt ngưỡng; cân đối người giữa các xưởng trước khi duyệt OT tháng tới.']);})();
     if(fpy!=null&&fpy<98){var es=T?[T.st]:[0,1,2];V.push(['fpy','x','Tỷ lệ đạt ngay lần đầu (FPY) '+fp(fpy,1)+', chưa đạt mục tiêu 98%','Lỗi mã '+f1(g.err)+' t ('+g.errN+' lượt) · reject '+f1(g.rej)+' t',
-        ['Lỗi theo công đoạn: '+es.map(function(k){return ST[k]+' '+f1(S.err[k])+' t ('+S.errN[k]+' lượt)';}).join(', ')+'.','Mã lỗi lặp lại nhiều nhất: xem mục 6.3 của dạng đầy đủ số liệu.'],'Làm việc với tổ có tỷ lệ lỗi cao nhất; đưa các mã lỗi lặp lại vào nội dung giao ban xưởng.']);}
+        ['Lỗi theo công đoạn: '+es.map(function(k){return ST[k]+' '+f1(S.err[k])+' t ('+S.errN[k]+' lượt)';}).join(', ')+'.','Mã lỗi lặp lại nhiều nhất: xem mục 4.3 của dạng đầy đủ số liệu.'],'Làm việc với tổ có tỷ lệ lỗi cao nhất; đưa các mã lỗi lặp lại vào nội dung giao ban xưởng.']);}
     var ed=function(k,f,v){var kk=k+'_'+f+'2';return '<div contenteditable data-vd="'+kk+'" oninput="vdSua(this)" class="vdE">'+esc(VDT[kk]!=null?VDT[kk]:v)+'</div>';};
     $('vdLD').innerHTML=(V.length?V.slice(0,7).map(function(a,i){return '<div class="vd '+a[1]+'"><b class="so">'+(i+1)+'</b><div><div class="vt">'+a[2]+'</div>'
       +'<div class="vr"><span>Hiện trạng</span><div>'+a[3]+'</div></div>'
@@ -869,13 +869,13 @@ function renderPB(){var C=window.PBCHUAN;if(!C){$('pbBox').style.display='none';
     h+='<tr class="sub"><td></td><td colspan="2"><b>Cộng '+x+'</b> · '+ks.length+' tổ'+(thau>0.05?' · thầu phụ / tổ ngoài SPM: '+f1(thau)+' t':'')+(ngoai>0.05?' · SX ngoài phân bổ: '+f1(ngoai)+' t':'')+'</td><td class="n">'+P.rows.length+'</td><td class="n"><b>'+f1(o.pb)+'</b></td><td class="n">'+f1(o.sx)+'</td><td class="n">'+f1(o.done)+'</td><td class="n">'+f1(o.con)+'</td><td class="n">'+f1(o.vuot)+'</td><td class="n"><b>'+fp(pct(o.done,o.pb),0)+'</b></td><td></td></tr>';
     for(var k2 in o)TT[k2]+=o[k2];TT.ngoai+=ngoai;TT.thau+=thau;});
   h+='<tr class="tot"><td colspan="3">Toàn nhà máy · '+nCo+'/5 xưởng có phân bổ tổ</td><td class="n ck"></td><td class="n ck">'+f1(TT.pb)+'</td><td class="n cx">'+f1(TT.sx)+'</td><td class="n cx">'+f1(TT.done)+'</td><td class="n cx">'+f1(TT.con)+'</td><td class="n cx">'+f1(TT.vuot)+'</td><td class="n cx">'+fp(pct(TT.done,TT.pb),0)+'</td><td></td></tr>';
-  $('pbTtl').textContent='3c. Phân bổ sản lượng tổ của các xưởng — tháng '+mm+'/'+ym.slice(0,4);
+  $('pbTtl').textContent='5c. Phân bổ sản lượng tổ của các xưởng — tháng '+mm+'/'+ym.slice(0,4);
   $('tPB').innerHTML=h;
   $('kpiPB').innerHTML=kc('Xưởng giao cho tổ',f1(TT.pb)+' t',nCo+'/5 xưởng có sheet','#b4690e')+kc('Đã hoàn thành',f1(TT.done)+' t',fp(pct(TT.done,TT.pb),0)+' phân bổ','#15803D')+kc('Còn lại',f1(TT.con)+' t','chưa ráp xong trong kỳ','#B91C1C')+kc('Vượt phân bổ',f1(TT.vuot)+' t','tổ làm nhiều hơn số giao','#27496D')+kc('SX ngoài phân bổ',f1(TT.ngoai)+' t','tổ / dự án không có trong sheet','#6b7280');
   $('pbNote').textContent='Nguồn: sheet phân bổ tổ của từng xưởng, khai báo ở file LINK CHUNG (tab PHAN BO XUONG) — cùng nguồn với trang Bản đồ QC. Thực hiện = tấn Fitup theo SPM của đúng tổ × dự án, tính theo kỳ báo cáo '+vn(PER.a)+' – '+vn(PER.b)+'. '+srcs.join(' · ');
   /* 3d so che AH1 */
   var A=C.ah1(),M=A.m,L=A.l,cat=((M.cat||{})[ym])||[],kh=((M.kh||{})[ym])||[];
-  $('scTtl').textContent='3d. Sơ chế AH1 — kế hoạch cắt · khoan tháng '+mm+'/'+ym.slice(0,4);
+  $('scTtl').textContent='5d. Sơ chế AH1 — kế hoạch cắt · khoan tháng '+mm+'/'+ym.slice(0,4);
   if(M.tt!=='ok'&&L.tt!=='ok'){$('kpiSC').innerHTML='';$('tSCx').innerHTML='';$('tSCl').innerHTML='';$('scNote').innerHTML=(M.tt==='loi'||L.tt==='loi')?'<span style="color:#B91C1C">Chưa đọc được link sơ chế AH1 ('+esc(M.loi||L.loi||'')+'). Kiểm tra file LINK CHUNG và file "Kế hoạch cắt thép AH1" đang chia sẻ "ai có link đều xem".</span>':'Đang đọc link sơ chế AH1…';return;}
   var GX={},kc_=0,kk=0,dk=0;function gx(x){return GX[x]=GX[x]||{x:x,kc:0,kk:0,dk:0};}
   kh.forEach(function(r){var o=gx(r.x);o.kc+=r.kg;kc_+=r.kg;if(r.kh){o.kk+=r.kg;kk+=r.kg;}});cat.forEach(function(r){gx(r.x).dk+=r.kg;dk+=r.kg;});
@@ -938,7 +938,7 @@ function nkhTinh(){var K=window.NCR_KH;if(!K||!K.rows)return null;var hn=new Dat
   var mo=R.filter(function(o){return o.mo;}).sort(function(p,q){return q.tre-p.tre||(p.d<q.d?-1:1);});
   return {K:K,ps:R.filter(function(o){return o.d>=a&&o.d<=b;}),dong:R.filter(function(o){return o.cl&&o.cl>=a&&o.cl<=b;}),mo:mo,qh:mo.filter(function(o){return o.tre>0;})};}
 function renderNKH(){var box=$('nkhBox'),A=nkhTinh();if(!box)return;if(!A){box.style.display='none';return;}box.style.display='';var T=TEAM&&TEAM_DEF[TEAM];
-  $('nkhTtl').textContent='6b. NCR khách hàng / dự án'+(T?' — '+T.name:'');
+  $('nkhTtl').textContent='4b. NCR khách hàng / dự án'+(T?' — '+T.name:'');
   $('kpiNKH').innerHTML=kc('Phát sinh trong kỳ',A.ps.length+' phiếu',A.ps.length?gomDem(A.ps,'x'):'không có phiếu mới','#1f2937')+kc('Đã đóng trong kỳ',A.dong.length+' phiếu','','#15803D')+kc('Còn mở đến nay',A.mo.length+' phiếu',A.mo.length?gomDem(A.mo,'x'):'','#1f2937')+kc('Trong đó quá hạn đóng',A.qh.length+' phiếu',A.qh.length?'lâu nhất '+A.qh[0].tre+' ngày':'',A.qh.length?'#b91c1c':'#15803D');
   var MAXR=12;$('nkhH3').textContent=A.mo.length?'Phiếu NCR khách hàng còn mở'+(A.mo.length>MAXR?' ('+MAXR+' phiếu quá hạn lâu nhất trên tổng '+A.mo.length+')':''):'';$('nkhH3').style.display=A.mo.length?'':'none';
   $('tNKH').innerHTML=A.mo.length?('<colgroup><col style="width:13%"><col style="width:18%"><col style="width:10%"><col style="width:7%"><col style="width:20%"><col style="width:11%"><col style="width:11%"><col style="width:10%"></colgroup><tr><th>Số phiếu</th><th>Khách hàng / dự án</th><th>Công đoạn</th><th>Xưởng</th><th>Lỗi</th><th>Phát hiện</th><th>Hạn đóng</th><th class="n">Quá hạn</th></tr>'+A.mo.slice(0,MAXR).map(function(o){return '<tr><td style="white-space:nowrap">'+esc(o.no.replace(/^NCR-PRO/,''))+'</td><td>'+esc(o.kh)+'</td><td>'+esc(o.cd)+'</td><td>'+esc(o.x)+'</td><td>'+esc(o.loai||'')+'</td><td style="white-space:nowrap">'+vn(o.d)+'</td><td style="white-space:nowrap">'+vn(o.dl)+'</td><td class="n" style="white-space:nowrap">'+(o.tre>0?'<b style="color:#b3261e">'+o.tre+' ngày</b>':'trong hạn')+'</td></tr>';}).join('')):'<tr><td class="muted">Không còn phiếu NCR khách hàng nào đang mở.</td></tr>';
@@ -967,7 +967,7 @@ function otGom(O,tat){if(!O)return null;var TEAM_=tat?'':(TEAM==='PK'?'SON':TEAM
   var vuot=O.vuot?O.vuot.filter(function(o){if(!TEAM_)return true;return OT_NHOM.some(function(n){return n[1]===TEAM_&&n[0]===o.nh;});}):null;return {ds:ds,t:t,vuot:vuot,ng:O.ng||null,live:O.live};}
 function otKy(){var ym=PER.ym,y=+ym.slice(0,4),m=+ym.slice(5,7)-1;if(m<1){m=12;y--;}var oa=otThang(ym),ob=otThang(y+'-'+pad(m)),A=otGom(oa),B=otGom(ob);return {ym:ym,pm:m,A:A,B:B,AA:otGom(oa,true),BA:otGom(ob,true)};}
 function renderOT(){var box=$('otBox');if(!box)return;var K=otKy(),A=K.A,B=K.B;if(!A||!A.ds.length){box.style.display='none';return;}box.style.display='';var T=TEAM&&TEAM_DEF[TEAM],m=+K.ym.slice(5,7),y=K.ym.slice(0,4);
-  $('otTtl').textContent='5c. Kiểm soát tăng ca (OT) '+(T?'— '+T.name:'của Phòng QC')+' · tháng '+m+'/'+y;
+  $('otTtl').textContent='8c. Kiểm soát tăng ca (OT) '+(T?'— '+T.name:'của Phòng QC')+' · tháng '+m+'/'+y;
   var bq=A.t[0]?A.t[1]/A.t[0]:0,d=B?A.t[1]-B.t[1]:null;
   $('kpiOT').innerHTML=kc('Tổng giờ OT tháng '+m,f0(A.t[1])+' giờ',A.t[0]+' người trong bảng theo dõi','#1f2937')+kc('Bình quân mỗi người',f1(bq)+' giờ','cao nhất '+f1(A.t[2])+' giờ','#1f2937')+kc('Người trên '+OT_GH+' giờ/tháng',A.t[3]+' người',A.t[3]?'cần xem lại phân công':'không ai vượt',A.t[3]?'#b91c1c':'#15803D')+kc('So tháng '+K.pm,d==null?'—':((d>0?'▲ ':'▼ ')+f0(Math.abs(d))+' giờ'),B?'tháng '+K.pm+': '+f0(B.t[1])+' giờ':'chưa có số tháng trước','#1f2937');
   var AA=K.AA||A,BA=K.BA||B,tenT=T?(OT_NHOM.filter(function(n){return n[1]===TEAM;})[0]||[''])[0]:'';
@@ -1076,7 +1076,7 @@ function pkGom(L,k){var m={},ds=[];L.forEach(function(o){var v=o[k]||'—',a=m[v
 var PK_LOI=[['Dặm vá kẽm / sơn','dặm vá|dạm vá|dặm kẽm'],['Bọ, nẹp góc','bọ'],['Bảng SPM, PKL','spm|pkl'],['Vệ sinh','vệ sinh'],['Đai dây, chằng buộc','đai dây|đai|chằng'],['Cấn, chạm khung','cấn|chạm'],['Bổ sung cap, bolt','cap|bolt']];
 function renderPK(){var box=$('pkBox');if(!box)return;if(TEAM&&TEAM!=='SON'&&TEAM!=='PK'){box.style.display='none';return;}var K=pkKy();if(!K||!K.L.length){box.style.display='none';return;}box.style.display='';var L=K.L,t={n:L.length,kg:0,dat:0,cho:0,kh:0,day:0};
   var P=pkGom(L,'da'),Q=pkGom(L,'qc');P.forEach(function(a){t.kg+=a.kg;t.dat+=a.dat;t.cho+=a.cho;t.kh+=a.kh;t.day+=a.day;});
-  $('pkTtl').textContent='5d. QC Packing — kiểm tra đóng cont trong kỳ';
+  $('pkTtl').textContent='8d. QC Packing — kiểm tra đóng cont trong kỳ';
   $('kpiPK').innerHTML=kc('Cont / kiện đã kiểm',t.n+' cont',f0(t.kg/1000)+' t · '+P.length+' dự án','#1f2937')+kc('Đạt ngay lần đầu',fp(pct(t.dat,t.n),0),t.dat+' / '+t.n+' cont',t.dat>=t.n*0.9?'#15803D':'#b91c1c')+kc('Còn chờ sửa',t.cho+' cont',t.cho?'chưa đẩy cont':'không còn',t.cho?'#b91c1c':'#15803D')+kc('Đã đẩy cont',t.day+' cont',t.kh+' cont khách hàng nghiệm thu đạt','#1f2937');
   var hd=function(c1){return '<colgroup><col style="width:28%"></colgroup><tr><th>'+c1+'</th><th class="n">Số cont</th><th class="n">Khối lượng (t)</th><th class="n">Đạt lần đầu</th><th class="n">Không đạt lần đầu</th><th class="n">Tỷ lệ đạt lần đầu</th><th class="n">Còn chờ sửa</th><th class="n">Đã đẩy cont</th></tr>';},
       dg1=function(a,cls,hoa){return '<tr'+(cls?' class="'+cls+'"':'')+'><td>'+esc(hoa?String(a.ten).toLowerCase().replace(/(^|\s)\S/g,function(c){return c.toUpperCase();}):a.ten)+'</td><td class="n">'+a.n+'</td><td class="n">'+f0(a.kg/1000)+'</td><td class="n">'+a.dat+'</td><td class="n">'+(a.kd?'<b style="color:#b3261e">'+a.kd+'</b>':'0')+'</td><td class="n">'+fp(pct(a.dat,a.n),0)+'</td><td class="n">'+(a.cho?'<b style="color:#b3261e">'+a.cho+'</b>':'0')+'</td><td class="n">'+a.day+'</td></tr>';};
@@ -1123,7 +1123,7 @@ function renderSXM(){var box=$('sxmBox');if(!box)return;var S=window.SX_MASTER||
   var t=0,tk=0,tp=0,lk=0;X.forEach(function(x){t+=o.x[x]||0;if(kh)tk+=kh[x]||0;if(po)tp+=po.x[x]||0;});
   var nd=(m>=10?y:y-1)+'-10';Object.keys(M).forEach(function(k){if(k>=nd&&k<=ym)X.forEach(function(x){lk+=(M[k].x||{})[x]||0;});});
   var dn=Object.keys(o.ngay||{}).sort(),cuoi=dn.length?dn[dn.length-1]:'';
-  $('sxmTtl').textContent='3a. Sản lượng sản xuất tháng '+m+'/'+y+' theo MASTERDATA của KHSX';
+  $('sxmTtl').textContent='5a. Sản lượng sản xuất tháng '+m+'/'+y+' theo MASTERDATA của KHSX';
   $('kpiSXM').innerHTML=kc('Sản lượng SX tháng '+m,f0(t)+' t',cuoi?'tính đến '+vn(cuoi):'','#1f2937')+kc('KH cam kết xưởng',kh?f0(tk)+' t':'—',kh?'5 xưởng gia công':'chưa có số','#1f2937')+kc('Sản lượng so KH xưởng',kh?fp(pct(t,tk),0):'—',kh?'còn '+f0(Math.max(0,tk-t))+' t':'',kh&&t>=tk*0.95?'#15803D':'#b91c1c')+kc('Lũy kế niên độ '+(+nd.slice(0,4)+1),f0(lk)+' t','từ tháng 10/'+nd.slice(0,4),'#1f2937');
   try{bdCot('cSXM','Sản lượng SX so KH cam kết theo xưởng (t)',X,(kh?[{name:'KH cam kết',color:BD_XAM,data:X.map(function(x){return Math.round(kh[x]||0);})}]:[]).concat([{name:'Sản lượng SX',color:BD_NAVY,data:X.map(function(x){return Math.round(o.x[x]||0);})}]));
     bdCot('cSXD','Sản lượng SX theo ngày tháng '+m+' (t)',dn.map(function(d){return d.slice(8)+'/'+d.slice(5,7);}),[{name:'Sản lượng SX',color:BD_NAVY,data:dn.map(function(d){return Math.round(o.ngay[d]);})}],{thua:true,coSo:8});}catch(e){}
@@ -1147,11 +1147,12 @@ function renderDT(){var box=$('dtBox');if(!box)return;var L=DT||dtTuSo(),S=windo
   $('tDT').innerHTML='<colgroup><col style="width:4%"><col style="width:9%"><col style="width:22%"><col style="width:12%"><col style="width:11%"><col style="width:10%"><col style="width:11%"><col style="width:6%"><col style="width:12%"><col class="noprint" style="width:5%"></colgroup><thead><tr><th>#</th><th>Mã khóa</th><th>Tên khóa học</th><th>Team QC</th><th>Phụ trách</th><th>Bắt đầu</th><th>Thời lượng</th><th class="n">Số người</th><th>Kết quả thực hiện</th><th class="noprint"></th></tr></thead><tbody>'+(L.length?L.map(function(r,i){return '<tr><td>'+(i+1)+'</td><td>'+o(i,'ma','mã')+'</td><td>'+o(i,'ten','tên khóa học')+'</td><td>'+o(i,'team','team')+'</td><td>'+o(i,'pt','người đào tạo')+'</td><td>'+o(i,'bd','dd/mm/yyyy')+'</td><td>'+o(i,'tl','số buổi')+'</td><td class="n">'+o(i,'sl','0')+'</td><td>'+o(i,'kq','đạt / đang học…')+'</td><td class="noprint"><button class="btn sm" title="Xóa dòng" onclick="dtXoa('+i+')">×</button></td></tr>';}).join(''):'<tr><td colspan="10" class="muted">Chưa có khóa đào tạo nào tính đến hết kỳ — bấm "+ Thêm khóa".</td></tr>')+'</tbody>';
   $('dtNote').textContent='Nguồn: '+(S.src||'sổ đào tạo Phòng QC')+' (bản chụp ngày '+(S.updated||'')+')'+(DT?', đã chỉnh tay trên báo cáo':'')+'. Sổ chưa ghi số người thực tế và kết quả: nhập tay ở bảng.';}
 /* 'Noi dung chinh' ngay duoi tieu de: liet ke cac muc dang hien cua ban bao cao, bam de nhay toi muc */
-function renderMucLuc(){var box=$('mucLuc');if(!box)return;var H=[].slice.call(document.querySelectorAll('#paper h2')).filter(function(h){return h.offsetParent!==null&&txt(h)&&!(h.closest&&h.closest('.trong'))&&!(h.id==='h7'&&!document.querySelector('#vmGroups .vmg:not(.empty)'));});[].forEach.call(document.querySelectorAll('#paper h2[data-phan]'),function(h){h.removeAttribute('data-phan');});if(!H.length){box.innerHTML='';return;}
+var _mucN=0;
+function renderMucLuc(){var box=$('mucLuc');if(!box)return;var H=[].slice.call(document.querySelectorAll('#paper h2')).filter(function(h){return h.offsetParent!==null&&txt(h)&&!(h.closest&&h.closest('.trong'))&&!(h.id==='h7'&&!document.querySelector('#vmGroups .vmg:not(.empty)'))&&!(h.id==='h8a'&&!IMGS.length);});[].forEach.call(document.querySelectorAll('#paper h2[data-phan]'),function(h){h.removeAttribute('data-phan');});if(!H.length){box.innerHTML='';return;}
   /* sep 29/12: 'ngay trang dau the hien bao cao co may phan (tong the truoc khi vao chi tiet) I, II, III' — gom cac muc dang hien thanh cac PHAN danh so La Ma */
-  var NH=[[/^(1\.|2\.|3\.|Khối lượng)/,'Kết quả nghiệm thu và tiến độ dự án'],[/^(3[a-d]\.|4\.)/,'Sản xuất và xuất hàng'],[/^5/,'Nhân sự và hoạt động QC'],[/^6/,'Chất lượng và NCR'],[/^(7\.|8\.)/,'Vướng mắc, nguyên nhân và giải pháp'],[/^9\./,'Kế hoạch và mục tiêu tháng sau']],P=[],LM=['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII'];
-  H.forEach(function(h,i){if(!h.id)h.id='muc_'+i;var t=txt(h).replace(/\s+/g,' '),m=/^(I{1,3}|IV|V)\.\s*(.+)$/.exec(t);if(m){P.push({ten:m[2],id:h.id,con:[]});return;}
-    var g=null;for(var k=0;k<NH.length;k++)if((k===0?!/^3[a-d]\./.test(t):true)&&NH[k][0].test(t)){g=NH[k];break;}
+  var NH=[[/^(1\.|2\.|3\.|Khối lượng)/,'Kết quả nghiệm thu và tiến độ dự án'],[/^4/,'Chất lượng và NCR'],[/^5/,'Sản xuất và xuất hàng'],[/^(6\.|7\.)/,'Vướng mắc, nguyên nhân và giải pháp'],[/^8/,'Nhân sự và hoạt động QC'],[/^9\./,'Kế hoạch và mục tiêu tháng sau']],P=[],LM=['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII'];
+  H.forEach(function(h,i){if(!h.id)h.id='muc_'+(++_mucN);var t=txt(h).replace(/\s+/g,' '),m=/^(I{1,3}|IV|V)\.\s*(.+)$/.exec(t);if(m){P.push({ten:m[2],id:h.id,con:[]});return;}
+    var g=null;for(var k=0;k<NH.length;k++)if(NH[k][0].test(t)){g=NH[k];break;}
     if(!g){P.push({ten:t,id:h.id,con:[]});return;}var q=null;P.forEach(function(x){if(x.nh===g[1])q=x;});if(!q){q={ten:g[1],nh:g[1],id:h.id,con:[]};P.push(q);}q.con.push(t.replace(/^[0-9]+[a-e]?\.\s*/,'').replace(/\s[—·].*$/,''));});
   P.forEach(function(x,i){if(x.nh){var h=document.getElementById(x.id);if(h)h.setAttribute('data-phan','PHẦN '+(LM[i]||i+1)+': '+x.ten.toUpperCase());}});
   var MT={'Kết quả thực hiện so với mục tiêu':'Sản lượng nghiệm thu, tỷ lệ đạt lần đầu, tồn chờ nghiệm thu, NCR, tăng ca so với mục tiêu','Các vấn đề cần xử lý':'Vấn đề nổi bật trong kỳ: hiện trạng, nguyên nhân, hướng xử lý','Đề xuất, kiến nghị':'Nội dung cần lãnh đạo quyết định hoặc hỗ trợ'};
@@ -1184,14 +1185,14 @@ function renderKH(){var K=window.KHPB_CHON?KHPB_CHON(PER.ym):window.KHPB;if(!K||
   var rows=K.rows.map(function(o){var c=(o.p.match(/^[0-9A-Z][0-9A-Z.\-]{4,}/i)||[''])[0].toUpperCase();var po=codeMap[c];return {p:o.p,ton:o.ton,moi:o.moi,kh:o.kh,x:o.x,sx:po?po.sx[0]:0,nt:po?po.f:0};}).sort(function(a,b){return b.kh-a.kh;});
   var T={ton:0,moi:0,kh:0,sx:0,nt:0};rows.forEach(function(r){for(var k in T)T[k]+=r[k];});
   var MS=sxmLay(K.ym);
-  $('khTtl').innerHTML='3b. Kế hoạch gia công tháng '+m+'/'+y+' — phân bổ &amp; tồn tháng '+pm;
+  $('khTtl').innerHTML='5b. Kế hoạch gia công tháng '+m+'/'+y+' — phân bổ &amp; tồn tháng '+pm;
   $('kpiKH').innerHTML=kc('KHGC tháng '+m,f0(T.kh)+' t',rows.length+' dự án · 5 xưởng','#1f2937')+kc('Tồn tháng '+pm+' chuyển sang',f0(T.ton)+' t',fp(pct(T.ton,T.kh),0)+' kế hoạch là hàng rớt tháng trước','#b4690e')+kc('Phân bổ mới tháng '+m,f0(T.moi)+' t',fp(pct(T.moi,T.kh),0)+' kế hoạch','#27496D')+(MS?kc('Sản lượng SX (MASTERDATA)',f0(MS.t)+' t',(MS.tk?fp(pct(MS.t,MS.tk),0)+' KH cam kết '+f0(MS.tk)+' t':fp(pct(MS.t,T.kh),0)+' KHGC')+' · Fitup SPM '+f0(T.sx)+' t','#15803D'):kc('Đã gia công (Fitup, SPM)',f0(T.sx)+' t',fp(pct(T.sx,T.kh),0)+' KH · đã NT Fitup '+f0(T.nt)+' t','#15803D'));
   var kx={};xs.forEach(function(x){kx[x]=0;});K.rows.forEach(function(o){xs.forEach(function(x){kx[x]+=o.x[x]||0;});});
   if(MS){$('tKHx').innerHTML='<tr><th>Xưởng</th><th class="n">KHGC phân bổ (t)</th><th class="n">KH cam kết (t)</th><th class="n">Sản lượng SX MASTERDATA (t)</th><th style="width:24%">Thực hiện '+(MS.tk?'KH cam kết':'KHGC')+'</th><th class="n">Fitup SPM (t)</th><th class="n">Đã NT Fitup (t)</th></tr>'+xs.map(function(x){var sx=S2.byX[x]?S2.byX[x].sx[0]:0,nt=S2.byX[x]?S2.byX[x].f:0,a=MS.x[x]||0,k=MS.kh?MS.kh[x]||0:0;return '<tr><td><b>'+x+'</b></td><td class="n">'+f0(kx[x])+'</td><td class="n">'+(MS.kh?f0(k):'—')+'</td><td class="n"><b>'+f0(a)+'</b></td><td class="gq">'+gauge(pct(a,MS.kh?k:kx[x]),'k')+'</td><td class="n">'+zi(sx)+'</td><td class="n">'+zi(nt)+'</td></tr>';}).join('')+'<tr class="tot"><td>Tổng</td><td class="n">'+f0(T.kh)+'</td><td class="n">'+(MS.tk?f0(MS.tk):'—')+'</td><td class="n">'+f0(MS.t)+'</td><td class="gq">'+gauge(pct(MS.t,MS.tk||T.kh),'k')+'</td><td class="n">'+f0(T.sx)+'</td><td class="n">'+f0(T.nt)+'</td></tr>';}else
   $('tKHx').innerHTML='<tr><th>Xưởng</th><th class="n">KHGC (t)</th><th class="n">Đã gia công Fitup (t)</th><th style="width:30%">Thực hiện kế hoạch</th><th class="n">Đã NT Fitup (t)</th></tr>'+xs.map(function(x){var sx=S2.byX[x]?S2.byX[x].sx[0]:0,nt=S2.byX[x]?S2.byX[x].f:0;return '<tr><td><b>'+x+'</b></td><td class="n"><b>'+f0(kx[x])+'</b></td><td class="n">'+zi(sx)+'</td><td class="gq">'+gauge(pct(sx,kx[x]),'k')+'</td><td class="n">'+zi(nt)+'</td></tr>';}).join('')+'<tr class="tot"><td>Tổng</td><td class="n">'+f0(T.kh)+'</td><td class="n">'+f0(T.sx)+'</td><td class="gq">'+gauge(pct(T.sx,T.kh),'k')+'</td><td class="n">'+f0(T.nt)+'</td></tr>';
   $('tKHp').className='grp ct';
   $('tKHp').innerHTML='<tr class="gh"><th colspan="2"></th><th colspan="3" class="gk">Kế hoạch tháng '+m+' (t)</th><th colspan="5" class="gx">Phân bổ theo xưởng (t)</th><th colspan="3" class="ge">Thực hiện (SPM)</th></tr><tr><th>#</th><th>Dự án</th><th class="n ck">Tồn T'+pm+'</th><th class="n ck">PB mới</th><th class="n ck">KHGC</th>'+xs.map(function(x){return '<th class="n cx">'+x+'</th>';}).join('')+'<th class="n ce">Đã gia công</th><th class="n ce">% KH</th><th class="n ce">Đã NT</th></tr>'+rows.map(function(r,i){return '<tr><td>'+(i+1)+'</td><td class="pj"><b>'+esc(r.p)+'</b></td><td class="n ck" style="color:'+(r.ton>0?'#B45309':'inherit')+';font-weight:'+(r.ton>0?700:400)+'">'+zi(r.ton)+'</td><td class="n ck">'+zi(r.moi)+'</td><td class="n ck"><b>'+f0(r.kh)+'</b></td>'+xs.map(function(x){return '<td class="n cx">'+zi(r.x[x]||0)+'</td>';}).join('')+'<td class="n ce">'+zi(r.sx)+'</td><td class="n ce">'+(r.kh>0?fp(pct(r.sx,r.kh),0):'—')+'</td><td class="n ce">'+zi(r.nt)+'</td></tr>';}).join('')+'<tr class="tot"><td></td><td>Tổng</td><td class="n ck">'+f0(T.ton)+'</td><td class="n ck">'+f0(T.moi)+'</td><td class="n ck">'+f0(T.kh)+'</td>'+xs.map(function(x){return '<td class="n cx">'+f0(kx[x])+'</td>';}).join('')+'<td class="n ce">'+f0(T.sx)+'</td><td class="n ce">'+fp(pct(T.sx,T.kh),0)+'</td><td class="n ce">'+f0(T.nt)+'</td></tr>';
-  $('khNote').textContent='Nguồn kế hoạch: '+K.src+' (chụp '+K.built+'). Thực hiện = khối lượng Fitup theo ngày gia công trong tháng '+m+' trên SPM (cập nhật '+(D.updated||'—')+').'+(MS?' Sản lượng SX và KH cam kết theo xưởng lấy theo MASTERDATA / bảng của KHSX (mục 3a) để đồng bộ với báo cáo KHSX; cột Fitup SPM để đối chiếu.':'');
+  $('khNote').textContent='Nguồn kế hoạch: '+K.src+' (chụp '+K.built+'). Thực hiện = khối lượng Fitup theo ngày gia công trong tháng '+m+' trên SPM (cập nhật '+(D.updated||'—')+').'+(MS?' Sản lượng SX và KH cam kết theo xưởng lấy theo MASTERDATA / bảng của KHSX (mục 5a) để đồng bộ với báo cáo KHSX; cột Fitup SPM để đối chiếu.':'');
 }
 
 /* ===================== KE HOACH XUAT HANG ===================== */
