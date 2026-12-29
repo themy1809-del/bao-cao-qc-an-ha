@@ -7,7 +7,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script src="lib/echarts.min.js"></script>
 <script src="bieu_do_3d.js"></script>
-<script>/* chong cache du lieu: doi moi 5 phut, de moi trang doc cung mot ban du lieu */(function(){var v=Math.floor(Date.now()/3e5);["qcdata.js","qc_quy_uoc.js","ncr_data.js","ncr_snapshot.js","khsx_data.js","kh_pb.js","phan_bo_qc.js","pb_to.js","pb_chuan.js","nk_db.js","ncr_kh.js","kh_pb_sau.js","ot_qc.js","xh_khsx.js"].forEach(function(f){document.write('<script src="'+f+'?v='+v+'"><\/script>');});})();</script>
+<script>/* chong cache du lieu: doi moi 5 phut, de moi trang doc cung mot ban du lieu */(function(){var v=Math.floor(Date.now()/3e5);["qcdata.js","qc_quy_uoc.js","ncr_data.js","ncr_snapshot.js","khsx_data.js","kh_pb.js","phan_bo_qc.js","pb_to.js","pb_chuan.js","nk_db.js","ncr_kh.js","kh_pb_sau.js","ot_qc.js","xh_khsx.js","xh_evapco.js"].forEach(function(f){document.write('<script src="'+f+'?v='+v+'"><\/script>');});})();</script>
 <style>
 :root{--brand:#C3170F;--ink:#1f2937;--mut:#6b7280;--line:#e5e7eb;--bg:#f3f4f6;--f:#2563EB;--w:#D97706;--p:#15803D;--fd:#0F766E;--bad:#B91C1C;--ok:#15803D}
 *{box-sizing:border-box}
@@ -238,7 +238,7 @@ body.cu .qt{display:none!important}
 </style>
 <style>/* 03/12: ban in an tieu de muc 7 khi chua co vuong mac nao */@media print{h2#h7:not(:has(~ #vmGroups .vmg:not(.empty))){display:none}}</style>
 <link rel="stylesheet" href="thiet_ke.css"><!-- he thiet ke chung, xem DESIGN.md -->
-<style>/* 28/12/2026: 3 muc moi — bang co do rong cot co dinh, chu xuong dong, khong cat '…' */#tNKH,#tPBS,#tOT,#tPBS2,#tPBS3{table-layout:fixed;width:100%}#tPBS3 td,#tPBS3 th,#tPBS2 td,#tPBS2 th,#tNKH td,#tPBS td,#tOT td,#tNKH th,#tPBS th,#tOT th{white-space:normal;overflow:visible;text-overflow:clip;vertical-align:top}#tNKH td{font-size:10.5px}#tPBS2 td{font-size:10.5px}#tPBS2 td [contenteditable]{min-height:18px;padding:2px 5px}#tPBS2 tr.xg td,#tPBS3 tr.xg td{background:#EEF1F5;font-size:11px;border-top:2px solid #14213D}.evt{font-size:9.5px;font-weight:700;color:#14213D;border:1px solid #C9A24A;border-radius:3px;padding:0 3px;margin-left:4px;white-space:nowrap}@media print{#tNKH tr,#tPBS tr,#tOT tr,#tPBS2 tr{break-inside:avoid}}</style>
+<style>/* 28/12/2026: 3 muc moi — bang co do rong cot co dinh, chu xuong dong, khong cat '…' */#tNKH,#tPBS,#tOT,#tPBS2,#tPBS3,#tPBS4,#tPK,#tPKQ{table-layout:fixed;width:100%}#tPBS4 td,#tPBS4 th,#tPK td,#tPK th,#tPKQ td,#tPKQ th,#tPBS3 td,#tPBS3 th,#tPBS2 td,#tPBS2 th,#tNKH td,#tPBS td,#tOT td,#tNKH th,#tPBS th,#tOT th{white-space:normal;overflow:visible;text-overflow:clip;vertical-align:top}#tNKH td{font-size:10.5px}#tPBS2 td{font-size:10.5px}#tPBS2 td [contenteditable]{min-height:18px;padding:2px 5px}#tPBS4 td{font-size:10.5px}#tPBS2 tr.xg td,#tPBS3 tr.xg td,#tPBS4 tr.xg td{background:#EEF1F5;font-size:11px;border-top:2px solid #14213D}.evt{font-size:9.5px;font-weight:700;color:#14213D;border:1px solid #C9A24A;border-radius:3px;padding:0 3px;margin-left:4px;white-space:nowrap}@media print{#tNKH tr,#tPBS tr,#tOT tr,#tPBS2 tr{break-inside:avoid}}</style>
 </head>
 <body>
 <div id="bar">
@@ -342,6 +342,17 @@ body.cu .qt{display:none!important}
   <div class="muted" id="otNote" style="font-size:10.5px;margin-top:3px"></div>
   </div>
 
+  <div id="pkBox" style="display:none">
+  <h2 id="pkTtl">5d. QC Packing — kiểm tra đóng cont trong kỳ</h2>
+  <div class="kpis" id="kpiPK"></div>
+  <h3 style="margin-top:8px">Theo dự án</h3>
+  <table id="tPK"></table>
+  <h3 style="margin-top:8px">Theo QC nghiệm thu</h3>
+  <table id="tPKQ"></table>
+  <div id="pkLoi" style="font-size:11.5px;margin-top:6px"></div>
+  <div class="muted" id="pkNote" style="font-size:10.5px;margin-top:3px"></div>
+  </div>
+
   <div class="ct"><h2 class="pb">6. Sản phẩm không phù hợp (NCR) trong kỳ</h2>
   <div class="warn" id="warnNcr2" style="display:none"></div>
   <div class="kpis" id="kpiN"></div>
@@ -384,7 +395,10 @@ body.cu .qt{display:none!important}
   <div class="muted" id="pbs2Note" style="font-size:10.5px;margin-top:3px"></div></div>
   <div id="pbs3Box"><h3 id="pbs3Ttl" style="margin-top:10px"></h3>
   <table id="tPBS3"></table>
-  <div class="muted" id="pbs3Note" style="font-size:10.5px;margin-top:3px"></div></div>
+  <div class="muted" id="pbs3Note" style="font-size:10.5px;margin-top:3px"></div>
+  <h3 id="pbs4Ttl" style="margin-top:10px"></h3>
+  <table id="tPBS4"></table>
+  <div class="muted" id="pbs4Note" style="font-size:10.5px;margin-top:3px"></div></div>
   </div>
   <div contenteditable id="keHoach" data-ph="Mục tiêu sản lượng NT, chất lượng (FPY ≥ 98%, NT/SX ≥ 95%), hành động trọng tâm…"></div>
 
@@ -775,6 +789,7 @@ function renderAll(){
   try{renderPbHan(S);}catch(e){$('pbHanBox').style.display='none';}
   try{renderNKH();}catch(e){$('nkhBox').style.display='none';}
   try{renderOT();}catch(e){$('otBox').style.display='none';}
+  try{renderPK();}catch(e){$('pkBox').style.display='none';}
   try{renderPBS();}catch(e){$('pbsBox').style.display='none';}
   try{renderKH();}catch(e){$('khBox').style.display='none';}
   try{renderPB();}catch(e){$('pbBox').style.display='none';$('scBox').style.display='none';}
@@ -952,6 +967,7 @@ function renderPBS(){var box=$('pbsBox');if(!box)return;var K=window.KHPB_SAU;va
   $('tPBS').innerHTML=h;
   try{renderPBS2(K,X,Q,cot,tenC);}catch(e){$('pbs2Box').style.display='none';}
   try{renderPBS3(K);}catch(e){$('pbs3Box').style.display='none';}
+  try{renderPBS4(K);}catch(e){}
   try{var ev=0;K.rows.forEach(function(o){if(PBS_EV.test(o.p))ev+=o.kh;});$('pbsEv').innerHTML='<b>Dự án EVAPCO:</b> '+f0(ev)+' t, chiếm '+fp(pct(ev,tot.kh),0)+' KHGC tháng '+km+' — '+K.rows.filter(function(o){return PBS_EV.test(o.p)&&o.kh>0;}).sort(function(a,b){return b.kh-a.kh;}).map(function(o){return esc(shortN0(o.p))+' '+f0(o.kh);}).join(' · ')+'.';}catch(e){}
   $('pbsNote').textContent='Kế hoạch: '+K.src+', đọc ngày '+K.built+' — số dự kiến, chờ bản KHGC chính thức. QC phụ trách lấy theo sơ đồ phân bổ hiện hành (không tính trưởng nhóm, người đang vắng); chưa điều chỉnh riêng cho tháng '+km+'.';}
 
@@ -994,6 +1010,51 @@ function renderPBS3(K){var box=$('pbs3Box');if(!box)return;var S=XHK||((window.X
     L.forEach(function(o){var a=o.a;h+='<tr><td>'+esc(shortN0(o.p))+'</td><td class="n">'+(o.kh?f0(o.kh):'—')+'</td>'+(a?'<td class="n">'+t0(a.done)+'</td><td class="n">'+t0(a.rem)+'</td><td class="n">'+(a.han>500?'<b>'+t0(a.han)+'</b>':t0(a.han))+'</td><td class="n">'+(a.tre>500?'<b style="color:#b3261e">'+t0(a.tre)+'</b>':t0(a.tre))+'</td><td class="n">'+(a.nod>500?'<span style="color:#8A6100">'+t0(a.nod)+'</span>':t0(a.nod))+'</td>':'<td colspan="5" class="muted">KHSX chưa có dòng theo dõi giao hàng của dự án này</td>')+'</tr>';});});
   $('pbs3Ttl').textContent='9.3 Xuất hàng tháng '+pad(km)+'/'+ym.slice(0,4)+' theo dự án';$('tPBS3').innerHTML=h;
   $('pbs3Note').textContent='Nguồn: sheet KHSX "TỔNG HỢP BÁO CÁO DDC AN HẠ", tab Data'+(XHK?' (đọc trực tiếp)':' (bản chụp ngày '+((window.XH_KHSX||{}).updated||'')+')')+'. Hạn giao trong tháng = khối lượng còn giao của các hạng mục có ngày "Kết thúc giao hàng" rơi vào tháng '+km+'; trễ hạn = ngày kết thúc giao đã qua mà còn khối lượng chưa giao; chưa có ngày giao = KHSX để trống ngày kết thúc giao.';}
+
+/* ================= 29/12/2026 — nhom QC Packing (user gui link so "QC PACKING CONTROL 2026-2027" cua team packing) =================
+   So chia se theo link, moi thang mot tab "Tháng m/yyyy"; trang doc truc tiep 2 tab (thang truoc + thang bao cao) roi loc theo NGAY KIEM TRA trong ky 26–25.
+   Quy uoc: dat lan dau = 'KẾT QUẢ NGHIỆM THU NỘI BỘ' la Đạt va 'SỐ LẦN KIỂM TRA' = 1; con cho sua = trang thai 'Chờ sửa' va CHUA co 'NGÀY ĐẨY CONT'. Khong luu ten dai dien khach hang. */
+var PK_SHEET='14P1r5EvoQj5wMg4iL5OXB7cwpQFraMq_cvPcGfq4Fgg',PKD={},PK_TT={};
+function pkNgay(v){var m=/^(\d{1,2})\/(\d{1,2})\/(\d{4})/.exec(String(v||'').trim());return m?m[3]+'-'+pad(+m[2])+'-'+pad(+m[1]):'';}
+function pkKg(v){v=String(v==null?'':v).trim();if(!v)return 0;if(/^\d{1,3}([.,]\d{3})+$/.test(v))return parseInt(v.replace(/[.,]/g,''),10);var n=parseFloat(v.replace(/\./g,'').replace(',','.'));if(isNaN(n))return 0;return n<200?n*1000:n;}
+function pkDoc(t,ym){if(/^\s*<!DOCTYPE|<html/i.test(t))return null;var R=otCsv(t);if(R.length<2)return null;var H=R[0].map(function(h){return otNF(h).toUpperCase();}),ix=function(k){for(var j=0;j<H.length;j++)if(H[j].indexOf(k)===0)return j;return -1;};
+  var c={id:ix('ID DỮ LIỆU'),th:ix('THÁNG'),nn:ix('NGÀY NHẬP'),da:ix('DỰ ÁN'),ct:ix('SỐ CONT'),kg:ix('KHỐI LƯỢNG'),nk:ix('NGÀY KIỂM TRA'),dc:ix('NGÀY ĐẨY CONT'),qc:ix('QC NGHIỆM THU'),tt:ix('TRẠNG THÁI'),kq:ix('KẾT QUẢ NGHIỆM THU NỘI BỘ'),sl:ix('SỐ LẦN'),gc:ix('GHI CHÚ'),kh:ix('KẾT QUẢ NGHIỆM THU KHÁCH')};
+  if(c.id<0||c.da<0||c.kq<0)return null;var o=[];
+  R.slice(1).forEach(function(r){var da=otNF(r[c.da]);if(!da||!String(r[c.id]||'').trim())return;var d=pkNgay(r[c.nk])||pkNgay(r[c.nn]);
+    o.push({da:da.replace(/SUBMIT/i,'SUMMIT'),ct:String(r[c.ct]||'').trim(),kg:pkKg(r[c.kg]),d:d,dc:pkNgay(r[c.dc]),qc:otNF(r[c.qc]),tt:otNF(r[c.tt]),kq:otNF(r[c.kq]),sl:parseInt(r[c.sl],10)||1,gc:String(r[c.gc]||'').trim(),kh:otNF(r[c.kh])});});
+  return o;}
+function loadPK(ym){if(PK_TT[ym])return;PK_TT[ym]='dang';var m=+ym.slice(5,7),y=ym.slice(0,4),ten=['Tháng '+m+'/'+y,'Tháng '+pad(m)+'/'+y],i=0;
+  (function thu(){if(i>=ten.length||(i===1&&ten[1]===ten[0])){PK_TT[ym]='khong';PKD[ym]=[];try{renderPK();}catch(e){}return;}
+    fetch('https://docs.google.com/spreadsheets/d/'+PK_SHEET+'/gviz/tq?tqx=out:csv&headers=1&range=A2:Z&sheet='+encodeURIComponent(ten[i++]),{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.text();}).then(function(t){var D0=pkDoc(t,ym);if(!D0)throw new Error('sai');PKD[ym]=D0;PK_TT[ym]='live';try{renderAll();}catch(e){}}).catch(function(){thu();});})();}
+function pkKy(){var ym=PER.ym,y=+ym.slice(0,4),m=+ym.slice(5,7)-1;if(m<1){m=12;y--;}var pm=y+'-'+pad(m);[pm,ym].forEach(function(k){try{loadPK(k);}catch(e){}});
+  if(!PKD[ym]&&!PKD[pm])return null;var L=(PKD[pm]||[]).concat(PKD[ym]||[]).filter(function(o){return o.d&&o.d>=PER.a&&o.d<=PER.b;});return {L:L,xong:PK_TT[ym]!=='dang'&&PK_TT[pm]!=='dang'};}
+function pkGom(L,k){var m={},ds=[];L.forEach(function(o){var v=o[k]||'—',a=m[v];if(!a){a=m[v]={ten:v,n:0,kg:0,dat:0,kd:0,cho:0,kh:0,day:0};ds.push(a);}a.n++;a.kg+=o.kg;var d1=/^đạt/i.test(o.kq)&&o.sl<=1;if(d1)a.dat++;else a.kd++;if(/chờ sửa/i.test(o.tt)&&!o.dc)a.cho++;if(/^đạt/i.test(o.kh))a.kh++;if(o.dc)a.day++;});return ds.sort(function(p,q){return q.n-p.n;});}
+var PK_LOI=[['Dặm vá kẽm / sơn','dặm vá|dạm vá|dặm kẽm'],['Bọ, nẹp góc','bọ'],['Bảng SPM, PKL','spm|pkl'],['Vệ sinh','vệ sinh'],['Đai dây, chằng buộc','đai dây|đai|chằng'],['Cấn, chạm khung','cấn|chạm'],['Bổ sung cap, bolt','cap|bolt']];
+function renderPK(){var box=$('pkBox');if(!box)return;if(TEAM&&TEAM!=='SON'){box.style.display='none';return;}var K=pkKy();if(!K||!K.L.length){box.style.display='none';return;}box.style.display='';var L=K.L,t={n:L.length,kg:0,dat:0,cho:0,kh:0,day:0};
+  var P=pkGom(L,'da'),Q=pkGom(L,'qc');P.forEach(function(a){t.kg+=a.kg;t.dat+=a.dat;t.cho+=a.cho;t.kh+=a.kh;t.day+=a.day;});
+  $('pkTtl').textContent='5d. QC Packing — kiểm tra đóng cont trong kỳ';
+  $('kpiPK').innerHTML=kc('Cont / kiện đã kiểm',t.n+' cont',f0(t.kg/1000)+' t · '+P.length+' dự án','#1f2937')+kc('Đạt ngay lần đầu',fp(pct(t.dat,t.n),0),t.dat+' / '+t.n+' cont',t.dat>=t.n*0.9?'#15803D':'#b91c1c')+kc('Còn chờ sửa',t.cho+' cont',t.cho?'chưa đẩy cont':'không còn',t.cho?'#b91c1c':'#15803D')+kc('Đã đẩy cont',t.day+' cont',t.kh+' cont khách hàng nghiệm thu đạt','#1f2937');
+  var hd=function(c1){return '<colgroup><col style="width:28%"></colgroup><tr><th>'+c1+'</th><th class="n">Số cont</th><th class="n">Khối lượng (t)</th><th class="n">Đạt lần đầu</th><th class="n">Không đạt lần đầu</th><th class="n">Tỷ lệ đạt lần đầu</th><th class="n">Còn chờ sửa</th><th class="n">Đã đẩy cont</th></tr>';},
+      dg1=function(a,cls,hoa){return '<tr'+(cls?' class="'+cls+'"':'')+'><td>'+esc(hoa?String(a.ten).toLowerCase().replace(/(^|\s)\S/g,function(c){return c.toUpperCase();}):a.ten)+'</td><td class="n">'+a.n+'</td><td class="n">'+f0(a.kg/1000)+'</td><td class="n">'+a.dat+'</td><td class="n">'+(a.kd?'<b style="color:#b3261e">'+a.kd+'</b>':'0')+'</td><td class="n">'+fp(pct(a.dat,a.n),0)+'</td><td class="n">'+(a.cho?'<b style="color:#b3261e">'+a.cho+'</b>':'0')+'</td><td class="n">'+a.day+'</td></tr>';};
+  var tot={ten:'Cộng',n:t.n,kg:t.kg,dat:t.dat,kd:t.n-t.dat,cho:t.cho,day:t.day};
+  $('tPK').innerHTML=hd('Dự án')+P.map(function(a){return dg1(a);}).join('')+(P.length>1?dg1(tot,'tot'):'');
+  $('tPKQ').innerHTML=hd('QC nghiệm thu')+Q.map(function(a){return dg1(a,'',true);}).join('');
+  var kd=L.filter(function(o){return !(/^đạt/i.test(o.kq)&&o.sl<=1)&&o.gc;}),ld=PK_LOI.map(function(x){var re=new RegExp(x[1],'i'),n=0;kd.forEach(function(o){if(re.test(o.gc))n++;});return [x[0],n];}).filter(function(x){return x[1]>0;}).sort(function(p,q){return q[1]-p[1];});
+  $('pkLoi').innerHTML=ld.length?'<b>Lỗi ghi nhận ở cont không đạt lần đầu</b> ('+kd.length+' cont có ghi chú): '+ld.map(function(x){return esc(x[0])+' '+x[1];}).join(' · ')+'.':'';
+  $('pkNote').textContent='Nguồn: sổ "QC PACKING CONTROL 2026-2027" của nhóm QC Packing (đọc trực tiếp), lọc theo ngày kiểm tra trong kỳ '+vn(PER.a)+' – '+vn(PER.b)+'. Đạt lần đầu = kết quả nghiệm thu nội bộ Đạt ở lần kiểm thứ nhất. Còn chờ sửa = trạng thái Chờ sửa và chưa có ngày đẩy cont.'+(K.xong?'':' Đang đọc tiếp dữ liệu…');}
+
+/* --- Lich xuat hang EVAPCO thang sau: xh_evapco.js (chup tu file Excel "EVAPCO'S PROJET TRACKING TODAY.xlsx", cot SHIPPING DATE tung moc con). Them cac moc da qua ngay xuat trong thang truoc ma chua danh dau 'Đã đi hàng'. */
+function renderPBS4(K){var S=window.XH_EVAPCO,ttl=$('pbs4Ttl'),tb=$('tPBS4'),nt=$('pbs4Note');if(!tb)return;if(!S||!S.rows){ttl.style.display='none';tb.innerHTML='';nt.textContent='';return;}
+  var ym=K.ym,km=+ym.slice(5,7),pv=K.prev,coCon={};S.rows.forEach(function(o){if(!o.me)coCon[o.da+'|'+o.sm.replace(/\.\d+.*$/,'').replace(/\s+/g,'').toUpperCase()]=1;});
+  var L=S.rows.filter(function(o){if(!(o.kl>0)&&o.me)return false;if(o.me&&coCon[o.da+'|'+o.sm.replace(/\s+/g,'').toUpperCase()])return false;var m=o.ngay.slice(0,7);return m===ym||(m===pv&&!o.di);}).sort(function(a,b){return a.da===b.da?(a.ngay<b.ngay?-1:1):0;});
+  if(!L.length){ttl.style.display='none';tb.innerHTML='';nt.textContent='';return;}ttl.style.display='';
+  var G={},ds=[];L.forEach(function(o){var g=G[o.da];if(!g){g=G[o.da]={da:o.da,r:[],kl:0,ct:0,tre:0};ds.push(g);}g.r.push(o);if(o.ngay.slice(0,7)===ym){g.kl+=o.kl;g.ct+=parseInt(o.cont,10)||0;}else g.tre+=o.kl;});
+  var T={kl:0,ct:0,tre:0},h='<colgroup><col style="width:17%"><col style="width:11%"><col style="width:8%"><col style="width:10%"><col style="width:11%"><col style="width:43%"></colgroup><tr><th>Dự án / mốc xuất</th><th>Ngày xuất</th><th class="n">Số cont</th><th class="n">KL dự kiến (t)</th><th>Yêu cầu đủ hàng</th><th>Tình trạng theo file tracking</th></tr>';
+  ds.forEach(function(g){T.kl+=g.kl;T.ct+=g.ct;T.tre+=g.tre;h+='<tr class="xg"><td colspan="2"><b>'+esc(g.da)+'</b> · tháng '+km+': '+g.r.filter(function(o){return o.ngay.slice(0,7)===ym;}).length+' đợt</td><td class="n"><b>'+g.ct+'</b></td><td class="n"><b>'+f0(g.kl/1000)+'</b></td><td colspan="2">'+(g.tre>500?'<span style="color:#b3261e">còn '+f0(g.tre/1000)+' t của tháng '+(+pv.slice(5,7))+' chưa ghi đã đi hàng</span>':'')+'</td></tr>';
+    g.r.forEach(function(o){var cu=o.ngay.slice(0,7)!==ym;h+='<tr><td>'+esc(o.sm)+'</td><td style="white-space:nowrap">'+(cu?'<span style="color:#b3261e">'+vn(o.ngay)+'</span>':vn(o.ngay))+'</td><td class="n">'+esc(o.cont||'—')+'</td><td class="n">'+f0(o.kl/1000)+'</td><td style="white-space:nowrap">'+(o.yc?vn(o.yc):'—')+'</td><td>'+esc(o.tt.length>110?o.tt.slice(0,108)+'…':o.tt)+'</td></tr>';});});
+  h+='<tr class="tot"><td colspan="2">Cộng tháng '+km+'</td><td class="n">'+T.ct+'</td><td class="n">'+f0(T.kl/1000)+'</td><td colspan="2">'+(T.tre>500?'tháng '+(+pv.slice(5,7))+' chuyển sang '+f0(T.tre/1000)+' t':'')+'</td></tr>';
+  ttl.textContent='9.4 Lịch xuất hàng các dự án EVAPCO tháng '+pad(km)+'/'+ym.slice(0,4);tb.innerHTML=h;
+  nt.textContent='Nguồn: file "'+S.src+'", các sheet dự án, cột SHIPPING DATE; bản chụp ngày '+S.updated+' (file Excel không đọc trực tiếp được). Ngày tô đỏ là mốc của tháng '+(+pv.slice(5,7))+' chưa được ghi "Đã đi hàng".';}
 
 function renderPbHan(S){var box=$('pbHanBox');if(TEAM&&TEAM!=='HAN'){box.style.display='none';return;}box.style.display='';
   var xs=['AH2','AH3','AH4','AH6','AH9'];
