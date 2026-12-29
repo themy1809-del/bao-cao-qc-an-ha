@@ -7,7 +7,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script src="lib/echarts.min.js"></script>
 <script src="bieu_do_3d.js"></script>
-<script>/* chong cache du lieu: doi moi 5 phut */(function(){var v=Math.floor(Date.now()/3e5);["qcdata.js","qc_quy_uoc.js","ncr_data.js","ncr_snapshot.js","khsx_data.js","kh_pb.js","phan_bo_qc.js","pb_to.js","pb_chuan.js","ddc_base.js","apiurl.js","khgc_ted.js","punch_doc.js"].forEach(function(f){document.write('<script src="'+f+'?v='+v+'"><\/script>');});})();</script>
+<script>/* chong cache du lieu: doi moi 5 phut */(function(){var v=Math.floor(Date.now()/3e5);["qcdata.js","qc_quy_uoc.js","ncr_data.js","ncr_snapshot.js","khsx_data.js","sx_master.js","kh_pb.js","phan_bo_qc.js","pb_to.js","pb_chuan.js","ddc_base.js","apiurl.js","khgc_ted.js","punch_doc.js"].forEach(function(f){document.write('<script src="'+f+'?v='+v+'"><\/script>');});})();</script>
 <style>
 :root{--brand:#C3170F;--ink:#1B2A41;--ink2:#4A5568;--mut:#7B8794;--line:#DDE2E8;--bg:#F3F5F7;--card:#fff;--f:#2563EB;--w:#D97706;--p:#15803D;--fd:#0F766E;--bad:#B91C1C;--warn:#B45309;--ok:#15803D;--ncr:#6D28D9}
 *{box-sizing:border-box}
@@ -699,16 +699,22 @@ function renderKH(){var K=window.KHPB;if(!K||!K.rows||!K.rows.length){$('khBox')
   var ld=latestDay()||'';var dEl=ld.slice(0,7)===K.ym?+ld.slice(8,10):(ld>b?dim:0);var pace=dEl/dim*100,done=pct(T.sx,T.kh);
   $('khTtl').innerHTML='Kế hoạch gia công tháng '+m+'/'+y+' — phân bổ &amp; tồn tháng '+pm+' <small>'+esc(K.src)+' · chụp '+esc(K.built)+'</small>';
   var kx={};xs.forEach(function(x){kx[x]=0;});K.rows.forEach(function(o){xs.forEach(function(x){kx[x]+=o.x[x]||0;});});
+  /* 29/12/2026 — dong bo voi bao cao KHSX (Power BI): neu sx_master.js co so thang nay thi muc xuong dung San luong SX theo MASTERDATA va KH cam ket xuong; bang theo du an van theo SPM */
+  var MS=null;try{var _S=window.SX_MASTER||{},_o=(_S.m||{})[K.ym];if(_o&&_o.x){var _t=0;xs.forEach(function(x){_t+=_o.x[x]||0;});if(_t>0)MS={x:_o.x,kh:(_S.kh||{})[K.ym]||null,ngay:Object.keys(_o.ngay||{}).sort().pop()||''};}}catch(e){}
+  var kxPB={};xs.forEach(function(x){kxPB[x]=kx[x];});if(MS&&MS.kh)xs.forEach(function(x){kx[x]=MS.kh[x]||0;});
+  try{var _h3=$('khLeft').querySelector('h3');if(_h3)_h3.textContent=MS?'Theo xưởng — '+(MS.kh?'KH cam kết':'kế hoạch')+' so sản lượng SX (MASTERDATA KHSX)':'Theo xưởng — kế hoạch so thực hiện (Fitup, SPM)';}catch(e){}
+  if(MS)chart('cKH',{tooltip:{trigger:'axis'},legend:LEG,grid:GRID,xAxis:{type:'category',data:xs},yAxis:{type:'value'},series:[{name:MS.kh?'KH cam kết xưởng':'KHGC phân bổ',type:'bar',color:'#C9CCD2',data:xs.map(function(x){return Math.round(kx[x]);}),label:{show:true,position:'top',fontSize:10}},{name:'Sản lượng SX (MASTERDATA)',type:'bar',color:'#1B2F5E',data:xs.map(function(x){return Math.round(MS.x[x]||0);}),label:{show:true,position:'top',fontSize:10}},{name:'Đã NT Fitup (SPM)',type:'bar',color:'#9FB3D9',data:xs.map(function(x){return S2.byX[x]?+S2.byX[x].f.toFixed(0):0;})}]});else
   chart('cKH',{tooltip:{trigger:'axis'},legend:LEG,grid:GRID,xAxis:{type:'category',data:xs},yAxis:{type:'value'},series:[{name:'KHGC phân bổ',type:'bar',color:'#C9CCD2',data:xs.map(function(x){return kx[x];}),label:{show:true,position:'top',fontSize:10}},{name:'Đã gia công Fitup',type:'bar',color:'#9FB3D9',data:xs.map(function(x){return S2.byX[x]?+S2.byX[x].sx[0].toFixed(0):0;})},{name:'Đã NT Fitup',type:'bar',color:'#1B2F5E',data:xs.map(function(x){return S2.byX[x]?+S2.byX[x].f.toFixed(0):0;})}]});
   var SP=null;if(!dEl){var _pa=K.prev+'-01',_pb=K.prev+'-'+pad(new Date(+K.prev.slice(0,4),+K.prev.slice(5,7),0).getDate());SP=calc(_pa,_pb,{xf:XF});}
   /* da SX thang nay theo xuong: SPM neu co; chua co thi cong tu sheet KHSX cho cac du an trong ke hoach */
   var dx={};xs.forEach(function(x){var o=S2.byX[x];dx[x]=dEl?(o?o.sx[0]:0):0;if(!dEl)K.rows.forEach(function(r){if(!(r.x[x]>0))return;var c=(r.p.match(/^[0-9A-Z][0-9A-Z.\-]{4,}/i)||[''])[0].toUpperCase(),k=ddcLay(c,x,K.ym);if(k&&k.moc)dx[x]+=k.sx;});});
-  $('tKHx').innerHTML='<tr><th>Xưởng</th><th class="n">KHGC T'+m+'</th><th class="n">Đã SX T'+m+'</th><th class="n">Còn lại</th><th class="n">% KH</th>'+(SP?'<th class="n">SX T'+pm+'</th>':'<th class="n">Đã NT</th>')+'</tr>'+xs.map(function(x){var o=S2.byX[x],nt=o?o.f:0,q=SP&&SP.byX[x],psx=q?q.sx[0]:0;
+  if(MS)xs.forEach(function(x){dx[x]=MS.x[x]||0;});
+  $('tKHx').innerHTML='<tr><th>Xưởng</th><th class="n">'+(MS&&MS.kh?'KH cam kết':'KHGC')+' T'+m+'</th><th class="n">Đã SX T'+m+'</th><th class="n">Còn lại</th><th class="n">% KH</th>'+(SP?'<th class="n">SX T'+pm+'</th>':'<th class="n">Đã NT</th>')+'</tr>'+xs.map(function(x){var o=S2.byX[x],nt=o?o.f:0,q=SP&&SP.byX[x],psx=q?q.sx[0]:0;
     return '<tr><td><b>'+x+'</b></td><td class="n">'+f0(kx[x])+'</td><td class="n">'+f0(dx[x])+'</td><td class="n"><b>'+f0(Math.max(0,kx[x]-dx[x]))+'</b></td><td class="n">'+pill(pct(dx[x],kx[x]),Math.max(1,pace-5),Math.max(0,pace-15))+'</td><td class="n muted">'+f0(SP?psx:nt)+'</td></tr>';}).join('')+(SP?'<tr><td colspan="6" class="muted" style="font-size:11.5px;white-space:normal">SPM chưa có số tháng '+m+': Đã SX lấy theo sheet KHSX (chỉ các dự án sheet đang theo dõi). SX T'+pm+' = Fitup tháng trước theo SPM, để so sức làm của xưởng.</td></tr>':'');
   /* the xuong + dai so chinh (sau khi co dx) */
-  var dAll=0,kAll=0;xs.forEach(function(x){dAll+=dx[x];kAll+=kx[x];});if(!XF)kAll=T.kh;var XSel=XF||KHX||'';
-  $('stripKH').innerHTML=st('Kế hoạch gia công tháng '+m,f0(kAll),'t',rows.length+' dự án'+(XF?' · '+XF:' · 5 xưởng'),null,'#15171C',null,null)
-   +st('Đã sản xuất tháng '+m,f0(dAll),'t',dEl?('theo SPM tới '+vnd(ld)):('theo sheet KHSX'+(window.DDC_BASE?' từ '+vnd(DDC_BASE.ngay):'')+(DDC.tt==='ok'?'':' · '+(DDC.tt==='loi'?'chưa đọc được sheet':'đang đọc…'))),pct(dAll,kAll),'#1A6B3C',null,null)
+  var dAll=0,kAll=0;xs.forEach(function(x){dAll+=dx[x];kAll+=kx[x];});if(!XF&&!(MS&&MS.kh))kAll=T.kh;var XSel=XF||KHX||'';
+  $('stripKH').innerHTML=st((MS&&MS.kh?'KH cam kết xưởng tháng ':'Kế hoạch gia công tháng ')+m,f0(kAll),'t',(MS&&MS.kh?'KHGC phân bổ '+f0(T.kh)+' t · ':'')+rows.length+' dự án'+(XF?' · '+XF:' · 5 xưởng'),null,'#15171C',null,null)
+   +st('Đã sản xuất tháng '+m,f0(dAll),'t',MS?('theo MASTERDATA KHSX'+(MS.ngay?' tới '+vnd(MS.ngay):'')):dEl?('theo SPM tới '+vnd(ld)):('theo sheet KHSX'+(window.DDC_BASE?' từ '+vnd(DDC_BASE.ngay):'')+(DDC.tt==='ok'?'':' · '+(DDC.tt==='loi'?'chưa đọc được sheet':'đang đọc…'))),pct(dAll,kAll),'#1A6B3C',null,null)
    +st('Còn lại phải làm',f0(Math.max(0,kAll-dAll)),'t',fp(pct(Math.max(0,kAll-dAll),kAll),0)+' kế hoạch tháng',pct(Math.max(0,kAll-dAll),kAll),'#15171C',null,null)
    +st('Tồn tháng '+pm+' chuyển sang',f0(T.ton),'t',fp(pct(T.ton,T.kh),0)+' kế hoạch là hàng rớt tháng trước',pct(T.ton,T.kh),'#9A5B00',null,pct(T.ton,T.kh)>35?'no':'wn');
   var PCc=window.PBCHUAN;
