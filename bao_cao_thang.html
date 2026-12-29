@@ -337,6 +337,7 @@ body.cu .qt{display:none!important}
   <div id="otBox" style="display:none">
   <h2 id="otTtl">5c. Kiểm soát tăng ca (OT) của Phòng QC</h2>
   <div class="kpis" id="kpiOT"></div>
+  <div class="two" style="margin-top:8px"><div class="box"><div class="chart" id="cOT" style="height:210px"></div></div><div class="box"><div class="chart" id="cOT2" style="height:210px"></div></div></div>
   <table id="tOT"></table>
   <div id="otVuot" style="font-size:11.5px;margin-top:5px"></div>
   <div class="muted" id="otNote" style="font-size:10.5px;margin-top:3px"></div>
@@ -345,6 +346,7 @@ body.cu .qt{display:none!important}
   <div id="pkBox" style="display:none">
   <h2 id="pkTtl">5d. QC Packing — kiểm tra đóng cont trong kỳ</h2>
   <div class="kpis" id="kpiPK"></div>
+  <div class="two" style="margin-top:8px"><div class="box"><div class="chart" id="cPK" style="height:210px"></div></div><div class="box"><div class="chart" id="cPK2" style="height:210px"></div></div></div>
   <h3 style="margin-top:8px">Theo dự án</h3>
   <table id="tPK"></table>
   <h3 style="margin-top:8px">Theo QC nghiệm thu</h3>
@@ -388,6 +390,7 @@ body.cu .qt{display:none!important}
   <h3 id="pbsTtl"></h3>
   <div class="kpis" id="kpiPBS"></div>
   <div id="pbsEv" style="font-size:11.5px;margin:6px 0 2px"></div>
+  <div class="two" style="margin-top:6px"><div class="box"><div class="chart" id="cPBS" style="height:210px"></div></div><div class="box"><div class="chart" id="cXH" style="height:210px"></div></div></div>
   <table id="tPBS" class="grp" style="margin-top:8px"></table>
   <div class="muted" id="pbsNote" style="font-size:10.5px;margin-top:3px"></div>
   <div id="pbs2Box"><h3 id="pbs2Ttl" style="margin-top:10px"></h3>
@@ -944,6 +947,9 @@ function renderOT(){var box=$('otBox');if(!box)return;var K=otKy(),A=K.A,B=K.B;i
   var dong=function(ten,a,b,cls){var dd=b?a[1]-b[1]:null,ch=tenT&&ten===tenT;return '<tr'+(cls?' class="'+cls+'"':'')+(ch?' style="background:#F4F6F9"':'')+'><td>'+(ch?'<b>'+esc(ten)+'</b>':esc(ten))+'</td><td class="n">'+a[0]+'</td><td class="n">'+f0(a[1])+'</td><td class="n">'+f1(a[0]?a[1]/a[0]:0)+'</td><td class="n">'+f1(a[2])+'</td><td class="n">'+(a[3]?'<b style="color:#b3261e">'+a[3]+'</b>':'0')+'</td><td class="n">'+(b?f0(b[1]):'—')+'</td><td class="n">'+(dd==null?'—':(Math.abs(dd)<0.5?'bằng':(dd>0?'▲ ':'▼ ')+f0(Math.abs(dd))))+'</td></tr>';};
   $('tOT').innerHTML='<colgroup><col style="width:24%"></colgroup><tr><th>Nhóm</th><th class="n">Số người</th><th class="n">Giờ OT tháng '+m+'</th><th class="n">Bình quân giờ/người</th><th class="n">Cao nhất (giờ)</th><th class="n">Số người trên '+OT_GH+' giờ</th><th class="n">Giờ OT tháng '+K.pm+'</th><th class="n">So tháng '+K.pm+'</th></tr>'+AA.ds.map(function(x){var L=AA.ng?(x[0].indexOf('QA')===0?[].concat.apply([],Object.keys(AA.ng).filter(function(k){return !OT_NHOM.some(function(n){return n[0]===k;});}).map(function(k){return AA.ng[k];})):(AA.ng[x[0]]||[])).filter(function(o){return o.g>0;}).sort(function(p,q){return q.g-p.g;}):[];
       return dong(x[0],x[1],bm[x[0]])+(L.length?'<tr><td colspan="8" style="font-size:10.5px;color:#4A5568;padding-top:1px;padding-bottom:5px;border-top:none">OT nhiều nhất: '+L.slice(0,3).map(function(o){return esc(hoa(o.ten))+' '+(o.g>OT_GH?'<b style="color:#b3261e">'+f1(o.g)+'</b>':f1(o.g));}).join(' · ')+' giờ'+(L.length>3?' · '+L.length+' người có giờ OT':'')+'</td></tr>':'');}).join('')+(AA.ds.length>1?dong('Cộng toàn phòng',AA.t,BA?BA.t:null,'tot'):'');
+  try{var tn=function(v){return v.replace('QC ','').replace(' & Đóng gói',' & ĐG').replace('QA, hồ sơ, tổng hợp','QA / hồ sơ');},cs=AA.ds.map(function(x){return tn(x[0]);});
+    bdCot('cOT','Giờ OT theo team: tháng '+m+' so tháng '+K.pm,cs,[{name:'Tháng '+K.pm,color:BD_XAM,data:AA.ds.map(function(x){return bm[x[0]]?Math.round(bm[x[0]][1]):0;})},{name:'Tháng '+m,color:BD_NAVY,data:AA.ds.map(function(x){return Math.round(x[1][1]);})}]);
+    bdCot('cOT2','Giờ OT mỗi người tháng '+m+' so ngưỡng '+OT_GH+' giờ',cs,[{name:'Bình quân',color:BD_XAM,data:AA.ds.map(function(x){return x[1][0]?Math.round(x[1][1]/x[1][0]*10)/10:0;})},{name:'Người cao nhất',color:BD_NAVY,data:AA.ds.map(function(x){return x[1][2];}),markLine:{silent:true,symbol:'none',lineStyle:{color:BD_BAD,type:'dashed'},label:{formatter:'ngưỡng '+OT_GH,fontSize:10,color:BD_BAD,position:'insideEndTop'},data:[{yAxis:OT_GH}]}}]);}catch(e){}
   var VV=AA.vuot||A.vuot;$('otVuot').innerHTML=(VV&&VV.length)?'<b>Người trên '+OT_GH+' giờ (toàn phòng):</b> '+VV.slice(0,12).map(function(o){return esc(o.ten.toLowerCase().replace(/(^|\s)\S/g,function(c){return c.toUpperCase();}))+' '+f1(o.g)+' giờ';}).join(' · ')+(VV.length>12?' · và '+(VV.length-12)+' người khác':'')+'.':'';
   $('otNote').textContent='Nguồn: sổ "TỔNG HỢP TĂNG CA CÁC TEAM QC", tab "TỔNG HỢP OT 2026"'+(A.live?' (đọc trực tiếp)':' (bản chụp ngày '+((window.OT_QC||{}).updated||'')+', chưa đọc được sổ trực tiếp)')+'. Giờ OT theo tháng chấm công, không theo kỳ 26–25. Ngưỡng cảnh báo: '+OT_GH+' giờ/người/tháng.';}
 
@@ -965,6 +971,7 @@ function renderPBS(){var box=$('pbsBox');if(!box)return;var K=window.KHPB_SAU;va
       +cot.map(function(c){var L=Q[c][x]||[];tq[c]=(tq[c]||0)+L.length;return '<td style="font-size:10.5px">'+(L.length?'<b>'+L.length+' người</b>: '+L.map(esc).join(', '):'<span class="muted">chưa gắn xưởng cố định</span>')+'</td>';}).join('')+(cot.indexOf('KT')>=0?'<td class="n">'+(nk?f0(b.kh/nk):'—')+'</td>':'')+'</tr>';}).join('');
   h+='<tr class="tot"><td>Cộng</td><td class="n">'+f0(tot.kh)+'</td>'+(coTr?'<td class="n">'+(function(){var s=0;X.forEach(function(x){s+=truoc[x]||0;});var d=tot.kh-s;return (d>0?'▲ ':'▼ ')+f0(Math.abs(d));})()+'</td>':'')+'<td>'+K.rows.length+' dự án</td>'+cot.map(function(c){var k=(Q[c]['?']||[]).length;return '<td>'+(tq[c]||0)+' người'+(k?' · thêm '+k+' người chưa gắn xưởng':'')+'</td>';}).join('')+(cot.indexOf('KT')>=0?'<td class="n">'+(tq.KT?f0(tot.kh/tq.KT):'—')+'</td>':'')+'</tr>';
   $('tPBS').innerHTML=h;
+  try{bdCot('cPBS','KHGC theo xưởng: tháng '+km+' so tháng '+pm+' (t)',X,(coTr?[{name:'Tháng '+pm,color:BD_XAM,data:X.map(function(x){return Math.round(truoc[x]||0);})}]:[]).concat([{name:'Tháng '+km,color:BD_NAVY,data:X.map(function(x){return Math.round(bx[x].kh);})}]));}catch(e){}
   try{renderPBS2(K,X,Q,cot,tenC);}catch(e){$('pbs2Box').style.display='none';}
   try{renderPBS3(K);}catch(e){$('pbs3Box').style.display='none';}
   try{renderPBS4(K);}catch(e){}
@@ -1011,6 +1018,14 @@ function renderPBS3(K){var box=$('pbs3Box');if(!box)return;var S=XHK||((window.X
   $('pbs3Ttl').textContent='9.3 Xuất hàng tháng '+pad(km)+'/'+ym.slice(0,4)+' theo dự án';$('tPBS3').innerHTML=h;
   $('pbs3Note').textContent='Nguồn: sheet KHSX "TỔNG HỢP BÁO CÁO DDC AN HẠ", tab Data'+(XHK?' (đọc trực tiếp)':' (bản chụp ngày '+((window.XH_KHSX||{}).updated||'')+')')+'. Hạn giao trong tháng = khối lượng còn giao của các hạng mục có ngày "Kết thúc giao hàng" rơi vào tháng '+km+'; trễ hạn = ngày kết thúc giao đã qua mà còn khối lượng chưa giao; chưa có ngày giao = KHSX để trống ngày kết thúc giao.';}
 
+
+/* 29/12/2026 (user: 'bao cao chart cho hop li'): bieu do cho cac muc moi — cot manh, so ghi tren cot, 1 mau chinh (navy) + xam cho ky truoc; xanh / do chi dung cho dat / khong dat, luon kem chu */
+var BD_NAVY='#14213D',BD_XAM='#C9D0DA',BD_OK='#1E6B45',BD_BAD='#B3261E',BD_VANG='#C9A24A';
+function bdCot(id,ttl,cats,ser,opt){opt=opt||{};var ngang=!!opt.ngang,trucCat={type:'category',data:cats,axisTick:{show:false},axisLabel:{fontSize:(!ngang&&cats.length>5)?9:10,interval:0,width:ngang?92:(cats.length>5?48:74),overflow:'break',lineHeight:11},inverse:ngang},trucVal={type:'value',axisLabel:{fontSize:10},splitLine:{lineStyle:{color:'#EEF1F5'}}};
+  chart(id,{animation:false,title:{text:ttl,left:'center',textStyle:{fontSize:12,color:'#1B2430'}},tooltip:{trigger:'axis',axisPointer:{type:'shadow'}},legend:ser.length>1?LEG:{show:false},grid:{left:ngang?100:40,right:ngang?36:12,top:ser.length>1?52:36,bottom:ngang?26:(cats.length>5?44:34),containLabel:false},
+    xAxis:ngang?trucVal:trucCat,yAxis:ngang?trucCat:trucVal,
+    series:ser.map(function(x){return {name:x.name,type:'bar',stack:x.stack||null,barMaxWidth:ngang?16:22,barGap:'12%',itemStyle:{color:x.color,borderRadius:x.stack?0:(ngang?[0,3,3,0]:[3,3,0,0]),borderColor:'#fff',borderWidth:x.stack?1:0},data:x.data,label:{show:true,position:x.stack?'inside':(ngang?'right':'top'),fontSize:10,color:x.stack?'#fff':'#1B2430',formatter:function(p){return p.value?f0(p.value):'';}},markLine:x.markLine||undefined};})});}
+
 /* ================= 29/12/2026 — nhom QC Packing (user gui link so "QC PACKING CONTROL 2026-2027" cua team packing) =================
    So chia se theo link, moi thang mot tab "Tháng m/yyyy"; trang doc truc tiep 2 tab (thang truoc + thang bao cao) roi loc theo NGAY KIEM TRA trong ky 26–25.
    Quy uoc: dat lan dau = 'KẾT QUẢ NGHIỆM THU NỘI BỘ' la Đạt va 'SỐ LẦN KIỂM TRA' = 1; con cho sua = trang thai 'Chờ sửa' va CHUA co 'NGÀY ĐẨY CONT'. Khong luu ten dai dien khach hang. */
@@ -1040,6 +1055,8 @@ function renderPK(){var box=$('pkBox');if(!box)return;if(TEAM&&TEAM!=='SON'){box
   $('tPK').innerHTML=hd('Dự án')+P.map(function(a){return dg1(a);}).join('')+(P.length>1?dg1(tot,'tot'):'');
   $('tPKQ').innerHTML=hd('QC nghiệm thu')+Q.map(function(a){return dg1(a,'',true);}).join('');
   var kd=L.filter(function(o){return !(/^đạt/i.test(o.kq)&&o.sl<=1)&&o.gc;}),ld=PK_LOI.map(function(x){var re=new RegExp(x[1],'i'),n=0;kd.forEach(function(o){if(re.test(o.gc))n++;});return [x[0],n];}).filter(function(x){return x[1]>0;}).sort(function(p,q){return q[1]-p[1];});
+  try{bdCot('cPK','Cont kiểm tra theo dự án: đạt / không đạt lần đầu',P.map(function(a){return a.ten;}),[{name:'Đạt lần đầu',color:BD_OK,stack:'a',data:P.map(function(a){return a.dat;})},{name:'Không đạt lần đầu',color:BD_BAD,stack:'a',data:P.map(function(a){return a.kd;})}],{ngang:true});
+    bdCot('cPK2','Lỗi ghi nhận ở cont không đạt lần đầu (số cont)',ld.map(function(x){return x[0];}),[{name:'Số cont',color:BD_NAVY,data:ld.map(function(x){return x[1];})}],{ngang:true});}catch(e){}
   $('pkLoi').innerHTML=ld.length?'<b>Lỗi ghi nhận ở cont không đạt lần đầu</b> ('+kd.length+' cont có ghi chú): '+ld.map(function(x){return esc(x[0])+' '+x[1];}).join(' · ')+'.':'';
   $('pkNote').textContent='Nguồn: sổ "QC PACKING CONTROL 2026-2027" của nhóm QC Packing (đọc trực tiếp), lọc theo ngày kiểm tra trong kỳ '+vn(PER.a)+' – '+vn(PER.b)+'. Đạt lần đầu = kết quả nghiệm thu nội bộ Đạt ở lần kiểm thứ nhất. Còn chờ sửa = trạng thái Chờ sửa và chưa có ngày đẩy cont.'+(K.xong?'':' Đang đọc tiếp dữ liệu…');}
 
@@ -1053,6 +1070,7 @@ function renderPBS4(K){var S=window.XH_EVAPCO,ttl=$('pbs4Ttl'),tb=$('tPBS4'),nt=
   ds.forEach(function(g){T.kl+=g.kl;T.ct+=g.ct;T.tre+=g.tre;h+='<tr class="xg"><td colspan="2"><b>'+esc(g.da)+'</b> · tháng '+km+': '+g.r.filter(function(o){return o.ngay.slice(0,7)===ym;}).length+' đợt</td><td class="n"><b>'+g.ct+'</b></td><td class="n"><b>'+f0(g.kl/1000)+'</b></td><td colspan="2">'+(g.tre>500?'<span style="color:#b3261e">còn '+f0(g.tre/1000)+' t của tháng '+(+pv.slice(5,7))+' chưa ghi đã đi hàng</span>':'')+'</td></tr>';
     g.r.forEach(function(o){var cu=o.ngay.slice(0,7)!==ym;h+='<tr><td>'+esc(o.sm)+'</td><td style="white-space:nowrap">'+(cu?'<span style="color:#b3261e">'+vn(o.ngay)+'</span>':vn(o.ngay))+'</td><td class="n">'+esc(o.cont||'—')+'</td><td class="n">'+f0(o.kl/1000)+'</td><td style="white-space:nowrap">'+(o.yc?vn(o.yc):'—')+'</td><td>'+esc(o.tt.length>110?o.tt.slice(0,108)+'…':o.tt)+'</td></tr>';});});
   h+='<tr class="tot"><td colspan="2">Cộng tháng '+km+'</td><td class="n">'+T.ct+'</td><td class="n">'+f0(T.kl/1000)+'</td><td colspan="2">'+(T.tre>500?'tháng '+(+pv.slice(5,7))+' chuyển sang '+f0(T.tre/1000)+' t':'')+'</td></tr>';
+  try{bdCot('cXH','Xuất hàng EVAPCO tháng '+km+' và phần tháng '+(+pv.slice(5,7))+' chưa đi (t)',ds.map(function(g){return g.da;}),[{name:'Tháng '+(+pv.slice(5,7))+' chưa ghi đã đi hàng',color:BD_VANG,data:ds.map(function(g){return Math.round(g.tre/1000);})},{name:'Kế hoạch xuất tháng '+km,color:BD_NAVY,data:ds.map(function(g){return Math.round(g.kl/1000);})}]);}catch(e){}
   ttl.textContent='9.4 Lịch xuất hàng các dự án EVAPCO tháng '+pad(km)+'/'+ym.slice(0,4);tb.innerHTML=h;
   nt.textContent='Nguồn: file "'+S.src+'", các sheet dự án, cột SHIPPING DATE; bản chụp ngày '+S.updated+' (file Excel không đọc trực tiếp được). Ngày tô đỏ là mốc của tháng '+(+pv.slice(5,7))+' chưa được ghi "Đã đi hàng".';}
 
