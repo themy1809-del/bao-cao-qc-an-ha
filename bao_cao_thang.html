@@ -297,48 +297,6 @@ body.pkm #pbsTtl,body.pkm #kpiPBS,body.pkm #tPBS,body.pkm #pbsNote,body.pkm #pbs
   <div class="muted" style="font-size:10.5px;margin-top:3px">Dự án "hoạt động" = có sản xuất hoặc nghiệm thu trong kỳ. NT/SX = phần hàng gia công trong kỳ đã được nghiệm thu. NCR ghép theo mã dự án (vd 10725-007).</div>
 
   </div>
-  <div id="sxmBox" style="display:none">
-  <h2 id="sxmTtl">5a. Sản lượng sản xuất theo MASTERDATA của KHSX</h2>
-  <div class="kpis" id="kpiSXM" style="grid-template-columns:repeat(4,1fr)"></div>
-  <div class="two" style="margin-top:8px"><div class="box"><div class="chart" id="cSXM" style="height:210px"></div></div><div class="box"><div class="chart" id="cSXD" style="height:210px"></div></div></div>
-  <table id="tSXM" style="margin-top:8px"></table>
-  <div class="muted" id="sxmNote" style="font-size:10.5px;margin-top:3px"></div>
-  </div>
-
-  <div id="khBox" class="ct">
-  <h2 id="khTtl">Kế hoạch gia công phân bổ &amp; tồn tháng trước</h2>
-  <div class="kpis" id="kpiKH" style="grid-template-columns:repeat(4,1fr)"></div>
-  <table id="tKHx" style="margin-top:8px"></table>
-  <table id="tKHp" class="ct" style="margin-top:10px"></table>
-  <div class="muted" id="khNote" style="font-size:10.5px;margin-top:3px"></div>
-  </div>
-
-  <div id="pbBox" class="ct">
-  <h2 id="pbTtl">5c. Phân bổ sản lượng tổ của các xưởng</h2>
-  <div class="kpis" id="kpiPB" style="grid-template-columns:repeat(5,1fr)"></div>
-  <table id="tPB" class="grp" style="margin-top:8px;table-layout:fixed;width:100%"></table>
-  <div class="muted" id="pbNote" style="font-size:10.5px;margin-top:3px"></div>
-  </div>
-
-  <div id="scBox" class="ct">
-  <h2 id="scTtl">5d. Sơ chế AH1 — kế hoạch cắt · khoan</h2>
-  <div class="kpis" id="kpiSC" style="grid-template-columns:repeat(5,1fr)"></div>
-  <div class="two" style="margin-top:8px;grid-template-columns:2fr 3fr"><table id="tSCx" class="grp"></table><table id="tSCl" class="tight"></table></div>
-  <div class="muted" id="scNote" style="font-size:10.5px;margin-top:3px"></div>
-  </div>
-
-  <div id="xhBox"><h2>5e. Kế hoạch xuất hàng trong tháng</h2>
-  <div class="kpis" id="kpiXH" style="grid-template-columns:repeat(4,1fr)"></div>
-  <div class="noprint" style="display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 6px"><button class="btn sm" onclick="addXH()">+ Thêm dòng</button><button class="btn sm" onclick="xhFromKHSX()">⤓ Lấy kế hoạch từ file KHSX (nếu có tháng này)</button><button class="btn sm" onclick="xhFromActive()">⤓ Lấy từ dự án đang hoạt động</button><span class="muted" style="font-size:11px;align-self:center">"Đã NT Painting" tự lấy từ SPM theo dự án · KL kế hoạch / đã xuất / ngày nhập tay</span></div>
-  <div style="overflow-x:auto"><table id="tXH"></table></div>
-  <h3>Nhận xét về tiến độ xuất hàng</h3>
-  <div contenteditable id="nxXH" data-ph="Dự án nào kịp / không kịp xuất, nguyên nhân, cần hỗ trợ gì…"></div></div>
-
-  <div class="qt">
-  <h2 data-tom="1">Các vấn đề cần xử lý</h2>
-  <div id="vdLD"></div>
-  </div>
-
   <div class="ct"><h2>8. Năng suất QC viên trong kỳ — theo team</h2>
   <table id="tQ"></table></div>
 
@@ -378,8 +336,8 @@ body.pkm #pbsTtl,body.pkm #kpiPBS,body.pkm #tPBS,body.pkm #pbsNote,body.pkm #pbs
   </div>
 
   <div class="qt">
-  <h2 id="hDX" data-tom="1">Đề xuất, kiến nghị</h2>
-  <div contenteditable id="qdLD" data-ph="Mỗi dòng một kiến nghị: nội dung, đơn vị thực hiện, thời hạn. Ví dụ: bổ sung 2 QC Hàn cho AH3 trước 15/12; yêu cầu xưởng AH6 báo nghiệm thu trong ngày…"></div>
+  <h2 data-tom="1">Các vấn đề cần xử lý</h2>
+  <div id="vdLD"></div>
   </div>
 
   <div class="ct"><h2 class="pb">4. Sản phẩm không phù hợp (NCR) trong kỳ</h2>
@@ -402,15 +360,10 @@ body.pkm #pbsTtl,body.pkm #kpiPBS,body.pkm #tPBS,body.pkm #pbsNote,body.pkm #pbs
   <div class="muted" id="nkhNote" style="font-size:10.5px;margin-top:3px"></div>
   </div>
 
-  <h2 class="pb" id="h7">6. Vướng mắc, nguyên nhân và giải pháp</h2>
-  <div class="noprint" style="display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 8px"><button class="btn sm pri" onclick="tuNhatKy()">Lấy vướng mắc và ảnh từ nhật ký trong kỳ</button><a class="btn sm" href="nhat_ky.html" target="_blank">Mở nhật ký hằng ngày</a><button class="btn sm" onclick="carryOver()">Kéo vướng mắc chưa xong của kỳ trước</button><span class="muted" style="font-size:11px;align-self:center">Mỗi nhóm thêm nhiều dòng; nhóm trống sẽ không in.</span></div>
-  <div class="noprint muted" id="nkTT" style="font-size:11px;margin:0 0 8px"></div>
-  <div id="ptVM"></div>
-  <div id="vmGroups"></div>
-
-  <div class="ct"><h2 id="h8a">7. Hình ảnh minh hoạ</h2>
-  <div id="imgs"></div>
-  <div id="drop" class="noprint">📷 Bấm để chọn ảnh, hoặc kéo-thả / dán (Ctrl+V) ảnh vào đây — nhiều ảnh cùng lúc<input type="file" id="fimg" accept="image/*" multiple style="display:none"></div></div>
+  <div class="qt">
+  <h2 id="hDX" data-tom="1">Đề xuất, kiến nghị</h2>
+  <div contenteditable id="qdLD" data-ph="Mỗi dòng một kiến nghị: nội dung, đơn vị thực hiện, thời hạn. Ví dụ: bổ sung 2 QC Hàn cho AH3 trước 15/12; yêu cầu xưởng AH6 báo nghiệm thu trong ngày…"></div>
+  </div>
 
   <h2 id="h9">9. Kế hoạch &amp; mục tiêu tháng sau</h2>
   <div id="pbsBox" style="display:none">
@@ -431,6 +384,54 @@ body.pkm #pbsTtl,body.pkm #kpiPBS,body.pkm #tPBS,body.pkm #pbsNote,body.pkm #pbs
   <div class="muted" id="pbs4Note" style="font-size:10.5px;margin-top:3px"></div></div>
   </div>
   <div contenteditable id="keHoach" data-ph="Mục tiêu sản lượng NT, chất lượng (FPY ≥ 98%, NT/SX ≥ 95%), hành động trọng tâm…"></div>
+
+
+  <div id="sxmBox" style="display:none">
+  <h2 id="sxmTtl">5a. Sản lượng sản xuất theo MASTERDATA của KHSX</h2>
+  <div class="kpis" id="kpiSXM" style="grid-template-columns:repeat(4,1fr)"></div>
+  <div class="two" style="margin-top:8px"><div class="box"><div class="chart" id="cSXM" style="height:210px"></div></div><div class="box"><div class="chart" id="cSXD" style="height:210px"></div></div></div>
+  <table id="tSXM" style="margin-top:8px"></table>
+  <div class="muted" id="sxmNote" style="font-size:10.5px;margin-top:3px"></div>
+  </div>
+
+  <div id="khBox" class="ct">
+  <h2 id="khTtl">Kế hoạch gia công phân bổ &amp; tồn tháng trước</h2>
+  <div class="kpis" id="kpiKH" style="grid-template-columns:repeat(4,1fr)"></div>
+  <table id="tKHx" style="margin-top:8px"></table>
+  <table id="tKHp" class="ct" style="margin-top:10px"></table>
+  <div class="muted" id="khNote" style="font-size:10.5px;margin-top:3px"></div>
+  </div>
+
+  <div id="pbBox" class="ct">
+  <h2 id="pbTtl">5c. Phân bổ sản lượng tổ của các xưởng</h2>
+  <div class="kpis" id="kpiPB" style="grid-template-columns:repeat(5,1fr)"></div>
+  <table id="tPB" class="grp" style="margin-top:8px;table-layout:fixed;width:100%"></table>
+  <div class="muted" id="pbNote" style="font-size:10.5px;margin-top:3px"></div>
+  </div>
+
+  <div id="scBox" class="ct">
+  <h2 id="scTtl">5d. Sơ chế AH1 — kế hoạch cắt · khoan</h2>
+  <div class="kpis" id="kpiSC" style="grid-template-columns:repeat(5,1fr)"></div>
+  <div class="two" style="margin-top:8px;grid-template-columns:2fr 3fr"><table id="tSCx" class="grp"></table><table id="tSCl" class="tight"></table></div>
+  <div class="muted" id="scNote" style="font-size:10.5px;margin-top:3px"></div>
+  </div>
+
+  <div id="xhBox"><h2>5e. Kế hoạch xuất hàng trong tháng</h2>
+  <div class="kpis" id="kpiXH" style="grid-template-columns:repeat(4,1fr)"></div>
+  <div class="noprint" style="display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 6px"><button class="btn sm" onclick="addXH()">+ Thêm dòng</button><button class="btn sm" onclick="xhFromKHSX()">⤓ Lấy kế hoạch từ file KHSX (nếu có tháng này)</button><button class="btn sm" onclick="xhFromActive()">⤓ Lấy từ dự án đang hoạt động</button><span class="muted" style="font-size:11px;align-self:center">"Đã NT Painting" tự lấy từ SPM theo dự án · KL kế hoạch / đã xuất / ngày nhập tay</span></div>
+  <div style="overflow-x:auto"><table id="tXH"></table></div>
+  <h3>Nhận xét về tiến độ xuất hàng</h3>
+  <div contenteditable id="nxXH" data-ph="Dự án nào kịp / không kịp xuất, nguyên nhân, cần hỗ trợ gì…"></div></div>
+
+  <h2 class="pb" id="h7">6. Vướng mắc, nguyên nhân và giải pháp</h2>
+  <div class="noprint" style="display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 8px"><button class="btn sm pri" onclick="tuNhatKy()">Lấy vướng mắc và ảnh từ nhật ký trong kỳ</button><a class="btn sm" href="nhat_ky.html" target="_blank">Mở nhật ký hằng ngày</a><button class="btn sm" onclick="carryOver()">Kéo vướng mắc chưa xong của kỳ trước</button><span class="muted" style="font-size:11px;align-self:center">Mỗi nhóm thêm nhiều dòng; nhóm trống sẽ không in.</span></div>
+  <div class="noprint muted" id="nkTT" style="font-size:11px;margin:0 0 8px"></div>
+  <div id="ptVM"></div>
+  <div id="vmGroups"></div>
+
+  <div class="ct"><h2 id="h8a">7. Hình ảnh minh hoạ</h2>
+  <div id="imgs"></div>
+  <div id="drop" class="noprint">📷 Bấm để chọn ảnh, hoặc kéo-thả / dán (Ctrl+V) ảnh vào đây — nhiều ảnh cùng lúc<input type="file" id="fimg" accept="image/*" multiple style="display:none"></div></div>
 
   <div id="banNote">Bản quản trị. Số liệu chi tiết theo xưởng, dự án, tổ, QC viên, danh sách phiếu NCR và hình ảnh: xem trên dashboard QC tại themy1809-del.github.io/bao-cao-qc-an-ha.</div>
   <div class="sig">
