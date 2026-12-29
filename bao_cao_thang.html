@@ -238,7 +238,7 @@ body.cu .qt{display:none!important}
 </style>
 <style>/* 03/12: ban in an tieu de muc 7 khi chua co vuong mac nao */@media print{h2#h7:not(:has(~ #vmGroups .vmg:not(.empty))){display:none}}</style>
 <link rel="stylesheet" href="thiet_ke.css"><!-- he thiet ke chung, xem DESIGN.md -->
-<style>/* 28/12/2026: 3 muc moi — bang co do rong cot co dinh, chu xuong dong, khong cat '…' */#tNKH,#tPBS,#tOT,#tPBS2,#tPBS3,#tPBS4,#tPK,#tPKQ,#tSXM,#tDT{table-layout:fixed;width:100%}#tDT td,#tDT th{white-space:normal;overflow:visible;text-overflow:clip;vertical-align:top;font-size:10.5px}#paper h2{break-inside:avoid;break-after:avoid}#paper h2[data-phan]::before{content:attr(data-phan);display:block;font-size:13.5px;font-weight:800;letter-spacing:.03em;color:#F2D9A0;margin-bottom:2px}#mucLuc{margin:10px 0 6px}#mucLuc .mlT{font-size:12.5px;font-weight:800;color:#B3261E;letter-spacing:.02em;border-bottom:2px solid #B3261E;padding-bottom:4px;margin-bottom:5px}#mucLuc .mlR{display:flex;gap:12px;align-items:baseline;padding:5px 10px;margin-bottom:3px;border:1px solid #d5dae3;border-radius:4px;background:#fff;color:inherit;text-decoration:none;break-inside:avoid}#mucLuc .mlR:hover{background:#f3f5f8}#mucLuc .mlP{flex:0 0 74px;font-weight:800;color:#B3261E;font-size:12px}#mucLuc .mlN b{display:block;color:#14213D;font-size:12px}#mucLuc .mlN small{display:block;color:#5b6472;font-size:10.5px;line-height:1.4}
+<style>/* 28/12/2026: 3 muc moi — bang co do rong cot co dinh, chu xuong dong, khong cat '…' */#tNKH,#tPBS,#tOT,#tPBS2,#tPBS3,#tPBS4,#tPK,#tPKQ,#tSXM,#tDT,#tDTK{table-layout:fixed;width:100%}#tDT td,#tDT th,#tDTK td,#tDTK th{white-space:normal;overflow:visible;text-overflow:clip;vertical-align:top;font-size:10.5px}#paper h2{break-inside:avoid;break-after:avoid}#paper h2[data-phan]::before{content:attr(data-phan);display:block;font-size:13.5px;font-weight:800;letter-spacing:.03em;color:#F2D9A0;margin-bottom:2px}#mucLuc{margin:10px 0 6px}#mucLuc .mlT{font-size:12.5px;font-weight:800;color:#B3261E;letter-spacing:.02em;border-bottom:2px solid #B3261E;padding-bottom:4px;margin-bottom:5px}#mucLuc .mlR{display:flex;gap:12px;align-items:baseline;padding:5px 10px;margin-bottom:3px;border:1px solid #d5dae3;border-radius:4px;background:#fff;color:inherit;text-decoration:none;break-inside:avoid}#mucLuc .mlR:hover{background:#f3f5f8}#mucLuc a{color:inherit;text-decoration:none}#mucLuc small a:hover{text-decoration:underline}#mucLuc a.mlP{color:#B3261E}#mucLuc .mlP{flex:0 0 74px;font-weight:800;color:#B3261E;font-size:12px}#mucLuc .mlN b{display:block;color:#14213D;font-size:12px}#mucLuc .mlN small{display:block;color:#5b6472;font-size:10.5px;line-height:1.4}
 /* 29/12/2026 — pham vi Team Packing: chi giu cac muc cua nhom dong goi (packing, OT, xuat hang, vuong mac, ke hoach) */
 body.pkm #paper>*:not(.hd):not(#xhBox):not(#otBox):not(#pkBox):not(#dtBox):not(#mucLuc):not(#h7):not(#ptVM):not(#vmGroups):not(.noprint):not(#pbsBox):not(#keHoach):not(.sig):not(#foot):not(#h9){display:none!important}
 body.pkm #pbsTtl,body.pkm #kpiPBS,body.pkm #tPBS,body.pkm #pbsNote,body.pkm #pbs2Box{display:none!important}#tPBS4 td,#tPBS4 th,#tPK td,#tPK th,#tPKQ td,#tPKQ th,#tPBS3 td,#tPBS3 th,#tPBS2 td,#tPBS2 th,#tNKH td,#tPBS td,#tOT td,#tNKH th,#tPBS th,#tOT th{white-space:normal;overflow:visible;text-overflow:clip;vertical-align:top}#tNKH td{font-size:10.5px}#tPBS2 td{font-size:10.5px}#tPBS2 td [contenteditable]{min-height:18px;padding:2px 5px}#tPBS4 td{font-size:10.5px}#tPBS2 tr.xg td,#tPBS3 tr.xg td,#tPBS4 tr.xg td{background:#EEF1F5;font-size:11px;border-top:2px solid #14213D}.evt{font-size:9.5px;font-weight:700;color:#14213D;border:1px solid #C9A24A;border-radius:3px;padding:0 3px;margin-left:4px;white-space:nowrap}@media print{#tNKH tr,#tPBS tr,#tOT tr,#tPBS2 tr{break-inside:avoid}}</style>
@@ -328,11 +328,15 @@ body.pkm #pbsTtl,body.pkm #kpiPBS,body.pkm #tPBS,body.pkm #pbsNote,body.pkm #pbs
   </div>
 
   <div id="dtBox">
-  <h2 id="dtTtl">8e. Đào tạo nội bộ đã triển khai</h2>
+  <h2 id="dtTtl">8e. Đào tạo nội bộ: đã triển khai và kế hoạch</h2>
   <div class="kpis" id="kpiDT" style="grid-template-columns:repeat(3,1fr)"></div>
   <div class="noprint" style="display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 6px"><button class="btn sm" onclick="dtAdd()">+ Thêm khóa</button><button class="btn sm" onclick="dtLayLai()">⤓ Lấy lại từ sổ đào tạo</button><span class="muted" style="font-size:11px;align-self:center">Các ô đều sửa được; số người thực tế và kết quả nhập tay</span></div>
+  <h3>Khóa đã triển khai</h3>
   <table id="tDT" class="xh"></table>
   <div class="muted" id="dtNote" style="font-size:10.5px;margin-top:3px"></div>
+  <div id="dtkBox"><h3 style="margin-top:8px">Kế hoạch đào tạo nội bộ niên độ 2027</h3>
+  <table id="tDTK"></table>
+  <div class="muted" id="dtkNote" style="font-size:10.5px;margin-top:3px"></div></div>
   </div>
 
   <div class="qt">
@@ -424,7 +428,7 @@ body.pkm #pbsTtl,body.pkm #kpiPBS,body.pkm #tPBS,body.pkm #pbsNote,body.pkm #pbs
   <div contenteditable id="nxXH" data-ph="Dự án nào kịp / không kịp xuất, nguyên nhân, cần hỗ trợ gì…"></div></div>
 
   <h2 class="pb" id="h7">6. Vướng mắc, nguyên nhân và giải pháp</h2>
-  <div class="noprint" style="display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 8px"><button class="btn sm pri" onclick="tuNhatKy()">Lấy vướng mắc và ảnh từ nhật ký trong kỳ</button><a class="btn sm" href="nhat_ky.html" target="_blank">Mở nhật ký hằng ngày</a><button class="btn sm" onclick="carryOver()">Kéo vướng mắc chưa xong của kỳ trước</button><span class="muted" style="font-size:11px;align-self:center">Mỗi nhóm thêm nhiều dòng; nhóm trống sẽ không in.</span></div>
+  <div class="noprint" style="display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 8px"><button class="btn sm pri" onclick="tuNhatKy()">Lấy vướng mắc và ảnh từ nhật ký trong kỳ</button><button class="btn sm" onclick="gomTeam(true)">Lấy vướng mắc từ các team</button><a class="btn sm" href="nhat_ky.html" target="_blank">Mở nhật ký hằng ngày</a><button class="btn sm" onclick="carryOver()">Kéo vướng mắc chưa xong của kỳ trước</button><span class="muted" style="font-size:11px;align-self:center">Mỗi nhóm thêm nhiều dòng; nhóm trống sẽ không in.</span></div>
   <div class="noprint muted" id="nkTT" style="font-size:11px;margin:0 0 8px"></div>
   <div id="ptVM"></div>
   <div id="vmGroups"></div>
@@ -489,7 +493,7 @@ function setPeriod(ym){  /* ym = 'yyyy-mm' : ky = 26/(m-1) -> 25/m */
   if(dd>0){el.textContent='Còn '+dd+' ngày tới hạn nộp (25/'+m+')';el.className='';}
   else if(dd===0){el.textContent='HÔM NAY là hạn nộp báo cáo (25/'+m+')';el.className='late';}
   else{el.textContent='Kỳ đã chốt '+vn(PER.b0||PER.b)+' — nộp báo cáo';el.className=dd>-6?'late':'ok';}
-  loadDraft(); renderAll(); setTimeout(function(){try{tuNhatKy(true);}catch(e){}},500);
+  loadDraft(); try{gomTeam();}catch(e){} renderAll(); setTimeout(function(){try{tuNhatKy(true);}catch(e){}},500);
 }
 function defaultYM(){var t=new Date();var y=t.getFullYear(),m=t.getMonth()+1;if(t.getDate()>CUTOFF){m++;if(m>12){m=1;y++;}}return y+'-'+pad(m);}
 
@@ -530,7 +534,7 @@ function loadNCR(force){
 var TEAM='';   /* '' = toan phong · KT · HAN · SON */
 var TEAM_DEF={KT:{name:'TEAM KÍCH THƯỚC',st:0,lbl:'Fitup',fd:true,color:'#27496D',codes:['DIM','FIT','PRE','MAT','DRW']},HAN:{name:'TEAM HÀN',st:1,lbl:'Welding',fd:false,color:'#B7791F',codes:['WEL']},SON:{name:'TEAM SƠN',st:2,lbl:'Painting',fd:false,color:'#15803D',codes:['GRI','BLA','PAI']}};
 function teamOf(code){code=String(code||'').toUpperCase().slice(0,3);for(var k in TEAM_DEF)if(TEAM_DEF[k].codes.indexOf(code)>=0)return k;return '';}
-function setTeam(t){if(PER.ym)saveDraft(true);TEAM=t||'';var sel=$('team');if(sel&&sel.value!==TEAM)sel.value=TEAM;loadDraft();renderAll();setTimeout(function(){try{tuNhatKy(true);}catch(e){}},300);}
+function setTeam(t){if(PER.ym)saveDraft(true);TEAM=t||'';var sel=$('team');if(sel&&sel.value!==TEAM)sel.value=TEAM;loadDraft();try{gomTeam();}catch(e){}renderAll();setTimeout(function(){try{tuNhatKy(true);}catch(e){}},300);}
 
 /* ===================== TINH TOAN SPM ===================== */
 function shortN0(n){n=String(n||'').replace(/^[0-9A-Z.\-]+\s+/,'').replace(/^(DGRP|DG|D2)\s+/i,'').replace(/^(TN|XK)\s+/i,'');/* 28/12/2026 (user gach do cac ten bi cat '…' trong muc Cac van de can xu ly): ghi du ten du an, khong cat giua chu; chi ten qua dai (>48 ky tu) moi cat o cuoi mot tu */if(n.length>48){var c=n.slice(0,48),i=c.lastIndexOf(' ');n=(i>24?c.slice(0,i):c).replace(/[\s\-–&,]+$/,'');}return n;}
@@ -836,6 +840,11 @@ function renderAll(){
 }
 
 /* ===================== LAY TU NHAT KY HANG NGAY (nk_db.js) ===================== */
+/* 29/12/2026 (user: 'sao mat vuong mac, truoc la 3 cai ma'): nhap luu rieng theo pham vi, vuong mac nhap o Team khong hien o Toan phong. Mo Toan phong thi gom vuong mac cua cac team trong cung ky, moi muc chi gom 1 lan (xoa o Toan phong thi khong tu quay lai); nut bam thi gom lai het. Khong sua nhap cua team. */
+function gomTeam(tay){if(TEAM){if(tay)alert('Chọn phạm vi "Toàn phòng QC" rồi bấm lại.');return;}
+  var K='bct_tmid_'+PER.ym,da={},co={},n=0;try{da=JSON.parse(LS.get(K)||'{}')||{};}catch(e){}getVM().forEach(function(v){co[(v.pj||'')+'|'+v.vd]=1;});
+  ['KT','HAN','SON','PK'].forEach(function(t){var d=null;try{d=JSON.parse(LS.get('bct_'+PER.ym+'_'+t)||'null');}catch(e){}((d&&d.vm)||[]).forEach(function(v){var k=(v.pj||'')+'|'+(v.vd||'');if(k==='|')return;var cu=da[k];da[k]=1;if(co[k]||(cu&&!tay))return;co[k]=1;addVM(v);n++;});});
+  if(n){renum();LS.set(K,JSON.stringify(da));saveDraft(true);$('note').textContent='Đã gom '+n+' vướng mắc từ các team.';}else if(tay)alert('Không có vướng mắc nào của các team mà Toàn phòng chưa có.');}
 function tuNhatKy(auto){if(!window.NKDB){$('note').textContent='Chưa có kho nhật ký.';return;}
   NKDB.all().then(function(L){var tong=L.length;L=L.filter(function(e){return e.d>=PER.a&&e.d<=PER.b;}).sort(function(a,b){return a.d<b.d?-1:1;});
     var nA=0;L.forEach(function(e){nA+=(e.imgs||[]).length;});var tt=$('nkTT');if(tt)tt.innerHTML=tong?('Nhật ký trên trình duyệt này: <b>'+tong+' mục</b>, trong kỳ '+vn(PER.a)+' – '+vn(PER.b)+' có <b>'+L.length+' mục</b>, '+nA+' ảnh. Mục trong kỳ tự vào báo cáo khi mở trang.'):'<b style="color:#B42318">Trình duyệt này chưa có mục nhật ký nào.</b> Nhật ký lưu riêng theo từng máy và từng trình duyệt. Nếu bạn đã ghi ở máy hoặc trình duyệt khác: mở trang Nhật ký ở đó, bấm Xuất sao lưu, rồi sang đây bấm Nhập sao lưu.';
@@ -1147,7 +1156,12 @@ function dtXoa(i){if(!DT)DT=dtTuSo();DT.splice(i,1);renderDT();saveDraft();}
 function dtLayLai(){if(DT&&DT.length&&!confirm('Lấy lại danh sách từ sổ đào tạo? Các ô đã sửa tay ở mục này sẽ mất.'))return;DT=null;renderDT();saveDraft();}
 function dtSua(i,k,el){if(!DT)DT=dtTuSo();if(DT[i]){DT[i][k]=txt(el);saveDraft();}}
 function dtTrongKy(r){var m=/^(\d{1,2})\/(\d{1,2})\/(\d{4})/.exec(r.bd||'');if(!m)return false;var d=m[3]+'-'+pad(+m[2])+'-'+pad(+m[1]);return d>=PER.a&&d<=PER.b;}
-function renderDT(){var box=$('dtBox');if(!box)return;var L=DT||dtTuSo(),S=window.DAO_TAO||{};
+function renderDTK(){var S=window.DAO_TAO||{},K=S.kh||[],b=$('dtkBox');if(!b)return;if(!K.length){b.style.display='none';return;}b.style.display='';
+  var y=+PER.ym.slice(0,4),m=+PER.ym.slice(5,7)+1;if(m>12){m=1;y++;}var sau=y+'-'+pad(m),n=0,lg=0;
+  $('tDTK').innerHTML='<colgroup><col style="width:4%"><col style="width:46%"><col style="width:10%"><col style="width:8%"><col style="width:9%"><col style="width:23%"></colgroup><tr><th>#</th><th>Khóa học</th><th class="n">Số người</th><th class="n">Số lớp</th><th class="n">Giờ/lớp</th><th>Tháng dự kiến</th></tr>'+K.map(function(r,i){n+=r.ng;lg+=r.lop;return '<tr><td>'+(i+1)+'</td><td>'+esc(r.ten)+'</td><td class="n">'+r.ng+'</td><td class="n">'+r.lop+'</td><td class="n">'+(r.gio===''?'—':r.gio)+'</td><td>'+r.th.map(function(t){var x=t.slice(5)+'/'+t.slice(0,4);return t===sau?'<b style="color:#B3261E">'+x+'</b>':x;}).join(' · ')+'</td></tr>';}).join('')+'<tr class="tot"><td></td><td>Cộng '+K.length+' khóa</td><td class="n">'+n+' lượt</td><td class="n">'+lg+'</td><td></td><td></td></tr>';
+  var N=K.filter(function(r){return r.th.indexOf(sau)>=0;});
+  $('dtkNote').textContent=(N.length?'Chữ đỏ: khóa dự kiến trong tháng '+m+'/'+y+'. ':'')+'Nguồn: '+(S.khsrc||'')+'. Chỉ gồm khóa do Phòng QC tự tổ chức; chứng chỉ thuê ngoài, HSE, 5S, kỹ năng mềm theo kế hoạch công ty.';}
+function renderDT(){try{renderDTK();}catch(e){}var box=$('dtBox');if(!box)return;var L=DT||dtTuSo(),S=window.DAO_TAO||{};
   var o=function(i,k,ph){return '<div contenteditable data-ph="'+ph+'" oninput="dtSua('+i+',\''+k+'\',this)">'+esc(L[i][k]||'')+'</div>';};
   var nK=L.filter(dtTrongKy).length,ng=0;L.forEach(function(r){var n=parseInt(r.sl,10);if(!isNaN(n))ng+=n;});
   $('kpiDT').innerHTML=kc('Khóa đã triển khai',L.length+' khóa','từ đầu niên độ ('+vn(NCR_TU)+')','#1f2937')+kc('Bắt đầu trong kỳ',nK+' khóa',vn(PER.a)+' – '+vn(PER.b),'#1f2937')+kc('Lượt người tham dự',ng?ng+' lượt':'—',ng?'theo số nhập ở bảng':'chưa nhập số người thực tế','#1f2937');
@@ -1171,7 +1185,7 @@ function renderMucLuc(){var box=$('mucLuc');if(!box)return;var H=[].slice.call(d
     x.h.forEach(function(h,j){var so=mot?L+'.':L+'.'+(j+1);mucDat(h,so);var g=h.getAttribute('data-so');if(g)SO[g]=mot?L:so;});});
   [].forEach.call(document.querySelectorAll('#paper h3'),function(h){mucGoc(h);if(h.offsetParent===null)return;var g=(h.getAttribute('data-so')||'').split('.');if(g.length===2&&SO[g[0]]){DEM[g[0]]=(DEM[g[0]]||0)+1;mucDat(h,SO[g[0]]+'.'+DEM[g[0]]);}});
   var MT={'Kết quả thực hiện so với mục tiêu':'Sản lượng nghiệm thu, tỷ lệ đạt lần đầu, tồn chờ nghiệm thu, NCR, tăng ca so với mục tiêu','Các vấn đề cần xử lý':'Vấn đề nổi bật trong kỳ: hiện trạng, nguyên nhân, hướng xử lý','Đề xuất, kiến nghị':'Nội dung cần lãnh đạo quyết định hoặc hỗ trợ'};
-  box.innerHTML='<div class="mlT">NỘI DUNG BÁO CÁO: '+P.length+' PHẦN</div>'+P.map(function(x,i){var ch=function(v){return String(v).toLowerCase().replace(/&/g,'và').replace(/\s+/g,' ').trim();},mo=x.nh?x.con.filter(function(c){return ch(c)!==ch(x.ten);}).join(' · '):(MT[x.ten]||'');return '<a class="mlR" href="#'+x.id+'"><span class="mlP">Phần '+(LM[i]||i+1)+':</span><span class="mlN"><b>'+esc(x.ten)+'</b>'+(mo?'<small>'+esc(mo)+'</small>':'')+'</span></a>';}).join('');}
+  box.innerHTML='<div class="mlT">NỘI DUNG BÁO CÁO: '+P.length+' PHẦN</div>'+P.map(function(x,i){var mo;if(x.nh)mo=x.con.map(function(c,j){return chg(c)===chg(x.ten)?'':'<a href="#'+x.h[j].id+'">'+esc(c)+'</a>';}).filter(Boolean).join(' · ');else mo=esc(MT[x.ten]||'');return '<div class="mlR"><a class="mlP" href="#'+x.id+'">Phần '+(LM[i]||i+1)+':</a><span class="mlN"><a href="#'+x.id+'"><b>'+esc(x.ten)+'</b></a>'+(mo?'<small>'+mo+'</small>':'')+'</span></div>';}).join('');}
 var _mlT=null;function mucLucSau(){clearTimeout(_mlT);_mlT=setTimeout(function(){try{renderMucLuc();}catch(e){}},250);}
 try{new MutationObserver(function(ms){for(var i=0;i<ms.length;i++){var t=ms[i].target;if(t&&t.id==='mucLuc')continue;if(t&&t.closest&&t.closest('#mucLuc'))continue;mucLucSau();return;}}).observe(document.getElementById('paper'),{childList:true,subtree:true,attributes:true,attributeFilter:['style','class']});}catch(e){}
 
