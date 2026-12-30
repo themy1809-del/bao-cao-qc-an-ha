@@ -241,6 +241,9 @@ Do not invent missing business rules.
   `diagnosing-bugs` (đã nạp 29/12, xem mục 4E). Nguồn: `NGUON.txt` từng thư mục. Hỏi và soạn bằng tiếng Việt.
 - `grilling` CHỈ dùng khi user yêu cầu hoặc việc lớn còn mơ hồ; việc đã rõ thì làm luôn theo mục 6, không hỏi thêm.
 - Phiếu câu hỏi sinh ra giao cho user, KHÔNG commit vào repo công khai; không tự gửi cho bên ngoài.
+- Nạp thêm 30/12 (user chọn "Thêm skill cho Claude"): `prototype` (làm bản mẫu bấm thử, vài kiểu giao diện) và `teach` (dạy nhiều buổi, soạn bài đào tạo QC). Không bắt buộc gọi.
+  `prototype`: mẫu đặt NGOÀI repo (thư mục tạm / gửi file), KHÔNG làm theo chỗ skill bảo commit mẫu lên nhánh; chỉ áp vào trang thật khi user nói "duyệt" (mục 8).
+  `teach`: thư mục bài học đặt ngoài repo công khai; số liệu tiêu chuẩn phải có nguồn, không có thì ghi UNKNOWN.
 
 ## 5. WORKFLOW
 Before editing:
