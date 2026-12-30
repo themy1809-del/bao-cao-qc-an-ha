@@ -1,6 +1,8 @@
 ---
 name: to-questionnaire
-description: "[VI] Soạn phiếu câu hỏi gửi người khác điền (thầu phụ, tổ trưởng, khách hàng, IT) khi user thiếu thông tin để quyết. Dùng khi user nói \"soạn phiếu hỏi\", \"soạn câu hỏi gửi cho…\". Turn a decision you can't fully answer into a questionnaire for someone else to fill in."
+description: >-
+  [VI] Soạn phiếu câu hỏi để user gửi người khác trả lời (thiết kế, EVAPCO, kho, xưởng). Dùng khi user nói "soạn câu hỏi gửi thiết kế", "lập phiếu hỏi", "hỏi EVAPCO giúp".
+  Turn a decision you can't fully answer into a questionnaire for someone else to fill in.
 ---
 
 Turn something the user can't answer alone into a **questionnaire**: a Markdown document they hand to one person to fill in async, or fill out together over a meeting. The recipient holds knowledge the user lacks; the questionnaire pulls it out of them.

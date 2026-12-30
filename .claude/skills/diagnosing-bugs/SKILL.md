@@ -1,6 +1,6 @@
 ---
 name: diagnosing-bugs
-description: "[VI] Quy trình tìm lỗi khó / chạy chậm: dựng bài thử tái hiện lỗi trước, rồi mới đoán nguyên nhân và sửa. Dùng khi user báo lỗi, app hỏng, số sai, trang chậm. Diagnosis loop for hard bugs and performance regressions. Use when the user says \"diagnose\"/\"debug this\", or reports something broken/throwing/failing/slow."
+description: Diagnosis loop for hard bugs and performance regressions. Use when the user says "diagnose"/"debug this", or reports something broken/throwing/failing/slow.
 ---
 
 # Diagnosing Bugs

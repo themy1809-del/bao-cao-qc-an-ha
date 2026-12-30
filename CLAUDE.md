@@ -193,6 +193,8 @@ Do not invent missing business rules.
   7 cổng kiểm phải DAT trước khi giao, và các bẫy đã gặp. Không giao bản chưa qua đủ cổng.
 - Mã nguồn + bộ kiểm của app KHÔNG nằm trong repo công khai: gói `GOI NGUON - QC SO CHE - <bản>.tar.gz`
   trong thư mục Drive mã nguồn (id `1Cn-CzgOb18Um6XSeNurS-nOeqQd6L6Kw`); mỗi bản phát hành đóng gói lại.
+- Khi user báo lỗi / chậm (mọi hệ): gọi skill `diagnosing-bugs` (`.claude/skills/diagnosing-bugs/`, MIT, nguồn trong `NGUON.txt`) —
+  tái hiện đúng triệu chứng trước rồi mới sửa; không dừng chờ duyệt giả thuyết. Quy tắc bài kiểm của app sơ chế: mục 4B của skill `soche-kiem-soat`.
 - File `Code.gs - QC SO CHE - *.txt` mới nhất trong thư mục đó là bản đang chạy (bộ nạp tự lấy);
   KHÔNG bỏ file bản cũ vào thùng rác khi chưa hỏi user.
 
@@ -234,11 +236,12 @@ Do not invent missing business rules.
   Chưa có lệnh thì dùng skill xlsx / docx / pptx có sẵn của phiên — không tự cài để "cho đủ".
 - `officecli-data-dashboard` là dashboard trong file Excel, KHÔNG liên quan `qc.html`. File xuất có dữ liệu nhân sự / số liệu nội bộ không commit vào repo công khai.
 
-### 4M. 4 skill của Matt Pocock (29/12/2026 — user gửi link repo)
-- Chép từ `mattpocock/skills` (MIT) vào `.claude/skills/`: `grilling` (hỏi dồn làm rõ kế hoạch), `to-questionnaire` (soạn phiếu hỏi gửi người khác),
-  `diagnosing-bugs` (tìm lỗi khó: tái hiện trước, sửa sau), `prototype` (bản mẫu để chọn phương án). Nguồn: `NGUON.txt` từng thư mục. Không bắt buộc gọi.
-- Luật mục 3, 7, 8 đứng trên: bản mẫu giao diện không nối thao tác ghi thật, không áp vào trang thật khi user chưa nói "duyệt", vẫn theo mục 4B;
-  phiếu hỏi / bản ghi lỗi có tên người, số liệu nội bộ thì để ngoài repo; `grilling` chỉ dùng khi user muốn được hỏi — việc thường vẫn tự làm hết theo mục 6.
+### 4M. Skill của Matt Pocock (30/12/2026 — user: "Nạp 3 skill")
+- Chép từ `mattpocock/skills` (MIT) vào `.claude/skills/`: `grilling` (hỏi rõ ý trước việc lớn), `to-questionnaire` (soạn phiếu câu hỏi gửi người khác),
+  `diagnosing-bugs` (đã nạp 29/12, xem mục 4E). Nguồn: `NGUON.txt` từng thư mục. Hỏi và soạn bằng tiếng Việt.
+- `grilling` CHỈ dùng khi user yêu cầu hoặc việc lớn còn mơ hồ; việc đã rõ thì làm luôn theo mục 6, không hỏi thêm.
+- Phiếu câu hỏi sinh ra giao cho user, KHÔNG commit vào repo công khai; không tự gửi cho bên ngoài.
+- `prototype` (user duyệt gộp 30/12): dựng bản mẫu để chọn phương án. Bản mẫu không nối thao tác ghi thật, không áp vào trang thật khi user chưa nói "duyệt" (mục 8), vẫn theo mục 4B.
 
 ## 5. WORKFLOW
 Before editing:

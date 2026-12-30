@@ -1,6 +1,8 @@
 ---
 name: grilling
-description: "[VI] Hỏi dồn từng vòng để làm rõ một kế hoạch / ý tưởng trước khi làm, mỗi câu kèm phương án đề xuất để user chỉ cần trả lời \"ok\". Dùng khi user nói \"hỏi kỹ tôi trước khi làm\", \"phản biện kế hoạch này\", \"soát ý tưởng giúp tôi\". Grill the user relentlessly about a plan, decision, or idea. Use when the user wants to stress-test their thinking, or uses any 'grill' trigger phrases."
+description: >-
+  [VI] Hỏi user từng vòng cho rõ ý trước khi làm việc lớn, mỗi câu kèm đáp án đề xuất. Dùng khi user nói "hỏi kỹ tôi trước", "chốt ý trước khi làm", "soát lại kế hoạch này", "phản biện giúp tôi".
+  Grill the user relentlessly about a plan, decision, or idea. Use when the user wants to stress-test their thinking, or uses any 'grill' trigger phrases.
 ---
 
 Interview the user relentlessly until you reach a shared understanding. Map this as a **design tree**: every decision branches into the decisions that hang off it.
