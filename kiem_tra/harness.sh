@@ -28,6 +28,9 @@ if [ $NHANH -eq 0 ]; then
     buoc "5. Giao dien ban_do_qc — tab San luong PB" env UA_PRE="document.querySelector('[data-tab=pb]').click()" UA_WAIT=1500 node kiem_tra/ui_audit.js ban_do_qc.html
     buoc "6. Giao dien ban_do_qc — tab Mo phong (Mang luoi)" env UA_PRE="localStorage.setItem('bdqcMpMode','net');document.querySelector('[data-tab=mp]').click()" UA_WAIT=2500 node kiem_tra/ui_audit.js ban_do_qc.html
   fi
+  if [ -z "$TRANG" ] || [ "$TRANG" = "phan_bo_nhan_su.html" ]; then
+    buoc "7. Phan bo nhan su tren dien thoai — khong chong / tran chu" node kiem_tra/kiem_tran_chu.js
+  fi
   [ $MO -eq 1 ] && kill $SRV 2>/dev/null
 fi
 echo; echo "================ TONG KET HARNESS ================"; for x in "${KQ[@]}"; do echo "  $x"; done

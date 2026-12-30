@@ -415,6 +415,22 @@ details.pl[open] summary{color:var(--ink);border-bottom:1.5px solid var(--ink);m
 #tomTat .tt{padding:8px 12px 10px;border-left:1px solid #DDE1E6}#tomTat .tt:first-child{border-left:none;padding-left:0}
 #tomTat .tt .so{font-size:26px;font-weight:700;line-height:1.1}#tomTat .tt .so.x{color:#B42318}#tomTat .tt .so.t{color:#1E6B3A}
 #tomTat .tt .cau{font-size:12px;font-weight:700;margin-top:2px}#tomTat .tt .ct{font-size:10.5px;color:var(--ink2);margin-top:3px;line-height:1.4}
+/* 30/12: man hinh dien thoai — het chong / tran chu. Bang rong: vuot ngang, giu cot Xuong; so do: moi khau QC mot dong. Khong dung den may tinh va ban in */
+@media screen and (max-width:700px){
+#paper{padding:16px 12px 24px;margin:8px auto 24px}
+.cuon{overflow-x:auto;-webkit-overflow-scrolling:touch}.cuon:before{content:"Vuốt ngang để xem hết bảng";display:block;position:sticky;left:0;font-size:11px;color:var(--mut);padding:2px 0 4px}
+#hsBox{overflow-x:auto}.cuon table{min-width:700px}#cuonDA table{min-width:900px}
+.cuon tr:not(.gh):not(.pjH):not(.grpH)>:first-child:not([colspan]){position:sticky;left:0;z-index:1;background:#fff!important}
+.da:after,.mot.kt .da:after{top:20px}.da:last-child:before,.mot.kt .da:last-child:before{bottom:auto;height:20px}
+.mmx .da{flex-wrap:wrap;align-items:flex-start;gap:4px 0;padding-top:5px;padding-bottom:7px}
+.mmx .da .nut,.mmx .da .toN,.mmx .da .la,.mmx .da .pjTo,#soTo .da .qcn,.mmx:not(.coto) .da button.toN.rong{flex:1 1 100%!important;width:100%;max-width:100%}
+.mmx .da .pjTo:empty,.mmx .da .noi{display:none}
+.mmx .da .la{flex-direction:column;margin-top:0;gap:4px}.mmx .da .la .qcn{flex:none;width:100%}
+.mmx .da button.toN{align-items:center;justify-content:flex-start;font-size:11px;padding:4px 8px}
+.qcn{font-size:12px;padding:6px 10px}.qcn small{font-size:10.5px;display:inline-block;min-width:34px}
+.mmx .da .la .qcn .chips{display:flex;flex-wrap:wrap}.mot.kt .cdg{flex:1 1 100%!important;grid-template-columns:44px minmax(0,1fr)}.mot.kt .cdg+.cdg{border-left:none;padding-left:0}.chip{white-space:normal;max-width:100%}
+.nhanh{margin-left:8px}.taiG{columns:1}.gy1{grid-template-columns:34px minmax(0,1fr) auto}.gy1 .gm{grid-column:2;grid-row:2}.gy1 .btn{grid-column:3;grid-row:1 / span 2}
+}
 /* 30/12: chu xam tren thanh xanh dam; vung bam 44px tren dien thoai (khong anh huong ban in) */
 .mmx .goc .muted{color:#E3E7ED}
 @media screen and (max-width:600px),screen and (pointer:coarse){button,select,input:not([type=checkbox]):not([type=radio]),#bar a.btn,#giao label,details.pl summary{min-height:44px!important}#bar a.btn{display:inline-flex;align-items:center}#giao .gh{align-items:center}#giao .gh a{min-width:44px;min-height:44px;display:flex;align-items:center;justify-content:center;font-size:20px}}
@@ -451,7 +467,7 @@ details.pl[open] summary{color:var(--ink);border-bottom:1.5px solid var(--ink);m
   <div id="tomTat"></div>
 
   <h2>1. Cơ sở phân bổ: sản lượng sơ chế và gia công của từng xưởng</h2>
-  <div id="tCD"></div>
+  <div id="tCD" class="cuon"></div>
   <div class="chu" id="cdNote"></div>
   <div id="hsBox"></div>
 
@@ -486,7 +502,7 @@ details.pl[open] summary{color:var(--ink);border-bottom:1.5px solid var(--ink);m
 
   <div class="chu" style="margin-top:12px;border-top:1px solid #C9CED6;padding-top:6px">Số liệu chi tiết theo tổ, theo ngày: xem trên dashboard QC tại themy1809-del.github.io/bao-cao-qc-an-ha.</div>
   <details class="pl"><summary>Phụ lục A. Bảng nhập phân công QC theo dự án</summary>
-  <table id="tDA" class="grp" style="table-layout:fixed;width:100%"></table>
+  <div class="cuon" id="cuonDA"><table id="tDA" class="grp" style="table-layout:fixed;width:100%"></table></div>
   <div class="chu">Mỗi dòng là một dự án tại một xưởng theo kế hoạch gia công tháng. Ba cột QC sửa trực tiếp, nhiều người thì cách nhau dấu phẩy.
     Chữ đen: QC đã ký nghiệm thu dự án này tại xưởng trong kỳ trước hoặc đã được giao. <b class="gy">Chữ vàng đất</b>: gợi ý theo QC đang đứng xưởng, dự án chưa có lượt nghiệm thu. <b class="tr">Chữ đỏ</b>: chưa có người.</div>
   </details>
