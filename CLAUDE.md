@@ -347,7 +347,7 @@ Mục đích: sửa chỗ này không làm hỏng chỗ kia; không giao thứ c
 
 **Tồn đọng kiểm giao diện (ui_audit chạy 20/12)**
 - `qc.html`: DAT HET. Các trang CHƯA đạt và chưa nằm trong danh sách mặc định của `ui_audit.js`:
-  `phan_bo_nhan_su.html` (tương phản 59–95 chỗ, 6 emoji, 133 nút < 44 px trên điện thoại, 3 ô thiếu nhãn),
+  ~~`phan_bo_nhan_su.html`~~ (đã sửa 30/12, DAT HET, đã vào danh sách mặc định),
   `dieu_hanh.html` (3 ô thiếu nhãn, 9 nút < 44 px), `bao_cao_du_an.html` (5 nút < 44 px), `link_nguon.html` (13 chỗ tương phản 4,48, 2 nút < 44 px).
   Sửa các lỗi này là đổi giao diện → cần user duyệt trước.
 - Các thay đổi từ 02/12 đến 20/12 được làm trong phiên chat, mới chạy kiểm cú pháp + kiểm link + thử Puppeteer từng tính năng;
