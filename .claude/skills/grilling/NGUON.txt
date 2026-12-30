@@ -1,0 +1,2 @@
+Nguon: https://github.com/mattpocock/skills (MIT, xem LICENSE) commit 558baad362af1352fb24c7998d758ba15ed8d581, skills/productivity/grilling, nap 30/12/2026.
+Khac ban goc: them cau '[VI] ...' o dau description; bo agents/openai.yaml.
