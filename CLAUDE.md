@@ -234,6 +234,17 @@ Do not invent missing business rules.
   Chưa có lệnh thì dùng skill xlsx / docx / pptx có sẵn của phiên — không tự cài để "cho đủ".
 - `officecli-data-dashboard` là dashboard trong file Excel, KHÔNG liên quan `qc.html`. File xuất có dữ liệu nhân sự / số liệu nội bộ không commit vào repo công khai.
 
+### 4M. Bộ skill chính thức của Anthropic (31/12/2026 — user: "nạp skill này toàn bộ")
+- 19 skill chép từ `anthropics/skills` (Apache-2.0) vào `.claude/skills/`: `docx`, `xlsx`, `pptx`, `pdf` (làm file văn phòng),
+  `canvas-design`, `algorithmic-art`, `theme-factory`, `brand-guidelines`, `frontend-design`, `slack-gif-creator` (thiết kế),
+  `webapp-testing`, `web-artifacts-builder`, `mcp-builder`, `claude-api`, `skill-creator` (kỹ thuật),
+  `doc-coauthoring`, `internal-comms`, `academy-guide`, `discernment-nudge` (soạn thảo / hướng dẫn). Nguồn + commit: `NGUON.txt` từng thư mục.
+- Nội dung gốc tiếng Anh; đã thêm 1 câu `[VI]` đầu mô tả. Trả lời user bằng tiếng Việt. KHÔNG bắt buộc gọi — chỉ dùng khi việc cần.
+- Luật mục 3, 4, 7, 8 của file này ĐỨNG TRÊN các skill này: `brand-guidelines` là màu thương hiệu ANTHROPIC, không dùng cho trang / tài liệu DDC;
+  `frontend-design`, `theme-factory`, `web-artifacts-builder` không được thay màu thương hiệu Đại Dũng, màu khâu, hay kiến trúc trang tĩnh của dashboard;
+  việc giao diện trong repo vẫn BẮT BUỘC qua `ui-ux-pro-max` (mục 4B). File sinh ra có dữ liệu nhân sự / nội bộ không commit vào repo công khai.
+- `doc-coauthoring`: thư mục gốc không kèm `LICENSE.txt` riêng (ghi rõ trong `NGUON.txt`). Thư viện Python các skill cần (vd `openpyxl`, `pypdf`) cài lúc dùng, ngoài repo.
+
 ## 5. WORKFLOW
 Before editing:
 1. Read HANDOFF.md.
