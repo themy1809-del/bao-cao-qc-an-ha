@@ -250,6 +250,8 @@ body.cu .qt{display:none!important}
 </style>
 <script>/* chong cache du lieu: doi moi 5 phut, de moi trang doc cung mot ban du lieu */(function(){var v=Math.floor(Date.now()/3e5);["qcdata.js","qc_quy_uoc.js","nk_db.js"].forEach(function(f){document.write('<script src="'+f+'?v='+v+'"><\/script>');});})();</script>
 <link rel="stylesheet" href="thiet_ke.css"><!-- he thiet ke chung, xem DESIGN.md -->
+<style>/* 31/12/2026: dien thoai - nut, o nhap toi thieu 44px, khong tran ngang. Chi man hinh <=700px, khong dung ban in / may tinh */
+@media screen and (max-width:700px){button,a.btn,a.mo,.links a,input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]):not([type=file]),select{min-height:44px}a.btn,a.mo{display:inline-flex;align-items:center}}</style>
 </head><body>
 <div id="bar">
   <b>NHẬT KÝ QC HẰNG NGÀY</b>
@@ -269,12 +271,12 @@ body.cu .qt{display:none!important}
     <div class="meta"><div>Ghi mỗi ngày, cuối kỳ lấy thẳng vào báo cáo tháng</div><div id="cnt"></div></div>
   </div>
   <div id="frm" class="noprint">
-    <div class="r"><div><label>Ngày</label><input type="date" id="fD"></div>
+    <div class="r"><div><label for="fD">Ngày</label><input type="date" id="fD"></div>
       <div><label>Loại</label><select id="fG"></select></div>
       <div><label>Dự án (gõ để tìm)</label><input id="fP" list="dsP" placeholder="mã hoặc tên dự án"><datalist id="dsP"></datalist></div>
       <div><label>Xưởng</label><select id="fX"><option></option><option>AH1</option><option>AH2</option><option>AH3</option><option>AH4</option><option>AH6</option><option>AH9</option></select></div></div>
     <div><label>Vướng mắc / sự việc</label><textarea id="fV" placeholder="Việc gì, ở đâu, cấu kiện nào, ảnh hưởng thế nào"></textarea></div>
-    <div class="r2" style="margin-top:8px"><div><label>Nguyên nhân</label><input id="fN"></div><div><label>Giải pháp / đã xử lý</label><input id="fS"></div><div><label>Người phụ trách, hạn</label><input id="fT"></div></div>
+    <div class="r2" style="margin-top:8px"><div><label for="fN">Nguyên nhân</label><input id="fN"></div><div><label for="fS">Giải pháp / đã xử lý</label><input id="fS"></div><div><label for="fT">Người phụ trách, hạn</label><input id="fT"></div></div>
     <div id="dz">Bấm để chọn ảnh, hoặc kéo thả / dán (Ctrl+V) ảnh vào đây<input type="file" id="fI" accept="image/*" multiple style="display:none"></div>
     <div id="th"></div>
     <div style="display:flex;gap:8px;align-items:center"><select id="fSt" style="width:130px"><option>Mới</option><option>Đang xử lý</option><option>Xong</option></select>
