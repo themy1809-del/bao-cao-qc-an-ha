@@ -955,6 +955,9 @@ try{if(typeof renderAll==='function')renderAll();else if(typeof renderNCR==='fun
     <div class="card" style="padding:8px 12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><div class="q" style="margin:0">Báo cáo tháng chốt ngày <b>25</b> — số liệu SPM + sổ NCR tự lấy, phần vướng mắc / hình ảnh gõ trực tiếp, bấm <b>Xuất PDF</b> trong trang để in A4.</div><a class="btn sec" href="bao_cao_thang.html" target="_blank" style="margin-left:auto">↗ Mở tab riêng (để in PDF rõ nhất)</a></div>
     <iframe id="bcFrame" data-src="bao_cao_thang.html" style="width:100%;height:calc(100vh - 150px);border:1px solid var(--line);border-radius:12px;background:#fff"></iframe>
   </section>
+  <section id="v_dq" class="view">
+    <iframe id="dqFrame" title="Điểm hệ thống chất lượng QC" data-src="diem_chat_luong.html" style="display:block;width:100%;height:calc(100vh - 96px);border:0;background:#fff;border-radius:8px"></iframe>
+  </section>
   <section id="v_pu" class="view">
     <iframe id="puFrame" title="Tồn đọng Punch List" data-src="punch_list.html" style="width:100%;height:calc(100vh - 96px);border:0;background:#fff;border-radius:8px"></iframe>
   </section>
@@ -1066,7 +1069,7 @@ document.getElementById('dbSeg').addEventListener('click',e=>{const b=e.target.c
   DB=b.dataset.db;document.querySelectorAll('#dbSeg button').forEach(x=>x.classList.toggle('on',x===b));
   S.m.clear();S.d.clear();DR={from:'',to:''};setupDR();renderAll();});
 
-const VIEWS=[['tq','01','Tổng quan','Sản lượng nghiệm thu QC'],['pb','02','Phân bổ công việc','Sơ đồ phân bổ QC theo xưởng, tổ, line · phân bổ nhân sự theo kế hoạch gia công (nộp trước ngày 05)'],['dh','03','Bản điều hành','Bản điều hành gọn: tổng quan, nghiệm thu, chất lượng, QC viên, KPI, báo cáo'],['nd','04','Báo cáo ngày','Nghiệm thu theo ngày — mới nhất'],['xt','05','Xưởng & Tổ','Sản lượng theo xưởng / tổ'],['qc','06','QC viên','Năng suất nghiệm thu'],['pj','07','Dự án','Tiến độ & tồn so với BOM từng dự án'],['ql','08','Quản lý DA','Kiểm soát tiến độ từng dự án'],['pu','09','Punch list','Tồn đọng punch list theo dự án — mục đang mở, trễ hạn, ảnh trước / sau'],['cl','10','Chất lượng','Chất lượng — tỷ lệ rớt'],['kh','11','KHSX','Kế hoạch sản xuất — phân bổ, định biên & mốc ngày'],['kp','12','Mục tiêu KPI','Sản lượng & chất lượng so mục tiêu · dự án phức tạp'],['bc','13','Báo cáo tháng','Báo cáo tháng Phòng QC — chốt ngày 25 · vướng mắc · hình ảnh · xuất PDF'],['du','—','Doc Control','QC DOCUMENT CONTROL — Portfolio · Dự án · Hồ sơ · Cảnh báo · Báo cáo'],['dl','—','Dữ liệu','Nguồn & đối soát']];
+const VIEWS=[['tq','01','Tổng quan','Sản lượng nghiệm thu QC'],['pb','02','Phân bổ công việc','Sơ đồ phân bổ QC theo xưởng, tổ, line · phân bổ nhân sự theo kế hoạch gia công (nộp trước ngày 05)'],['dh','03','Bản điều hành','Bản điều hành gọn: tổng quan, nghiệm thu, chất lượng, QC viên, KPI, báo cáo'],['nd','04','Báo cáo ngày','Nghiệm thu theo ngày — mới nhất'],['xt','05','Xưởng & Tổ','Sản lượng theo xưởng / tổ'],['qc','06','QC viên','Năng suất nghiệm thu'],['pj','07','Dự án','Tiến độ & tồn so với BOM từng dự án'],['ql','08','Quản lý DA','Kiểm soát tiến độ từng dự án'],['pu','09','Punch list','Tồn đọng punch list theo dự án — mục đang mở, trễ hạn, ảnh trước / sau'],['cl','10','Chất lượng','Chất lượng — tỷ lệ rớt'],['dq','11','Điểm chất lượng','Điểm hệ thống chất lượng QC / QC Quality System Score'],['kh','12','KHSX','Kế hoạch sản xuất — phân bổ, định biên & mốc ngày'],['kp','13','Mục tiêu KPI','Sản lượng & chất lượng so mục tiêu · dự án phức tạp'],['bc','14','Báo cáo tháng','Báo cáo tháng Phòng QC — chốt ngày 25 · vướng mắc · hình ảnh · xuất PDF'],['du','—','Doc Control','QC DOCUMENT CONTROL — Portfolio · Dự án · Hồ sơ · Cảnh báo · Báo cáo'],['dl','—','Dữ liệu','Nguồn & đối soát']];
 let CUR='tq';
 const navBox=document.getElementById('navBox');
 VIEWS.forEach(([k,no,en])=>{const b=document.createElement('div');b.className='nav-item'+(k==='nd'?' hot':'');b.id='nb_'+k;if(k==='du'||k==='dl')b.style.display='none';/* 02/12 user: bo tab Doc Control khoi menu (trang rieng doc.html van con) */b.innerHTML='<small>'+no+'</small>'+en;b.onclick=()=>setView(k);navBox.appendChild(b);});
@@ -1077,6 +1080,7 @@ function setView(k){CUR=k;if(window.innerWidth<=820){var _sb=document.querySelec
   document.getElementById('v_'+k).classList.add('active');
   if(k==='bc'){var _bf=document.getElementById('bcFrame');if(_bf&&!_bf.src)_bf.src=_bf.getAttribute('data-src');}
   if(k==='pb'){var _pf=document.getElementById('pbFrame');if(_pf&&!_pf.src)_pf.src=_pf.getAttribute('data-src');}
+  if(k==='dq'){var _qf=document.getElementById('dqFrame');if(_qf&&!_qf.getAttribute('src'))_qf.setAttribute('src',_qf.getAttribute('data-src'));}
   if(k==='pu'){var _pf=document.getElementById('puFrame');if(_pf&&!_pf.getAttribute('src'))_pf.setAttribute('src',_pf.getAttribute('data-src'));}
   if(k==='dh'){var _df=document.getElementById('dhFrame');if(_df&&!_df.getAttribute('src'))_df.setAttribute('src',_df.getAttribute('data-src'));}
   VIEWS.forEach(([x])=>document.getElementById('nb_'+x).classList.toggle('active',x===k));
@@ -7247,11 +7251,11 @@ function _khMsHtml(p,r){
       veBC();o.B.parentNode.insertBefore(bc,o.B);}
     o.B.addEventListener('click',function(){var gon=!V.classList.contains('bg');st[g[0]==='kh'?'khGon2':g[0]]=gon;try{localStorage.setItem('qcBanGon',JSON.stringify(st));}catch(e){}dat(gon,true);});});
   function cao(F){try{var d=F.contentDocument;if(!d||!d.body)return;var pg=d.querySelector('.page')||d.body,h=Math.ceil(pg.getBoundingClientRect().bottom+(d.documentElement.scrollTop||0))+24;if(h>200&&Math.abs(h-F.offsetHeight)>12)F.style.height=h+'px';}catch(e){}}
-  setInterval(function(){var gonDangMo=(typeof CUR!=='undefined'&&(CUR==='pb'||CUR==='dh'||CUR==='bc'||CUR==='pu'));L.forEach(function(o){if(!o.V.offsetParent)return;if(o.V.classList.contains('bg')){gonDangMo=true;if(!o.F.getAttribute('src'))o.F.setAttribute('src',o.F.getAttribute('data-src'));o.luc=Date.now();cao(o.F);}});
+  setInterval(function(){var gonDangMo=(typeof CUR!=='undefined'&&(CUR==='pb'||CUR==='dh'||CUR==='bc'||CUR==='pu'||CUR==='dq'));L.forEach(function(o){if(!o.V.offsetParent)return;if(o.V.classList.contains('bg')){gonDangMo=true;if(!o.F.getAttribute('src'))o.F.setAttribute('src',o.F.getAttribute('data-src'));o.luc=Date.now();cao(o.F);}});
     /* giu toi da 2 ban gon trong bo nho: ban nao lau khong xem thi go ra, mo lai se tai lai */
     var mo=L.filter(function(o){return o.F.getAttribute('src');}).sort(function(a,b){return (b.luc||0)-(a.luc||0);});mo.slice(2).forEach(function(o){if(o.V.offsetParent&&o.V.classList.contains('bg'))return;try{o.F.setAttribute('src','about:blank');}catch(e){}o.F.removeAttribute('src');});
     /* khung Phan bo / Ban dieu hanh: cao vua khit phan con lai cua man hinh -> chi con MOT thanh cuon */
-    ['pbFrame','dhFrame','puFrame'].forEach(function(id){var f=document.getElementById(id);if(!f||!f.offsetParent)return;var h=Math.max(420,window.innerHeight-Math.round(f.getBoundingClientRect().top+window.scrollY)-18);if(Math.abs(h-f.offsetHeight)>6)f.style.height=h+'px';});
+    ['pbFrame','dhFrame','puFrame','dqFrame'].forEach(function(id){var f=document.getElementById(id);if(!f||!f.offsetParent)return;var h=Math.max(420,window.innerHeight-Math.round(f.getBoundingClientRect().top+window.scrollY)-18);if(Math.abs(h-f.offsetHeight)>6)f.style.height=h+'px';});
     /* ban gon co bo loc rieng -> an thanh loc cua dashboard de khoi nham */
     var t=document.querySelector('.tools'),c=document.getElementById('ctrlbar');if(t)t.style.display=gonDangMo?'none':'';if(c)c.style.display=gonDangMo?'none':'';},600);
 })();
