@@ -1,8 +1,6 @@
 ---
 name: prototype
-description: >-
-  [VI] Làm bản MẪU dùng thử rồi bỏ để chốt ý trước khi sửa thật: vài kiểu giao diện khác hẳn nhau, hoặc trang bấm thử một quy trình. Dùng khi user nói "làm mẫu cho tôi xem", "thử vài kiểu", "chưa áp vào vội". Mẫu không được áp vào trang thật khi user chưa nói "duyệt".
-  Build a throwaway prototype to answer a design question. Use when the user wants to sanity-check whether a state model or logic feels right, or explore what a UI should look like.
+description: "[VI] Dựng bản mẫu dùng thử để chốt giao diện hoặc luồng xử lý, có thể nhiều phương án khác nhau để user chọn. Dùng khi user nói \"làm mẫu cho tôi xem\", \"cho vài phương án giao diện\". Build a throwaway prototype to answer a design question. Use when the user wants to sanity-check whether a state model or logic feels right, or explore what a UI should look like."
 ---
 
 # Prototype

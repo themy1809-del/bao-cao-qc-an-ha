@@ -1,0 +1,4 @@
+Nguon: https://github.com/anthropics/skills (Apache-2.0, Anthropic) — thu muc skills/xlsx/, chep ngay 31/12/2026, commit 719bc4d770751e89b8937629f83a2f87bcdef070 (22/12/2026).
+Khac ban goc: them 1 cau tieng Viet '[VI] ...' o dau description trong SKILL.md.
+Ghi chu ben thu ba cua repo goc: https://github.com/anthropics/skills/blob/main/THIRD_PARTY_NOTICES.md
+Luat trong CLAUDE.md cua repo nay dung tren skill nay.

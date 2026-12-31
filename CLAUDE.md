@@ -241,19 +241,21 @@ Do not invent missing business rules.
   `diagnosing-bugs` (đã nạp 29/12, xem mục 4E). Nguồn: `NGUON.txt` từng thư mục. Hỏi và soạn bằng tiếng Việt.
 - `grilling` CHỈ dùng khi user yêu cầu hoặc việc lớn còn mơ hồ; việc đã rõ thì làm luôn theo mục 6, không hỏi thêm.
 - Phiếu câu hỏi sinh ra giao cho user, KHÔNG commit vào repo công khai; không tự gửi cho bên ngoài.
-- Nạp thêm 30/12 (user chọn "Thêm skill cho Claude"): `prototype` (làm bản mẫu bấm thử, vài kiểu giao diện) và `teach` (dạy nhiều buổi, soạn bài đào tạo QC). Không bắt buộc gọi.
-  `prototype`: mẫu đặt NGOÀI repo (thư mục tạm / gửi file), KHÔNG làm theo chỗ skill bảo commit mẫu lên nhánh; chỉ áp vào trang thật khi user nói "duyệt" (mục 8).
-  `teach`: thư mục bài học đặt ngoài repo công khai; số liệu tiêu chuẩn phải có nguồn, không có thì ghi UNKNOWN.
+- `prototype` (user duyệt gộp 30/12): dựng bản mẫu để chọn phương án. Bản mẫu không nối thao tác ghi thật, không áp vào trang thật khi user chưa nói "duyệt" (mục 8), vẫn theo mục 4B.
+- `teach` (nạp 30/12): dạy nhiều buổi, soạn bài đào tạo QC. Không bắt buộc gọi. Thư mục bài học đặt ngoài repo công khai; số liệu tiêu chuẩn phải có nguồn, không có thì ghi UNKNOWN.
 
-### 4N. Skill của Anthropic (31/12/2026 — user: "nạp toàn bộ skill vào tất cả các chat và áp dụng")
-- Nguồn `anthropics/skills` (Apache-2.0, bản ghim `719bc4d`). KHÔNG chép vào repo: nạp bằng setup script của môi trường cloud `bao-cao-qc-an-ha`
-  vào `~/.claude/skills`, nên mọi phiên MỚI chạy trên môi trường đó đều có. Muốn lên bản mới thì soát rồi đổi mã ghim trong setup script.
-- 12 skill nạp thêm: `academy-guide`, `algorithmic-art`, `brand-guidelines`, `discernment-nudge`, `doc-coauthoring`, `frontend-design`, `internal-comms`,
-  `mcp-builder`, `slack-gif-creator`, `theme-factory`, `web-artifacts-builder`, `webapp-testing`. 7 skill còn lại (`docx`, `pdf`, `pptx`, `xlsx`,
-  `canvas-design`, `skill-creator`, `claude-api`) đã có sẵn trong phiên.
-- Luật mục 3, 4, 6, 7, 8 của file này ĐỨNG TRÊN các skill trên. Giao diện: `ui-ux-pro-max` vẫn bắt buộc; `frontend-design` dùng thêm khi dựng giao diện mới.
-  `brand-guidelines` là màu của Anthropic, `theme-factory` là bộ màu có sẵn: KHÔNG dùng để thay màu Đại Dũng và màu khâu.
-  `webapp-testing` dùng Playwright có sẵn, không thay `kiem_tra/harness.sh`.
+### 4N. Bộ skill chính thức của Anthropic (31/12/2026 — user: "nạp skill này toàn bộ")
+- 19 skill chép từ `anthropics/skills` (Apache-2.0) vào `.claude/skills/`: `docx`, `xlsx`, `pptx`, `pdf` (làm file văn phòng),
+  `canvas-design`, `algorithmic-art`, `theme-factory`, `brand-guidelines`, `frontend-design`, `slack-gif-creator` (thiết kế),
+  `webapp-testing`, `web-artifacts-builder`, `mcp-builder`, `claude-api`, `skill-creator` (kỹ thuật),
+  `doc-coauthoring`, `internal-comms`, `academy-guide`, `discernment-nudge` (soạn thảo / hướng dẫn). Nguồn + commit: `NGUON.txt` từng thư mục.
+- Nội dung gốc tiếng Anh; đã thêm 1 câu `[VI]` đầu mô tả. Trả lời user bằng tiếng Việt. KHÔNG bắt buộc gọi — chỉ dùng khi việc cần.
+- Luật mục 3, 4, 7, 8 của file này ĐỨNG TRÊN các skill này: `brand-guidelines` là màu thương hiệu ANTHROPIC, không dùng cho trang / tài liệu DDC;
+  `frontend-design`, `theme-factory`, `web-artifacts-builder` không được thay màu thương hiệu Đại Dũng, màu khâu, hay kiến trúc trang tĩnh của dashboard;
+  việc giao diện trong repo vẫn BẮT BUỘC qua `ui-ux-pro-max` (mục 4B). File sinh ra có dữ liệu nhân sự / nội bộ không commit vào repo công khai.
+- `doc-coauthoring`: thư mục gốc không kèm `LICENSE.txt` riêng (ghi rõ trong `NGUON.txt`). Thư viện Python các skill cần (vd `openpyxl`, `pypdf`) cài lúc dùng, ngoài repo.
+- Phiên làm repo khác (vd `congcu`): 12 skill không có sẵn trong phiên được nạp vào `~/.claude/skills` bằng setup script của môi trường cloud `bao-cao-qc-an-ha`
+  (bản ghim `719bc4d`). Lên bản mới thì soát rồi đổi mã ghim trong setup script và chép lại thư mục trong repo cho khớp.
 
 ## 5. WORKFLOW
 Before editing:
@@ -359,7 +361,7 @@ Mục đích: sửa chỗ này không làm hỏng chỗ kia; không giao thứ c
 
 **Tồn đọng kiểm giao diện (ui_audit chạy 20/12)**
 - `qc.html`: DAT HET. Các trang CHƯA đạt và chưa nằm trong danh sách mặc định của `ui_audit.js`:
-  `phan_bo_nhan_su.html` (tương phản 59–95 chỗ, 6 emoji, 133 nút < 44 px trên điện thoại, 3 ô thiếu nhãn),
+  ~~`phan_bo_nhan_su.html`~~ (đã sửa 30/12, DAT HET, đã vào danh sách mặc định),
   `dieu_hanh.html` (3 ô thiếu nhãn, 9 nút < 44 px), `bao_cao_du_an.html` (5 nút < 44 px), `link_nguon.html` (13 chỗ tương phản 4,48, 2 nút < 44 px).
   Sửa các lỗi này là đổi giao diện → cần user duyệt trước.
 - Các thay đổi từ 02/12 đến 20/12 được làm trong phiên chat, mới chạy kiểm cú pháp + kiểm link + thử Puppeteer từng tính năng;

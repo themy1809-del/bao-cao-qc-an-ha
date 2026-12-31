@@ -1,2 +1,3 @@
-Nguon: https://github.com/mattpocock/skills (MIT, xem LICENSE) commit 558baad362af1352fb24c7998d758ba15ed8d581, skills/engineering/prototype, nap 30/12/2026.
-Khac ban goc: them cau '[VI] ...' o dau description; bo agents/openai.yaml.
+Nguon: https://github.com/mattpocock/skills (MIT) — thu muc skills/engineering/prototype/, chep ngay 29/12/2026, commit 558baad362af1352fb24c7998d758ba15ed8d581 (28/12/2026).
+Khac ban goc: them cau tieng Viet '[VI] ...' o dau description; bo thu muc agents/ (cau hinh cho Codex); them LICENSE.
+Cap nhat: git clone repo tren, chep de thu muc nay, roi lam lai cac khac biet tren.
