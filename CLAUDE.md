@@ -245,6 +245,16 @@ Do not invent missing business rules.
   `prototype`: mẫu đặt NGOÀI repo (thư mục tạm / gửi file), KHÔNG làm theo chỗ skill bảo commit mẫu lên nhánh; chỉ áp vào trang thật khi user nói "duyệt" (mục 8).
   `teach`: thư mục bài học đặt ngoài repo công khai; số liệu tiêu chuẩn phải có nguồn, không có thì ghi UNKNOWN.
 
+### 4N. Skill của Anthropic (31/12/2026 — user: "nạp toàn bộ skill vào tất cả các chat và áp dụng")
+- Nguồn `anthropics/skills` (Apache-2.0, bản ghim `719bc4d`). KHÔNG chép vào repo: nạp bằng setup script của môi trường cloud `bao-cao-qc-an-ha`
+  vào `~/.claude/skills`, nên mọi phiên MỚI chạy trên môi trường đó đều có. Muốn lên bản mới thì soát rồi đổi mã ghim trong setup script.
+- 12 skill nạp thêm: `academy-guide`, `algorithmic-art`, `brand-guidelines`, `discernment-nudge`, `doc-coauthoring`, `frontend-design`, `internal-comms`,
+  `mcp-builder`, `slack-gif-creator`, `theme-factory`, `web-artifacts-builder`, `webapp-testing`. 7 skill còn lại (`docx`, `pdf`, `pptx`, `xlsx`,
+  `canvas-design`, `skill-creator`, `claude-api`) đã có sẵn trong phiên.
+- Luật mục 3, 4, 6, 7, 8 của file này ĐỨNG TRÊN các skill trên. Giao diện: `ui-ux-pro-max` vẫn bắt buộc; `frontend-design` dùng thêm khi dựng giao diện mới.
+  `brand-guidelines` là màu của Anthropic, `theme-factory` là bộ màu có sẵn: KHÔNG dùng để thay màu Đại Dũng và màu khâu.
+  `webapp-testing` dùng Playwright có sẵn, không thay `kiem_tra/harness.sh`.
+
 ## 5. WORKFLOW
 Before editing:
 1. Read HANDOFF.md.
