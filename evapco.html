@@ -150,8 +150,11 @@ function ngay(c){ if(!c)return null; var v=c.v, m;
   return null; }
 function so(c){ if(!c||c.v==null)return 0; var v=c.v; if(typeof v==='number')return v; v=parseFloat(String(v).replace(/,/g,'')); return isNaN(v)?0:v; }
 function chu(c){ return c&&c.v!=null?String(c.v).replace(/\s+/g,' ').trim():''; }
+var DDC_K='ev_ddc_v1';
+function ddcLuu(){try{localStorage.setItem(DDC_K,JSON.stringify({luc:ST.luc.getTime(),R:ST.R.map(function(r){var o={};for(var k in r)o[k]=r[k] instanceof Date?{d:r[k].getTime()}:r[k];return o;})}));}catch(e){}}
+function ddcLay(){try{var J=JSON.parse(localStorage.getItem(DDC_K)||'null');if(!J||!J.R||!J.R.length||Date.now()-J.luc>3*864e5)return false;ST.R=J.R.map(function(r){for(var k in r)if(r[k]&&typeof r[k]==='object'&&r[k].d!=null)r[k]=new Date(r[k].d);return r;});ST.luc=new Date(J.luc);ST.cu=true;ST.tt='ok';return true;}catch(e){return false;}}
 function tai(ep){
-  ST.tt='dang'; ve();
+  if(!(ST.R&&ST.R.length)&&ddcLay()){ve();}else if(!(ST.R&&ST.R.length)){ST.tt='dang'; ve();}
   var u='https://docs.google.com/spreadsheets/d/'+SHEET_ID+'/gviz/tq?tqx=out:json&headers=2&gid='+GID+(ep?'&_='+Date.now():'');
   fetch(u,{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.text();}).then(function(t){
     var i=t.indexOf('('),j=t.lastIndexOf(')'); if(i<0||j<=i)throw new Error('sheet trả về sai định dạng');
@@ -165,8 +168,8 @@ function tai(ep){
       sn:C.sn>=0?so(c[C.sn])/1000:0,ma:C.ma>=0?so(c[C.ma])/1000:0,sc:C.sc>=0?so(c[C.sc])/1000:0,mc:C.mc>=0?so(c[C.mc])/1000:0,gi:so(c[C.gi])/1000,
       g0:C.g0>=0?ngay(c[C.g0]):null,g1:C.g1>=0?ngay(c[C.g1]):null,h1:C.h1>=0?ngay(c[C.h1]):null,c0:C.c0>=0?ngay(c[C.c0]):null};})
       .filter(function(r){return r.p&&r.p.toUpperCase().indexOf('TỔNG')!==0&&r.p.indexOf('#')!==0&&r.hm.toUpperCase().indexOf('TỔNG SỐ')!==0;});
-    ST.tt='ok'; ST.luc=new Date(); ve();
-  }).catch(function(e){ST.tt='loi';ST.loi=String(e&&e.message||e);ve();});
+    ST.tt='ok'; ST.luc=new Date(); ST.cu=false; ddcLuu(); ve();
+  }).catch(function(e){if(ST.R&&ST.R.length){ST.tt='ok';ve();return;}ST.tt='loi';ST.loi=String(e&&e.message||e);ve();});
 }
 
 /* ---------- gom theo du an -> milestone -> xuong ---------- */
@@ -508,11 +511,14 @@ function chonHo(k){CHON=k;dia();ve(true);}
 function chonLoai(k){LOAI=k;dia();ve(true);}
 function luuTuy(){try{localStorage.setItem('ev_tuy',JSON.stringify({xong:$('ckXong').checked,xg:$('ckXg').checked}));}catch(e){}}
 function doi(){luuTuy();ve(true);}
-function ve(giu){
+/* 02/01/2027 (user: "web mo len load rat nang"): 16 lan doc sheet ve lan luot, moi lan ve lai ca trang (~12.000 the) -> gom lai: toi da 1 lan ve / 2 giay, rieng thao tac bam thi ve ngay. */
+var VE_LAST=0,VE_T=null,VE_UT=0;['click','change','input'].forEach(function(e){document.addEventListener(e,function(){VE_UT=Date.now();},true);});
+function ve(giu){var n=Date.now();if(n-VE_UT<600||n-VE_LAST>=2000){clearTimeout(VE_T);VE_T=null;VE_LAST=n;veNgay(giu);return;}if(!VE_T)VE_T=setTimeout(function(){VE_T=null;VE_LAST=Date.now();veNgay(true);},2000-(n-VE_LAST));}
+function veNgay(giu){
   var n=new Date();$('ky').textContent='Ngày '+vn(n).slice(0,6)+n.getFullYear()+' · tiến độ, kế hoạch và sản lượng từng milestone, từng TED';
   if(ST.tt==='dang'){$('than').innerHTML='<p class="note">Đang đọc sheet Tổng hợp báo cáo DDC An Hạ…</p>';return;}
   if(ST.tt==='loi'){$('than').innerHTML='<div class="loi">Không đọc được sheet ('+esc(ST.loi)+'). Kiểm tra mạng rồi bấm "Đọc lại sheet".</div>';return;}
-  $('luc').textContent=ST.luc?'Đọc lúc '+('0'+ST.luc.getHours()).slice(-2)+':'+('0'+ST.luc.getMinutes()).slice(-2):'';
+  $('luc').textContent=ST.luc?(ST.cu?'Số lưu lúc ':'Đọc lúc ')+('0'+ST.luc.getHours()).slice(-2)+':'+('0'+ST.luc.getMinutes()).slice(-2)+(ST.cu?' ngày '+('0'+ST.luc.getDate()).slice(-2)+'/'+('0'+(ST.luc.getMonth()+1)).slice(-2)+', đang đọc lại sheet…':''):'';
   var ALL=gom().filter(function(p){return hoCua(p.ten);}),ca=$('ckXong').checked,tach=$('ckXg').checked;
   if(!giu)taiQC(ALL,false);
   ALL.forEach(function(p){p.ho=hoCua(p.ten);p.loai=loai(p.ten);p.ma=maDA(p.ten);p._L=p.om.map(function(k){var m=p.M[k];m.tt=tinhTrang(m.o);return m;}).filter(function(m){return m.o.t>=0.05;});p._con=Math.max(p.tong.t-p.tong.gi,0);p._tre=p._L.filter(function(m){return m.tt.k==='tre';});});
