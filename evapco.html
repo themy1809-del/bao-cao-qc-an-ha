@@ -69,6 +69,13 @@ svg.c3{display:block;width:100%;height:auto;font-family:'Be Vietnam Pro','Segoe 
 .cg3{display:flex;flex-wrap:wrap;gap:3px 16px;margin:4px 0 2px;font-size:11.5px;color:var(--ink2)}.cg3 span{display:inline-flex;align-items:center;gap:5px}.cg3 i{width:11px;height:11px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 @media (max-width:760px){.cuon svg.c3{min-width:760px}}
 h4{font-size:12.5px;font-weight:700;margin:12px 0 3px;color:var(--navy);break-after:avoid}
+.nho{font:inherit;font-size:11px;font-weight:700;color:var(--navy);background:#fff;border:1px solid #9AA6BA;border-radius:6px;padding:4px 9px;cursor:pointer;min-height:28px;margin:2px 4px 2px 0}
+.nho.chon{background:var(--navy);color:#fff;border-color:var(--navy)}
+.nho:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+table.ls{font-size:11px;background:#fff;border:1px solid var(--line)}table.ls td,table.ls th{padding:3px 7px}
+h4.lsh{margin:12px 0 2px;font-size:12px;color:var(--navy)}
+@media screen and (max-width:700px){.nho{min-height:44px}}
+@media print{.nho{display:none}}
 button.mo{all:unset;cursor:pointer;display:flex;align-items:center;gap:6px;font-weight:700;color:var(--navy);min-height:28px;width:100%;box-sizing:border-box}
 button.mo:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
 button.mo i{flex:none;width:0;height:0;border:5px solid transparent;border-left-color:var(--navy);border-right-width:0;transition:transform .12s}
@@ -102,7 +109,7 @@ td a{color:var(--navy);font-weight:700;text-decoration:underline;text-underline-
   <button type="button" id="nutCT" onclick="moHet()">Mở hết chi tiết</button>
   <span class="sp"></span>
   <span class="note" id="luc" style="margin:0"></span>
-  <button type="button" onclick="QCM={};tai(true);taiTED();taiMa()">Đọc lại sheet</button>
+  <button type="button" onclick="QCM={};tai(true);taiTED();taiMa();taiHS()">Đọc lại sheet</button>
   <button type="button" class="pri" onclick="window.print()">Xuất PDF</button>
 </div>
 <div class="ho noprint" id="hoBox"></div>
@@ -386,6 +393,70 @@ function hsKhoi(DS){var K=MA_LIVE||window.MA_KEM||{m:{},ve:{}},L=DS.filter(funct
       +'<td class="n vt">'+(ve?f0(ve.tong[0]):ma?f0(tm)+'<span class="tn">từ 10/2026</span>':'<span class="mut">—</span>')+'</td><td class="n">'+(ve?f0(ve.tong[1]):'<span class="mut">chưa có số</span>')+'</td>'
       +'<td class="n vt">'+Math.round(pc(p.tong.gi,p.tong.t)||0)+'%</td><td class="vt" style="font-size:11px">'+(W.length?'<span class="uu">'+esc(W.slice(0,3).join('; '))+(W.length>3?'; và '+(W.length-3)+' mục khác':'')+'</span>':(t?'<span class="mut">không</span>':'<span class="mut">—</span>'))+'</td></tr>';});
   return h+'</table></div><p class="note">Đã gửi RFI final và báo cáo final đếm theo file hồ sơ QC từng dự án. Dự án có hồ sơ không ghi cột RFI thì số đã gửi lấy bằng số có báo cáo. Mục "Cần kiểm tra" so tỷ lệ giao hàng với tỷ lệ có báo cáo final của từng milestone.</p>';}
+/* ---------- 02/01/2027: ho so moi cua nhom ho so (5 file TONG_HOP_DU_LIEU_GIA_CONG) qua tab trung gian 'WEB HO SO EVAPCO' + ma tung cau kien di ma 'WEB MA KEM CT'.
+   CHI DOC. Final = cot DIM cua ho so co ngay / so bao cao; 'N/A' = khong can nghiem thu, khong tinh la thieu. Canh bao = ma cau kien tren phieu di ma nam trong danh sach chua co final. ---------- */
+var HSM=null,HSM_TT='',LSMO={},LOCMA=false,CT_DA=['10725-003','10725-009','10725-008','10726-043','10726-171'];
+function gvTab(tab,rg){return fetch('https://docs.google.com/spreadsheets/d/'+MA_LC+'/gviz/tq?tqx=out:csv&headers=0&sheet='+encodeURIComponent(tab)+'&range='+rg+'&_='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.text();}).then(function(t){if(/^\s*</.test(t))throw new Error('rieng');return csv(t);});}
+function bo1(c){return String(c||'').trim().replace(/^\d-/,'');}
+function taiHS(){HSM_TT='dang';Promise.all([gvTab('WEB HO SO EVAPCO','A3:S300'),gvTab('WEB HO SO EVAPCO','U3:AN30000'),gvTab('WEB MA KEM CT','A3:AC20000')]).then(function(X){
+  var o={agg:{},L:{},ct:{},cb:{},luc:new Date()},i,b;
+  X[0].forEach(function(r){for(b=0;b<4;b++){var c=5*b,ma=String(r[c]||'').trim();if(!/^\d{5}-\d{3}$/.test(ma))continue;var ms=tenMs(r[c+1]),g=o.agg[ma]=o.agg[ma]||{},a=g[ms]=g[ms]||{CO:0,CHUA:0,NA:0},k=String(r[c+2]||'').trim();if(a[k]!=null)a[k]+=maSo(r[c+3]);}});
+  X[1].forEach(function(r){for(b=0;b<4;b++){var c=5*b,ma=String(r[c]||'').trim();if(!/^\d{5}-\d{3}$/.test(ma))continue;var code=String(r[c+2]||'').trim();if(!code)continue;var ms=tenMs(r[c+1]),g=o.L[ma]=o.L[ma]||{};(g[ms]=g[ms]||[]).push([code,String(r[c+3]||'').trim()==='CO'?'Có':'Chưa']);}});
+  X[2].forEach(function(r){for(b=0;b<5;b++){var c=6*b,code=String(r[c+2]||'').trim();if(!code||/CHUA DOC/.test(String(r[c]||'')))continue;(o.ct[CT_DA[b]]=o.ct[CT_DA[b]]||[]).push([maNgay(r[c])||String(r[c]||''),String(r[c+1]||'').trim(),code,maSo(r[c+3]),maSo(r[c+4])]);}});
+  if(!Object.keys(o.agg).length)throw new Error('trong');
+  Object.keys(o.ct).forEach(function(ma){var M={},g=o.L[ma]||{};Object.keys(g).forEach(function(ms){g[ms].forEach(function(x){M[x[0]]=[ms,x[1]];});});
+    var W=[],dm={};o.ct[ma].forEach(function(x){var h=M[x[2]]||M[bo1(x[2])];dm[x[2]]=dm[bo1(x[2])]=x;if(h)W.push([x[2],h[0],x[0],x[1],x[3],x[4],h[1]]);});o.cb[ma]={n:o.ct[ma].length,W:W,dm:dm,co:!!o.agg[ma]};});
+  HSM=o;HSM_TT='ok';if(ST.tt==='ok')ve(true);}).catch(function(e){HSM_TT='loi';if(ST.tt==='ok')ve(true);});}
+function ngVN(d){var m=/^(\d{4})-(\d{2})-(\d{2})/.exec(String(d||''));return m?m[3]+'/'+m[2]+'/'+m[1]:String(d||'');}
+function datLoc(v){LOCMA=!!v;ve(true);}
+function locMa(R){return LOCMA?R.filter(function(r){return r[3];}):R;}
+var KHONGMA='<p class="note"><span class="tt xong">Không có cấu kiện nào đã đi mạ kẽm mà chưa có báo cáo final.</span></p>';
+function moLs(k){if(LSMO[k])delete LSMO[k];else LSMO[k]=1;ve(true);}
+function taiCsv(ten,dau,R){var t='\ufeff'+[dau].concat(R).map(function(r){return r.map(function(v){v=String(v==null?'':v);return /[",\n;]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;}).join(',');}).join('\r\n');var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/csv;charset=utf-8'}));a.download=ten;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},500);}
+var CSVKHO={};
+function nutCsv(k,ten,dau,R){CSVKHO[k]=[ten,dau,R];return '<button type="button" class="nho" onclick="var c=CSVKHO[\''+k+'\'];taiCsv(c[0],c[1],c[2])">Tải cả '+f0(R.length)+' dòng (CSV)</button>';}
+function bangLs(dau,R,max){var h='<div class="cuon"><table class="ls"><tr>'+dau.map(function(d){return '<th>'+d+'</th>';}).join('')+'</tr>';R.slice(0,max).forEach(function(r){h+='<tr>'+r.map(function(v){return '<td>'+esc(v)+'</td>';}).join('')+'</tr>';});return h+'</table></div>'+(R.length>max?'<p class="note">Đang hiện '+max+' trên '+f0(R.length)+' dòng. Bấm "Tải cả … dòng" để lấy đủ.</p>':'');}
+/* danh sach chua co final cua 1 milestone (hoac ca du an khi ms=null), kem cot da di ma */
+function lsChua(ma,ms){var g=(HSM&&HSM.L[ma])||{},cb=(HSM&&HSM.cb[ma])||{dm:{}},R=[];Object.keys(g).forEach(function(k){if(ms!=null&&k!==ms)return;g[k].forEach(function(x){var d=cb.dm[x[0]];R.push([x[0],k,x[1],d?'Đã đi mạ '+ngVN(d[0]):'',d?d[1]:'']);});});
+  R.sort(function(a,b){return (a[3]?0:1)-(b[3]?0:1)||a[0].localeCompare(b[0]);});return R;}
+function hsmMs(p,m){if(!HSM)return HSM_TT==='loi'?'<div><h4>Hồ sơ nhóm hồ sơ (đọc trực tiếp)</h4><p class="mut">Chưa đọc được tab WEB HO SO EVAPCO.</p></div>':'<div><h4>Hồ sơ nhóm hồ sơ (đọc trực tiếp)</h4><p class="mut">Đang đọc…</p></div>';
+  var g=HSM.agg[p.ma],a=g&&g[m.ten],h='<div><h4>Hồ sơ nhóm hồ sơ (file tổng hợp, đọc trực tiếp)</h4>';
+  if(!g)return h+'<p class="mut">File hồ sơ tổng hợp chưa có dự án này.</p></div>';
+  if(!a)return h+'<p class="mut">File hồ sơ tổng hợp không có dòng nào ghi mốc này'+(Object.keys(g).length?' (đang ghi: '+esc(Object.keys(g).join(', '))+')':'')+'.</p></div>';
+  var n=a.CO+a.CHUA+a.NA,k='ms_'+p.ma+'_'+m.ten.replace(/\W/g,''),R=lsChua(p.ma,m.ten),dm=R.filter(function(r){return r[3];}).length;
+  h+='<table><tr><th>Hạng mục</th><th class="n">Dòng cấu kiện</th><th class="n">% mốc</th></tr><tr><td>Tổng trong hồ sơ</td><td class="n"><b>'+f0(n)+'</b></td><td></td></tr><tr><td>Có báo cáo final (DIM)</td><td class="n"><b>'+f0(a.CO)+'</b></td><td class="n">'+(n?Math.round(a.CO/n*100):0)+'%</td></tr>'
+    +(a.NA?'<tr><td>Không cần final (N/A)</td><td class="n">'+f0(a.NA)+'</td><td class="n">'+Math.round(a.NA/n*100)+'%</td></tr>':'')
+    +'<tr><td>Chưa có báo cáo final</td><td class="n">'+(a.CHUA?'<b class="uu">'+f0(a.CHUA)+'</b>':'0')+'</td><td class="n">'+(n?Math.round(a.CHUA/n*100):0)+'%</td></tr>'
+    +'<tr><td>Trong đó đã đi mạ kẽm</td><td class="n">'+(dm?'<b class="uu">'+f0(dm)+'</b>':'0')+'</td><td></td></tr></table>';
+  if(R.length){var RL=locMa(R);h+='<p><button type="button" class="nho" aria-expanded="'+(LSMO[k]?'true':'false')+'" onclick="moLs(\''+k+'\')">'+(LSMO[k]?'Ẩn danh sách':'Xem '+f0(RL.length)+(LOCMA?' cấu kiện đã đi mạ, chưa có final':' cấu kiện chưa có final'))+'</button> '+(RL.length?nutCsv(k,(LOCMA?'Da_di_ma_chua_final_':'Chua_co_final_')+p.ma+'_'+m.ten.replace(/\s+/g,'_')+'.csv',['Mã cấu kiện','Milestone','Có báo cáo visual','Đi mạ kẽm','Số phiếu xuất'],RL):'')+'</p>';
+    if(LSMO[k])h+=RL.length?bangLs(['Mã cấu kiện','Milestone','Visual','Đi mạ kẽm','Số phiếu xuất'],RL,200):KHONGMA;}
+  return h+'</div>';}
+/* 02/01/2027 (user: "tinh trang da moi nghiem thu cac milestones"): moi milestone mot dong, theo ho so moi */
+function msTT(L){var h='<h3>Tình trạng nghiệm thu final từng milestone<span>theo file hồ sơ tổng hợp của nhóm hồ sơ · đếm dòng cấu kiện</span></h3><p class="note noprint" style="margin:2px 0 4px">Bấm vào tên milestone để xem chi tiết từng cấu kiện chưa có final.</p><div class="cuon"><table><tr><th style="width:20%">Dự án</th><th>Milestone</th><th class="n">Dòng cấu kiện</th><th class="n">Đã có báo cáo final</th><th class="n" style="width:16%">Tỷ lệ</th><th class="n">Chưa có final</th><th class="n">Trong đó đã đi mạ kẽm</th><th style="width:17%">Tình trạng</th></tr>',co=0;
+  L.forEach(function(p){var g=HSM.agg[p.ma];if(!g)return;var K=Object.keys(g).sort(function(a,b){return a.localeCompare(b,'vi',{numeric:true});}),T={n:0,c:0,ch:0,dm:0};co=1;
+    K.forEach(function(k,i){var a=g[k],n=a.CO+a.CHUA+a.NA,can=a.CO+a.CHUA,pcv=can?a.CO/can*100:100,dm=lsChua(p.ma,k).filter(function(r){return r[3];}).length;T.n+=n;T.c+=a.CO;T.ch+=a.CHUA;T.dm+=dm;
+      var tt=a.CHUA===0?['xong','Đã nghiệm thu xong']:a.CO===0?['tre','Chưa nghiệm thu final']:pcv>=90?['gan','Sắp xong, còn '+f0(a.CHUA)]:['gan','Đang nghiệm thu'];
+      var kk='tt_'+p.ma+'_'+k.replace(/\W/g,''),mo=!!LSMO[kk];
+      h+='<tr><td>'+(i?'':'<b>'+esc(tenGon(p.ten))+'</b><span class="tn">'+esc(p.ma)+'</span>')+'</td><td><button type="button" class="mo" aria-expanded="'+(mo?'true':'false')+'" onclick="moLs(\''+kk+'\')" title="Bấm để xem chi tiết từng cấu kiện"><i></i><u>'+esc(k||'(chưa ghi milestone)')+'</u></button></td><td class="n">'+f0(n)+'</td><td class="n">'+f0(a.CO)+'</td><td class="n"><span class="pc">'+Math.round(pcv)+'%<i><u style="width:'+Math.min(pcv,100)+'%"></u></i></span></td><td class="n">'+(a.CHUA?'<b class="uu">'+f0(a.CHUA)+'</b>':'0')+'</td><td class="n">'+(dm?'<b class="uu">'+f0(dm)+'</b>':'0')+'</td><td><span class="tt '+tt[0]+'">'+tt[1]+'</span></td></tr>';
+      if(mo){var R0=lsChua(p.ma,k),RL=locMa(R0);h+='<tr class="ct"><td colspan="8"><div style="max-width:760px"><p style="margin:0 0 6px;font-size:11.5px"><b>'+esc(tenGon(p.ten))+' · '+esc(k)+':</b> '+f0(n)+' dòng cấu kiện, '+f0(a.CO)+' đã có báo cáo final'+(a.NA?', '+f0(a.NA)+' không cần final':'')+', <b'+(a.CHUA?' class="uu"':'')+'>'+f0(a.CHUA)+' chưa có</b>, trong đó '+f0(dm)+' đã đi mạ kẽm.'+(LOCMA?' Đang lọc: chỉ cấu kiện đã đi mạ.':'')+'</p>'
+        +(!R0.length?'<p class="note"><span class="tt xong">Mốc này đã có báo cáo final cho mọi cấu kiện.</span></p>':!RL.length?KHONGMA:'<p style="margin:0 0 4px">'+nutCsv(kk,(LOCMA?'Da_di_ma_chua_final_':'Chua_co_final_')+p.ma+'_'+k.replace(/\s+/g,'_')+'.csv',['Mã cấu kiện','Milestone','Có báo cáo visual','Đi mạ kẽm','Số phiếu xuất'],RL)+'</p>'+bangLs(['Mã cấu kiện','Milestone','Visual','Đi mạ kẽm','Số phiếu xuất'],RL,200))+'</div></td></tr>';}});
+    var pt=T.c+T.ch?T.c/(T.c+T.ch)*100:100;h+='<tr class="tot"><td></td><td>Cả dự án</td><td class="n">'+f0(T.n)+'</td><td class="n">'+f0(T.c)+'</td><td class="n">'+Math.round(pt)+'%</td><td class="n">'+f0(T.ch)+'</td><td class="n">'+f0(T.dm)+'</td><td></td></tr>';});
+  return co?h+'</table></div>':'';}
+/* bang canh bao ca du an: da di ma ma chua co final */
+function cbKhoi(DS){var L=DS.filter(function(p){return p.loai==='Kết cấu';});if(!L.length)return '';
+  var h='<h3>Cảnh báo: đã đi mạ kẽm nhưng hồ sơ chưa có báo cáo final<span>'+(HSM?'đọc trực tiếp lúc '+('0'+HSM.luc.getHours()).slice(-2)+':'+('0'+HSM.luc.getMinutes()).slice(-2)+' · so mã cấu kiện trên phiếu xuất đi mạ với hồ sơ nhóm hồ sơ':'')+'</span></h3>';
+  if(!HSM)return h+'<p class="note">'+(HSM_TT==='loi'?'Chưa đọc được tab WEB HO SO EVAPCO và WEB MA KEM CT trong file LINK CHUNG. Bấm "Đọc lại sheet".':'Đang đọc hồ sơ và phiếu đi mạ…')+'</p>';
+  h+='<p class="noprint" style="margin:4px 0 6px"><b style="font-size:11.5px">Lọc danh sách:</b> <button type="button" class="nho'+(LOCMA?'':' chon')+'" aria-pressed="'+(LOCMA?'false':'true')+'" onclick="datLoc(0)">Tất cả cấu kiện chưa có final</button><button type="button" class="nho'+(LOCMA?' chon':'')+'" aria-pressed="'+(LOCMA?'true':'false')+'" onclick="datLoc(1)">Chỉ cấu kiện đã đi mạ kẽm mà chưa có final</button></p>';
+  h+='<div class="cuon"><table><tr><th style="width:20%">Dự án</th><th class="n">Dòng cấu kiện trong hồ sơ</th><th class="n">Chưa có báo cáo final</th><th class="n vt">Dòng phiếu đi mạ</th><th class="n">Đã đi mạ, chưa có final</th><th class="n">Khối lượng (t)</th><th class="vt" style="width:30%">Danh sách</th></tr>';
+  var mo='';L.forEach(function(p){var g=HSM.agg[p.ma],cb=HSM.cb[p.ma],n=0,ch=0;if(g)Object.keys(g).forEach(function(k){n+=g[k].CO+g[k].CHUA+g[k].NA;ch+=g[k].CHUA;});
+    var W=cb?cb.W:[],kg=0;W.forEach(function(x){kg+=x[5];});var k='cb_'+p.ma,k2='ch_'+p.ma,RW=W.map(function(x){return [x[0],x[1],ngVN(x[2]),x[3],x[4],f1(x[5]),x[6]];}),RC0=g?lsChua(p.ma,null):[],RC=locMa(RC0);
+    h+='<tr><td><b>'+esc(tenGon(p.ten))+'</b><span class="tn">'+esc(p.ma)+'</span></td>'
+      +(g?'<td class="n">'+f0(n)+'</td><td class="n">'+(ch?'<b class="uu">'+f0(ch)+'</b><span class="tn">'+Math.round(ch/n*100)+'%</span>':'0')+'</td>':'<td colspan="2" class="mut" style="text-align:center">file hồ sơ tổng hợp chưa có dự án này</td>')
+      +'<td class="n vt">'+(cb?f0(cb.n):'<span class="mut">—</span>')+'</td>'
+      +(g&&cb?'<td class="n">'+(W.length?'<b class="uu">'+f0(W.length)+'</b>':'<span class="tt xong">0</span>')+'</td><td class="n">'+(W.length?f1(kg/1000):'<span class="mut">·</span>')+'</td>':'<td colspan="2" class="mut" style="text-align:center">chưa đối chiếu được</td>')
+      +'<td class="vt">'+(RC0.length?'<button type="button" class="nho" aria-expanded="'+(LSMO[k2]?'true':'false')+'" onclick="moLs(\''+k2+'\')">'+(LSMO[k2]?'Ẩn danh sách':'Xem '+f0(RC.length)+(LOCMA?' đã đi mạ, chưa final':' chưa có final'))+'</button>':'')+'</td></tr>';
+    if(RC0.length&&LSMO[k2])mo+='<h4 class="lsh">'+esc(tenGon(p.ten))+(LOCMA?': cấu kiện đã đi mạ kẽm, chưa có báo cáo final':': cấu kiện chưa có báo cáo final')+'</h4>'+(RC.length?'<p>'+nutCsv(k2,(LOCMA?'Da_di_ma_chua_final_':'Chua_co_final_')+p.ma+'.csv',['Mã cấu kiện','Milestone','Có báo cáo visual','Đi mạ kẽm','Số phiếu xuất'],RC)+'</p>'+bangLs(['Mã cấu kiện','Milestone','Visual','Đi mạ kẽm','Số phiếu xuất'],RC,200):KHONGMA);});
+  return h+'</table></div>'+mo+msTT(DS.filter(function(p){return p.loai!=='Bồn'||HSM.agg[p.ma];}))+'<p class="note">Có báo cáo final = cột DIM trong file hồ sơ tổng hợp có ngày hoặc số báo cáo. Mã bó kiện trên phiếu xuất (dạng PH…-BSP…) không đối chiếu được với mã cấu kiện nên không nằm trong cảnh báo. Hồ sơ mới không ghi ngày gửi RFI final.</p>';}
 /* ---------- 01/01/2027: bam ten milestone de mo chi tiet: khoi luong tung cong doan, tung xuong, QC moi final, ma, giao ---------- */
 var MO={},MOHET=false;
 function moMs(k){ if(MO[k])delete MO[k]; else MO[k]=1; ve(true); }
@@ -403,7 +474,7 @@ function ctMs(p,m,Q){ var o=m.o,t=o.t,H=hom(),con=Math.max(t-o.gi,0),W=[];
     +d1('Đã giao hàng',o.gi,con,(o.g0||o.g1?'KH giao '+esc(vn(o.g0))+(o.g1?' → '+esc(vn(o.g1)):''):'chưa có ngày KH'))
     +'</table><p><b>Tình trạng:</b> <span class="tt '+m.tt.k+'">'+esc(m.tt.t)+'</span>'+(m.tt.k!=='xong'?' · '+ttGC(o).t:'')+'</p></div>';
   /* QC ho so */
-  var b='<div><h4>QC nghiệm thu theo hồ sơ (đếm cấu kiện)</h4>', q=(Q&&Q.M&&m.ten!==KHM)?Q.M[m.ten]:null;
+  var b='<div><h4>Hồ sơ QC từng dự án (bản cũ, có cột RFI final)</h4>', q=(Q&&Q.M&&m.ten!==KHM)?Q.M[m.ten]:null;
   if(QCDANG[p.ma])b+='<p class="mut">Đang đọc hồ sơ QC…</p>';
   else if(!Q||!Q.M)b+='<p class="mut">Chưa đọc được hồ sơ QC của dự án này, nên chưa biết đã mời final hay chưa.</p>';
   else if(!q||!q.mem)b+='<p class="mut">Hồ sơ QC không có cấu kiện nào ghi thuộc mốc này.</p>';
@@ -428,9 +499,9 @@ function ctMs(p,m,Q){ var o=m.o,t=o.t,H=hom(),con=Math.max(t-o.gi,0),W=[];
   m.ox.slice().sort().forEach(function(x){ var v=m.X[x]; if(v.t<=0)return; function z(k){return '<td class="n">'+(v[k]>0.05?f1(v[k]):'<span class="mut">·</span>')+'</td>';}
     c+='<tr><td><b>'+esc(x)+'</b></td><td class="n">'+f1(v.t)+'</td>'+z('rh')+z('ha')+z('sn')+z('ma')+z('gi')+'<td class="n">'+(v.t-v.gi>0.05?f1(v.t-v.gi):'<span class="mut">·</span>')+'</td></tr>'; });
   c+='</table></div>';
-  return '<div class="ctl">'+a+b+c+'</div>'; }
+  return '<div class="ctl">'+a+hsmMs(p,m)+b+c+'</div>'; }
 /* tu doc lai sheet moi 15 phut khi trang dang mo va dang hien (user 01/01/2027: du lieu cap nhat lien tuc) */
-setInterval(function(){ if(document.hidden)return; try{ QCM={}; tai(true); taiTED(); taiMa(); }catch(e){} },15*60*1000);
+setInterval(function(){ if(document.hidden)return; try{ QCM={}; tai(true); taiTED(); taiMa(); taiHS(); }catch(e){} },15*60*1000);
 /* ---------- ve ---------- */
 function dia(){var a=[];if(LOAI)a.push('dang='+(LOAI==='Kết cấu'?'kc':'ted'));if(CHON)a.push('da='+CHON);try{history.replaceState(null,'',a.length?'?'+a.join('&'):location.pathname);}catch(e){}}
 function chonHo(k){CHON=k;dia();ve(true);}
@@ -460,7 +531,7 @@ function ve(giu){
     h+='<tr><td><a href="#da'+idx+'">'+esc(tenGon(p.ten))+'</a><span class="tn">'+esc(p.ma)+'</span></td><td class="n">'+f0(o.t)+'</td><td class="n">'+P(L.r)+'</td><td class="n">'+P(L.h)+'</td><td class="n">'+P(sm)+'</td><td class="n">'+P(L.g)+'</td><td class="n">'+f0(p._con)+'</td>'
       +YM.map(function(ym,i){var r=(E.kh[ym]||{})[p.ma],l=((E.lam||{})[ym]||{})[p.ma]||0;return '<td class="n'+(i?'':' vt')+'">'+(r?f0(r.kh):'0')+'</td>'+(i===0&&(E.lam||{})[ym]?'<td class="n">'+(r&&r.kh&&l/r.kh<0.8?'<b class="uu">'+f0(l)+'</b>':f0(l))+'</td>':'');}).join('')
       +'<td class="vt">'+(p._tre.length?'<span class="tt tre">'+p._tre.length+' mốc</span><span class="tn">'+esc(p._tre.slice(0,4).map(function(m){return m.ten.replace('Milestone ','M');}).join(', '))+(p._tre.length>4?'…':'')+'</span>':'<span class="mut">không</span>')+'</td></tr>';});
-  h+='</table></div>'+bdKeHoach(DS,YM,E)+hsKhoi(DS)+bdHoSo(DS)+bdMa(DS);
+  h+='</table></div>'+bdKeHoach(DS,YM,E)+cbKhoi(DS)+hsKhoi(DS)+bdHoSo(DS)+bdMa(DS);
   /* tung du an */
   var GC={qc:0,ck:0,tinh:0};
   DS.forEach(function(p,idx){var L=p._L.filter(function(m){return ca||m.tt.k!=='xong';}),an=p._L.length-L.length,Q=QCM[p.ma],S=spm(p.ten);if(Q&&Q.M){GC.qc=1;if(!Q.coTX)GC.ck=1;if(Q.tinh)GC.tinh=1;}
@@ -486,7 +557,7 @@ function ve(giu){
     'QC An Hạ đã pass: số SPM'+(window.QCDATA&&QCDATA.updated?' ngày '+esc(QCDATA.updated):'')+', tính riêng từng công đoạn, không cộng các công đoạn.'+(GC.qc?' QC final pass từng milestone: hồ sơ QC từng dự án'+(GC.ck?', "ck" là đếm theo cấu kiện':'')+'.':'')];
   h+='<div class="gc"><b>Ghi chú</b><ol><li>'+g.join('</li><li>')+'</li></ol></div>';
   $('than').innerHTML=h;}
-tai(false);taiTED();taiMa();
+tai(false);taiTED();taiMa();taiHS();
 </script>
 </body>
 </html>
