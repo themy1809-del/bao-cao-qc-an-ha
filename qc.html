@@ -401,7 +401,7 @@ button:active,[role=button]:active{filter:brightness(.92)}
 </head>
 <body><!-- 29/09: bỏ huy hiệu "BẢN MỚI 20/9 v100" nổi góc phải — nó đè lên bảng/biểu đồ ở mọi tab --><script>window.__ERRS=[];window.onerror=function(m,src,l){try{/* 28/11: bo "Script error." khong so dong (script ten mien khac / tien ich trinh duyet — khong chi ra loi gi) */if(!l&&/^Script error\.?$/i.test(String(m)))return false;window.__ERRS.push(String(m)+" @"+l)}catch(e){};return false;};console.log("QC-BUILD v2 2026-07-10");</script>
 <div id="splash"><div class="sp"></div><div class="st">Đang tải dữ liệu QC…</div></div>
-<script>/* chong cache: tham so ?v= doi moi 5 phut de trinh duyet luon lay ban moi tu GitHub Pages */(function(){var v=Math.floor(Date.now()/3e5);["qcdata.js","qc_quy_uoc.js","qc_khoa.js","apiurl.js","ncr_data.js","khsx_data.js","ddc_data.js","ms_bo_sung.js","ms_qc.js","kh_pb_thang.js","kh_pb_live.js","tien_do_3d.js"].forEach(function(f){document.write('<script src="'+f+'?v='+v+'"><\/script>');});})();</script><!-- 29/09: qc_khoa.js chot chan dang nhap — qcdata.js chua khoa thi khong lam gi -->
+<script>/* chong cache: tham so ?v= doi moi 5 phut de trinh duyet luon lay ban moi tu GitHub Pages */(function(){var v=Math.floor(Date.now()/3e5);["qcdata.js","qc_quy_uoc.js","qc_khoa.js","apiurl.js","ncr_data.js","khsx_data.js","ddc_data.js","ms_bo_sung.js","ms_qc.js","kh_pb_thang.js","kh_pb_live.js","tien_do_3d.js"].forEach(function(f){document.write('<script src="'+f+'?v='+v+'"><\/script>');if(f==="qcdata.js")document.write('<script>/* 02/01/2027: ghi dau phien ban du lieu vua nap de khoi phai tai lai qcdata.js 1,9MB ngay luc mo trang */try{(function(o){window.__QC_SIG0=(o&&o.rows&&o.rows.length)?(o.rows.length+"|"+(o.check?o.check.f+"_"+o.check.w+"_"+o.check.p:"")+"|"+(o.updated||"")+"|"+(o.v||"")):"";})(window.QCDATA);}catch(e){}<\/script>');});})();</script><!-- 29/09: qc_khoa.js chot chan dang nhap — qcdata.js chua khoa thi khong lam gi -->
 <script>
 /* NCR LIVE tu Google Sheet (tab noi bo, gid=0) — ghi de rows cua ncr_data.js; neu offline/het quyen xem thi giu ban tinh */
 (function(){try{
@@ -998,7 +998,7 @@ setTimeout(_applyUi,0);
   function _sig(o){return (o&&o.rows?o.rows.length:0)+'|'+(o&&o.check?o.check.f+'_'+o.check.w+'_'+o.check.p:'')+'|'+((o&&o.updated)||'')+'|'+((o&&o.v)||'');}/* o.v: phien ban file DA KHOA (qc_khoa.js) */
   var _base=null;
   function _fs(cb){try{fetch('qcdata.js?_cb='+Date.now(),{cache:'no-store'}).then(function(r){return r.text();}).then(function(t){var i=t.indexOf('{'),j=t.lastIndexOf('}');if(i<0||j<=i){cb(null);return;}try{cb(_sig(JSON.parse(t.slice(i,j+1))));}catch(e){cb(null);}}).catch(function(){cb(null);});}catch(e){cb(null);}}
-  _fs(function(s){_base=s;});
+  if(window.__QC_SIG0){_base=window.__QC_SIG0;}else{_fs(function(s){_base=s;});}
   setInterval(function(){_fs(function(s){if(s&&_base&&s!==_base){ /* 14/11 user 'cap nhat lien tuc': truoc day chi tai lai 1 lan / phien (qc_rl='1'); nay tai lai MOI LAN co phien ban moi, chan lap bang chu ky da tai */ var _da='';try{_da=sessionStorage.getItem('qc_rl')||'';}catch(e){} if(_da!==s){ try{sessionStorage.setItem('qc_rl',s);}catch(e){} location.reload(); } }});},180000);
 })();
 
