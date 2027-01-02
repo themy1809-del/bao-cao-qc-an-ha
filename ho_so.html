@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kiểm soát hồ sơ — Phòng QC Nhà máy An Hạ</title>
+<style>
+:root{--ink:#1B2430;--ink2:#4A5568;--mut:#5B6472;--line:#D9DEE6;--navy:#14213D;--bad:#B3261E;--ok:#1E6B45;--warn:#7A5600;--bg:#EEF1F5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:13px/1.5 "Be Vietnam Pro","Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+.bar{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);padding:8px 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.bar .sp{flex:1}
+button{font:inherit;font-weight:600;font-size:12.5px;padding:7px 13px;border:1px solid var(--navy);background:#fff;color:var(--navy);border-radius:4px;cursor:pointer}
+button.pri{background:var(--navy);color:#fff}
+button:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid #2563EB;outline-offset:2px}
+.bar label{font-size:12.5px;color:var(--ink2);display:flex;align-items:center;gap:6px;cursor:pointer}
+.note{font-size:11.5px;color:var(--mut);margin:4px 0}
+.chon{max-width:1120px;margin:10px auto 0;background:#fff;border:1px solid var(--line);padding:8px 14px}
+.chon summary{cursor:pointer;font-weight:700;font-size:12.5px;padding:4px 0}
+.chon .ds{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:2px 14px;margin-top:6px}
+.chon label{font-size:12px;display:flex;gap:6px;align-items:flex-start;padding:3px 0;cursor:pointer}
+.page{background:#fff;max-width:1120px;margin:12px auto 40px;padding:26px 30px 30px;border:1px solid var(--line)}
+.hd{text-align:center;border-bottom:2px solid var(--navy);padding-bottom:10px;margin-bottom:12px}
+.hd .dv{font-size:11px;letter-spacing:.1em;color:var(--mut);text-transform:uppercase}
+.hd h1{font-size:21px;font-weight:800;margin:4px 0 2px}
+.hd .ky{font-size:12.5px;color:var(--mut)}
+.tk{display:grid;grid-template-columns:repeat(5,1fr);border:1px solid var(--line);margin:10px 0 6px}
+.tk div{padding:9px 12px;border-right:1px solid var(--line)}.tk div:last-child{border-right:0}
+.tk b{display:block;font-size:20px;font-weight:800;line-height:1.15}.tk span{font-size:11px;color:var(--mut)}
+.tk .do b{color:var(--bad)}.tk .vg b{color:var(--warn)}
+h3{font-size:13.5px;font-weight:700;margin:20px 0 4px;padding-bottom:3px;border-bottom:1.5px solid var(--navy);display:flex;justify-content:space-between;gap:10px;align-items:baseline;break-after:avoid}
+h3 span{font-weight:500;font-size:11.5px;color:var(--mut);text-align:right}
+table{width:100%;border-collapse:collapse;font-size:11.5px}
+th,td{text-align:left;padding:5px 7px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-size:10.5px;color:var(--ink2);font-weight:700;border-bottom:1px solid var(--navy);vertical-align:bottom;line-height:1.3}
+.n{text-align:right;white-space:nowrap}
+tr.tot td{font-weight:700;background:#F4F6F9;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+tr.xg td{font-size:11px;color:var(--ink2);background:#FAFBFC;padding-top:3px;padding-bottom:3px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+tr.xg td:first-child{padding-left:22px}
+.pc{display:flex;align-items:center;gap:6px;justify-content:flex-end;white-space:nowrap}
+.pc i{display:inline-block;width:38px;height:5px;background:#E3E7ED;border-radius:3px;overflow:hidden;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.pc u{display:block;height:100%;background:var(--navy);text-decoration:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.tt{font-weight:700;white-space:nowrap}.tt.tre{color:var(--bad)}.tt.gan{color:var(--warn)}.tt.xong{color:var(--ok)}.tt.xa{color:var(--ink2);font-weight:500}
+.mut{color:var(--mut)}
+.tn{display:block;font-size:10.5px;color:var(--mut);line-height:1.25}
+tr.qc td{background:#F4F6F9;border-bottom:1px solid var(--line);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+tr.tot td{border-top:1.5px solid var(--navy)}
+.gc{margin-top:22px;padding-top:8px;border-top:1px solid var(--line);font-size:11px;color:var(--ink2);break-inside:avoid}
+.gc ol{margin:4px 0 0;padding-left:18px}.gc li{margin:2px 0}
+.loi{border:1px solid var(--bad);color:var(--bad);padding:10px 12px;margin:10px 0;font-weight:600}
+.sb{display:flex;height:18px;border-radius:3px;overflow:hidden;background:#E6EAF1;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.sb i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:10.5px;font-weight:700;border-right:1px solid #fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}.sb i:last-child{border-right:0}
+.tt.w{white-space:normal}.tt.mo{color:var(--mut);font-weight:500}.tn.do{color:var(--bad);font-weight:600}
+.tt2{table-layout:fixed}.tt2 tr.dau td{background:#F4F6F9;padding-top:7px;padding-bottom:7px;border-bottom:1px solid var(--navy);-webkit-print-color-adjust:exact;print-color-adjust:exact}.tt2 tr.dau span{display:block;font-size:11px;color:var(--ink2)}
+.cgi{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:11px;color:var(--ink2);margin:5px 0;align-items:center}.cgi span{display:inline-flex;gap:5px;align-items:center}.cgi i{width:11px;height:11px;border-radius:2px;border:1px solid #B4BDCC;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+@media print{#td3dBox{break-inside:avoid}.tt2 tr.dau{break-after:avoid}.tt2 thead{display:table-header-group}}
+@media (pointer:coarse){button,.chon summary{min-height:44px}.bar label,.chon label{min-height:44px;align-items:center}}
+@media (max-width:760px){.page{padding:16px 12px;margin:8px 0}.tk{grid-template-columns:1fr 1fr}.tk div{border-bottom:1px solid var(--line)}.cuon{overflow-x:auto}.cuon table{min-width:760px}}
+@page{size:A4 landscape;margin:10mm}
+@media print{
+  body{background:#fff}.noprint{display:none!important}.page{border:0;margin:0;padding:0;max-width:none}
+  h3{margin-top:12px}tr{break-inside:avoid}.da{break-inside:auto}
+}
+
+.ho{max-width:1120px;margin:10px auto 0;display:flex;flex-wrap:wrap;gap:8px;padding:0 2px}
+.ho{align-items:center}.ho .nh{font-size:12px;font-weight:700;color:var(--ink2)}.ho .ngat{flex-basis:100%;height:0}.ho .sl{font-weight:500;opacity:.85}.ho button{min-height:36px}.ho .dem{font-weight:700;color:var(--bad);margin-left:4px}.ho .pri .dem{color:#FFD9D4}
+svg.c3{display:block;width:100%;height:auto;font-family:'Be Vietnam Pro','Segoe UI',Arial,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact;break-inside:avoid}
+.c3 .ax{font-size:9.5px;fill:#4A5568}.c3 .so{font-size:11px;font-weight:700;fill:#14213D;paint-order:stroke;stroke:#fff;stroke-width:2.6px;stroke-linejoin:round}.c3 .tr{font-size:11px;font-weight:700}.c3 .nh2{font-size:11px;font-weight:600;fill:#1B2430}
+.cg3{display:flex;flex-wrap:wrap;gap:3px 16px;margin:4px 0 2px;font-size:11.5px;color:var(--ink2)}.cg3 span{display:inline-flex;align-items:center;gap:5px}.cg3 i{width:11px;height:11px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+@media (max-width:760px){.cuon svg.c3{min-width:760px}}
+h4{font-size:12.5px;font-weight:700;margin:12px 0 3px;color:var(--navy);break-after:avoid}
+.nho{font:inherit;font-size:11px;font-weight:700;color:var(--navy);background:#fff;border:1px solid #9AA6BA;border-radius:6px;padding:4px 9px;cursor:pointer;min-height:28px;margin:2px 4px 2px 0}
+.nho.chon{background:var(--navy);color:#fff;border-color:var(--navy)}
+.nho:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+table.ls{font-size:11px;background:#fff;border:1px solid var(--line)}table.ls td,table.ls th{padding:3px 7px}
+h4.lsh{margin:12px 0 2px;font-size:12px;color:var(--navy)}
+@media screen and (max-width:700px){.nho{min-height:44px}}
+@media print{.nho{display:none}}
+button.mo{all:unset;cursor:pointer;display:flex;align-items:center;gap:6px;font-weight:700;color:var(--navy);min-height:28px;width:100%;box-sizing:border-box}
+button.mo:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+button.mo i{flex:none;width:0;height:0;border:5px solid transparent;border-left-color:var(--navy);border-right-width:0;transition:transform .12s}
+button.mo[aria-expanded=true] i{transform:rotate(90deg)}
+button.mo u{text-decoration:underline;text-underline-offset:2px;text-decoration-color:#9AA6BA}
+tr.ct>td{background:#F7F9FC;padding:10px 12px 12px;border-bottom:1.5px solid var(--navy);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:12px 22px}
+.ctl>div{min-width:0;overflow-x:auto}
+.ctl h4{margin:0 0 4px;font-size:11.5px;color:var(--navy)}
+.ctl table{font-size:11px;background:#fff;border:1px solid var(--line)}
+.ctl th,.ctl td{padding:4px 6px}
+.ctl p{margin:5px 0 0;font-size:11px;line-height:1.45}
+@media screen and (max-width:700px){button.mo{min-height:44px}}
+@media print{button.mo i{display:none}}
+.kh{margin:5px 0 7px;font-size:12px;line-height:1.55}.uu{color:var(--bad)}
+.vt{border-left:1.5px solid #C9D1DF}
+tr.dau td{background:#F4F6F9;border-bottom:1px solid var(--navy);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+td a{color:var(--navy);font-weight:700;text-decoration:underline;text-underline-offset:2px}
+.da{scroll-margin-top:60px}
+@media (pointer:coarse){.ho button{min-height:44px}}
+@media (max-width:760px){.ho{padding:0 12px}}
+</style>
+<link rel="stylesheet" href="thiet_ke.css">
+<style>@media screen and (max-width:700px){button,select,.ho button{min-height:44px}}</style>
+<style>.hep th,.hep td{padding:4px 4px;font-size:10.5px}.hep .pc i{display:none}.hep .tn{font-size:9.5px}.hep .pc{gap:0}</style>
+</head>
+<body>
+<div class="bar noprint">
+  <b style="font-size:13.5px">Kiểm soát hồ sơ</b>
+  <label>Dự án <select id="selDA" onchange="ve()" style="font:inherit;font-size:12.5px;padding:5px 6px;max-width:260px"><option value="">Tất cả dự án</option></select></label>
+  <label><input type="checkbox" id="ckThieu" onchange="ve()"> Chỉ hiện chỗ còn thiếu</label>
+  <span class="sp"></span>
+  <span class="note" id="luc" style="margin:0"></span>
+  <button type="button" onclick="tai(true);taiKS()">Đọc lại sheet</button>
+  <button type="button" class="pri" onclick="window.print()">Xuất PDF</button>
+</div>
+<div class="page">
+  <div class="hd">
+    <div class="dv">Đại Dũng · Nhà máy An Hạ · Phòng QC</div>
+    <h1>KIỂM SOÁT HỒ SƠ</h1>
+    <div class="ky" id="ky"></div>
+  </div>
+  <div id="than"><p class="note">Đang đọc file hồ sơ tổng hợp…</p></div>
+</div>
+<script src="mot_link.js"></script>
+<script>
+/* ---------- cau hinh nguon (CHI DOC) ---------- */
+var SHEET_ID='1kqMlDG4zJljpK9l6IpZf6-RAEdZj_CcwmliRcZgUMMs', GID='0';
+var SHEET_URL='https://docs.google.com/spreadsheets/d/'+SHEET_ID+'/edit#gid='+GID;
+var ST={tt:'dang',loi:'',R:[],luc:null};
+function $(i){return document.getElementById(i);}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function f1(v){return (Math.round((v||0)*10)/10).toLocaleString('vi-VN',{minimumFractionDigits:1,maximumFractionDigits:1});}
+function f0(v){return Math.round(v||0).toLocaleString('vi-VN');}
+function hom(){var d=new Date();d.setHours(0,0,0,0);return d;}
+function vn(d){return d?('0'+d.getDate()).slice(-2)+'/'+('0'+(d.getMonth()+1)).slice(-2)+'/'+String(d.getFullYear()).slice(2):'';}
+
+/* ---------- doc sheet ---------- */
+function ngay(c){ if(!c)return null; var v=c.v, m;
+  if(typeof v==='string'&&(m=v.match(/^Date\((\d+),(\d+),(\d+)/)))return new Date(+m[1],+m[2],+m[3]);
+  var s=String(c.f||v||'').trim(); m=s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+  if(m){var a=+m[1],b=+m[2]; if(a>12)return new Date(+m[3],b-1,a); return new Date(+m[3],a-1,b);}   /* gid 0 ghi thang/ngay/nam khi la chu */
+  return null; }
+function so(c){ if(!c||c.v==null)return 0; var v=c.v; if(typeof v==='number')return v; v=parseFloat(String(v).replace(/,/g,'')); return isNaN(v)?0:v; }
+function chu(c){ return c&&c.v!=null?String(c.v).replace(/\s+/g,' ').trim():''; }
+function tai(ep){
+  ST.tt='dang'; ve();
+  var u='https://docs.google.com/spreadsheets/d/'+SHEET_ID+'/gviz/tq?tqx=out:json&headers=2&gid='+GID+(ep?'&_='+Date.now():'');
+  fetch(u,{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.text();}).then(function(t){
+    var i=t.indexOf('('),j=t.lastIndexOf(')'); if(i<0||j<=i)throw new Error('sheet trả về sai định dạng');
+    var J=JSON.parse(t.slice(i+1,j)); if(J.status!=='ok'||!J.table)throw new Error('sheet báo lỗi');
+    var L=J.table.cols.map(function(c){return String(c.label||'').toLowerCase().replace(/\s+/g,' ');});
+    function cot(k){for(var x=0;x<L.length;x++)if(L[x].indexOf(k)>=0)return x;return -1;}
+    var C={p:0,hm:1,ck:2,x:3,t:cot('tổng khối lượng'),rt:cot('tkl ráp thô xong'),rh:cot('tkl ráp hoàn thiện xong'),ha:cot('tkl hàn hoàn thiện xong'),sn:cot('tkl sơn hoàn thiện xong'),
+      ma:cot('tkl mạ xong'),mc:cot('tkl mạ còn'),sc:cot('tkl sơn hoàn thiện còn'),gi:cot('tkl giao xong'),g0:cot('bắt đầu giao hàng'),g1:cot('kết thúc giao hàng'),h1:cot('kết thúc hàn hoàn thiện'),c0:cot('bắt đầu cắt thép')};
+    if(C.t<0||C.rh<0||C.ha<0||C.gi<0)throw new Error('sheet đổi tên cột — không tìm thấy cột khối lượng');
+    ST.R=J.table.rows.map(function(r){var c=r.c||[];return {p:chu(c[C.p]),hm:chu(c[C.hm]),x:chu(c[C.x]),t:so(c[C.t])/1000,rt:C.rt>=0?so(c[C.rt])/1000:0,rh:so(c[C.rh])/1000,ha:so(c[C.ha])/1000,
+      sn:C.sn>=0?so(c[C.sn])/1000:0,ma:C.ma>=0?so(c[C.ma])/1000:0,sc:C.sc>=0?so(c[C.sc])/1000:0,mc:C.mc>=0?so(c[C.mc])/1000:0,gi:so(c[C.gi])/1000,
+      g0:C.g0>=0?ngay(c[C.g0]):null,g1:C.g1>=0?ngay(c[C.g1]):null,h1:C.h1>=0?ngay(c[C.h1]):null,c0:C.c0>=0?ngay(c[C.c0]):null};})
+      .filter(function(r){return r.p&&r.p.toUpperCase().indexOf('TỔNG')!==0&&r.p.indexOf('#')!==0&&r.hm.toUpperCase().indexOf('TỔNG SỐ')!==0;});
+    ST.tt='ok'; ST.luc=new Date(); ve();
+  }).catch(function(e){ST.tt='loi';ST.loi=String(e&&e.message||e);ve();});
+}
+
+/* ---------- gom theo du an -> milestone -> xuong ---------- */
+function tenMs(v){ v=String(v||'').replace(/\s+/g,' ').trim(); var m=v.match(/^mil+e?stone?\s*0*(\d+)$/i); if(m)return 'Milestone '+m[1]; return v||'(chưa ghi hạng mục)'; }
+function laMs(v){ return /mil+e?ston/i.test(v); }
+function o0(){return {t:0,rt:0,rh:0,ha:0,sn:0,ma:0,sc:0,mc:0,gi:0,g0:null,g1:null,h1:null,c0:null,R:[]};}
+function cong(o,r){ ['t','rt','rh','ha','sn','ma','sc','mc','gi'].forEach(function(k){o[k]+=r[k]||0;});
+  if(r.R)o.R=o.R.concat(r.R); else o.R.push({d:r.g1,c:Math.max((r.t||0)-(r.gi||0),0),hd:r.h1,hc:Math.max((r.t||0)-Math.max(r.ha||0,r.gi||0,r.ma||0,r.sn||0),0)});
+  if(r.g0&&(!o.g0||r.g0<o.g0))o.g0=r.g0; if(r.g1&&(!o.g1||r.g1>o.g1))o.g1=r.g1; if(r.h1&&(!o.h1||r.h1>o.h1))o.h1=r.h1; if(r.c0&&(!o.c0||r.c0<o.c0))o.c0=r.c0; }
+function gom(){ var P={},od=[];
+  ST.R.forEach(function(r){ var p=P[r.p]; if(!p){p=P[r.p]={ten:r.p,M:{},om:[],tong:o0(),coMs:false};od.push(r.p);}
+    var k=tenMs(r.hm), m=p.M[k]; if(!m){m=p.M[k]={ten:k,o:o0(),X:{},ox:[]};p.om.push(k);} if(laMs(r.hm))p.coMs=true;
+    cong(m.o,r); cong(p.tong,r); var x=r.x||'(chưa ghi xưởng)'; if(!m.X[x]){m.X[x]=o0();m.ox.push(x);} cong(m.X[x],r); });
+  return od.filter(function(k){return P[k].tong.t>0.05;}).map(function(k){var p=P[k]; p.om.sort(function(a,b){return a.localeCompare(b,'vi',{numeric:true});}); return p;}); }
+function csv(t){var out=[],row=[],f='',q=false;for(var i=0;i<t.length;i++){var ch=t[i];if(q){if(ch==='"'){if(t[i+1]==='"'){f+='"';i++;}else q=false;}else f+=ch;}else if(ch==='"')q=true;else if(ch===','){row.push(f);f='';}else if(ch==='\n'){row.push(f);out.push(row);row=[];f='';}else if(ch!=='\r')f+=ch;}if(f||row.length){row.push(f);out.push(row);}return out;}
+function maSo(v){v=parseFloat(String(v==null?'':v).replace(/,/g,'').replace('%','').trim());return isNaN(v)?0:v;}
+function maDA(t){ var m=String(t).match(/\d{5}-\d{3}/); return m?m[0]:''; }
+/* QC nghiem thu theo milestone: ho so QC tung du an (ms_qc.js), tai lan luot roi ve lai */
+var QCM={}, QCDANG={};
+function pc(a,b){ return b>0?Math.min(a/b*100,100):null; }
+/* Tinh trang tinh theo TUNG DONG cua sheet (sau ra soat): phan da qua ngay ket thuc giao ma con khoi luong = tre;
+   so ngay tre lay theo dong qua han som nhat; neu khong co dong tre thi lay moc giao gan nhat con khoi luong. */
+
+/* ================= ho_so.html (02/01/2027, user: "toi muon kiem soat cho ho so" — theo nguoi phu trach, tien do tung ngay, ho so so voi xuong, du bo tung buoc; tab rieng moi du an) =================
+   CHI DOC. Nguon: tab trung gian 'WEB KS HO SO' trong LINK CHUNG (bang dem da gop tu 5 file TONG_HOP_DU_LIEU_GIA_CONG va DAILY_DATA cua nhom ho so) + sheet Tong hop bao cao DDC An Ha (khoi luong xuong).
+   Da co = o cua buoc do co ngay / so bao cao; N/A = khong ap dung, khong tinh la thieu. */
+var LC='1mD6Y3kalSDp7uXLHmRQ8ybkOGIEN_ruE7atPm1920BQ',KS=null,KS_TT='dang',MO={};
+var BUOC=['Fit-up','Visual','MT','UT','PT','RT','UTL','Final (DIM)','Lắp thử','Sơn','Packing'],B_CHINH=[0,1,7,9,10];
+function taiKS(){KS_TT='dang';fetch('https://docs.google.com/spreadsheets/d/'+LC+'/gviz/tq?tqx=out:csv&headers=0&sheet='+encodeURIComponent('WEB KS HO SO')+'&range=A3:EQ8000&_='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.text();}).then(function(t){if(/^\s*</.test(t))throw new Error('rieng');
+  var X=csv(t),o={R:[],D:[],thieu:[],luc:new Date(),ngayOk:false},b,i;
+  X.forEach(function(r,ri){for(b=0;b<5;b++){var c=28*b,ma=String(r[c]||'').trim();if(ri===0&&/CHUA DOC/.test(ma)){o.thieu.push(b+1);continue;}if(!/^\d{5}-\d{3}$/.test(ma))continue;var x={ma:ma,ten:String(r[c+1]||'').trim(),nv:String(r[c+2]||'').trim()||'(chưa ghi)',ms:String(r[c+3]||'').trim()||'(chưa ghi)',n:maSo(r[c+4]),co:[],na:[]};for(i=0;i<11;i++){x.co.push(maSo(r[c+5+i]));x.na.push(maSo(r[c+16+i]));}o.R.push(x);}
+    var m=String(r[140]||'').trim();if(/^\d{5}-\d{3}$/.test(m)){o.ngayOk=true;o.D.push({ma:m,cd:String(r[141]||'').trim(),d:maSo(r[142]),sl:maSo(r[143]),kl:maSo(r[144]),slq:maSo(r[145]),klq:maSo(r[146])});}});
+  if(!o.R.length)throw new Error('trong');var CO={};o.R.forEach(function(x){var c=CO[x.ma]=CO[x.ma]||[0,0,0,0,0,0,0,0,0,0,0];for(var i=0;i<11;i++)c[i]+=x.co[i];});o.R.forEach(function(x){for(var i=0;i<11;i++)if(i!==1&&i!==7&&!CO[x.ma][i])x.na[i]=x.n;});KS=o;KS_TT='ok';napDA();ve();}).catch(function(e){KS_TT='loi';ve();});}
+function napDA(){var s=$('selDA'),cu=s.value,M={};KS.R.forEach(function(x){M[x.ma]=x.ten;});s.innerHTML='<option value="">Tất cả dự án</option>'+Object.keys(M).sort().map(function(k){return '<option value="'+k+'">'+esc(k+' · '+M[k]).slice(0,70)+'</option>';}).join('');s.value=cu;}
+function g0(){return {n:0,co:[0,0,0,0,0,0,0,0,0,0,0],na:[0,0,0,0,0,0,0,0,0,0,0]};}
+function cg(a,x){a.n+=x.n;for(var i=0;i<11;i++){a.co[i]+=x.co[i];a.na[i]+=x.na[i];}}
+function thieu(a,i){return Math.max(a.n-a.co[i]-a.na[i],0);}
+function tl(a,i){var can=a.n-a.na[i];return can>0?a.co[i]/can*100:null;}
+function oT(a,i){var t=thieu(a,i),p=tl(a,i);if(p==null)return '<span class="mut">không ghi</span>';return '<span class="pc">'+Math.round(p)+'%<i><u style="width:'+Math.min(p,100)+'%"></u></i></span>'+(t?'<span class="tn uu">thiếu '+f0(t)+'</span>':'<span class="tn">đủ</span>');}
+function oS(t){return t?'<b class="uu">'+f0(t)+'</b>':'<span class="mut">0</span>';}
+function mo(k){if(MO[k])delete MO[k];else MO[k]=1;ve();}
+function nut(k,ten){return '<button type="button" class="mo" aria-expanded="'+(MO[k]?'true':'false')+'" onclick="mo(\''+k+'\')" title="Bấm để xem chi tiết"><i></i><u>'+esc(ten)+'</u></button>';}
+function khoa(s){return String(s).replace(/[^A-Za-z0-9]/g,function(c){return c.charCodeAt(0).toString(36);});}
+function gomTheo(R,f){var M={},od=[];R.forEach(function(x){var k=f(x);if(!M[k]){M[k]={k:k,a:g0(),R:[],da:{}};od.push(k);}cg(M[k].a,x);M[k].R.push(x);M[k].da[x.ma]=x.ten;});return od.map(function(k){return M[k];});}
+function tenDA(ma,ten){return '<b>'+esc(ten||ma)+'</b><span class="tn">'+esc(ma)+'</span>';}
+/* 1. theo nguoi phu trach */
+function kNguoi(R){var G=gomTheo(R,function(x){return x.nv;}).sort(function(a,b){return thieu(b.a,7)-thieu(a.a,7);});
+  var h='<h3>1. Theo người phụ trách hồ sơ<span>đếm dòng cấu kiện · xếp theo số còn thiếu báo cáo final</span></h3><p class="note noprint" style="margin:2px 0 4px">Bấm vào tên để xem từng dự án, từng milestone người đó đang giữ.</p><div class="cuon"><table><tr><th style="width:17%">Người phụ trách</th><th class="n">Số dự án</th><th class="n">Dòng cấu kiện</th><th class="n">Thiếu fit-up</th><th class="n">Thiếu visual</th><th class="n">Thiếu final</th><th class="n">Thiếu sơn</th><th class="n">Thiếu packing</th><th class="n" style="width:15%">Đã có final</th></tr>';
+  G.forEach(function(g){var k='nv_'+khoa(g.k),a=g.a;h+='<tr><td>'+nut(k,g.k)+'</td><td class="n">'+Object.keys(g.da).length+'</td><td class="n">'+f0(a.n)+'</td><td class="n">'+oS(thieu(a,0))+'</td><td class="n">'+oS(thieu(a,1))+'</td><td class="n">'+oS(thieu(a,7))+'</td><td class="n">'+oS(thieu(a,9))+'</td><td class="n">'+oS(thieu(a,10))+'</td><td class="n">'+oT(a,7)+'</td></tr>';
+    if(MO[k]){var D=gomTheo(g.R,function(x){return x.ma+'|'+x.ms;}).sort(function(p,q){return p.k.localeCompare(q.k,'vi',{numeric:true});});h+='<tr class="ct"><td colspan="9"><table class="ls"><tr><th>Dự án</th><th>Milestone / phân khu</th><th class="n">Dòng</th><th class="n">Thiếu fit-up</th><th class="n">Thiếu visual</th><th class="n">Thiếu final</th><th class="n">Thiếu sơn</th><th class="n">Thiếu packing</th></tr>';
+      var truoc='';D.forEach(function(d){var x=d.R[0],b=d.a;if($('ckThieu').checked&&!(thieu(b,0)+thieu(b,1)+thieu(b,7)+thieu(b,9)+thieu(b,10)))return;h+='<tr><td>'+(x.ma===truoc?'':tenDA(x.ma,x.ten))+'</td><td>'+esc(x.ms)+'</td><td class="n">'+f0(b.n)+'</td><td class="n">'+oS(thieu(b,0))+'</td><td class="n">'+oS(thieu(b,1))+'</td><td class="n">'+oS(thieu(b,7))+'</td><td class="n">'+oS(thieu(b,9))+'</td><td class="n">'+oS(thieu(b,10))+'</td></tr>';truoc=x.ma;});h+='</table></td></tr>';}});
+  return h+'</table></div>';}
+/* 2. du bo tung buoc */
+function kBuoc(R){var G=gomTheo(R,function(x){return x.ma;}).sort(function(a,b){return thieu(b.a,7)-thieu(a.a,7);}),T=g0();
+  var h='<h3>2. Đủ bộ từng bước<span>tỷ lệ dòng cấu kiện đã có báo cáo của từng bước · không tính dòng N/A</span></h3><p class="note noprint" style="margin:2px 0 4px">Bấm vào tên dự án để xem từng milestone.</p><div class="cuon"><table class="hep"><tr><th style="width:17%">Dự án</th><th class="n">Dòng</th>'+BUOC.map(function(b){return '<th class="n">'+b+'</th>';}).join('')+'</tr>';
+  function dong(td,a,cls){var s='<tr'+(cls?' class="'+cls+'"':'')+'><td>'+td+'</td><td class="n">'+f0(a.n)+'</td>';for(var i=0;i<11;i++)s+='<td class="n">'+oT(a,i)+'</td>';return s+'</tr>';}
+  G.forEach(function(g){cg(T,g.a);if($('ckThieu').checked&&!B_CHINH.some(function(i){return thieu(g.a,i);}))return;var k='da_'+g.k;h+=dong(nut(k,g.R[0].ten||g.k)+'<span class="tn" style="padding-left:16px">'+esc(g.k)+'</span>',g.a,'');
+    if(MO[k])gomTheo(g.R,function(x){return x.ms;}).sort(function(p,q){return p.k.localeCompare(q.k,'vi',{numeric:true});}).forEach(function(d){if($('ckThieu').checked&&!B_CHINH.some(function(i){return thieu(d.a,i);}))return;h+=dong(esc(d.k),d.a,'xg');});});
+  return h+dong('Cộng',T,'tot')+'</table></div><p class="note">Ô trống trong file hồ sơ tính là thiếu. "Không ghi" = cả dự án không có dòng nào ghi bước đó (trừ visual và final), coi như hồ sơ không theo dõi bước đó nên không tính thiếu.</p>';}
+/* 3. ho so so voi xuong */
+function kXuong(R){var h='<h3>3. Hồ sơ so với xưởng<span>xưởng tính theo tấn (sheet Tổng hợp báo cáo DDC An Hạ) · hồ sơ tính theo dòng cấu kiện</span></h3>';
+  if(ST.tt!=='ok')return h+'<p class="note">'+(ST.tt==='loi'?'Không đọc được sheet Tổng hợp báo cáo DDC An Hạ ('+esc(ST.loi)+').':'Đang đọc sheet Tổng hợp báo cáo DDC An Hạ…')+'</p>';
+  var X={};gom().forEach(function(p){var ma=maDA(p.ten);if(!ma)return;var o=X[ma]=X[ma]||{t:0,ha:0,gi:0,sm:0};o.t+=p.tong.t;o.ha+=Math.max(p.tong.ha,p.tong.gi);o.gi+=p.tong.gi;o.sm+=Math.max(p.tong.sn+p.tong.ma,0);});
+  var G=gomTheo(R,function(x){return x.ma;}),L=[];G.forEach(function(g){var x=X[g.k];if(!x||x.t<1)return;var ph=pc(x.ha,x.t)||0,pg=pc(x.gi,x.t)||0,v=(g.a.co[1]===0&&g.a.co[7]>0)?null:tl(g.a,1),d=tl(g.a,7),pk=tl(g.a,10);L.push({g:g,x:x,ph:ph,pg:pg,v:v,d:d,pk:pk,l1:v==null?0:ph-v,l2:d==null?0:pg-d});});
+  L.sort(function(a,b){return Math.max(b.l1,b.l2)-Math.max(a.l1,a.l2);});
+  h+='<div class="cuon"><table><tr><th style="width:21%">Dự án</th><th class="n">Khối lượng (t)</th><th class="n vt">Xưởng hàn xong</th><th class="n">Hồ sơ có visual</th><th class="n">Chênh</th><th class="n vt">Xưởng đã giao</th><th class="n">Hồ sơ có final</th><th class="n">Chênh</th><th class="vt" style="width:21%">Nhận xét</th></tr>';
+  function op(v){return v==null?'<span class="mut">không ghi</span>':'<span class="pc">'+Math.round(v)+'%<i><u style="width:'+Math.min(v,100)+'%"></u></i></span>';}
+  function ol(v,co){if(!co)return '<span class="mut">·</span>';var r=Math.round(v);return r>10?'<b class="uu">chậm '+r+' điểm</b>':r<-10?'<span class="mut">sớm '+(-r)+'</span>':'<span class="tt xong">khớp</span>';}
+  var n=0;L.forEach(function(o){var W=[];if(o.v!=null&&o.l1>10)W.push('Xưởng hàn xong '+Math.round(o.ph)+'% mà hồ sơ visual mới '+Math.round(o.v)+'%');if(o.d!=null&&o.l2>10)W.push('Đã giao '+Math.round(o.pg)+'% mà báo cáo final mới '+Math.round(o.d)+'%');if($('ckThieu').checked&&!W.length)return;n++;
+    h+='<tr><td>'+tenDA(o.g.k,o.g.R[0].ten)+'</td><td class="n">'+f0(o.x.t)+'</td><td class="n vt">'+op(o.ph)+'</td><td class="n">'+op(o.v)+'</td><td class="n">'+ol(o.l1,o.v!=null)+'</td><td class="n vt">'+op(o.pg)+'</td><td class="n">'+op(o.d)+'</td><td class="n">'+ol(o.l2,o.d!=null)+'</td><td class="vt" style="font-size:11px">'+(W.length?'<span class="uu">'+esc(W.join('; '))+'</span>':'<span class="mut">không</span>')+'</td></tr>';});
+  h+='</table></div>';var kx=G.length-L.length;
+  return h+'<p class="note">Chậm = tỷ lệ xưởng cao hơn tỷ lệ hồ sơ trên 10 điểm. So sánh gần đúng vì xưởng tính theo tấn, hồ sơ đếm theo dòng cấu kiện.'+(kx?' Có '+kx+' dự án trong file hồ sơ không khớp được mã với sheet xưởng nên không nằm trong bảng.':'')+'</p>';}
+/* 4. tien do tung ngay */
+function serial(d){var t=new Date(Date.UTC(1899,11,30)+d*864e5);return ('0'+t.getUTCDate()).slice(-2)+'/'+('0'+(t.getUTCMonth()+1)).slice(-2);}
+function kNgay(ma){var h='<h3>4. Tiến độ hồ sơ từng ngày<span>14 ngày gần nhất có số · số lượng cấu kiện ra báo cáo mỗi ngày</span></h3>';
+  if(!KS.ngayOk)return h+'<p class="note">Chưa đọc được tab DAILY_DATA của file QC_DASHBOARD_DATA_WAREHOUSE. Cần bấm "Cho phép truy cập" ở ô EK2 của tab WEB KS HO SO trong file LINK CHUNG.</p>';
+  var CD=['FIT_UP','VISUAL','DIM','PAINT','PACKING'],TEN=['Fit-up','Visual','Final (DIM)','Sơn','Packing'],M={},ds={};KS.D.forEach(function(x){if(ma&&x.ma!==ma)return;var i=CD.indexOf(x.cd);if(i<0||!x.d)return;ds[x.d]=1;var o=M[x.d]=M[x.d]||[0,0,0,0,0];o[i]+=x.sl;});
+  var N=Object.keys(ds).map(Number).sort(function(a,b){return b-a;}).slice(0,14).reverse();if(!N.length)return h+'<p class="note">45 ngày gần đây file hồ sơ không ghi báo cáo nào'+(ma?' cho dự án này':'')+'.</p>';
+  var mx=1;N.forEach(function(d){M[d].forEach(function(v){if(v>mx)mx=v;});});
+  h+='<div class="cuon"><table><tr><th>Ngày</th>'+TEN.map(function(t){return '<th class="n">'+t+'</th>';}).join('')+'</tr>';var T=[0,0,0,0,0];
+  N.forEach(function(d){h+='<tr><td><b>'+serial(d)+'</b></td>'+M[d].map(function(v,i){T[i]+=v;return '<td class="n">'+(v?'<span class="pc">'+f0(v)+'<i><u style="width:'+Math.max(v/mx*100,2)+'%"></u></i></span>':'<span class="mut">·</span>')+'</td>';}).join('')+'</tr>';});
+  return h+'<tr class="tot"><td>Cộng '+N.length+' ngày</td>'+T.map(function(v){return '<td class="n">'+f0(v)+'</td>';}).join('')+'</tr></table></div>';}
+function ve(){var n=new Date();$('ky').textContent='Ngày '+('0'+n.getDate()).slice(-2)+'/'+('0'+(n.getMonth()+1)).slice(-2)+'/'+n.getFullYear()+' · theo file hồ sơ tổng hợp của nhóm hồ sơ';
+  if(KS_TT==='dang'&&!KS){$('than').innerHTML='<p class="note">Đang đọc file hồ sơ tổng hợp…</p>';return;}
+  if(!KS){$('than').innerHTML='<div class="loi">Không đọc được tab WEB KS HO SO trong file LINK CHUNG. Kiểm tra mạng rồi bấm "Đọc lại sheet".</div>';return;}
+  var ma=$('selDA').value,R=KS.R.filter(function(x){return !ma||x.ma===ma;}),T=g0(),DA={},NV={};R.forEach(function(x){cg(T,x);DA[x.ma]=1;NV[x.nv]=1;});
+  $('luc').textContent='Đọc lúc '+('0'+KS.luc.getHours()).slice(-2)+':'+('0'+KS.luc.getMinutes()).slice(-2);
+  var h='<div class="tk"><div><b>'+f0(T.n)+'</b><span>dòng cấu kiện · '+Object.keys(DA).length+' dự án · '+Object.keys(NV).length+' người phụ trách</span></div><div class="'+(thieu(T,0)?'vg':'')+'"><b>'+f0(thieu(T,0))+'</b><span>thiếu báo cáo fit-up</span></div><div class="'+(thieu(T,1)?'vg':'')+'"><b>'+f0(thieu(T,1))+'</b><span>thiếu báo cáo visual</span></div><div class="'+(thieu(T,7)?'do':'')+'"><b>'+f0(thieu(T,7))+'</b><span>thiếu báo cáo final (DIM)</span></div><div><b>'+Math.round(tl(T,7)||0)+'%</b><span>đã có báo cáo final</span></div></div>';
+  if(KS.thieu.length)h+='<p class="note"><span class="uu">Chưa đọc được file hồ sơ số '+KS.thieu.join(', ')+' (chưa cấp quyền cho tab WEB KS HO SO), các số dưới đây chưa gồm file đó.</span></p>';
+  h+=kNguoi(R)+kBuoc(R)+kXuong(R)+kNgay(ma);
+  h+='<div class="gc"><b>Nguồn số liệu (chỉ đọc)</b><ol><li>Hồ sơ: 5 file TONG_HOP_DU_LIEU_GIA_CONG và file QC_DASHBOARD_DATA_WAREHOUSE của nhóm hồ sơ, qua tab WEB KS HO SO trong file LINK CHUNG. Đã có = ô của bước đó có ngày hoặc số báo cáo; N/A = không áp dụng, không tính là thiếu.</li><li>Xưởng: <a href="'+SHEET_URL+'" target="_blank" rel="noopener">sheet Tổng hợp báo cáo DDC An Hạ</a>, tính theo tấn.</li></ol></div>';
+  $('than').innerHTML=h;}
+tai(false);taiKS();
+setInterval(function(){if(document.hidden)return;try{tai(true);taiKS();}catch(e){}},15*60*1000);
+</script>
+</body>
+</html>

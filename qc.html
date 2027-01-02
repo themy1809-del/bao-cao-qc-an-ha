@@ -958,6 +958,9 @@ try{if(typeof renderAll==='function')renderAll();else if(typeof renderNCR==='fun
   <section id="v_ev" class="view">
     <iframe id="evFrame" title="Theo dõi dự án EVAPCO" data-src="evapco.html" style="display:block;width:100%;height:calc(100vh - 96px);border:0;background:#fff;border-radius:8px"></iframe>
   </section>
+  <section id="v_hs" class="view">
+    <iframe id="hsFrame" title="Kiểm soát hồ sơ" data-src="ho_so.html" style="display:block;width:100%;height:calc(100vh - 96px);border:0;background:#fff;border-radius:8px"></iframe>
+  </section>
   <section id="v_bm" class="view">
     <iframe id="bmFrame" title="Báo cáo mail đầu tháng" data-src="bao_cao_mail.html" style="display:block;width:100%;height:calc(100vh - 96px);border:0;background:#fff;border-radius:8px"></iframe>
   </section>
@@ -1075,7 +1078,7 @@ document.getElementById('dbSeg').addEventListener('click',e=>{const b=e.target.c
   DB=b.dataset.db;document.querySelectorAll('#dbSeg button').forEach(x=>x.classList.toggle('on',x===b));
   S.m.clear();S.d.clear();DR={from:'',to:''};setupDR();renderAll();});
 
-const VIEWS=[['tq','01','Tổng quan','Sản lượng nghiệm thu QC'],['pb','02','Phân bổ công việc','Sơ đồ phân bổ QC theo xưởng, tổ, line · phân bổ nhân sự theo kế hoạch gia công (nộp trước ngày 05)'],['dh','03','Bản điều hành','Bản điều hành gọn: tổng quan, nghiệm thu, chất lượng, QC viên, KPI, báo cáo'],['nd','04','Báo cáo ngày','Nghiệm thu theo ngày — mới nhất'],['xt','05','Xưởng & Tổ','Sản lượng theo xưởng / tổ'],['qc','06','QC viên','Năng suất nghiệm thu'],['pj','07','Dự án','Tiến độ & tồn so với BOM từng dự án'],['ql','08','Quản lý DA','Kiểm soát tiến độ từng dự án'],['pu','09','Punch list','Tồn đọng punch list theo dự án — mục đang mở, trễ hạn, ảnh trước / sau'],['cl','10','Chất lượng','Chất lượng — tỷ lệ rớt'],['dq','11','Điểm chất lượng','Điểm hệ thống chất lượng QC / QC Quality System Score'],['kh','12','KHSX','Kế hoạch sản xuất — phân bổ, định biên & mốc ngày'],['kp','13','Mục tiêu KPI','Sản lượng & chất lượng so mục tiêu · dự án phức tạp'],['bc','14','Báo cáo tháng','Báo cáo tháng Phòng QC — chốt ngày 25 · vướng mắc · hình ảnh · xuất PDF'],['bm','15','Báo cáo mail','Báo cáo mail đầu tháng — số liệu trọn tháng, bản đã chốt gửi mail'],['ev','16','EVAPCO','Theo dõi dự án EVAPCO — tiến độ, kế hoạch, sản lượng từng milestone, từng TED'],['du','—','Doc Control','QC DOCUMENT CONTROL — Portfolio · Dự án · Hồ sơ · Cảnh báo · Báo cáo'],['dl','—','Dữ liệu','Nguồn & đối soát']];
+const VIEWS=[['tq','01','Tổng quan','Sản lượng nghiệm thu QC'],['pb','02','Phân bổ công việc','Sơ đồ phân bổ QC theo xưởng, tổ, line · phân bổ nhân sự theo kế hoạch gia công (nộp trước ngày 05)'],['dh','03','Bản điều hành','Bản điều hành gọn: tổng quan, nghiệm thu, chất lượng, QC viên, KPI, báo cáo'],['nd','04','Báo cáo ngày','Nghiệm thu theo ngày — mới nhất'],['xt','05','Xưởng & Tổ','Sản lượng theo xưởng / tổ'],['qc','06','QC viên','Năng suất nghiệm thu'],['pj','07','Dự án','Tiến độ & tồn so với BOM từng dự án'],['ql','08','Quản lý DA','Kiểm soát tiến độ từng dự án'],['pu','09','Punch list','Tồn đọng punch list theo dự án — mục đang mở, trễ hạn, ảnh trước / sau'],['cl','10','Chất lượng','Chất lượng — tỷ lệ rớt'],['dq','11','Điểm chất lượng','Điểm hệ thống chất lượng QC / QC Quality System Score'],['kh','12','KHSX','Kế hoạch sản xuất — phân bổ, định biên & mốc ngày'],['kp','13','Mục tiêu KPI','Sản lượng & chất lượng so mục tiêu · dự án phức tạp'],['bc','14','Báo cáo tháng','Báo cáo tháng Phòng QC — chốt ngày 25 · vướng mắc · hình ảnh · xuất PDF'],['bm','15','Báo cáo mail','Báo cáo mail đầu tháng — số liệu trọn tháng, bản đã chốt gửi mail'],['ev','16','EVAPCO','Theo dõi dự án EVAPCO — tiến độ, kế hoạch, sản lượng từng milestone, từng TED'],['hs','17','Kiểm soát hồ sơ','Hồ sơ QC mọi dự án: theo người phụ trách, đủ bộ từng bước, so với xưởng, tiến độ từng ngày'],['du','—','Doc Control','QC DOCUMENT CONTROL — Portfolio · Dự án · Hồ sơ · Cảnh báo · Báo cáo'],['dl','—','Dữ liệu','Nguồn & đối soát']];
 let CUR='tq';
 const navBox=document.getElementById('navBox');
 VIEWS.forEach(([k,no,en])=>{const b=document.createElement('div');b.className='nav-item'+(k==='nd'?' hot':'');b.id='nb_'+k;if(k==='du'||k==='dl')b.style.display='none';/* 02/12 user: bo tab Doc Control khoi menu (trang rieng doc.html van con) */b.innerHTML='<small>'+no+'</small>'+en;b.onclick=()=>setView(k);navBox.appendChild(b);});
@@ -1087,6 +1090,7 @@ function setView(k){CUR=k;if(window.innerWidth<=820){var _sb=document.querySelec
   if(k==='bc'){var _bf=document.getElementById('bcFrame');if(_bf&&!_bf.src)_bf.src=_bf.getAttribute('data-src');}
   if(k==='pb'){var _pf=document.getElementById('pbFrame');if(_pf&&!_pf.src)_pf.src=_pf.getAttribute('data-src');}
   if(k==='ev'){var _ef=document.getElementById('evFrame');if(_ef&&!_ef.getAttribute('src'))_ef.setAttribute('src',_ef.getAttribute('data-src'));}
+  if(k==='hs'){var _hf=document.getElementById('hsFrame');if(_hf&&!_hf.getAttribute('src'))_hf.setAttribute('src',_hf.getAttribute('data-src'));}
   if(k==='bm'){var _mf=document.getElementById('bmFrame');if(_mf&&!_mf.getAttribute('src'))_mf.setAttribute('src',_mf.getAttribute('data-src'));}
   if(k==='dq'){var _qf=document.getElementById('dqFrame');if(_qf&&!_qf.getAttribute('src'))_qf.setAttribute('src',_qf.getAttribute('data-src'));}
   if(k==='pu'){var _pf=document.getElementById('puFrame');if(_pf&&!_pf.getAttribute('src'))_pf.setAttribute('src',_pf.getAttribute('data-src'));}
@@ -7259,11 +7263,11 @@ function _khMsHtml(p,r){
       veBC();o.B.parentNode.insertBefore(bc,o.B);}
     o.B.addEventListener('click',function(){var gon=!V.classList.contains('bg');st[g[0]==='kh'?'khGon2':g[0]]=gon;try{localStorage.setItem('qcBanGon',JSON.stringify(st));}catch(e){}dat(gon,true);});});
   function cao(F){try{var d=F.contentDocument;if(!d||!d.body)return;var pg=d.querySelector('.page')||d.body,h=Math.ceil(pg.getBoundingClientRect().bottom+(d.documentElement.scrollTop||0))+24;if(h>200&&Math.abs(h-F.offsetHeight)>12)F.style.height=h+'px';}catch(e){}}
-  setInterval(function(){var gonDangMo=(typeof CUR!=='undefined'&&(CUR==='pb'||CUR==='dh'||CUR==='bc'||CUR==='pu'||CUR==='dq'||CUR==='bm'||CUR==='ev'));L.forEach(function(o){if(!o.V.offsetParent)return;if(o.V.classList.contains('bg')){gonDangMo=true;if(!o.F.getAttribute('src'))o.F.setAttribute('src',o.F.getAttribute('data-src'));o.luc=Date.now();cao(o.F);}});
+  setInterval(function(){var gonDangMo=(typeof CUR!=='undefined'&&(CUR==='pb'||CUR==='dh'||CUR==='bc'||CUR==='pu'||CUR==='dq'||CUR==='bm'||CUR==='ev'||CUR==='hs'));L.forEach(function(o){if(!o.V.offsetParent)return;if(o.V.classList.contains('bg')){gonDangMo=true;if(!o.F.getAttribute('src'))o.F.setAttribute('src',o.F.getAttribute('data-src'));o.luc=Date.now();cao(o.F);}});
     /* giu toi da 2 ban gon trong bo nho: ban nao lau khong xem thi go ra, mo lai se tai lai */
     var mo=L.filter(function(o){return o.F.getAttribute('src');}).sort(function(a,b){return (b.luc||0)-(a.luc||0);});mo.slice(2).forEach(function(o){if(o.V.offsetParent&&o.V.classList.contains('bg'))return;try{o.F.setAttribute('src','about:blank');}catch(e){}o.F.removeAttribute('src');});
     /* khung Phan bo / Ban dieu hanh: cao vua khit phan con lai cua man hinh -> chi con MOT thanh cuon */
-    ['pbFrame','dhFrame','puFrame','dqFrame','bmFrame','evFrame'].forEach(function(id){var f=document.getElementById(id);if(!f||!f.offsetParent)return;var h=Math.max(420,window.innerHeight-Math.round(f.getBoundingClientRect().top+window.scrollY)-18);if(Math.abs(h-f.offsetHeight)>6)f.style.height=h+'px';});
+    ['pbFrame','dhFrame','puFrame','dqFrame','bmFrame','evFrame','hsFrame'].forEach(function(id){var f=document.getElementById(id);if(!f||!f.offsetParent)return;var h=Math.max(420,window.innerHeight-Math.round(f.getBoundingClientRect().top+window.scrollY)-18);if(Math.abs(h-f.offsetHeight)>6)f.style.height=h+'px';});
     /* ban gon co bo loc rieng -> an thanh loc cua dashboard de khoi nham */
     var t=document.querySelector('.tools'),c=document.getElementById('ctrlbar');if(t)t.style.display=gonDangMo?'none':'';if(c)c.style.display=gonDangMo?'none':'';},600);
 })();
